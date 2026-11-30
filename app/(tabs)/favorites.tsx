@@ -1,0 +1,70 @@
+import { useCallback, useState } from "react";
+import { Pressable, Text, View } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useFocusEffect } from "expo-router";
+import { AppScreen, ScreenHeading, SulyCard, SulyButton, useSulyTheme } from "@/components/suly-ui";
+import { useAppStore } from "@/lib/app-store";
+import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
+
+type FavoriteEntry = StoredContentRecord & { custom?: boolean };
+
+export default function FavoritesScreen() {
+  const { store, updateStore } = useAppStore();
+  const { colors } = useSulyTheme();
+  const [records, setRecords] = useState<StoredContentRecord[]>([]);
+
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    void getContentEntries().then((items) => { if (active) setRecords(items); }).catch((error) => console.warn("Unable to load favorites", error));
+    return () => { active = false; };
+  }, []));
+
+  const custom: FavoriteEntry[] = store.customDhikr.map((item) => ({
+    id: item.id,
+    category: item.category,
+    title: item.title,
+    body: item.body,
+    repetition: `${item.target} مرة كهدف شخصي`,
+    sourceName: "نص مخصص من المستخدم",
+    sourceReference: "لم تتم مراجعته كمصدر ديني",
+    sourceUrl: "",
+    authenticity: "مخصص",
+    origin: "builtin",
+    custom: true,
+  }));
+  const entries = [...records, ...custom].filter((entry) => store.favorites.includes(entry.id));
+
+  const removeFavorite = (id: string) => updateStore((current) => ({
+    ...current,
+    favorites: current.favorites.filter((value) => value !== id),
+  }));
+
+  return (
+    <AppScreen>
+      <ScreenHeading title="المفضلة" subtitle="الأذكار التي اخترت الاحتفاظ بها" />
+      {entries.length === 0 ? (
+        <SulyCard>
+          <MaterialCommunityIcons name="heart-outline" size={34} color={colors.gold} />
+          <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: "right" }}>لسه مفيش عناصر في المفضلة</Text>
+          <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>اضغط على علامة القلب بجانب أي ذكر داخل قسم الأذكار، وسيظهر هنا تلقائيًا.</Text>
+          <SulyButton title="افتح الأذكار" onPress={() => { /* navigation is handled by the tab bar */ }} secondary />
+        </SulyCard>
+      ) : entries.map((entry) => (
+        <SulyCard key={entry.id}>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+            <Pressable onPress={() => removeFavorite(entry.id)} accessibilityRole="button" accessibilityLabel="إزالة من المفضلة" style={{ padding: 6 }}>
+              <MaterialCommunityIcons name="heart" size={23} color={colors.gold} />
+            </Pressable>
+            <View style={{ flex: 1, alignItems: "flex-end", marginRight: 8 }}>
+              <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: "right" }}>{entry.title}</Text>
+              {entry.repetition ? <Text style={{ color: colors.gold, fontSize: 12, marginTop: 3 }}>{entry.repetition}</Text> : null}
+            </View>
+          </View>
+          <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: "right" }}>{entry.body}</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceName} · {entry.sourceReference}</Text>
+          <SulyButton title="إزالة من المفضلة" secondary onPress={() => removeFavorite(entry.id)} />
+        </SulyCard>
+      ))}
+    </AppScreen>
+  );
+}
