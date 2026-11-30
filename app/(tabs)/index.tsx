@@ -54,27 +54,35 @@ export default function HomeScreen() {
         action={<Pressable onPress={() => router.push("/settings")} accessibilityLabel="الإعدادات" style={{ width: 44, height: 44, borderRadius: 15, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="cog-outline" size={23} color={colors.gold} /></Pressable>}
       />
 
-      <SulyCard style={{ backgroundColor: colors.card, borderColor: colors.card, paddingVertical: 20 }}>
+      <SulyCard style={{ backgroundColor: colors.card, borderColor: colors.card, paddingVertical: 18 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
           <View style={{ alignItems: "flex-end", flex: 1 }}>
             <Text style={{ color: colors.muted, fontSize: 14 }}>السلام عليكم</Text>
             <Text style={{ color: colors.text, fontSize: 21, fontWeight: "700", marginTop: 4, textAlign: "right" }}>رفيقك نحو الالتزام</Text>
+            <Text style={{ color: colors.muted, fontSize: 12, marginTop: 3 }}>{pageTitle}</Text>
           </View>
           <MaterialCommunityIcons name="weather-night" size={30} color={colors.gold} />
         </View>
-        {nextPrayer ? (
-          <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 13, marginTop: 6, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-            <View style={{ alignItems: "flex-end" }}>
-              <Text style={{ color: colors.muted, fontSize: 13 }}>{nextPrayerToday ? "الصلاة التالية" : "أول صلاة غدًا"}</Text>
-              <Text style={{ color: colors.text, fontSize: 20, fontWeight: "800", marginTop: 2 }}>{nextPrayer.name} · {formatPrayerTime(nextPrayer.time, store.location?.timeZone)}</Text>
+        {prayerTimes ? (
+          <>
+            <View style={{ backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.gold + "66", padding: 16, alignItems: "center", gap: 4 }}>
+              <Text style={{ color: colors.muted, fontSize: 13 }}>صلاة العصر</Text>
+              <Text style={{ color: colors.text, fontSize: 32, fontWeight: "900" }}>{formatPrayerTime(prayerTimes.asr, store.location?.timeZone)}</Text>
+              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "700" }}>موعد صلاة العصر اليوم</Text>
+              <Text style={{ color: colors.muted, fontSize: 11 }}>{store.location?.name}</Text>
             </View>
-            <MaterialCommunityIcons name="clock-time-four-outline" size={25} color={colors.gold} />
-          </View>
-        ) : store.location ? (
-          <Text style={{ color: colors.muted, textAlign: "right", marginTop: 8 }}>اكتملت أوقات اليوم المعروضة. يمكنك متابعة أوقات الغد من صفحة الصلاة.</Text>
+            <View style={{ flexDirection: "row-reverse", gap: 5 }}>
+              {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => (
+                <View key={id} style={{ flex: 1, minWidth: 0, backgroundColor: colors.surface, borderRadius: 12, paddingVertical: 9, paddingHorizontal: 2, alignItems: "center", gap: 4 }}>
+                  <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 10 }}>{PRAYER_LABELS[id]}</Text>
+                  <Text numberOfLines={1} style={{ color: colors.text, fontSize: 11, fontWeight: "700" }}>{formatPrayerTime(prayerTimes[id], store.location?.timeZone)}</Text>
+                </View>
+              ))}
+            </View>
+          </>
         ) : (
           <View style={{ gap: 10, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 13, marginTop: 6 }}>
-            <Text style={{ color: colors.muted, textAlign: "right" }}>حدّد مدينتك لعرض المواقيت المحسوبة على جهازك.</Text>
+            <Text style={{ color: colors.muted, textAlign: "right" }}>حدّد مدينتك لعرض صلاة العصر وباقي المواقيت المحسوبة على جهازك.</Text>
             <SulyButton title="إعداد مواقيت الصلاة" secondary onPress={() => router.push("/settings")} />
           </View>
         )}
