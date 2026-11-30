@@ -17,7 +17,7 @@ export function AppScreen({ children, noBottomSpace = false }: { children: React
   const { colors } = useSulyTheme();
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 8, paddingBottom: noBottomSpace ? 24 : 150, gap: 14 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 8, paddingBottom: noBottomSpace ? 24 : 96, gap: 14 }}>
         {children}
       </ScrollView>
     </SafeAreaView>
