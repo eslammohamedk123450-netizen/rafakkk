@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { useFocusEffect } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SulyCard, SulyButton, useSulyTheme } from "@/components/suly-ui";
 import { useAppStore } from "@/lib/app-store";
 import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
@@ -9,6 +9,7 @@ import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
 type FavoriteEntry = StoredContentRecord & { custom?: boolean };
 
 export default function FavoritesScreen() {
+  const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
   const [records, setRecords] = useState<StoredContentRecord[]>([]);
@@ -47,7 +48,7 @@ export default function FavoritesScreen() {
           <MaterialCommunityIcons name="heart-outline" size={34} color={colors.gold} />
           <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: "right" }}>لسه مفيش عناصر في المفضلة</Text>
           <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>اضغط على علامة القلب بجانب أي ذكر داخل قسم الأذكار، وسيظهر هنا تلقائيًا.</Text>
-          <SulyButton title="افتح الأذكار" onPress={() => { /* navigation is handled by the tab bar */ }} secondary />
+          <SulyButton title="افتح الأذكار" onPress={() => router.push("/(tabs)/adhkar")} secondary />
         </SulyCard>
       ) : entries.map((entry) => (
         <SulyCard key={entry.id}>
