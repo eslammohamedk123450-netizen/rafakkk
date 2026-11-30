@@ -30,7 +30,7 @@ export default function FavoritesScreen() {
     sourceReference: "لم تتم مراجعته كمصدر ديني",
     sourceUrl: "",
     authenticity: "مخصص",
-    origin: "builtin",
+    origin: "builtin" as const,
     custom: true,
   }));
   const entries = [...records, ...custom].filter((entry) => store.favorites.includes(entry.id));
