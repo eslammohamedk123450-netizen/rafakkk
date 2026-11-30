@@ -23,7 +23,7 @@ const items: ExploreItem[] = [
   { title: "أذكار المسلم", subtitle: "أذكار الصباح والمساء والأدعية", icon: "hands-pray", route: "/(tabs)/adhkar" },
   { title: "القرآن الكريم", subtitle: "افتح المصحف وتابع آخر صفحة", icon: "book-open-page-variant", route: "/quran-reader" },
   { title: "إذاعة القرآن", subtitle: "استمع إلى إذاعة القاهرة والسعودية", icon: "radio", route: "/audio" },
-  { title: "القصص الإسلامية", subtitle: "المحتوى القصصي الموثق قيد الإعداد", icon: "book-heart-outline", comingSoon: true },
+  { title: "القصص الإسلامية", subtitle: "قصص قرآنية مختصرة مع مراجع الآيات", icon: "book-heart-outline", route: "/islamic-stories" },
   { title: "إنجازاتي", subtitle: "راجع تقدمك وسجلاتك", icon: "chart-box-outline", route: "/(tabs)/achievements" },
 ];
 
