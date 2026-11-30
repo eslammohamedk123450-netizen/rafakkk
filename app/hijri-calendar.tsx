@@ -8,7 +8,7 @@ function getHijriDate() {
   };
   for (const locale of ["ar-SA-u-ca-islamic-umalqura", "ar-SA-u-ca-islamic", "ar"]) {
     try {
-      const formatter = new Intl.DateTimeFormat(locale, locale === "ar" ? options : { ...options, calendar: "islamic" });
+      const formatter = new Intl.DateTimeFormat(locale, options);
       if (locale === "ar") return `تعذر تحديد التقويم الهجري على هذا الجهاز · ${formatter.format(new Date())}`;
       return formatter.format(new Date());
     } catch { /* Try the next calendar supported by this runtime. */ }
