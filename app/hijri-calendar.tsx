@@ -1,21 +1,24 @@
-import { useMemo } from "react";
 import { Text } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 
+function getHijriDate() {
+  const options: Intl.DateTimeFormatOptions = {
+    weekday: "long", day: "numeric", month: "long", year: "numeric",
+  };
+  for (const locale of ["ar-SA-u-ca-islamic-umalqura", "ar-SA-u-ca-islamic", "ar"]) {
+    try {
+      const formatter = new Intl.DateTimeFormat(locale, locale === "ar" ? options : { ...options, calendar: "islamic" });
+      if (locale === "ar") return `تعذر تحديد التقويم الهجري على هذا الجهاز · ${formatter.format(new Date())}`;
+      return formatter.format(new Date());
+    } catch { /* Try the next calendar supported by this runtime. */ }
+  }
+  return "تعذر عرض التاريخ الهجري على هذا الجهاز.";
+}
+
 export default function HijriCalendarScreen() {
   const { colors } = useSulyTheme();
-  const hijri = useMemo(() => {
-    try {
-      return new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
-        weekday: "long", day: "numeric", month: "long", year: "numeric",
-      }).format(new Date());
-    } catch {
-      return new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
-        weekday: "long", day: "numeric", month: "long", year: "numeric",
-      }).format(new Date());
-    }
-  }, []);
+  const hijri = getHijriDate();
 
   return (
     <AppScreen>
