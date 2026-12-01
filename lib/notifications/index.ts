@@ -113,7 +113,6 @@ export async function reschedulePrayerNotifications(
         if (alert.at.getTime() <= now) continue;
         const isBefore = alert.phase === "before";
         const isAtTime = alert.phase === "time";
-        const silentAtThisPrayer = isAtTime ? silentAtTime : prefs.silent;
         const channelId = isBefore
           ? "suly-prayer-before"
           : isAtTime

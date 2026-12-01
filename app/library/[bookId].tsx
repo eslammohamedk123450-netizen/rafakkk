@@ -6,11 +6,6 @@ import { AppScreen, ScreenHeading, SulyCard, SulyInput, useSulyTheme } from "@/c
 import { getPack } from "@/lib/library/registry";
 import { searchEntries } from "@/lib/library/search";
 
-const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-function toArabicDigits(value: number): string {
-  return String(value).replace(/[0-9]/g, (digit) => ARABIC_DIGITS[Number(digit)]);
-}
-
 export default function LibraryBookScreen() {
   const { bookId } = useLocalSearchParams<{ bookId: string }>();
   const pack = getPack(bookId);

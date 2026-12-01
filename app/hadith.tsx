@@ -3,7 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Clipboard from "expo-clipboard";
 import { IconChipGrid } from "@/components/icon-chip-grid";
-import { AppScreen, ScreenHeading, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
+import { AppScreen, ScreenHeading, SulyCard, SulyInput, useSulyTheme } from "@/components/suly-ui";
 import { normalizeArabic } from "@/lib/library/normalize";
 import { useAppStore } from "@/lib/app-store";
 import {
