@@ -1,6 +1,7 @@
 import { Platform, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSulyTheme } from "@/components/suly-ui";
+import { PwaInstallButton } from "@/components/pwa-install-button";
 
 export const WEB_NOTICE_TITLE = "بعض الميزات تحتاج تطبيق أندرويد";
 export const WEB_NOTICE_ITEMS: { icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"]; text: string }[] = [
@@ -26,7 +27,8 @@ export function WebAppNotice() {
           </View>
         ))}
       </View>
-      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 19, textAlign: "right" }}>باقي الميزات تعمل هنا كما في التطبيق.</Text>
+      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 19, textAlign: "right" }}>باقي الميزات تعمل هنا كما في التطبيق، وبعد أول زيارة تعمل بدون إنترنت.</Text>
+      <PwaInstallButton />
     </View>
   );
 }
