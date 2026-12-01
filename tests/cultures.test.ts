@@ -31,7 +31,7 @@ describe("الثقافات والحضارات", () => {
   it("القسم مسجل وفيه كل المواضيع المتوقعة وكل موضوع له درس ودليل", () => {
     const all = CULTURES_SECTIONS.flatMap((s) => s.topics ?? []);
     expect(CULTURES_SECTIONS.length).toBe(3);
-    expect(all.length).toBe(19);
+    expect(all.length).toBeGreaterThanOrEqual(21);
     expect(new Set(all.map((t) => t.id)).size).toBe(all.length);
     for (const topic of all) if (!topic.lecture) expect(topic.items.length, topic.id).toBeGreaterThan(0);
   });

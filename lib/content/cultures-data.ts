@@ -2,6 +2,7 @@
 import { getQuranVerse } from "../quran";
 import type { FamilyEvidence, FamilyTopic } from "./family-parents-data";
 import { MAMLUK_TOPIC } from "./cultures-mamluk";
+import { BAGHDAD_TOPIC, CORDOBA_TOPIC, QAYRAWAN_TOPIC } from "./cultures-centers";
 
 function ayah(surah: number, number: number, reference: string): FamilyEvidence {
   const source = getQuranVerse(surah, number);
@@ -14,17 +15,9 @@ function hadith(text: string, reference: string, grade: string, gradeBy: string)
 }
 
 export const CULTURES_TOPICS: FamilyTopic[] = [
-  {
-    id: "baghdad-cordoba",
-    title: "بغداد وقرطبة والقيروان",
-    icon: "city-variant-outline",
-    plainLesson: { text: "ابن خلدون بيقول اعتبر ما قررناه بحال بغداد وقرطبة والقيروان والبصرة والكوفة لما كثر عمرانها صدر الإسلام واستوت فيها الحضارة. كيف زخرت فيها بحار العلم وتفننوا في اصطلاحات التعليم.\n\nولما تناقص عمرانها وابذعر سكانها انطوى ذلك البساط وفقد العلم بها والتعليم. يعني العلم بيزدهر في المدينة المستقرة العامرة، وبيضعف لما الناس يتفرقوا وتتدهور المدينة.\n\nإرشاد عام: الثقافة بتتبني بالاستقرار والتعليم، فادعم المدرسة والمكتبة في منطقتك. وفي أي مسألة دينية اسأل عالمًا." },
-    lesson: { text: "و اعتبر ما قررناه بحال بغداد و قرطبة و القيروان و البصرة و الكوفة لما كثر عمرانها صدر الإسلام و استوت فيها الحضارة. كيف زخرت فيها بحار العلم و تفننوا في اصطلاحات التعليم و أصناف العلوم و استنباط المسائل و الفنون حتى أربوا على المتقدمين و فاتوا المتأخرين.  و لما تناقص عمرانها و ابذعر سكانها انطوى ذلك البساط بما عليه جملة، و فقد العلم بها و التعليم.", reference: "ابن خلدون، المقدمة، الباب السادس، الفصل الثالث" },
-    items: [
-      ayah(22, 46, "سورة الحج، الآية ٤٦"),
-      ayah(35, 44, "سورة فاطر، الآية ٤٤"),
-    ],
-  },
+  BAGHDAD_TOPIC,
+  CORDOBA_TOPIC,
+  QAYRAWAN_TOPIC,
   MAMLUK_TOPIC,
   {
     id: "persians-romans",
