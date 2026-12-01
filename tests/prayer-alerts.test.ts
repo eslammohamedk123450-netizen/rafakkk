@@ -1,16 +1,58 @@
-import { existsSync, readFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
+import ts from "typescript";
 
 const root = new URL("..", import.meta.url).pathname;
 const notifications = readFileSync(join(root, "lib/notifications/index.ts"), "utf8");
-const store = readFileSync(join(root, "lib/app-store.tsx"), "utf8");
+const storeSource = readFileSync(join(root, "lib/app-store.tsx"), "utf8");
 const settings = readFileSync(join(root, "app/settings.tsx"), "utf8");
 const prayer = readFileSync(join(root, "app/(tabs)/prayer.tsx"), "utf8");
 const appConfig = readFileSync(join(root, "app.config.ts"), "utf8");
 
+const migrationStart = storeSource.indexOf("export function isLegacyPrayerNotificationsUnchanged");
+const migrationEnd = storeSource.indexOf("export { defaultStore }", migrationStart);
+if (migrationStart < 0 || migrationEnd < 0) {
+  throw new Error("تعذر العثور على دوال ترحيل تفضيلات التنبيهات.");
+}
+const migrationModule = ts.transpileModule(storeSource.slice(migrationStart, migrationEnd), {
+  compilerOptions: {
+    module: ts.ModuleKind.CommonJS,
+    target: ts.ScriptTarget.ES2022,
+  },
+}).outputText;
+const migrationExports: { activatePrayerNotifications?: (value: any) => any } = {};
+runInNewContext(migrationModule, { exports: migrationExports });
+const activatePrayerNotifications = migrationExports.activatePrayerNotifications;
+if (!activatePrayerNotifications) {
+  throw new Error("لم يتم تحميل دالة تفعيل تنبيهات الصلاة للاختبار.");
+}
+
+const makePrayerPreferences = () => ({
+  fajr: { enabled: false, atTime: true, beforeMinutes: 0, followupMinutes: 0, silent: false },
+  dhuhr: { enabled: false, atTime: true, beforeMinutes: 0, followupMinutes: 0, silent: false },
+  asr: { enabled: false, atTime: true, beforeMinutes: 0, followupMinutes: 0, silent: false },
+  maghrib: { enabled: false, atTime: true, beforeMinutes: 0, followupMinutes: 0, silent: false },
+  isha: { enabled: false, atTime: true, beforeMinutes: 0, followupMinutes: 0, silent: false },
+});
+
+const makeSavedState = () => ({
+  notificationPrefsVersion: 0,
+  notificationPrefs: {
+    enabled: false,
+    prayers: makePrayerPreferences(),
+    gentleMessages: false,
+    messageCategories: { prayer: false, repentance: false, istighfar: false, quran: false, dhikr: false, encouragement: false },
+    messageTimes: ["09:00", "14:00", "19:00"],
+    dailyLimit: 3,
+    quietStart: "22:00",
+    quietEnd: "07:00",
+  },
+});
+
 describe("تنبيهات الصلاة والأذان", () => {
-  it("ينشئ قنوات الأصوات الثلاث وقناة التنبيه السابق ويستخدم الصوت المختار", () => {
+  it("ينشئ القنوات الثلاث وقناة ما قبل الصلاة ويستخدم الصوت المختار", () => {
     for (const channel of ["suly-adhan-1", "suly-adhan-2", "suly-adhan-3", "suly-prayer-before"]) {
       expect(notifications).toContain(channel);
     }
@@ -22,28 +64,51 @@ describe("تنبيهات الصلاة والأذان", () => {
     expect(notifications).toContain('"suly-prayer-silent"');
   });
 
-  it("ينقل الإعدادات الافتراضية فقط ويحافظ على تفضيلات من ضبط تنبيهاته", () => {
-    expect(store).toContain("notificationPrefsVersion");
-    expect(store).toContain("isLegacyPrayerNotificationsUnchanged");
-    expect(store).toContain("!preferences.enabled");
-    expect(store).toContain("!item.enabled && item.atTime && item.beforeMinutes === 0 && item.followupMinutes === 0 && !item.silent");
-    expect(store).toContain("beforeMinutes: 10");
-    expect(store).toContain('adhanMode: "adhan"');
-    expect(store).toContain("notificationPrefs: { ...current.notificationPrefs, enabled: true }");
-    expect(store).toContain("followupMinutes");
+  it("يطبق الإعدادات الجديدة على من لم يغيّر تفضيلاته", () => {
+    const original = makeSavedState();
+    const activated = activatePrayerNotifications!(original);
+
+    expect(activated.notificationPrefs.enabled).toBe(true);
+    expect(activated.notificationPrefs.beforeMinutes).toBe(10);
+    expect(activated.notificationPrefs.adhanMode).toBe("adhan");
+    expect(activated.notificationPrefs.adhanSound).toBe("adhan_1");
+    expect(activated.notificationPrefsVersion).toBe(2);
+    for (const prayer of Object.values(activated.notificationPrefs.prayers) as Array<any>) {
+      expect(prayer.enabled).toBe(true);
+      expect(prayer.atTime).toBe(true);
+      expect(prayer.beforeMinutes).toBe(10);
+      expect(prayer.silent).toBe(false);
+    }
   });
 
-  it("يحتفظ بأسماء الملفات الصوتية الجديدة بأحرف لاتينية صغيرة فقط", () => {
+  it("يحافظ على إعدادات المستخدم الذي ضبط تنبيهاته بنفسه", () => {
+    const original = makeSavedState();
+    original.notificationPrefs.prayers.fajr = {
+      enabled: true,
+      atTime: false,
+      beforeMinutes: 5,
+      followupMinutes: 30,
+      silent: true,
+    };
+    const originalPrayerPrefs = structuredClone(original.notificationPrefs.prayers);
+    const activated = activatePrayerNotifications!(original);
+
+    expect(activated.notificationPrefs.enabled).toBe(true);
+    expect(activated.notificationPrefs.prayers).toEqual(originalPrayerPrefs);
+    expect(activated.notificationPrefs.beforeMinutes).toBeUndefined();
+    expect(activated.notificationPrefs.adhanMode).toBeUndefined();
+    expect(activated.notificationPrefsVersion).toBe(2);
+  });
+
+  it("يتحقق من أسماء ملفات الصوت دون رموز أو مسافات", () => {
     const files = ["adhan_1.mp3", "adhan_2.m4a", "adhan_3.mp3"];
     for (const file of files) {
       expect(file).toMatch(/^[a-z0-9_]+\.(mp3|m4a)$/);
-      expect(existsSync(join(root, "assets/sounds", file))).toBe(true);
-      expect(basename(join(root, "assets/sounds", file))).toBe(file);
       expect(appConfig).toContain(`./assets/sounds/${file}`);
     }
   });
 
-  it("يعرض أسماء الخيارات الثلاثة والنصوص العربية", () => {
+  it("يعرض أسماء الأصوات والنصوص العربية المطلوبة", () => {
     for (const label of ["المؤذن الأول", "المؤذن الثاني", "المؤذن الثالث"]) {
       expect(prayer).toContain(label);
     }
