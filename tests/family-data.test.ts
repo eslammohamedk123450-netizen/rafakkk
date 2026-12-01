@@ -56,11 +56,12 @@ function toArabicDigits(value: number): string {
 }
 
 describe("محتوى قسم الأسرة", () => {
-  it("يحتوي على الأقسام الثلاثة المطلوبة", () => {
+  it("يحتوي على أقسام الأسرة المطلوبة", () => {
     expect(FAMILY_SECTIONS.map((section) => section.title)).toEqual([
       "حسن العشرة بين الزوجين",
       "تربية الأبناء",
       "بر الوالدين",
+      "المواريث وحقوق الورثة",
     ]);
   });
 
