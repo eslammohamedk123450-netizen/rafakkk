@@ -106,7 +106,7 @@ export default function AdminScreen() {
         <SulyCard key={entry.id} style={{ backgroundColor: entry.isArchived ? colors.card : colors.surface }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><TinyTag title={entry.isArchived ? "مطلوب إخفاؤه عند النشر" : entry.reviewStatus === "reviewed" ? "مراجع" : "بانتظار المراجعة"} selected={entry.reviewStatus === "reviewed"} /><Text style={{ flex: 1, color: colors.text, fontWeight: "700", textAlign: "right", marginRight: 8 }}>{entry.title}</Text></View>
           <Text numberOfLines={4} style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>{entry.body}</Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceName || "رسالة تشجيع"} {entry.sourceReference ? `· ${entry.sourceReference}` : ""}</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceReference}</Text>
           <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>
             <Pressable onPress={() => setForm({ id: entry.id, category: entry.category as CategoryId, title: entry.title, body: entry.body, repetition: entry.repetition ?? "", sourceName: entry.sourceName, sourceReference: entry.sourceReference, sourceUrl: entry.sourceUrl, authenticity: entry.authenticity ?? "" })}><Text style={{ color: colors.gold, padding: 8 }}>تعديل</Text></Pressable>
             {!entry.isArchived && entry.reviewStatus !== "reviewed" ? <Pressable onPress={() => review.mutate({ id: entry.id })}><Text style={{ color: colors.accent, padding: 8 }}>اعتماد بعد المراجعة</Text></Pressable> : null}
