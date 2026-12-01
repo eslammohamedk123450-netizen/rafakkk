@@ -53,26 +53,53 @@ jobs:
       - name: Configure Android release signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android/app/rafeeq-upload.jks
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
-            if [ -z "${!name}" ]; then
+            if [ -z "${!name:-}" ]; then
               echo "::error::Missing required repository secret: $name"
               exit 1
             fi
           done
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/rafeeq-upload.jks
+
+          keystore_path="$RUNNER_TEMP/rafeeq-release.jks"
+          if ! printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore_path"; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 is not valid base64."
+            exit 1
+          fi
+          if [ ! -s "$keystore_path" ]; then
+            echo "::error::Decoded Android keystore is missing or empty."
+            exit 1
+          fi
+
+          {
+            printf 'ANDROID_KEYSTORE_PATH=%s\n' "$keystore_path"
+            printf 'ANDROID_KEYSTORE_PASSWORD=%s\n' "$ANDROID_KEYSTORE_PASSWORD"
+            printf 'ANDROID_KEY_ALIAS=%s\n' "$ANDROID_KEY_ALIAS"
+            printf 'ANDROID_KEY_PASSWORD=%s\n' "$ANDROID_KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+
+          echo "Android keystore file exists: yes"
+          echo "Android keystore path exported for subsequent steps."
+
           cat >> android/app/build.gradle <<'GRADLE'
 
-          // CI release signing; the keystore is generated from repository secrets.
+          // CI release signing; values are supplied through GitHub Actions environment.
           android {
             signingConfigs {
               release {
-                storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+                if (!keystorePath) {
+                  throw new GradleException("ANDROID_KEYSTORE_PATH is missing; release signing cannot be configured.")
+                }
+                def keystoreFile = file(keystorePath)
+                if (!keystoreFile.isFile()) {
+                  throw new GradleException("Android release keystore file does not exist: " + keystorePath)
+                }
+                storeFile keystoreFile
                 storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
                 keyAlias System.getenv("ANDROID_KEY_ALIAS")
                 keyPassword System.getenv("ANDROID_KEY_PASSWORD")
@@ -91,7 +118,18 @@ jobs:
         env:
           GITHUB_SHA: ${{ github.sha }}
         run: |
-          set -o pipefail
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_PATH ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing required Android signing environment variable: $name"
+              exit 1
+            fi
+          done
+          if [ ! -s "$ANDROID_KEYSTORE_PATH" ]; then
+            echo "::error::Android keystore file is missing or empty at ANDROID_KEYSTORE_PATH."
+            exit 1
+          fi
+          echo "Android keystore file exists: yes"
           ./gradlew assembleRelease --stacktrace --no-daemon 2>&1 | tee gradle.log
 
       - name: Add Gradle diagnostics to job summary
