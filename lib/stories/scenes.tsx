@@ -197,36 +197,143 @@ function IbrahimArt({ page, c }: { page: number; c: SceneColors }) {
 }
 
 
+const CARTOON = {
+  outline: "#244638",
+  sky: "#67C9F2",
+  cloud: "#FFFDF4",
+  green: "#39A95B",
+  leaf: "#72C94D",
+  darkGreen: "#267347",
+  gold: "#FFD23F",
+  soil: "#A9683E",
+  rock: "#87949A",
+  rockLight: "#B7C2C5",
+  water: "#287FB8",
+  waterLight: "#55B8D8",
+  flame: "#F36B28",
+  copper: "#E98535",
+};
+
+function CartoonSky() {
+  const o = CARTOON.outline;
+  return <G>
+    <Rect x={0} y={0} width={320} height={190} fill={CARTOON.sky} />
+    <Circle cx={270} cy={37} r={22} fill={CARTOON.gold} stroke={o} strokeWidth={4} />
+    <Path d="M22 51 Q24 35 42 38 Q50 19 68 31 Q83 26 89 43 Q104 47 99 59 H31 Q18 59 22 51Z" fill={CARTOON.cloud} stroke={o} strokeWidth={4} strokeLinejoin="round" />
+    <Path d="M177 37 Q180 23 194 26 Q205 9 220 23 Q238 20 241 37 Q255 42 247 52 H188 Q174 52 177 37Z" fill={CARTOON.cloud} stroke={o} strokeWidth={4} strokeLinejoin="round" />
+  </G>;
+}
+
+function CartoonGround({ y = 145 }: { y?: number }) {
+  return <G>
+    <Path d={`M0 ${y} Q65 ${y-19} 126 ${y} T250 ${y-2} T320 ${y} V190 H0Z`} fill={CARTOON.green} stroke={CARTOON.outline} strokeWidth={4} strokeLinejoin="round" />
+    <Path d={`M0 ${y+17} Q75 ${y-1} 150 ${y+17} T320 ${y+14} V190 H0Z`} fill={CARTOON.darkGreen} stroke={CARTOON.outline} strokeWidth={3} strokeLinejoin="round" />
+  </G>;
+}
+
+function CartoonTree({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
+  const o = CARTOON.outline;
+  return <G transform={`translate(${x} ${y}) scale(${scale})`}>
+    <Path d="M-7 0 Q-2 -31 0 -62 L12 -62 Q9 -29 9 0Z" fill={CARTOON.soil} stroke={o} strokeWidth={4} />
+    <Path d="M3 -51 Q-42 -78 -36 -105 Q-9 -119 9 -83 Q25 -122 53 -103 Q62 -72 14 -51Z" fill={CARTOON.green} stroke={o} strokeWidth={4} strokeLinejoin="round" />
+    <Path d="M-23 -88 Q-9 -99 3 -84 M22 -91 Q34 -104 44 -91" fill="none" stroke={CARTOON.leaf} strokeWidth={7} strokeLinecap="round" />
+  </G>;
+}
+
 function LuqmanArt({ page, c }: { page: number; c: SceneColors }) {
+  const o = CARTOON.outline;
   if (page === 1) {
-    return <G><Hills fill={c.card} accent={c.accent} /><Path d="M160 158 Q148 117 160 72" stroke={c.gold} strokeWidth={9} fill="none" strokeLinecap="round" /><Path d="M160 100 Q112 70 91 91 Q111 118 160 111 M160 91 Q194 48 229 67 Q218 96 160 103" fill={c.accent} stroke={c.gold} strokeWidth={2} /><Path d="M160 73 L147 54 M160 73 L177 48" stroke={c.gold} strokeWidth={3} /><Circle cx={252} cy={42} r={19} fill={c.gold} opacity={0.85} /><Path d="M238 42 H266 M252 28 V56" stroke={c.surface} strokeWidth={2} /></G>;
+    return <G><CartoonSky /><CartoonGround y={151} />
+      <Path d="M153 157 Q143 115 157 77 Q163 62 171 78 Q160 116 174 157Z" fill={CARTOON.soil} stroke={o} strokeWidth={5} />
+      <Path d="M160 99 Q103 47 79 81 Q83 119 160 120 Q216 49 247 79 Q244 115 160 120Z" fill={CARTOON.green} stroke={o} strokeWidth={5} strokeLinejoin="round" />
+      <Ellipse cx={117} cy={85} rx={7} ry={12} fill={CARTOON.gold} stroke={o} strokeWidth={3} />
+      <Ellipse cx={205} cy={83} rx={7} ry={12} fill={CARTOON.gold} stroke={o} strokeWidth={3} />
+      <Path d="M103 88 Q121 66 140 85 M181 84 Q203 61 223 79" fill="none" stroke={CARTOON.leaf} strokeWidth={7} strokeLinecap="round" />
+    </G>;
   }
   if (page === 2) {
-    return <G><Hills fill={c.card} accent={c.accent} /><Path d="M95 160 Q89 112 111 76 Q128 111 124 160 M225 160 Q231 112 209 76 Q192 111 196 160" stroke={c.gold} strokeWidth={9} fill="none" strokeLinecap="round" /><Path d="M105 145 Q145 122 160 153 Q177 120 215 145 M105 158 Q146 137 160 165 Q177 137 215 158" stroke={c.accent} strokeWidth={5} fill="none" /><Circle cx={160} cy={42} r={20} fill={c.gold} opacity={0.85} /><Path d="M160 14 V5 M132 42 H122 M188 42 H198" stroke={c.gold} strokeWidth={3} /></G>;
+    return <G><CartoonSky /><CartoonGround y={145} />
+      <CartoonTree x={95} y={149} scale={0.88} /><CartoonTree x={225} y={149} scale={0.88} />
+      <Path d="M95 145 Q115 157 135 170 Q151 178 160 164 Q171 179 188 170 Q207 157 225 145" fill="none" stroke={o} strokeWidth={6} strokeLinecap="round" />
+      <Path d="M95 145 Q128 160 160 164 Q194 160 225 145" fill="none" stroke={CARTOON.soil} strokeWidth={4} strokeLinecap="round" />
+    </G>;
   }
   if (page === 3) {
-    return <G><Path d="M0 160 Q80 137 160 158 T320 154 V190 H0Z" fill={c.card} /><Polygon points="77,166 93,93 131,63 169,77 197,146 239,171" fill={c.border} stroke={c.muted} strokeWidth={3} /><Path d="M125 87 L148 69 L171 87 L160 111 L136 111Z" fill={c.background} stroke={c.gold} strokeWidth={2} /><Circle cx={149} cy={91} r={2.8} fill={c.gold} /><Path d="M34 34 Q160 8 286 34 M35 54 Q160 27 285 54" stroke={c.accent} strokeWidth={2} fill="none" opacity={0.6} /><Circle cx={160} cy={20} r={7} fill={c.gold} opacity={0.6} /></G>;
+    return <G><CartoonSky />
+      <Path d="M0 163 Q64 143 115 158 T224 157 T320 160 V190 H0Z" fill={CARTOON.green} stroke={o} strokeWidth={4} />
+      <Path d="M43 167 L65 108 L106 72 L151 88 L179 142 L218 169Z" fill={CARTOON.rock} stroke={o} strokeWidth={5} strokeLinejoin="round" />
+      <Path d="M66 111 L106 72 L151 88 L130 111Z" fill={CARTOON.rockLight} stroke={o} strokeWidth={3} />
+      <Path d="M151 88 L179 142 L130 111Z" fill="#718087" stroke={o} strokeWidth={3} />
+      <Path d="M155 150 Q158 139 164 137 Q171 141 169 151" fill={CARTOON.green} stroke={o} strokeWidth={3} />
+      <Path d="M163 140 Q150 131 149 122 M164 140 Q176 128 180 119" fill="none" stroke={CARTOON.darkGreen} strokeWidth={4} strokeLinecap="round" />
+      <Ellipse cx={164} cy={154} rx={5} ry={3} fill={CARTOON.gold} stroke={o} strokeWidth={2} />
+    </G>;
   }
   if (page === 4) {
-    return <G><Hills fill={c.card} accent={c.accent} /><Path d="M90 155 V95 Q90 59 160 59 Q230 59 230 95 V155" fill={c.surface} stroke={c.gold} strokeWidth={5} /><Path d="M78 96 Q160 15 242 96" stroke={c.accent} strokeWidth={8} fill="none" /><Rect x={146} y={111} width={28} height={47} rx={5} fill={c.gold} /><Path d="M160 111 Q143 95 160 79 Q177 95 160 111Z" fill={c.gold} opacity={0.7} /><Circle cx={160} cy={130} r={6} fill={c.background} opacity={0.65} /></G>;
+    return <G><CartoonSky /><CartoonGround y={163} />
+      <Path d="M78 163 V99 Q78 40 160 39 Q242 40 242 99 V163Z" fill="#F8E8B7" stroke={o} strokeWidth={6} strokeLinejoin="round" />
+      <Path d="M101 163 V104 Q101 65 160 64 Q219 65 219 104 V163Z" fill="#FFF9E8" stroke={CARTOON.soil} strokeWidth={4} />
+      <Path d="M160 25 L160 7 M148 25 L160 10 L172 25" stroke={o} strokeWidth={4} fill="none" strokeLinecap="round" />
+      <Path d="M160 97 Q136 119 160 139 Q184 119 160 97Z" fill={CARTOON.gold} stroke={o} strokeWidth={4} />
+      <Rect x={150} y={135} width={20} height={24} rx={6} fill={CARTOON.soil} stroke={o} strokeWidth={4} />
+    </G>;
   }
-  return <G><Hills fill={c.card} accent={c.accent} /><Path d="M25 151 Q70 132 112 151 T200 151 T295 151" stroke={c.gold} strokeWidth={4} fill="none" /><Path d="M34 169 Q78 153 118 169 T202 169 T288 169" stroke={c.accent} strokeWidth={3} fill="none" /><Path d="M42 119 Q92 92 132 119 T220 119 T280 119" stroke={c.muted} strokeWidth={2} fill="none" /><Path d="M52 101 L65 87 L78 101 M242 101 L255 87 L268 101" stroke={c.gold} strokeWidth={2} fill="none" /><Path d="M140 50 Q150 44 160 50 T180 50 M132 62 Q146 56 160 62 T188 62" stroke={c.accent} strokeWidth={2} fill="none" /></G>;
+  return <G><CartoonSky /><CartoonGround y={157} />
+    <Path d="M25 171 Q74 138 119 160 T214 160 T296 157" fill="none" stroke={CARTOON.soil} strokeWidth={14} strokeLinecap="round" />
+    <Path d="M25 171 Q74 138 119 160 T214 160 T296 157" fill="none" stroke={CARTOON.gold} strokeWidth={7} strokeLinecap="round" />
+    <Path d="M45 108 Q60 91 75 108 T105 108 M214 106 Q229 89 244 106 T274 106" fill="none" stroke={o} strokeWidth={5} strokeLinecap="round" />
+    <Path d="M46 121 Q60 109 74 121 T102 121 M215 119 Q229 107 243 119 T271 119" fill="none" stroke={CARTOON.cloud} strokeWidth={5} strokeLinecap="round" />
+  </G>;
 }
 
 function DhulqarnaynArt({ page, c }: { page: number; c: SceneColors }) {
+  const o = CARTOON.outline;
   if (page === 1) {
-    return <G><Path d="M0 145 Q75 128 160 143 T320 140 V190 H0Z" fill={c.card} /><Path d="M0 158 L75 130 L125 144 L195 106 L250 127 L320 108 V190 H0Z" fill={c.surface} opacity={0.35} /><Path d="M28 158 L160 105 L292 158" stroke={c.gold} strokeWidth={5} fill="none" /><Path d="M160 105 L160 77" stroke={c.gold} strokeWidth={3} /><Circle cx={160} cy={59} r={22} fill={c.gold} opacity={0.9} /><Path d="M160 27 V17 M129 59 H119 M191 59 H201" stroke={c.gold} strokeWidth={3} /></G>;
+    return <G><CartoonSky />
+      <Path d="M0 148 L44 128 L91 142 L137 119 L182 139 L233 111 L320 143 V190 H0Z" fill={CARTOON.green} stroke={o} strokeWidth={5} strokeLinejoin="round" />
+      <Path d="M160 143 L160 112 M160 112 L40 169 M160 112 L280 169" stroke={CARTOON.soil} strokeWidth={13} fill="none" strokeLinecap="round" />
+      <Path d="M160 143 L160 112 M160 112 L40 169 M160 112 L280 169" stroke={CARTOON.gold} strokeWidth={6} fill="none" strokeLinecap="round" />
+      <Path d="M160 112 L160 80" stroke={o} strokeWidth={5} />
+      <Path d="M151 89 L160 72 L169 89" fill={CARTOON.gold} stroke={o} strokeWidth={4} />
+    </G>;
   }
   if (page === 2) {
-    return <G><Path d="M0 151 Q70 130 145 148 T320 145 V190 H0Z" fill={c.card} /><Path d="M0 157 Q65 133 125 155 Q160 166 197 153 T320 153 V190 H0Z" fill={c.muted} opacity={0.75} /><Path d="M0 168 Q80 148 160 168 T320 165" stroke={c.gold} strokeWidth={3} fill="none" /><Circle cx={160} cy={96} r={31} fill={c.gold} opacity={0.9} /><Path d="M131 105 Q160 126 189 105" stroke={c.gold} strokeWidth={3} fill="none" /><Path d="M135 130 Q160 119 185 130" stroke={c.surface} strokeWidth={3} fill="none" /></G>;
+    return <G><CartoonSky />
+      <Circle cx={160} cy={111} r={34} fill={CARTOON.gold} stroke={o} strokeWidth={5} />
+      <Path d="M0 130 Q53 113 104 130 T211 129 T320 130 V190 H0Z" fill="#164E64" stroke={o} strokeWidth={5} />
+      <Path d="M0 148 Q53 132 104 148 T211 147 T320 148" fill="none" stroke={CARTOON.waterLight} strokeWidth={8} strokeLinecap="round" />
+      <Path d="M0 171 Q53 155 104 171 T211 170 T320 171" fill="none" stroke={CARTOON.water} strokeWidth={8} strokeLinecap="round" />
+      <Path d="M127 119 Q160 143 193 119" fill="none" stroke={o} strokeWidth={5} />
+    </G>;
   }
   if (page === 3) {
-    return <G><Path d="M0 157 L45 142 L90 154 L140 133 L190 151 L245 137 L320 156 V190 H0Z" fill={c.card} /><Circle cx={160} cy={54} r={29} fill={c.gold} opacity={0.9} /><Path d="M160 14 V5 M121 54 H109 M199 54 H211 M133 27 L124 18 M187 27 L196 18" stroke={c.gold} strokeWidth={3} /><Path d="M32 171 H288 M55 158 L43 144 M265 158 L277 144" stroke={c.accent} strokeWidth={3} fill="none" /></G>;
+    return <G><CartoonSky />
+      <Path d="M0 148 L40 131 L85 145 L126 126 L178 144 L226 127 L320 147 V190 H0Z" fill={CARTOON.soil} stroke={o} strokeWidth={5} strokeLinejoin="round" />
+      <Path d="M0 169 Q80 151 160 169 T320 168 V190 H0Z" fill={CARTOON.gold} stroke={o} strokeWidth={4} />
+      <Circle cx={160} cy={77} r={31} fill={CARTOON.gold} stroke={o} strokeWidth={5} />
+      <Path d="M160 31 V14 M121 48 L109 36 M199 48 L211 36 M112 77 H94 M208 77 H226" stroke={o} strokeWidth={5} strokeLinecap="round" />
+      <Path d="M28 145 L45 133 M275 142 L291 130" stroke={CARTOON.darkGreen} strokeWidth={6} strokeLinecap="round" />
+    </G>;
   }
   if (page === 4) {
-    return <G><Path d="M0 190 L0 76 L65 30 L125 95 L160 116 L195 95 L255 30 L320 76 V190Z" fill={c.card} /><Path d="M0 190 L0 120 L65 70 L125 128 L160 146 L195 128 L255 70 L320 120 V190Z" fill={c.surface} opacity={0.5} /><Path d="M130 190 Q145 150 160 146 Q175 150 190 190" fill={c.background} /><Path d="M0 180 Q80 166 130 181 M190 181 Q245 166 320 180" stroke={c.accent} strokeWidth={4} fill="none" /></G>;
+    return <G><CartoonSky />
+      <Path d="M0 190 V84 L61 29 L126 103 L160 129 L194 103 L259 29 L320 84 V190Z" fill={CARTOON.rock} stroke={o} strokeWidth={6} strokeLinejoin="round" />
+      <Path d="M0 190 V117 L61 65 L126 139 L160 158 L194 139 L259 65 L320 117 V190Z" fill={CARTOON.rockLight} stroke={o} strokeWidth={4} strokeLinejoin="round" />
+      <Path d="M129 190 Q142 157 160 153 Q178 157 191 190Z" fill={CARTOON.green} stroke={o} strokeWidth={5} />
+      <Path d="M145 174 Q160 164 175 174" fill="none" stroke={CARTOON.water} strokeWidth={8} strokeLinecap="round" />
+    </G>;
   }
-  return <G><Path d="M0 190 L0 66 L62 28 L120 93 L160 113 L200 93 L258 28 L320 66 V190Z" fill={c.card} /><Path d="M75 80 H245 V166 H75Z" fill={c.border} stroke={c.gold} strokeWidth={4} /><Path d="M75 101 H245 M75 124 H245 M75 147 H245" stroke={c.muted} strokeWidth={5} /><Path d="M90 80 V166 M116 80 V166 M142 80 V166 M168 80 V166 M194 80 V166 M220 80 V166" stroke={c.text} strokeWidth={4} /><Path d="M95 78 Q105 55 118 73 Q130 40 145 71 Q159 35 174 71 Q189 45 201 74 Q217 52 228 80Z" fill={c.gold} opacity={0.85} /><Path d="M118 68 Q128 43 139 67 M160 65 Q170 38 181 67" stroke={c.accent} strokeWidth={5} fill="none" /><Path d="M132 55 Q144 42 154 55 M168 53 Q180 39 190 54" stroke={c.gold} strokeWidth={4} fill="none" /></G>;
+  return <G><CartoonSky />
+    <Path d="M0 190 V95 L57 39 L112 96 L160 121 L208 96 L263 39 L320 95 V190Z" fill={CARTOON.rock} stroke={o} strokeWidth={6} strokeLinejoin="round" />
+    <Rect x={68} y={85} width={184} height={88} rx={5} fill="#69777D" stroke={o} strokeWidth={6} />
+    {[0,1,2,3,4,5].map((n) => <G key={n}>
+      <Rect x={78+n*29} y={93} width={24} height={35} rx={3} fill={n%2===0?"#AAB5B8":"#89979C"} stroke={o} strokeWidth={3} />
+      <Rect x={78+n*29} y={134} width={24} height={31} rx={3} fill={n%2===0?"#89979C":"#AAB5B8"} stroke={o} strokeWidth={3} />
+    </G>)}
+    <Path d="M76 84 Q89 65 102 83 Q115 48 130 81 Q146 37 161 80 Q178 46 192 81 Q211 55 225 83 Q239 64 251 85Z" fill={CARTOON.flame} stroke={o} strokeWidth={4} strokeLinejoin="round" />
+    <Path d="M111 79 Q122 62 132 78 Q145 51 155 79 Q168 58 179 79 Q193 61 204 80Z" fill={CARTOON.gold} stroke={o} strokeWidth={3} strokeLinejoin="round" />
+    <Path d="M118 72 Q137 88 155 72 Q174 89 195 72" fill="none" stroke={CARTOON.copper} strokeWidth={8} strokeLinecap="round" />
+  </G>;
 }
 
 function SulaymanArt({ page, c }: { page: number; c: SceneColors }) {
