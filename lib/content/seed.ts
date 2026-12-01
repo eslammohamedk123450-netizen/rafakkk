@@ -92,12 +92,12 @@ type HisnSource = {
 const HISN_SOURCE_NAME = "حصن المسلم، سعيد بن علي بن وهف القحطاني (نقلًا عن sunnah.com)";
 function hisnEntry(category: string, sequence: number, item: HisnSource): ContentRecord {
   return {
-    id: \`builtin-\${category}-\${String(sequence).padStart(3, "0")}\`,
+    id: "builtin-" + category + "-" + String(sequence).padStart(3, "0"),
     category, title: item.title, body: item.body,
     repetition: item.repetition ?? "غير محدد في الصفحة",
     sourceName: HISN_SOURCE_NAME,
-    sourceReference: \`Hisn al-Muslim \${item.number}، \${item.hadithReference}\`,
-    sourceUrl: \`https://sunnah.com/hisn:\${item.number}\`,
+    sourceReference: "Hisn al-Muslim " + item.number + "، " + item.hadithReference,
+    sourceUrl: "https://sunnah.com/hisn:" + item.number,
     authenticity: item.authenticity,
   };
 }
