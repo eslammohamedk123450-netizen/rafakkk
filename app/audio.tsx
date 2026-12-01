@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useInnerBack } from "@/hooks/use-inner-back";
 import { ActivityIndicator, Animated, Image, Platform, Pressable, Text, TextInput, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as FileSystem from "expo-file-system/legacy";
@@ -202,6 +203,8 @@ export default function AudioScreen() {
     setSelectedMoshaf(null);
     setSelectedSurah(1);
   };
+
+  useInnerBack(!!selectedReciter && section === "reciters", returnToReciters);
 
   return (
     <AppScreen floatingBackOnPress={selectedReciter && section === "reciters" ? returnToReciters : null}>
