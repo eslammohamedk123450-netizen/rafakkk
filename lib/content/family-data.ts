@@ -1,4 +1,4 @@
-import { getQuranVerse } from "@/lib/quran";
+import { getQuranVerse } from "../quran";
 
 export type FamilyEvidence = {
   type: "quran";
