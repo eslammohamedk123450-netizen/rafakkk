@@ -119,7 +119,16 @@ const config: ExpoConfig = {
     ],
     "expo-router",
     "expo-sqlite",
-    "expo-notifications",
+    [
+      "expo-notifications",
+      {
+        sounds: [
+          "./assets/sounds/adhan_1.mp3",
+          "./assets/sounds/adhan_2.m4a",
+          "./assets/sounds/adhan_3.mp3",
+        ],
+      },
+    ],
     [
       "expo-location",
       {
