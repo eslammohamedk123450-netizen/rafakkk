@@ -1,6 +1,6 @@
 import type { ContentRecord } from "@/lib/local-db";
 
-export const BUILTIN_CONTENT_VERSION = "builtin-3";
+export const BUILTIN_CONTENT_VERSION = "builtin-4";
 
 const LEGACY_BUILTIN_CONTENT: ContentRecord[] = [
   {
@@ -89,7 +89,7 @@ type HisnSource = {
   category: string; number: string; title: string; body: string;
   repetition?: string; hadithReference: string; authenticity: "صحيح" | "حسن";
 };
-const HISN_SOURCE_NAME = "حصن المسلم، سعيد بن علي بن وهف القحطاني";
+export const HISN_SOURCE_NAME = "حصن المسلم، سعيد بن علي بن وهف القحطاني";
 function hisnEntry(category: string, sequence: number, item: HisnSource): ContentRecord {
   return {
     id: "builtin-" + category + "-" + String(sequence).padStart(3, "0"),
