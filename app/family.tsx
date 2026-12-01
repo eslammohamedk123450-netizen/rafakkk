@@ -21,11 +21,7 @@ function toArabicDigits(value: number): string {
 }
 
 function sectionCountLabel(section: FamilySection): string {
-  if (section.topics) {
-    return toArabicDigits(section.topics.length) + " موضوعات";
-  }
-  const count = section.points?.length ?? 0;
-  return count === 4 ? "٤ إرشادات" : "إرشادات";
+  return toArabicDigits(section.topics?.length ?? 0) + " موضوعات";
 }
 
 function SectionCard({ section, onPress }: { section: FamilySection; onPress: () => void }) {
@@ -149,28 +145,6 @@ export default function FamilyScreen() {
               );
             })}
           </View>
-        ) : activeSection?.points ? (
-          <>
-            {activeSection.points.map((point, index) => (
-              <View
-                key={point.id}
-                style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}
-              >
-                <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 9 }}>
-                  <View style={{ width: 29, height: 29, borderRadius: 10, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
-                    <Text style={{ color: colors.gold, fontWeight: "900", fontSize: 13 }}>{["١","٢","٣","٤","٥","٦"][index]}</Text>
-                  </View>
-                  <Text style={{ color: colors.text, flex: 1, textAlign: "right", fontSize: 17, fontWeight: "900", fontFamily: "Amiri-Bold" }}>{point.title}</Text>
-                </View>
-                <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 27, fontSize: 15, fontFamily: "Amiri" }}>{point.paragraph}</Text>
-                <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 7 }}>
-                  <Text style={{ color: colors.gold, textAlign: "right", fontSize: 12, fontWeight: "900" }}>الدليل</Text>
-                  <Text style={{ color: colors.text, textAlign: "right", fontSize: 16, lineHeight: 32, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{point.evidence.text}</Text>
-                  <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>{point.evidence.reference}</Text>
-                </View>
-              </View>
-            ))}
-          </>
         ) : (
           <>
             {FAMILY_SECTIONS.map((section) => (

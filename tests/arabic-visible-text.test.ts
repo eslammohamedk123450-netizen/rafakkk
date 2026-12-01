@@ -78,13 +78,10 @@ describe("Arabic-only user-facing text", () => {
     for (const section of FAMILY_SECTIONS) {
       expect(section.title).not.toMatch(hasLatin);
       expect(section.description).not.toMatch(hasLatin);
-      for (const point of section.points ?? []) {
-        for (const value of [point.title, point.paragraph, point.evidence.text, point.evidence.reference]) {
-          expect(value).not.toMatch(hasLatin);
-        }
-      }
       for (const topic of section.topics ?? []) {
         expect(topic.title).not.toMatch(hasLatin);
+        expect(topic.lesson.text).not.toMatch(hasLatin);
+        expect(topic.lesson.reference).not.toMatch(hasLatin);
         for (const item of topic.items) {
           expect(item.text).not.toMatch(hasLatin);
           if (item.type === "quran") expect(item.reference).not.toMatch(hasLatin);
