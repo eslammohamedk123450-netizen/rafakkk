@@ -36,12 +36,18 @@ const SOURCE_KEY: Record<string, string[]> = {
   "amana-work": ["dar-17858"],
   ahd: ["dar-11644"],
   hadiyya: ["dar-18640"],
+  jar: ["dar-14485"],
+  afw: ["dar-20173"],
+  ghadab: ["dar-18318", "dar-18226"],
+  "husn-zann": ["dar-17690"],
+  salam: ["dar-16805"],
+  "kadhib-mazah": ["dar-19047"],
 };
 
 describe("التعامل مع الناس وحل المشكلات", () => {
-  it("القسم مسجل وفيه تسعة مواضيع", () => {
+  it("القسم مسجل وفيه كل المواضيع", () => {
     expect(PEOPLE_SECTIONS.length).toBe(1);
-    expect(PEOPLE_SECTIONS[0].topics?.length).toBe(9);
+    expect(PEOPLE_SECTIONS[0].topics?.length).toBe(Object.keys(SOURCE_KEY).length);
     expect(PEOPLE_TOPICS.map((t) => t.id)).toEqual(Object.keys(SOURCE_KEY));
     expect(new Set(PEOPLE_TOPICS.map((t) => t.id)).size).toBe(PEOPLE_TOPICS.length);
   });
