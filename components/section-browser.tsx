@@ -6,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import type { FamilySection } from "@/lib/content/family-data";
 import type { FamilyEvidence, FamilyLecture, FamilyStep, FamilyTopic } from "@/lib/content/family-parents-data";
 import { DISPUTED_HADITH_LABEL, isDisputedHadith } from "@/lib/content/hadith-disputed";
+import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
 import { TaharaArt } from "@/components/tahara-art";
 import { LectureArt } from "@/components/lecture-art";
@@ -240,6 +241,8 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
     setActiveTopicId(null);
     setActiveSectionId(null);
   };
+
+  useInnerBack(canGoBack, goBack);
 
   return (
     <SafeAreaView edges={["top", "left", "right", "bottom"]} style={{ flex: 1, backgroundColor: colors.background }}>

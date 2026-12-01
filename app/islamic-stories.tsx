@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
+import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
 import { STORIES, STORY_GROUPS, type QuranStory, type StoryGroupId } from "@/lib/content/stories-data";
 
@@ -133,6 +134,11 @@ export default function IslamicStoriesScreen() {
   const nextSiraChapter = isSira && siraIndex >= 0 && siraIndex < siraStories.length - 1 ? siraStories[siraIndex + 1] : null;
   const prevSiraChapter = isSira && siraIndex > 0 ? siraStories[siraIndex - 1] : null;
   const readerPages = isSira && activeStory ? activeStory.pages : activePage ? [activePage] : [];
+
+  useInnerBack(!!activeStory || !!activeGroupId, () => {
+    if (activeStory) closeStory();
+    else setActiveGroupId(null);
+  });
 
   return (
     <AppScreen floatingBackOnPress={activeStory ? closeStory : activeGroupId ? () => setActiveGroupId(null) : null}>
