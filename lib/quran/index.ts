@@ -52,6 +52,16 @@ export function getQuranPage(pageNumber: number): QuranVerse[] {
   }));
 }
 
+export function getQuranVerse(surahNumber: number, ayahNumber: number): QuranVerse | null {
+  for (const page of quran.pages) {
+    const match = page.find(([surah, ayah]) => surah === surahNumber && ayah === ayahNumber);
+    if (match) {
+      return { surah: match[0], ayah: match[1], text: match[2] };
+    }
+  }
+  return null;
+}
+
 export function getSurahStartPage(surahNumber: number): number | null {
   return quran.surahs.find((surah) => surah.id === surahNumber)?.startPage ?? null;
 }

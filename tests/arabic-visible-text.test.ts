@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { BUILTIN_CONTENT } from "../lib/content/seed";
 import { PRAYER_GUIDE_SECTIONS, PRAYER_GUIDE_SOURCES } from "../lib/content/prayer-guide";
 import { STORIES } from "../lib/content/stories-data";
+import { FAMILY_SECTIONS } from "../lib/content/family-data";
 
 const hasLatin = /[A-Za-z]/;
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
@@ -66,6 +67,18 @@ describe("Arabic-only user-facing text", () => {
     }
   });
 
+  it("keeps all family section text and Quran evidence fully Arabic", () => {
+    for (const section of FAMILY_SECTIONS) {
+      expect(section.title).not.toMatch(hasLatin);
+      expect(section.description).not.toMatch(hasLatin);
+      for (const point of section.points) {
+        for (const value of [point.title, point.paragraph, point.evidence.text, point.evidence.reference]) {
+          expect(value).not.toMatch(hasLatin);
+        }
+      }
+    }
+  });
+
   it("keeps static screen labels and visible text free of Latin letters", () => {
     const screens = [
       "../app/(tabs)/index.tsx",
@@ -77,6 +90,7 @@ describe("Arabic-only user-facing text", () => {
       "../app/(tabs)/achievements.tsx",
       "../app/prayer-guide.tsx",
       "../app/islamic-stories.tsx",
+      "../app/family.tsx",
       "../app/qibla.tsx",
       "../app/quran-reader.tsx",
       "../app/settings.tsx",
