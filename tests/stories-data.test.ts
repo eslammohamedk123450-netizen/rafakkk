@@ -41,19 +41,24 @@ describe("القصص القرآنية المصوّرة", () => {
         expect(page.text.trim().length).toBeGreaterThan(20);
         expect(page.text).not.toMatch(hasLatin);
         expect("url" in page).toBe(false);
-        expect(sceneIds).toContain(page.scene);
-        expect(usedScenes.has(page.scene)).toBe(false);
-        usedScenes.add(page.scene);
+        if (story.id === "yusuf") {
+          expect("scene" in page).toBe(false);
+        } else {
+          expect(page.scene).toBeTruthy();
+          expect(sceneIds).toContain(page.scene);
+          expect(usedScenes.has(page.scene!)).toBe(false);
+          usedScenes.add(page.scene!);
+        }
       }
     }
-    expect(usedScenes.size).toBe(47);
+    expect(usedScenes.size).toBe(41);
     expect(new Set(sceneIds).size).toBe(47);
   });
 
   it("لا يحتوي هيكل بيانات القصص على حقول روابط", () => {
     for (const story of STORIES) {
       for (const page of story.pages) {
-        expect(Object.keys(page).sort()).toEqual(["scene", "text"]);
+        expect(Object.keys(page).sort()).toEqual(story.id === "yusuf" ? ["text"] : ["scene", "text"]);
       }
       expect(Object.keys(story).sort()).toEqual(["id", "lesson", "pages", "reference", "title"]);
     }

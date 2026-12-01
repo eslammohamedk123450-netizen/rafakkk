@@ -3,8 +3,6 @@ import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { STORIES, type QuranStory } from "@/lib/content/stories-data";
-import { StoryScene } from "@/lib/stories/scenes";
-import type { StorySceneId } from "@/lib/stories/scenes";
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
@@ -105,7 +103,6 @@ export default function IslamicStoriesScreen() {
           />
 
           <SulyCard style={{ padding: 10, gap: 12 }}>
-            <StoryScene scene={activePage.scene as StorySceneId} />
             <Text style={{ color: colors.text, fontSize: 16, lineHeight: 29, textAlign: "right", paddingHorizontal: 7, paddingVertical: 7 }}>
               {activePage.text}
             </Text>
@@ -135,7 +132,7 @@ export default function IslamicStoriesScreen() {
         </>
       ) : (
         <>
-          <ScreenHeading title="القصص القرآنية" subtitle="حكايات مصوّرة من آيات القرآن الكريم" showBack />
+          <ScreenHeading title="القصص القرآنية" subtitle="قصص من القرآن الكريم" showBack />
           {STORIES.map((story) => (
             <StoryListCard key={story.id} story={story} onOpen={() => openStory(story)} />
           ))}
