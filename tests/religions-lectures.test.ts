@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { RELIGIONS_LECTURES as L1 } from "../lib/content/religions-lectures";
 import { RELIGIONS_LECTURES_2 } from "../lib/content/religions-lectures-2";
-const RELIGIONS_LECTURES = [...L1, ...RELIGIONS_LECTURES_2];
+import { RELIGIONS_LECTURES_3 } from "../lib/content/religions-lectures-3";
+const RELIGIONS_LECTURES = [...L1, ...RELIGIONS_LECTURES_2, ...RELIGIONS_LECTURES_3];
 
 // كل فقرة في دروس الأديان مقتطف حرفي متصل من نص الشهرستاني المؤرشف.
 const SOURCES: Record<string, string> = JSON.parse(readFileSync(new URL("../data/source/religions-lecture-sources.json", import.meta.url), "utf8"));
