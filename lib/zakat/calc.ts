@@ -7,10 +7,13 @@ const ARABIC_INDIC = "٠١٢٣٤٥٦٧٨٩";
 
 /** يقرأ رقمًا مكتوبًا بأرقام عربية أو لاتينية، ويقبل الفاصلة العربية. غير الصالح يرجع صفرًا. */
 export function parseAmount(raw: string): number {
-  const latin = raw
+  const spaced = raw
     .replace(/[٠-٩]/g, (d) => String(ARABIC_INDIC.indexOf(d)))
-    .replace(/[٫,]/g, ".")
-    .replace(/[٬\s]/g, "");
+    .replace(/٫/g, ".")
+    .replace(/[٬\s]/g, "")
+    .replace(/،/g, ",");
+  // الفاصلة اللاتينية: فاصل آلاف إن جاءت قبل ثلاث خانات بالضبط (١,٠٠٠,٠٠٠)، وإلا فاصلة عشرية (١٢,٥).
+  const latin = /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(spaced) ? spaced.replace(/,/g, "") : spaced.replace(/,/g, ".");
   if (!/^\d*\.?\d*$/.test(latin) || latin === "" || latin === ".") return 0;
   const value = Number(latin);
   return Number.isFinite(value) && value > 0 ? value : 0;
