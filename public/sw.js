@@ -1,10 +1,20 @@
 // خدمة العمل دون إنترنت: تحفظ الصفحة وملفاتها عند أول زيارة، وتفتحها من الذاكرة عند انقطاع الاتصال.
-const CACHE = "rafeeq-pwa-v2";
+const CACHE = "rafeeq-pwa-v3";
 const BASE = new URL("./", self.location).pathname;
+const STATIC_ASSETS = [
+  "manifest.webmanifest",
+  "favicon.ico",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/maskable-512.png",
+  "icons/apple-touch-icon.png",
+  "icons/favicon-48.png",
+].map((p) => BASE + p);
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
+    await Promise.all(STATIC_ASSETS.map((u) => cache.add(u).catch(() => undefined)));
     const res = await fetch(BASE, { cache: "reload" });
     const html = await res.clone().text();
     await cache.put(BASE, res);
