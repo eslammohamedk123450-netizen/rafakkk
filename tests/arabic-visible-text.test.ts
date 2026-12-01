@@ -91,6 +91,7 @@ describe("Arabic-only user-facing text", () => {
       "../app/prayer-guide.tsx",
       "../app/islamic-stories.tsx",
       "../app/family.tsx",
+      "../app/hadith.tsx",
       "../app/qibla.tsx",
       "../app/quran-reader.tsx",
       "../app/settings.tsx",

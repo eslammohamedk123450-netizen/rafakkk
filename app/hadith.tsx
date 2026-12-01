@@ -1,0 +1,209 @@
+import { useMemo, useState } from "react";
+import { Pressable, Text, View } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import * as Clipboard from "expo-clipboard";
+import { AppScreen, ScreenHeading, SulyCard, TinyTag, useSulyTheme } from "@/components/suly-ui";
+import { useAppStore } from "@/lib/app-store";
+import {
+  HADITHS,
+  HADITH_CATEGORIES,
+  filterHadithsByCategory,
+  formatHadithReference,
+  type Hadith,
+  type HadithCategory,
+} from "@/lib/content/hadith-data";
+
+const FAVORITE_PREFIX = "حديث-";
+const FILTERS: Array<HadithCategory | "الكل"> = ["الكل", ...HADITH_CATEGORIES];
+
+function HadithAction({
+  title,
+  icon,
+  onPress,
+  selected = false,
+}: {
+  title: string;
+  icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"];
+  onPress: () => void;
+  selected?: boolean;
+}) {
+  const { colors } = useSulyTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        minHeight: 42,
+        flex: 1,
+        flexDirection: "row-reverse",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 7,
+        borderRadius: 13,
+        borderWidth: 1,
+        borderColor: selected ? colors.gold : colors.border,
+        backgroundColor: selected ? colors.card : "transparent",
+        paddingHorizontal: 9,
+        opacity: pressed ? 0.72 : 1,
+      })}
+    >
+      <MaterialCommunityIcons name={icon} size={18} color={selected ? colors.gold : colors.muted} />
+      <Text style={{ color: selected ? colors.gold : colors.text, fontSize: 12, fontWeight: "800" }}>{title}</Text>
+    </Pressable>
+  );
+}
+
+function HadithCard({
+  hadith,
+  favorite,
+  copied,
+  copyError,
+  onCopy,
+  onFavorite,
+}: {
+  hadith: Hadith;
+  favorite: boolean;
+  copied: boolean;
+  copyError: boolean;
+  onCopy: () => void;
+  onFavorite: () => void;
+}) {
+  const { colors } = useSulyTheme();
+  return (
+    <SulyCard style={{ gap: 13 }}>
+      <View style={{ flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between" }}>
+        <View style={{ backgroundColor: colors.card, borderRadius: 99, paddingHorizontal: 11, paddingVertical: 6 }}>
+          <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{hadith.category}</Text>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={favorite ? "إزالة الحديث من المفضلة" : "إضافة الحديث إلى المفضلة"}
+          onPress={onFavorite}
+          hitSlop={8}
+          style={{ padding: 5 }}
+        >
+          <MaterialCommunityIcons name={favorite ? "heart" : "heart-outline"} size={23} color={favorite ? colors.gold : colors.muted} />
+        </Pressable>
+      </View>
+
+      <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 35, textAlign: "right" }}>
+        {hadith.text}
+      </Text>
+
+      <View style={{ gap: 5, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>الراوي: {hadith.narrator}</Text>
+        <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: "right" }}>
+          {formatHadithReference(hadith)}
+        </Text>
+      </View>
+
+      <View style={{ flexDirection: "row-reverse", gap: 8 }}>
+        <HadithAction
+          title={copied ? "تم النسخ" : "نسخ الحديث"}
+          icon={copied ? "check" : "content-copy"}
+          onPress={onCopy}
+          selected={copied}
+        />
+        <HadithAction
+          title={favorite ? "في المفضلة" : "إضافة للمفضلة"}
+          icon={favorite ? "heart" : "heart-outline"}
+          onPress={onFavorite}
+          selected={favorite}
+        />
+      </View>
+      {copyError ? (
+        <Text style={{ color: colors.muted, fontSize: 11, textAlign: "right" }}>
+          تعذّر النسخ؛ حاول مرة أخرى
+        </Text>
+      ) : null}
+    </SulyCard>
+  );
+}
+
+export default function HadithScreen() {
+  const { colors } = useSulyTheme();
+  const { store, updateStore } = useAppStore();
+  const [activeCategory, setActiveCategory] = useState<HadithCategory | "الكل">("الكل");
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyErrorId, setCopyErrorId] = useState<string | null>(null);
+
+  const visibleHadiths = useMemo(
+    () => filterHadithsByCategory(activeCategory),
+    [activeCategory],
+  );
+
+  const toggleFavorite = (hadith: Hadith) => {
+    const key = FAVORITE_PREFIX + hadith.id;
+    updateStore((current) => ({
+      ...current,
+      favorites: current.favorites.includes(key)
+        ? current.favorites.filter((value) => value !== key)
+        : [...current.favorites, key],
+    }));
+  };
+
+  const copyHadith = async (hadith: Hadith) => {
+    const text = hadith.text + "\nالراوي: " + hadith.narrator + "\n" + formatHadithReference(hadith);
+    try {
+      const copied = await Clipboard.setStringAsync(text);
+      setCopiedId(copied ? hadith.id : null);
+      setCopyErrorId(copied ? null : hadith.id);
+    } catch {
+      setCopiedId(null);
+      setCopyErrorId(hadith.id);
+    }
+  };
+
+  return (
+    <AppScreen>
+      <ScreenHeading title="الأحاديث" subtitle="أحاديث موثقة من صحيحي البخاري ومسلم" />
+      <SulyCard style={{ backgroundColor: colors.card }}>
+        <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 8 }}>
+          <MaterialCommunityIcons name="book-check-outline" size={21} color={colors.gold} />
+          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: "right", flex: 1 }}>
+            مكتبة الأحاديث الموثقة
+          </Text>
+        </View>
+        <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 21, textAlign: "right" }}>
+          المتون معروضة بالتشكيل، مع الراوي واسم الكتاب ورقم الحديث ودرجته.
+        </Text>
+        <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: "right" }}>
+          {String(HADITHS.length).replace(/[0-9]/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)])} حديثًا
+        </Text>
+      </SulyCard>
+
+      <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>
+        {FILTERS.map((category) => (
+          <TinyTag
+            key={category}
+            title={category}
+            selected={activeCategory === category}
+            onPress={() => {
+              setActiveCategory(category);
+              setCopiedId(null);
+              setCopyErrorId(null);
+            }}
+          />
+        ))}
+      </View>
+
+      <View style={{ gap: 12 }}>
+        {visibleHadiths.map((hadith) => {
+          const favorite = store.favorites.includes(FAVORITE_PREFIX + hadith.id);
+          return (
+            <HadithCard
+              key={hadith.id}
+              hadith={hadith}
+              favorite={favorite}
+              copied={copiedId === hadith.id}
+              copyError={copyErrorId === hadith.id}
+              onCopy={() => void copyHadith(hadith)}
+              onFavorite={() => toggleFavorite(hadith)}
+            />
+          );
+        })}
+      </View>
+    </AppScreen>
+  );
+}

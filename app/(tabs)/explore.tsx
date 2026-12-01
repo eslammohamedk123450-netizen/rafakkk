@@ -25,6 +25,7 @@ const items: ExploreItem[] = [
   { title: "إذاعة القرآن", subtitle: "استمع إلى إذاعة القاهرة والسعودية", icon: "radio", route: "/audio" },
   { title: "القصص الإسلامية", subtitle: "قصص قرآنية مختصرة مع مراجع الآيات", icon: "book-heart-outline", route: "/islamic-stories" },
   { title: "الأسرة", subtitle: "حسن العشرة وتربية الأبناء وبر الوالدين", icon: "account-group-outline", route: "/family" },
+  { title: "الأحاديث", subtitle: "أربعون حديثًا موثقًا حسب الموضوع", icon: "book-open-variant", route: "/hadith" },
   { title: "إنجازاتي", subtitle: "راجع تقدمك وسجلاتك", icon: "chart-box-outline", route: "/(tabs)/achievements" },
 ];
 
