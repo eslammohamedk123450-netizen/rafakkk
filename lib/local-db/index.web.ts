@@ -48,11 +48,20 @@ export async function getContentEntries(): Promise<StoredContentRecord[]> {
   }
 }
 
-export async function installBuiltinContent(entries: ContentRecord[]) {
+export async function installBuiltinContent(entries: ContentRecord[], version: string) {
   const existing = await getContentEntries();
-  if (existing.length === 0 && entries.length > 0) {
-    await AsyncStorage.setItem(WEB_CONTENT_KEY, JSON.stringify(entries.map((entry) => ({ ...entry, origin: "builtin" }))));
+  const existingIds = new Set(existing.map((entry) => entry.id));
+  const missing = entries.filter((entry) => !existingIds.has(entry.id));
+  if (missing.length > 0) {
+    await AsyncStorage.setItem(
+      WEB_CONTENT_KEY,
+      JSON.stringify([
+        ...existing,
+        ...missing.map((entry) => ({ ...entry, origin: "builtin" as const })),
+      ]),
+    );
   }
+  await AsyncStorage.setItem(WEB_CONTENT_VERSION_KEY, version);
 }
 
 export async function applyPublishedContent(entries: ContentRecord[], version: string) {

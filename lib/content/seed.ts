@@ -1,5 +1,7 @@
 import type { ContentRecord } from "@/lib/local-db";
 
+export const BUILTIN_CONTENT_VERSION = "builtin-2";
+
 export const BUILTIN_CONTENT: ContentRecord[] = [
   {
     id: "builtin-morning-001",

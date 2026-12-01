@@ -151,23 +151,25 @@ export async function getContentEntries(): Promise<StoredContentRecord[]> {
   }));
 }
 
-export async function installBuiltinContent(entries: ContentRecord[]) {
+export async function installBuiltinContent(entries: ContentRecord[], version: string) {
   await initializeLocalDatabase();
   if (Platform.OS === "web") {
     const existing = await getContentEntries();
-    if (existing.length === 0 && entries.length > 0) {
+    const existingIds = new Set(existing.map((entry) => entry.id));
+    const missing = entries.filter((entry) => !existingIds.has(entry.id));
+    if (missing.length > 0) {
       await AsyncStorage.setItem(
         WEB_CONTENT_KEY,
-        JSON.stringify(entries.map((entry) => ({ ...entry, origin: "builtin" }))),
+        JSON.stringify([
+          ...existing,
+          ...missing.map((entry) => ({ ...entry, origin: "builtin" as const })),
+        ]),
       );
     }
+    await AsyncStorage.setItem("suly-content-version", version);
     return;
   }
   const db = await getDatabase();
-  const count = await db.getFirstAsync<{ count: number }>(
-    "SELECT COUNT(*) as count FROM content_entries WHERE origin = 'builtin'",
-  );
-  if ((count?.count ?? 0) > 0 || entries.length === 0) return;
   await db.withTransactionAsync(async () => {
     for (const entry of entries) {
       await db.runAsync(
@@ -185,6 +187,11 @@ export async function installBuiltinContent(entries: ContentRecord[]) {
         entry.authenticity ?? null,
       );
     }
+    await db.runAsync(
+      `INSERT INTO content_meta (key, value) VALUES ('version', ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+      version,
+    );
   });
 }
 
