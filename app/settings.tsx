@@ -63,7 +63,7 @@ export default function SettingsScreen() {
       return;
     }
     try {
-      new Intl.DateTimeFormat("ar", { timeZone }).format(new Date());
+      new Intl.DateTimeFormat("ar-EG-u-nu-arab", { timeZone }).format(new Date());
     } catch {
       setNotice("تحقق من اختيار المدينة أو المنطقة الزمنية.");
       return;

@@ -54,14 +54,14 @@ export function calculatePrayerTimes(
 
 export function formatPrayerTime(date: Date, timeZone?: string) {
   try {
-    return new Intl.DateTimeFormat("ar", {
+    return new Intl.DateTimeFormat("ar-EG-u-nu-arab", {
       hour: "numeric",
       minute: "2-digit",
       hour12: true,
       ...(timeZone ? { timeZone } : {}),
     }).format(date);
   } catch {
-    return new Intl.DateTimeFormat("ar", { hour: "numeric", minute: "2-digit", hour12: true }).format(date);
+    return new Intl.DateTimeFormat("ar-EG-u-nu-arab", { hour: "numeric", minute: "2-digit", hour12: true }).format(date);
   }
 }
 

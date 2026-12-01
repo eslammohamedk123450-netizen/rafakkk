@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toArabicDigits } from "@/lib/hijri/umalqura";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter, type Href } from "expo-router";
@@ -89,7 +90,7 @@ export default function QuranScreen() {
       <SulyCard style={{ backgroundColor: colors.card, gap: 14 }}>
         <Text style={{ color: colors.muted, textAlign: "right" }}>ورد اليوم</Text>
         <Text style={{ color: colors.text, textAlign: "right", fontSize: 19, fontWeight: "700" }}>{goalCaption}</Text>
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Text style={{ color: colors.muted }}>متبقي {remaining} {selectedMode.unit}</Text><Text style={{ color: colors.text, fontSize: 27, fontWeight: "800" }}>{progress} / {store.quranPlan.target}</Text></View>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Text style={{ color: colors.muted }}>متبقي {toArabicDigits(remaining)} {selectedMode.unit}</Text><Text style={{ color: colors.text, fontSize: 27, fontWeight: "800" }}>{toArabicDigits(progress)} / {toArabicDigits(store.quranPlan.target)}</Text></View>
         <ProgressBar value={progress} max={store.quranPlan.target} color={colors.gold} />
         <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>الصفحات التي سجّلت قراءتها اليوم: {pagesReadToday}</Text>
         {store.quranPlan.targetEndDate ? <Text style={{ color: colors.muted, textAlign: "right" }}>موعد هدف الختم: {store.quranPlan.targetEndDate}{endDateDays !== null ? endDateDays >= 0 ? ` · متبقٍ ${endDateDays} يومًا` : " · تجاوز الموعد المحدد" : ""}</Text> : null}
