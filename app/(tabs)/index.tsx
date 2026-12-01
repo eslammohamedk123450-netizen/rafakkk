@@ -3,6 +3,7 @@ import { AppState } from "react-native";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
+import { WebAppNotice } from "@/components/web-app-notice";
 import { AppScreen, ScreenHeading, SectionTitle, SulyButton, SulyCard, useSulyTheme, ProgressBar } from "@/components/suly-ui";
 import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
 import { calculatePrayerTimes, formatPrayerCountdown, formatPrayerTime, getNextPrayer, PRAYER_LABELS } from "@/lib/prayer/calculations";
@@ -68,6 +69,7 @@ export default function HomeScreen() {
         subtitle={pageTitle}
         action={<Pressable onPress={() => router.push("/settings")} accessibilityLabel="الإعدادات" style={{ width: 44, height: 44, borderRadius: 15, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="cog-outline" size={23} color={colors.gold} /></Pressable>}
       />
+      <WebAppNotice />
 
       <SulyCard style={{ backgroundColor: colors.card, borderColor: colors.card, paddingVertical: 18 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>

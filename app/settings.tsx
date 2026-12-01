@@ -3,6 +3,7 @@ import Constants from "expo-constants";
 import { Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
+import { WebAppNotice } from "@/components/web-app-notice";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { activatePrayerNotifications, useAppStore, type PrayerId } from "@/lib/app-store";
 import { CALCULATION_METHODS, PRAYER_LABELS } from "@/lib/prayer/calculations";
@@ -203,6 +204,7 @@ export default function SettingsScreen() {
   return (
     <AppScreen noBottomSpace floatingBackOnPress={null}>
       <ScreenHeading title="الإعدادات" subtitle="تحكم في بياناتك ومواقيتك وتنبيهاتك" showBack />
+      <WebAppNotice />
       {notice ? <View style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12 }}><Text style={{ color: colors.text, textAlign: "right", lineHeight: 21 }}>{notice}</Text></View> : null}
 
       <SulyCard>
