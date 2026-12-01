@@ -15,6 +15,7 @@ const SECTION_ICONS: Record<string, IconName> = {
   children: "human-child",
   parents: "human-male-female-child",
   inheritance: "scale-balance",
+  social: "home-group",
   tahara: "water-outline",
   prayerpos: "human-handsup",
   tongue: "message-alert-outline",

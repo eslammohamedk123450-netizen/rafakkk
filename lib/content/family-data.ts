@@ -1,5 +1,6 @@
 import { CHILDREN_TOPICS, SPOUSES_TOPICS } from "./family-life-data";
 import { INHERITANCE_TOPICS } from "./family-society-data";
+import { SOCIAL_TOPICS } from "./social-data";
 import { PARENT_TOPICS, type FamilyTopic } from "./family-parents-data";
 
 export type FamilySection = {
@@ -33,5 +34,11 @@ export const FAMILY_SECTIONS: FamilySection[] = [
     title: "المواريث وحقوق الورثة",
     description: "حق البنات والنساء والصغار في الميراث، ومال اليتيم، وحدود الله في القسمة.",
     topics: INHERITANCE_TOPICS,
+  },
+  {
+    id: "social",
+    title: "الجيران والزملاء والمجتمع",
+    description: "الخصوصية والابتزاز، وحقوق الجيران، والسخرية بين الزملاء، والغناء والموسيقى كما ورد في فتاوى دار الإفتاء.",
+    topics: SOCIAL_TOPICS,
   },
 ];
