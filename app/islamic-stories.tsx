@@ -173,10 +173,16 @@ export default function IslamicStoriesScreen() {
                 صفحة {arabicNumber(pageIndex + 1)} من {arabicNumber(activeStory.pages.length)}
               </Text>
             ) : null}
-            {(isSira || isLastPage) && activeStory.lesson ? (
-              <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, gap: 6 }}>
-                <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الدرس المستفاد</Text>
-                <Text style={{ color: colors.text, fontSize: 16, lineHeight: 30, textAlign: "right", fontFamily: "Amiri" }}>{activeStory.lesson}</Text>
+            {(isSira || isLastPage) && activeStory.lessons && activeStory.lessons.length > 0 ? (
+              <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, gap: 12 }}>
+                <Text style={{ color: colors.gold, fontSize: 14, fontWeight: "900", textAlign: "right" }}>الدروس المستفادة</Text>
+                {activeStory.lessons.map((storyLesson, lessonIndex) => (
+                  <View key={activeStory.id + "-lesson-" + lessonIndex} style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12, gap: 8 }}>
+                    <Text style={{ color: colors.text, fontSize: 16, lineHeight: 29, textAlign: "right", fontFamily: "Amiri" }}>{storyLesson.text}</Text>
+                    <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: "right" }}>كيف تطبقها في يومك</Text>
+                    <Text style={{ color: colors.muted, fontSize: 14, lineHeight: 25, textAlign: "right", fontFamily: "Amiri" }}>{storyLesson.application}</Text>
+                  </View>
+                ))}
               </View>
             ) : null}
           </SulyCard>
