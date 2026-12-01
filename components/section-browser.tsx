@@ -38,19 +38,14 @@ function SectionCard({ section, onPress }: { section: FamilySection; onPress: ()
       accessibilityRole="button"
       accessibilityLabel={"افتح قسم " + section.title}
       onPress={onPress}
-      style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1 })}
+      style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1, flex: 1 })}
     >
-      <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 22, padding: 17, gap: 11 }}>
-        <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 12 }}>
-          <View style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
-            <MaterialCommunityIcons name={SECTION_ICONS[section.id]} size={25} color={colors.gold} />
-          </View>
-          <View style={{ flex: 1, alignItems: "flex-end", gap: 5 }}>
-            <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: "right", fontFamily: "Amiri-Bold" }}>{section.title}</Text>
-            <Text style={{ color: colors.muted, fontSize: 14, textAlign: "right", lineHeight: 24, fontFamily: "Amiri" }}>{section.description}</Text>
-          </View>
-          <MaterialCommunityIcons name="chevron-left" size={24} color={colors.muted} />
+      <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 22, padding: 15, gap: 9, minHeight: 170 }}>
+        <View style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
+          <MaterialCommunityIcons name={SECTION_ICONS[section.id] ?? "bookmark-outline"} size={25} color={colors.gold} />
         </View>
+        <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: "right", lineHeight: 27, fontFamily: "Amiri-Bold" }}>{section.title}</Text>
+        <Text numberOfLines={4} style={{ color: colors.muted, fontSize: 12.5, textAlign: "right", lineHeight: 22, fontFamily: "Amiri" }}>{section.description}</Text>
         <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: "right" }}>
           {sectionCountLabel(section)}
         </Text>
@@ -191,11 +186,19 @@ export function SectionBrowser({ sections, title, subtitle, footer }: { sections
             })}
           </View>
         ) : (
-          <>
-            {sections.map((section) => (
-              <SectionCard key={section.id} section={section} onPress={() => setActiveSectionId(section.id)} />
-            ))}
-          </>
+          <View style={{ gap: 12 }}>
+            {Array.from({ length: Math.ceil(sections.length / 2) }, (_, row) => row).map((row) => {
+              const slice = sections.slice(row * 2, row * 2 + 2);
+              return (
+                <View key={row} style={{ flexDirection: "row-reverse", gap: 12 }}>
+                  {slice.map((section) => (
+                    <SectionCard key={section.id} section={section} onPress={() => setActiveSectionId(section.id)} />
+                  ))}
+                  {slice.length === 1 ? <View style={{ flex: 1 }} /> : null}
+                </View>
+              );
+            })}
+          </View>
         )}
       </ScrollView>
 
