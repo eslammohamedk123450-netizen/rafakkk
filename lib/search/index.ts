@@ -12,6 +12,7 @@ import { STORIES_REAL_SECTIONS } from "../content/stories-real-sections";
 import { EXCUSES_SECTIONS } from "../content/excuses-sections";
 import { CHILDCARE_SECTIONS } from "../content/childcare-sections";
 import { SCHOOL_SECTIONS } from "../content/school-sections";
+import { RAMADAN_SECTIONS } from "../content/ramadan-sections";
 import { normalizeArabic } from "../library/normalize";
 
 export type SearchKind = "topic" | "hadith" | "story";
@@ -40,6 +41,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/home-ethics", sections: HOME_ETHICS_SECTIONS },
   { route: "/excuses", sections: EXCUSES_SECTIONS },
   { route: "/childcare", sections: CHILDCARE_SECTIONS },
+  { route: "/ramadan", sections: RAMADAN_SECTIONS },
 ];
 
 function firstSentences(text: string, limit = 150): string {
