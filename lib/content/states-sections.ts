@@ -6,5 +6,5 @@ const byId = (ids: string[]) => ids.map((id) => STATES_TOPICS.find((topic) => to
 export const STATES_SECTIONS: FamilySection[] = [
   { id: "states-early", title: "الدول الكبرى في العصر الأول", description: "الدولة الأموية والعباسية والفاطمية، من الشام إلى بغداد إلى القاهرة.", topics: byId(["umayyad-state", "abbasid-state", "fatimid-state"]) },
   { id: "states-struggle", title: "السلاجقة والصليبيون والمغول", description: "السلاجقة والحروب الصليبية والدولة الأيوبية والمغول وعين جالوت.", topics: byId(["seljuk-state", "crusades-lecture", "ayyubid-state", "mongol-state"]) },
-  { id: "states-late", title: "الدولة العثمانية", description: "من الإمارة الصغيرة إلى فتح القسطنطينية وعصر سليمان ثم الضعف والنهاية.", topics: byId(["ottoman-state"]) },
+  { id: "states-late", title: "الدولة العثمانية", description: "من الإمارة الصغيرة إلى فتح القسطنطينية وعصر سليمان ثم الانكشارية ومعاهدة كارلوفيتس.", topics: byId(["ottoman-state"]) },
 ];
