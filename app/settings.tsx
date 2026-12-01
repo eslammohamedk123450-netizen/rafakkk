@@ -156,7 +156,7 @@ export default function SettingsScreen() {
 
       <SulyCard>
         <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: "right" }}>الموقع ومواقيت الصلاة</Text>
-        <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>الحساب يتم على الجهاز دون API. اسمح بالموقع أثناء الاستخدام فقط أو اختر مدينة يدويًا إذا لم ترغب بمنح الإذن.</Text>
+        <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>الحساب يتم على الجهاز دون الحاجة إلى الاتصال بخادم خارجي. اسمح بالموقع أثناء الاستخدام فقط أو اختر مدينة يدويًا إذا لم ترغب بمنح الإذن.</Text>
         <SulyButton title="استخدام موقعي الحالي" secondary onPress={useCurrentLocation} />
         <Text style={{ color: colors.muted, fontSize: 13, textAlign: "right", marginTop: 4 }}>مدن شائعة</Text>
         <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 7 }}>{CITIES.map((city) => <TinyTag key={city.name} title={city.name} selected={store.location?.name === city.name} onPress={() => chooseCity(city)} />)}</View>
