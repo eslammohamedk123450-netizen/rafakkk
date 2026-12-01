@@ -1,21 +1,13 @@
-import { Linking, Pressable, Text, View } from "react-native";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Text, View } from "react-native";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { PRAYER_GUIDE_SECTIONS, PRAYER_GUIDE_SOURCES, type GuideSource } from "@/lib/content/prayer-guide";
 
-function SourceLink({ source }: { source: GuideSource }) {
+function SourceText({ source }: { source: GuideSource }) {
   const { colors } = useSulyTheme();
   return (
-    <Pressable
-      accessibilityRole="link"
-      onPress={() => Linking.openURL(source.url)}
-      style={{ flexDirection: "row-reverse", alignItems: "center", alignSelf: "flex-start", gap: 6, paddingVertical: 3 }}
-    >
-      <MaterialCommunityIcons name="open-in-new" size={15} color={colors.gold} />
-      <Text style={{ color: colors.gold, textAlign: "right", fontSize: 12, fontWeight: "700", textDecorationLine: "underline", flexShrink: 1 }}>
-        {source.label}
-      </Text>
-    </Pressable>
+    <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "600" }}>
+      {source.label}
+    </Text>
   );
 }
 
@@ -55,12 +47,12 @@ export default function PrayerGuideScreen() {
                   <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: "right", flex: 1, lineHeight: 23 }}>{item.title}</Text>
                 </View>
                 <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 25, fontSize: 14 }}>{item.body}</Text>
-                <SourceLink source={item.source} />
+                <SourceText source={item.source} />
               </View>
             ))}
             <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8 }}>
               <Text style={{ color: colors.muted, textAlign: "right", fontSize: 11 }}>المصدر الأساسي للقسم</Text>
-              <SourceLink source={section.source} />
+              <SourceText source={section.source} />
             </View>
           </SulyCard>
         </View>
@@ -70,10 +62,10 @@ export default function PrayerGuideScreen() {
         <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: "right" }}>٧. المصادر والمراجع</Text>
         <SulyCard>
           <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>
-            الروابط التالية هي المراجع المستخدمة في هذا الدليل. نصوص الأذكار من صفحات حصن المسلم على Sunnah.com، والشرح الفقهي من دار الإفتاء المصرية. لم تُستخدم صور مواقع الفتوى.
+            تتضمن هذه القائمة أسماء المراجع التي استند إليها الدليل، دون روابط خارجية.
           </Text>
           {PRAYER_GUIDE_SOURCES.map((source) => (
-            <SourceLink key={source.url} source={source} />
+            <SourceText key={source.url} source={source} />
           ))}
         </SulyCard>
       </View>
