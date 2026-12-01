@@ -120,20 +120,24 @@ export default function FamilyScreen() {
         {activeTopic ? (
           <>
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
+              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الدرس</Text>
+              <Text style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.plainLesson.text}</Text>
+            </View>
+            <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: "right" }}>الأدلة</Text>
+            {activeTopic.items.map((item, index) => (
+              <EvidenceCard key={activeTopic.id + "-" + index} item={item} index={index} />
+            ))}
+            <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الشرح</Text>
               <Text style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.lesson.text}</Text>
               <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>
                 {"تفسير ابن كثير · " + activeTopic.lesson.reference}
               </Text>
             </View>
-            <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: "right" }}>الأدلة</Text>
-            {activeTopic.items.map((item, index) => (
-              <EvidenceCard key={activeTopic.id + "-" + index} item={item} index={index} />
-            ))}
           </>
         ) : activeSection?.topics ? (
           <View style={{ gap: 12 }}>
-            {[0, 1, 2].map((row) => {
+            {Array.from({ length: Math.ceil(activeSection.topics!.length / 2) }, (_, row) => row).map((row) => {
               const slice = activeSection.topics!.slice(row * 2, row * 2 + 2);
               if (slice.length === 0) return null;
               return (
