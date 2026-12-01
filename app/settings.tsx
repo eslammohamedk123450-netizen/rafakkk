@@ -117,7 +117,7 @@ export default function SettingsScreen() {
   const setGlobalBeforeMinutes = (minutes: number) => {
     updateStore((current) => ({
       ...current,
-      notificationPrefsVersion: 2,
+      notificationPrefsVersion: current.notificationPrefs.enabled ? 2 : Math.max(current.notificationPrefsVersion, 1),
       notificationPrefs: {
         ...current.notificationPrefs,
         beforeMinutes: minutes,
@@ -132,7 +132,7 @@ export default function SettingsScreen() {
   const setGlobalAdhanMode = (mode: "adhan" | "silent") => {
     updateStore((current) => ({
       ...current,
-      notificationPrefsVersion: 2,
+      notificationPrefsVersion: current.notificationPrefs.enabled ? 2 : Math.max(current.notificationPrefsVersion, 1),
       notificationPrefs: {
         ...current.notificationPrefs,
         adhanMode: mode,
@@ -145,10 +145,14 @@ export default function SettingsScreen() {
   };
 
   const beforeValues = Object.values(store.notificationPrefs.prayers).map((item) => item.beforeMinutes);
+  const allBeforeValuesMatch = beforeValues.length > 0 && beforeValues.every((value) => value === beforeValues[0]);
   const globalBeforeMinutes = store.notificationPrefs.beforeMinutes
-    ?? (beforeValues.length && beforeValues.every((value) => value === beforeValues[0]) && (store.notificationPrefs.enabled || beforeValues[0] > 0) ? beforeValues[0] : 10);
-  const allPrayerSoundsSilent = Object.values(store.notificationPrefs.prayers).every((item) => item.silent);
-  const globalAdhanMode = store.notificationPrefs.adhanMode ?? (allPrayerSoundsSilent ? "silent" : "adhan");
+    ?? (allBeforeValuesMatch
+      ? (store.notificationPrefs.enabled || store.notificationPrefsVersion > 0 || beforeValues[0] > 0 ? beforeValues[0] : 10)
+      : -1);
+  const silentValues = Object.values(store.notificationPrefs.prayers).map((item) => item.silent);
+  const globalAdhanMode = store.notificationPrefs.adhanMode
+    ?? (silentValues.every(Boolean) ? "silent" : silentValues.every((value) => !value) ? "adhan" : null);
 
   const toggleGentleMessages = async () => {
     const enabling = !store.notificationPrefs.gentleMessages;
