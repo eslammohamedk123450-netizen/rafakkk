@@ -51,6 +51,15 @@ export default function ExploreScreen() {
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: "right" }}>ابدأ من المكان الذي تحتاجه</Text>
         <Text style={{ color: colors.muted, lineHeight: 21, textAlign: "right" }}>الخدمات المتاحة تفتح أقسام التطبيق مباشرة، والميزات التي لم تكتمل موضّح أنها قيد الإعداد.</Text>
       </SulyCard>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="ابحث في كل التطبيق"
+        onPress={() => router.push("/search" as never)}
+        style={({ pressed }) => ({ flexDirection: "row-reverse", alignItems: "center", gap: 10, borderRadius: 19, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.surface, padding: 14, opacity: pressed ? 0.75 : 1 })}
+      >
+        <MaterialCommunityIcons name="magnify" size={24} color={colors.gold} />
+        <Text style={{ color: colors.muted, fontSize: 14, textAlign: "right", flex: 1 }}>ابحث في الأقسام والأحاديث والقصص</Text>
+      </Pressable>
       <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 10 }}>
         {items.map((item) => (
           <Pressable

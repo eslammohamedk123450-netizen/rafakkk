@@ -1,0 +1,55 @@
+import { useMemo, useState } from "react";
+import { Pressable, Text, TextInput, View } from "react-native";
+import { useRouter } from "expo-router";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { AppScreen, ScreenHeading, useSulyTheme } from "@/components/suly-ui";
+import { searchAll, type SearchKind } from "@/lib/search";
+
+type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
+const KIND_LABEL: Record<SearchKind, string> = { topic: "موضوع", hadith: "حديث", story: "قصة" };
+const KIND_ICON: Record<SearchKind, IconName> = { topic: "book-open-variant", hadith: "format-quote-close", story: "book-heart-outline" };
+
+export default function SearchScreen() {
+  const router = useRouter();
+  const { colors } = useSulyTheme();
+  const [query, setQuery] = useState("");
+  const results = useMemo(() => searchAll(query), [query]);
+
+  return (
+    <AppScreen>
+      <ScreenHeading title="البحث" subtitle="في المواضيع والأحاديث والقصص" showBack />
+      <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 10, borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, paddingHorizontal: 14 }}>
+        <MaterialCommunityIcons name="magnify" size={22} color={colors.gold} />
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder="اكتب كلمة للبحث"
+          placeholderTextColor={colors.muted}
+          autoFocus
+          returnKeyType="search"
+          style={{ flex: 1, color: colors.text, fontSize: 17, textAlign: "right", paddingVertical: 13, outlineStyle: "none" } as never}
+        />
+      </View>
+      {query.trim().length > 0 && results.length === 0 ? (
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 15, paddingTop: 20 }}>لا توجد نتائج لهذه الكلمة</Text>
+      ) : null}
+      {results.map((entry) => (
+        <Pressable
+          key={entry.id}
+          accessibilityRole="button"
+          onPress={() => router.push((entry.params ? { pathname: entry.route, params: entry.params } : entry.route) as never)}
+          style={({ pressed }) => ({ flexDirection: "row-reverse", gap: 12, borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, padding: 14, opacity: pressed ? 0.75 : 1 })}
+        >
+          <View style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
+            <MaterialCommunityIcons name={KIND_ICON[entry.kind]} size={22} color={colors.gold} />
+          </View>
+          <View style={{ flex: 1, gap: 4, alignItems: "flex-end" }}>
+            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{KIND_LABEL[entry.kind]}</Text>
+            <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: "right", fontFamily: "Amiri-Bold" }}>{entry.title}</Text>
+            <Text numberOfLines={3} style={{ color: colors.muted, fontSize: 13, lineHeight: 22, textAlign: "right", fontFamily: "Amiri" }}>{entry.snippet}</Text>
+          </View>
+        </Pressable>
+      ))}
+    </AppScreen>
+  );
+}

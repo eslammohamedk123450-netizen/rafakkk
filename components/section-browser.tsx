@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -115,6 +116,13 @@ export function SectionBrowser({ sections, title, subtitle, footer }: { sections
   const { colors } = useSulyTheme();
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
+  const params = useLocalSearchParams<{ section?: string; topic?: string }>();
+  useEffect(() => {
+    if (params.section && params.topic) {
+      setActiveSectionId(String(params.section));
+      setActiveTopicId(String(params.topic));
+    }
+  }, [params.section, params.topic]);
   const activeSection = sections.find((section) => section.id === activeSectionId) ?? null;
   const activeTopic = activeSection?.topics?.find((topic) => topic.id === activeTopicId) ?? null;
 

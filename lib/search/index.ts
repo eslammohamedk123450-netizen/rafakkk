@@ -1,0 +1,94 @@
+import { HADITHS, formatHadithReference } from "../content/hadith-data";
+import { FAMILY_SECTIONS, type FamilySection } from "../content/family-data";
+import { MARRIAGE_SECTIONS } from "../content/marriage-sections";
+import { STORIES } from "../content/stories-data";
+import { TAHARA_SECTIONS } from "../content/tahara-sections";
+import { TONGUE_SECTIONS } from "../content/tongue-sections";
+import { normalizeArabic } from "../library/normalize";
+
+export type SearchKind = "topic" | "hadith" | "story";
+
+export type SearchEntry = {
+  id: string;
+  kind: SearchKind;
+  title: string;
+  snippet: string;
+  route: string;
+  params?: { section: string; topic: string };
+  haystack: string;
+  titleKey: string;
+};
+
+const SCREENS: { route: string; sections: FamilySection[] }[] = [
+  { route: "/family", sections: FAMILY_SECTIONS },
+  { route: "/tahara", sections: TAHARA_SECTIONS },
+  { route: "/marriage", sections: MARRIAGE_SECTIONS },
+  { route: "/tongue", sections: TONGUE_SECTIONS },
+];
+
+function firstSentences(text: string, limit = 150): string {
+  const flat = text.replace(/\s+/g, " ").trim();
+  return flat.length <= limit ? flat : flat.slice(0, limit).replace(/\s\S*$/, "") + "…";
+}
+
+let cache: SearchEntry[] | null = null;
+
+export function buildSearchEntries(): SearchEntry[] {
+  if (cache) return cache;
+  const entries: SearchEntry[] = [];
+  for (const screen of SCREENS) {
+    for (const section of screen.sections) {
+      for (const topic of section.topics ?? []) {
+        const body = [topic.plainLesson.text, topic.lesson.text, ...topic.items.map((item) => item.text)].join(" ");
+        entries.push({
+          id: "topic:" + section.id + ":" + topic.id,
+          kind: "topic",
+          title: topic.title,
+          snippet: firstSentences(topic.plainLesson.text),
+          route: screen.route,
+          params: { section: section.id, topic: topic.id },
+          haystack: normalizeArabic(topic.title + " " + section.title + " " + body),
+          titleKey: normalizeArabic(topic.title + " " + section.title),
+        });
+      }
+    }
+  }
+  for (const hadith of HADITHS) {
+    entries.push({
+      id: "hadith:" + hadith.id,
+      kind: "hadith",
+      title: hadith.category + " · " + formatHadithReference(hadith),
+      snippet: firstSentences(hadith.text),
+      route: "/hadith",
+      haystack: normalizeArabic(hadith.text + " " + hadith.category + " " + hadith.narrator),
+      titleKey: normalizeArabic(hadith.category),
+    });
+  }
+  for (const story of STORIES) {
+    const body = story.pages.map((page) => page.text).join(" ");
+    entries.push({
+      id: "story:" + story.id,
+      kind: "story",
+      title: story.title,
+      snippet: firstSentences(body),
+      route: "/islamic-stories",
+      haystack: normalizeArabic(story.title + " " + body),
+      titleKey: normalizeArabic(story.title),
+    });
+  }
+  cache = entries;
+  return entries;
+}
+
+export function searchAll(query: string, limit = 40): SearchEntry[] {
+  const words = normalizeArabic(query).split(" ").filter(Boolean);
+  if (words.length === 0) return [];
+  const scored: { entry: SearchEntry; score: number }[] = [];
+  for (const entry of buildSearchEntries()) {
+    if (!words.every((word) => entry.haystack.includes(word))) continue;
+    const inTitle = words.filter((word) => entry.titleKey.includes(word)).length;
+    scored.push({ entry, score: inTitle * 10 + (entry.kind === "topic" ? 2 : 0) });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map((item) => item.entry);
+}
