@@ -26,12 +26,12 @@ function anchors(text: string, size = 3): Set<string> {
 const sentences = (t: string) => t.split(/[.!؟?\n:]+/).map((s) => s.trim()).filter((s) => s.length > 0);
 const ATTRIBUTION = /(قال الله|قال تعالى|قال النبي|قال رسول|روي|رواه|أمر الله|نهى الله|حرم الله|أوجب الله|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه)/;
 const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال النبي|قال رسول|رواه|روي عن|حرم الله|أوجب الله|حلال|حرام|واجب شرعًا|فرض عليك|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|تفسير)/;
-const SOURCE_KEY: Record<string, string[]> = { "pray-stand": ["23:2","2:238"], "pray-ruku": ["2:238"], "pray-sujud": ["2:45"], "pray-tashahhud": ["23:2"] };
+const SOURCE_KEY: Record<string, string[]> = { "pray-stand": ["23:2","2:238"], "pray-ruku": ["2:238"], "pray-sujud": ["2:45"], "pray-tashahhud": ["23:2"], "missed-prayer": ["dar-19915"] };
 const ART = ["hands", "rinse", "face", "arms", "head", "ears", "feet", "pour", "wash", "earth", "pray"];
 
 describe("أذكار الصلاة", () => {
   it("القسم مسجل وفيه أربعة مواضيع، والخطوات نصوص حرفية من الأحاديث المؤرشفة ولها رسوم معروفة", () => {
-    expect(TAHARA_SECTIONS[1].topics?.length).toBe(4);
+    expect(TAHARA_SECTIONS[1].topics?.length).toBe(5);
     for (const topic of PRAYER_TOPICS) {
       for (const step of topic.steps ?? []) {
         expect(ART, step.title).toContain(step.art);
