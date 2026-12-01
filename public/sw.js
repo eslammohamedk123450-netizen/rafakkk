@@ -1,5 +1,5 @@
 // خدمة العمل دون إنترنت: تحفظ الصفحة وملفاتها عند أول زيارة، وتفتحها من الذاكرة عند انقطاع الاتصال.
-const CACHE = "rafeeq-pwa-v1";
+const CACHE = "rafeeq-pwa-v2";
 const BASE = new URL("./", self.location).pathname;
 
 self.addEventListener("install", (event) => {

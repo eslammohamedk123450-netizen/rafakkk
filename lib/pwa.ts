@@ -26,12 +26,14 @@ export function startPwa(): void {
   if (!document.querySelector('link[rel="manifest"]')) {
     addTag("link", { rel: "manifest", href: PWA_BASE + "manifest.webmanifest" });
     addTag("meta", { name: "theme-color", content: "#213D33" });
-    addTag("link", { rel: "apple-touch-icon", href: PWA_BASE + "icons/icon-192.png" });
+    addTag("link", { rel: "apple-touch-icon", href: PWA_BASE + "icons/apple-touch-icon.png" });
+    addTag("link", { rel: "icon", href: PWA_BASE + "favicon.ico", sizes: "any" });
+    addTag("link", { rel: "icon", type: "image/png", sizes: "48x48", href: PWA_BASE + "icons/favicon-48.png" });
     addTag("link", { rel: "canonical", href: SITE_URL });
     addTag("meta", { property: "og:url", content: SITE_URL });
     addTag("meta", { property: "og:type", content: "website" });
     addTag("meta", { property: "og:title", content: "رفيق" });
-    addTag("meta", { property: "og:image", content: SITE_URL + "icons/icon-512.png" });
+    addTag("meta", { property: "og:image", content: SITE_URL + "icons/og-image.png" });
   }
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
