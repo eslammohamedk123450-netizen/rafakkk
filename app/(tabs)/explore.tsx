@@ -25,7 +25,7 @@ const items: ExploreItem[] = [
   { title: "العلوم", subtitle: "أقسام العلوم الشرعية والعقلية والكونية من مقدمة ابن خلدون", icon: "atom", route: "/science" },
   { title: "الثقافات والحضارات", subtitle: "مراكز العلم وعلماء الأمم ومقارنات بين الثقافات", icon: "earth", route: "/cultures" },
   { title: "بيت الأخلاق والمودة", subtitle: "الرفق والسلام والتعاون والكرم وضبط الغضب", icon: "home-heart", route: "/home-ethics" },
-  { title: "سلوكيات الفرد والمجتمع", subtitle: "عبر وقصص من الواقع من صحيح البخاري: التوبة والأمانة والرحمة والكرم", icon: "lightbulb-on-outline", route: "/stories-real" },
+  { title: "سلوكيات الفرد والمجتمع", subtitle: "عبر وقصص من الواقع من صحيح البخاري: التوبة والأمانة والرحمة والكرم", icon: "book-heart", route: "/stories-real" },
   { title: "الأديان والملل", subtitle: "تعريفات ثقافية محايدة من تفسير ابن كثير وفهرست ابن النديم", icon: "book-open-variant", route: "/religions" },
   { title: "أحكام الأعذار", subtitle: "الحيض والنفاس والاستحاضة وقضاء الصوم", icon: "hand-wash-outline", route: "/excuses" },
   { title: "رعاية الطفل", subtitle: "حقوق الطفل والرضاعة والتسمية والعقيقة وتعليمه العبادة", icon: "baby-carriage", route: "/childcare" },
