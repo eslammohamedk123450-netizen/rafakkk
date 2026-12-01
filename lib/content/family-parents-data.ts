@@ -11,6 +11,14 @@ export type FamilyEvidence = {
   gradeBy?: string;
 };
 
+export type FamilyStep = {
+  title: string;
+  // نص حرفي من الحديث أو الآية الدالة على الخطوة.
+  text: string;
+  reference: string;
+  art: string;
+};
+
 export type FamilyTopic = {
   id: string;
   title: string;
@@ -24,6 +32,7 @@ export type FamilyTopic = {
     reference: string;
   };
   items: FamilyEvidence[];
+  steps?: FamilyStep[];
 };
 
 function ayah(surah: number, number: number, reference: string): FamilyEvidence {
