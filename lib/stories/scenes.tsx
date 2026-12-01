@@ -11,7 +11,7 @@ export const STORY_SCENE_IDS = [
   "yunus-01", "yunus-02", "yunus-03", "yunus-04", "yunus-05", "yunus-06",
   "ibrahim-01", "ibrahim-02", "ibrahim-03", "ibrahim-04", "ibrahim-05", "ibrahim-06",
   "sulayman-01", "sulayman-02", "sulayman-03", "sulayman-04", "sulayman-05",
-  "luqman-01",
+  "luqman-01", "luqman-02",
 ] as const;
 
 export type StorySceneId = (typeof STORY_SCENE_IDS)[number];
@@ -280,6 +280,111 @@ function LuqmanOliveTreeArt() {
   );
 }
 
+
+function LuqmanParentsArt() {
+  const outline = "#3B2A1E";
+  const canopy = [
+    "M35 69 C30 57 39 46 52 45 C59 33 77 30 88 39 C101 36 111 47 107 60 C116 72 107 85 94 87 C82 96 66 90 57 93 C43 88 35 80 35 69Z",
+    "M65 56 C59 44 68 32 82 31 C91 22 107 25 112 36 C126 33 136 44 132 56 C141 67 131 79 119 81 C108 90 94 83 86 86 C73 79 66 68 65 56Z",
+    "M105 61 C98 49 107 37 121 36 C131 26 147 29 153 40 C166 37 176 48 172 61 C180 72 170 85 157 87 C146 96 132 89 123 92 C111 85 104 74 105 61Z",
+    "M132 78 C126 67 134 55 147 54 C156 45 171 48 176 59 C188 57 197 67 193 79 C201 89 190 101 178 102 C168 110 154 103 146 105 C135 98 130 88 132 78Z",
+    "M68 91 C63 80 72 69 85 68 C94 59 109 62 114 73 C126 71 136 81 132 93 C139 103 129 114 117 115 C107 123 93 116 85 118 C73 111 67 102 68 91Z",
+  ] as const;
+  const leaves = [
+    [43, 64, -34, "#A4BA9A"], [51, 81, 24, "#6E9E4F"], [57, 54, -12, "#6E9E4F"],
+    [65, 72, 42, "#A4BA9A"], [72, 47, -42, "#A4BA9A"], [76, 92, 18, "#6E9E4F"],
+    [82, 62, 8, "#6E9E4F"], [89, 39, -30, "#A4BA9A"], [94, 79, 35, "#A4BA9A"],
+    [99, 55, -18, "#6E9E4F"], [106, 94, 16, "#A4BA9A"], [112, 42, -42, "#6E9E4F"],
+    [119, 68, 22, "#A4BA9A"], [126, 49, -24, "#6E9E4F"], [130, 87, 34, "#6E9E4F"],
+    [137, 35, -35, "#A4BA9A"], [143, 65, 8, "#6E9E4F"], [149, 94, 28, "#A4BA9A"],
+    [154, 48, -40, "#A4BA9A"], [160, 76, 18, "#6E9E4F"], [166, 62, -18, "#A4BA9A"],
+    [89, 104, 12, "#6E9E4F"], [105, 109, -24, "#A4BA9A"], [122, 103, 24, "#6E9E4F"],
+  ] as const;
+  const olives = [
+    [72, 79, -14, "#527A39"],
+    [111, 55, 12, "#527A39"],
+    [145, 81, -18, "#527A39"],
+    [164, 96, 16, "#4B3150"],
+  ] as const;
+  const seedlingLeaves = [
+    [226, 119, -34, "#6E9E4F"], [231, 109, -18, "#A4BA9A"],
+    [238, 104, 6, "#6E9E4F"], [245, 108, 28, "#A4BA9A"],
+    [251, 117, 42, "#6E9E4F"], [239, 119, -52, "#A4BA9A"],
+    [225, 127, -18, "#A4BA9A"], [248, 128, 25, "#6E9E4F"],
+  ] as const;
+  const raindrops = [
+    [222, 63], [234, 72], [247, 62], [259, 80], [244, 91],
+  ] as const;
+
+  return (
+    <G>
+      <Rect x={0} y={0} width={320} height={190} fill="#8FD3F4" stroke={outline} strokeWidth={3} />
+      <Circle cx={30} cy={30} r={14} fill="#FFD43B" stroke={outline} strokeWidth={3} />
+      <G transform="translate(192 0)">
+        <Path d="M22 43 C17 42 16 37 19 32 C21 27 26 25 32 26 C35 18 43 16 50 20 C56 17 63 21 64 27 C71 26 76 31 74 37 C73 41 69 43 63 43Z" fill="#EAF8FF" stroke={outline} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      </G>
+
+      <Path d="M0 143 C42 126 88 132 127 143 C173 158 217 147 252 134 C282 124 303 128 320 135 L320 190 L0 190Z" fill="#8ACB75" stroke={outline} strokeWidth={2} strokeLinejoin="round" />
+      <Path d="M0 151 C49 137 96 140 132 151 C179 164 222 150 258 141 C286 134 306 137 320 143 L320 190 L0 190Z" fill="#4FB35E" stroke={outline} strokeWidth={3} strokeLinejoin="round" />
+
+      <Ellipse cx={99} cy={161} rx={57} ry={7} fill="#2F8A4A" stroke={outline} strokeWidth={2} />
+      <Ellipse cx={239} cy={162} rx={22} ry={5} fill="#2F8A4A" stroke={outline} strokeWidth={2} />
+
+      <G>
+        <Path d="M94 124 C81 111 69 96 58 81 C53 75 49 68 47 61" fill="none" stroke={outline} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+        <Path d="M94 124 C81 111 69 96 58 81 C53 75 49 68 47 61" fill="none" stroke="#8A5A32" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+        <Path d="M96 119 C113 108 126 96 140 88 C155 79 173 75 190 79" fill="none" stroke={outline} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+        <Path d="M96 119 C113 108 126 96 140 88 C155 79 173 75 190 79" fill="none" stroke="#8A5A32" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+        {canopy.map((path, index) => (
+          <Path key={"parents-canopy-" + index} d={path} fill={index % 2 === 0 ? "#6E9E4F" : "#8FAE91"} stroke={outline} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+        ))}
+        <Path d="M78 163 C82 149 88 138 88 123 C87 111 83 101 87 91 C90 83 96 78 99 70 C105 82 105 95 101 108 C99 121 101 136 107 150 C110 156 115 160 119 163Z" fill="#8A5A32" stroke={outline} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+        <Path d="M87 143 Q92 133 91 123 M91 111 Q94 101 92 94 M101 133 Q98 123 101 116" fill="none" stroke="#63401F" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        <Path d="M84 154 Q88 149 91 146 M105 157 Q102 151 102 146" fill="none" stroke="#C58A56" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        <Ellipse cx={96} cy={140} rx={4} ry={5} fill="#4A2D1D" stroke={outline} strokeWidth={2} />
+        {leaves.map(([x, y, angle, fill], index) => (
+          <G key={"parents-leaf-" + index} transform={"translate(" + x + " " + y + ") rotate(" + angle + ")"}>
+            <Path d="M0 0 C5 -3 13 -3 19 0 C13 3 5 3 0 0Z" fill={fill} stroke={outline} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+            <Path d="M2 0 Q9 -1 16 0" fill="none" stroke={fill === "#A4BA9A" ? "#6E9E4F" : "#A4BA9A"} strokeWidth={2} strokeLinecap="round" />
+          </G>
+        ))}
+        {olives.map(([x, y, angle, fill], index) => (
+          <G key={"parents-olive-" + index} transform={"translate(" + x + " " + y + ") rotate(" + angle + ")"}>
+            <Ellipse cx={0} cy={0} rx={4.5} ry={7} fill={fill} stroke={outline} strokeWidth={2} />
+            <Path d="M0 -6 L1 -9" fill="none" stroke="#4B7A3A" strokeWidth={2} strokeLinecap="round" />
+          </G>
+        ))}
+      </G>
+
+      <G>
+        <Path d="M215 159 C221 152 231 150 240 151 C250 151 257 155 262 160 C249 163 226 164 215 159Z" fill="#7A5230" stroke={outline} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        <Path d="M238 159 C235 148 241 137 238 120" fill="none" stroke={outline} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+        <Path d="M238 159 C235 148 241 137 238 120" fill="none" stroke="#8A5A32" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+        {seedlingLeaves.map(([x, y, angle, fill], index) => (
+          <G key={"seedling-leaf-" + index} transform={"translate(" + x + " " + y + ") rotate(" + angle + ")"}>
+            <Path d="M0 0 C4 -4 11 -5 17 -2 C12 3 5 4 0 0Z" fill={fill} stroke={outline} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+            <Path d="M2 0 Q8 -2 14 -2" fill="none" stroke={fill === "#A4BA9A" ? "#6E9E4F" : "#A4BA9A"} strokeWidth={1.5} strokeLinecap="round" />
+          </G>
+        ))}
+        <Ellipse cx={244} cy={109} rx={3.5} ry={5.5} fill="#527A39" stroke={outline} strokeWidth={2} />
+        <Path d="M260 162 C265 157 276 157 281 162 C276 166 265 166 260 162Z" fill="#5BB6E8" stroke={outline} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      </G>
+
+      {raindrops.map(([x, y], index) => (
+        <Path
+          key={"parents-rain-" + index}
+          d={"M" + x + " " + (y - 5) + " C" + (x - 1.5) + " " + (y - 1) + " " + (x - 4) + " " + (y + 1) + " " + x + " " + (y + 4) + " C" + (x + 4) + " " + (y + 1) + " " + (x + 1.5) + " " + (y - 1) + " " + x + " " + (y - 5) + "Z"}
+          fill="#5BB6E8"
+          stroke={outline}
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ))}
+    </G>
+  );
+}
+
 export function StoryScene({ scene }: { scene: StorySceneId }) {
   const { colors } = useSulyTheme();
   const [family, pageValue] = scene.split("-");
@@ -296,7 +401,7 @@ export function StoryScene({ scene }: { scene: StorySceneId }) {
     case "yunus": artwork = <YunusArt page={page} c={c} />; break;
     case "ibrahim": artwork = <IbrahimArt page={page} c={c} />; break;
     case "sulayman": artwork = <SulaymanArt page={page} c={c} />; break;
-    case "luqman": artwork = <LuqmanOliveTreeArt />; break;
+    case "luqman": artwork = page === 2 ? <LuqmanParentsArt /> : <LuqmanOliveTreeArt />; break;
     default: artwork = <Hills fill={c.card} accent={c.accent} />;
   }
 
