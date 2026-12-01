@@ -1,0 +1,18 @@
+import { router } from "expo-router";
+import { Text } from "react-native";
+import { AppScreen, ScreenHeading, SulyButton, SulyCard, useSulyTheme } from "@/components/suly-ui";
+
+export default function NotFoundScreen() {
+  const { colors } = useSulyTheme();
+  return (
+    <AppScreen>
+      <ScreenHeading title="الصفحة غير موجودة" subtitle="ربما تغيّر الرابط أو لم يعد متاحًا" />
+      <SulyCard style={{ padding: 16, gap: 12 }}>
+        <Text style={{ color: colors.muted, fontSize: 14, lineHeight: 24, textAlign: "right" }}>
+          لم نجد الصفحة التي تبحث عنها. ارجع إلى الرئيسية وأكمل من هناك.
+        </Text>
+        <SulyButton title="العودة إلى الرئيسية" onPress={() => router.replace("/")} />
+      </SulyCard>
+    </AppScreen>
+  );
+}
