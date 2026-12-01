@@ -53,7 +53,7 @@ export default function HomeScreen() {
   const nextPrayerLabel = nextPrayer && !nextPrayerToday && nextPrayer.id === "fajr" ? "فجر بكرة" : nextPrayer?.name;
   const remainingTimeLabel = nextPrayer ? formatPrayerCountdown(nextPrayer.time, now) : null;
   const nextPrayerIcon = nextPrayer?.id === "maghrib" ? "weather-sunset" : nextPrayer?.id === "dhuhr" || nextPrayer?.id === "asr" ? "white-balance-sunny" : "weather-night";
-  const pageTitle = new Intl.DateTimeFormat("ar", {
+  const pageTitle = new Intl.DateTimeFormat("ar-EG-u-nu-arab", {
     weekday: "long", day: "numeric", month: "long", timeZone: store.location?.timeZone,
   }).format(now);
 

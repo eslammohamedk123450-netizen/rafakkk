@@ -22,7 +22,7 @@ describe("local prayer-time calculations", () => {
     const times = calculatePrayerTimes(cairo.latitude, cairo.longitude, date, "Egyptian", "shafi");
     expect(getNextPrayer(times, new Date(times.fajr.getTime() - 60_000))?.id).toBe("fajr");
     expect(getNextPrayer(times, new Date(times.isha.getTime() + 60_000))).toBeNull();
-    expect(formatPrayerTime(times.dhuhr, "Africa/Cairo")).toMatch(/\d/);
+    expect(formatPrayerTime(times.dhuhr, "Africa/Cairo")).toMatch(/[\d٠-٩]/);
   });
   it("formats the remaining prayer time as live hours, minutes, and seconds", () => {
     const now = new Date("2026-12-01T10:00:00.000Z");
