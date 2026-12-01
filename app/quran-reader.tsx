@@ -155,7 +155,6 @@ export default function QuranReaderScreen() {
       </SulyCard>
 
       <View style={{ alignItems: "center", gap: 6, paddingHorizontal: 8, paddingBottom: 12 }}>
-        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 12 }}>نص الرسم العثماني محفوظ داخل التطبيق للقراءة دون إنترنت، ولم يُغيّر.</Text>
       </View>
 
       <Modal visible={surahPickerVisible} transparent animationType="slide" onRequestClose={() => setSurahPickerVisible(false)}>

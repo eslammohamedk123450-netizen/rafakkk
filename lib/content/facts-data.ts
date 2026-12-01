@@ -12,9 +12,9 @@ export type FactCategory = { id: FactCategoryId; title: string; icon: FactIcon; 
 export type Fact = { id: string; category: FactCategoryId; question: string; answer: string; source: string };
 
 export const FACT_CATEGORIES: FactCategory[] = [
-  { id: "quran-verses", title: "عدد آيات السور", icon: "format-list-numbered", sourceNote: "مصحف المدينة، بيانات مشروع تنزيل داخل التطبيق" },
-  { id: "quran-pages", title: "صفحات السور", icon: "book-open-page-variant-outline", sourceNote: "مصحف المدينة، ترقيم الصفحات في بيانات مشروع تنزيل داخل التطبيق" },
-  { id: "quran-totals", title: "أرقام المصحف", icon: "counter", sourceNote: "مصحف المدينة، بيانات مشروع تنزيل داخل التطبيق" },
+  { id: "quran-verses", title: "عدد آيات السور", icon: "format-list-numbered", sourceNote: "القرآن الكريم، مصحف المدينة" },
+  { id: "quran-pages", title: "صفحات السور", icon: "book-open-page-variant-outline", sourceNote: "القرآن الكريم، مصحف المدينة" },
+  { id: "quran-totals", title: "أرقام المصحف", icon: "counter", sourceNote: "القرآن الكريم، مصحف المدينة" },
   { id: "adhkar-counts", title: "عدد مرات الأذكار", icon: "hands-pray", sourceNote: "حصن المسلم، سعيد بن علي بن وهف القحطاني" },
   { id: "arkan", title: "الأركان والإيمان", icon: "star-crescent", sourceNote: "صحيح البخاري وصحيح مسلم" },
   { id: "salah", title: "الصلاة والطهارة", icon: "mosque", sourceNote: "صحيح البخاري وصحيح مسلم" },
@@ -28,7 +28,7 @@ export function arabicNumber(value: number): string {
   return String(value).replace(/\d/g, (d) => DIGITS[Number(d)]);
 }
 
-const QURAN_SOURCE = "المصحف المحلي في التطبيق، بيانات مشروع تنزيل (مصحف المدينة)";
+const QURAN_SOURCE = "القرآن الكريم، مصحف المدينة";
 
 function quranFacts(): Fact[] {
   const out: Fact[] = [];
