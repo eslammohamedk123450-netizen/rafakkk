@@ -42,9 +42,38 @@ describe("معلومات سريعة: المطابقة للمصدر", () => {
   });
 });
 
+const letters = (v: string) =>
+  v.replace(/[ً-ْ]/g, "").replace(/ٰ/g, "ا").replace(/ـ/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^ء-ي]+/g, " ").trim();
+const SRC = JSON.parse(readFileSync(new URL("../data/source/facts-hadith.json", import.meta.url), "utf8")) as {
+  facts: { id: string; category: string; question: string; answer: string; book: string; number: number; reference: string; fullText: string }[];
+};
+
+describe("معلومات سريعة: الأحاديث", () => {
+  it("كل إجابة حديث مقتطف حرفي من نص الحديث الكامل المحفوظ، وبمرجع كتاب ورقم", () => {
+    expect(SRC.facts.length).toBeGreaterThanOrEqual(35);
+    const hadithFacts = FACTS.filter((f) => f.id.startsWith("hadith-"));
+    expect(hadithFacts).toHaveLength(SRC.facts.length);
+    for (const s of SRC.facts) {
+      const shown = FACTS.find((f) => f.id === `hadith-${s.id}`);
+      expect(shown, s.id).toBeDefined();
+      expect(shown!.answer).toBe(s.answer);
+      expect(shown!.question).toBe(s.question);
+      expect(shown!.source).toBe(s.reference);
+      expect(s.reference).toMatch(/^(صحيح البخاري|صحيح مسلم)، حديث [٠-٩]+$/);
+      expect(s.fullText.includes(s.answer), s.id).toBe(true);
+      expect(` ${letters(s.fullText)} `.includes(` ${letters(s.answer)} `), s.id).toBe(true);
+    }
+  });
+  it("المراجع من الكتابين فقط والفئات الخمس كلها ممثلة", () => {
+    const cats = new Set(SRC.facts.map((f) => f.category));
+    for (const c of ["arkan", "salah", "sawm", "zakat", "akhlaq"]) expect(cats.has(c), c).toBe(true);
+    for (const f of SRC.facts) expect(["bukhari", "muslim"]).toContain(f.book);
+  });
+});
+
 describe("معلومات سريعة: الجودة", () => {
   it("معرفات وأسئلة فريدة، ولا إنجليزية ولا روابط، ولكل معلومة مصدر", () => {
-    expect(FACTS.length).toBeGreaterThanOrEqual(250);
+    expect(FACTS.length).toBeGreaterThanOrEqual(285);
     expect(new Set(FACTS.map((f) => f.id)).size).toBe(FACTS.length);
     expect(new Set(FACTS.map((f) => f.question)).size).toBe(FACTS.length);
     for (const f of FACTS) {
