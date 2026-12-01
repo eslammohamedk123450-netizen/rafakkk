@@ -1,4 +1,3 @@
-import ClientOnly from "@/components/client-only";
 import { useState } from "react";
 import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import * as Location from "expo-location";
@@ -151,7 +150,6 @@ export default function SettingsScreen() {
   };
 
   return (
-    <ClientOnly>
     <AppScreen noBottomSpace>
       <ScreenHeading title="الإعدادات" subtitle="تحكم في بياناتك ومواقيتك وتنبيهاتك" action={<Pressable onPress={() => router.back()} style={{ padding: 8 }}><MaterialCommunityIcons name="arrow-left" size={23} color={colors.gold} /></Pressable>} />
       {notice ? <View style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12 }}><Text style={{ color: colors.text, textAlign: "right", lineHeight: 21 }}>{notice}</Text></View> : null}
@@ -208,6 +206,5 @@ export default function SettingsScreen() {
 
       <SulyCard style={{ backgroundColor: colors.card }}><Text style={{ color: colors.text, fontWeight: "700", textAlign: "right" }}>الأذونات والخصوصية</Text><Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>لا نرفع سجلات الصلاة أو الورد أو الأذكار إلى خادم. الموقع يُستخدم محليًا لحساب المواقيت. يمكنك تغيير أذونات الموقع والإشعارات من إعدادات هاتفك.</Text><SulyButton title="فتح إعدادات الهاتف" secondary onPress={() => Linking.openSettings()} /></SulyCard>
     </AppScreen>
-    </ClientOnly>
   );
 }
