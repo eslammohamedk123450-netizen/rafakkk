@@ -81,7 +81,7 @@ function TopicCard({ topic, onPress }: { topic: FamilyTopic; onPress: () => void
         </View>
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: "right", lineHeight: 26, fontFamily: "Amiri-Bold" }}>{topic.title}</Text>
         <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: "right" }}>
-          {toArabicDigits(topic.items.length) + " نصوص"}
+          {topic.items.length === 1 ? "نص واحد" : topic.items.length === 2 ? "نصّان" : toArabicDigits(topic.items.length) + " نصوص"}
         </Text>
       </View>
     </Pressable>
