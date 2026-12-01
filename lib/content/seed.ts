@@ -1,6 +1,6 @@
 import type { ContentRecord } from "@/lib/local-db";
 
-export const BUILTIN_CONTENT_VERSION = "builtin-4";
+export const BUILTIN_CONTENT_VERSION = "builtin-5";
 
 const LEGACY_BUILTIN_CONTENT: ContentRecord[] = [
   {
@@ -88,16 +88,22 @@ const LEGACY_BUILTIN_CONTENT: ContentRecord[] = [
 type HisnSource = {
   category: string; number: string; title: string; body: string;
   repetition?: string; hadithReference: string; authenticity: "صحيح" | "حسن";
+  sourceName?: string; sourceReference?: string; sourceUrl?: string;
 };
 export const HISN_SOURCE_NAME = "حصن المسلم، سعيد بن علي بن وهف القحطاني";
-function hisnEntry(category: string, sequence: number, item: HisnSource): ContentRecord {
+const toArabicNumerals = (value: string) =>
+  value.replace(/\d/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]);
+function hisnEntry(category: string, sequence: number, item: HisnSource, idCategory = category): ContentRecord {
   return {
-    id: "builtin-" + category + "-" + String(sequence).padStart(3, "0"),
+    id: "builtin-" + idCategory + "-" + String(sequence).padStart(3, "0"),
     category, title: item.title, body: item.body,
-    repetition: item.repetition ?? "غير محدد في الصفحة",
-    sourceName: HISN_SOURCE_NAME,
-    sourceReference: "حصن المسلم، رقم " + item.number + "؛ " + item.hadithReference,
-    sourceUrl: "https://sunnah.com/hisn:" + item.number,
+    repetition: item.repetition ? toArabicNumerals(item.repetition) : null,
+    sourceName: item.sourceName ?? HISN_SOURCE_NAME,
+    sourceReference: item.sourceReference ?? (
+      "حصن المسلم، رقم " + toArabicNumerals(item.number) + "؛ " +
+      toArabicNumerals(item.hadithReference) + "؛ " + item.authenticity
+    ),
+    sourceUrl: item.sourceUrl ?? "https://sunnah.com/hisn:" + item.number,
     authenticity: item.authenticity,
   };
 }
@@ -154,6 +160,31 @@ const MOSQUE: HisnSource[] = [
   {category:"mosque",number:"20",title:"دعاء دخول المسجد",body:"أَعوذُ باللهِ العَظيـم وَبِوَجْهِـهِ الكَرِيـم وَسُلْطـانِه القَديـم مِنَ الشّيْـطانِ الرَّجـيم، [ بِسْـمِ الله، وَالصَّلاةُ وَالسَّلامُ عَلى رَسولِ الله]، اللّهُـمَّ افْتَـحْ لي أَبْوابَ رَحْمَتـِك",hadithReference:"أبو داود ومسلم 1/494؛ وبعض الزيادات حسّنها الألباني",authenticity:"حسن"},
   {category:"mosque",number:"21",title:"دعاء الخروج من المسجد",body:"بِسمِ الله وَالصّلاةُ وَالسّلامُ عَلى رَسولِ الله، اللّهُـمَّ إِنّـي أَسْأَلُكَ مِـنْ فَضْـلِك، اللّهُـمَّ اعصِمْنـي مِنَ الشَّيْـطانِ الرَّجيم",hadithReference:"أبو داود 1/126؛ وصححه الألباني في صحيح الجامع 1/528",authenticity:"صحيح"},
 ];
+const HOME: HisnSource[] = [
+  {category:"home",number:"16",title:"دعاء الخروج من المنزل",body:"بِسْمِ اللهِ ، تَوَكَّلْـتُ عَلى اللهِ وَلا حَوْلَ وَلا قُـوَّةَ إِلاّ بِالله",hadithReference:"سنن الترمذي، رقم ٣٤٢٦",authenticity:"حسن"},
+  {category:"home",number:"17",title:"دعاء الخروج من المنزل والاستعاذة من الضلال",body:"بسمِ اللهِ ، توكلتُ على اللهِ ، اللَّهمَّ إنِّي أعوذُ بِك أن أضلَّ أو أُضَلَّ ، أو أزلَّ أو أُزَلَّ ، أو أظلِمَ أو أُظلَمَ ، أو أجهلَ أو يُجهَلَ عليَّ",hadithReference:"سنن الترمذي، رقم ٣٤٢٧",authenticity:"صحيح"},
+  {category:"home",number:"2698",title:"السلام عند دخول المنزل",body:"يا بُنَيَّ إذا دَخَلْتَ على أهلِكَ فَسَلِّمْ يَكُنْ بَركةً عليكَ وعلى أهلِ بَيتِكَ",hadithReference:"سنن الترمذي، رقم ٢٦٩٨؛ حسن غريب",authenticity:"حسن",sourceName:"الموسوعة الحديثية - الدرر السنية",sourceReference:"سنن الترمذي، رقم ٢٦٩٨؛ حسن",sourceUrl:"https://dorar.net/h/UAoY7WAX"},
+];
+const FOOD: HisnSource[] = [
+  {category:"food",number:"178",title:"التسمية عند بدء الطعام وعند النسيان",body:"إِذَا أَكَلَ أَحَدُكُمْ طَعَامًا فَلْيَقُلْ: بِسْمِ اللَّهِ، فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ: بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",hadithReference:"صحيح الترمذي، المجلد ٢، الصفحة ١٦٧",authenticity:"صحيح"},
+  {category:"food",number:"179",title:"الدعاء عند الطعام واللبن",body:"اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْرًا مِنْهُ\nاللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",hadithReference:"صحيح الترمذي، المجلد ٣، الصفحة ١٥٨",authenticity:"صحيح"},
+  {category:"food",number:"180",title:"الحمد لله بعد الطعام",body:"الْحَمْـدُ للهِ الَّذي أَطْعَمَنـي هـذا وَرَزَقَنـيهِ مِنْ غَـيْرِ حَوْلٍ مِنِّي وَلا قُوَّة",hadithReference:"صحيح الترمذي، المجلد ٣، الصفحة ١٥٩",authenticity:"صحيح"},
+  {category:"food",number:"181",title:"الحمد لله حمدًا طيبًا مباركًا فيه",body:"الْحَمْـدُ للهِ حَمْـداً كَثـيراً طَيِّـباً مُبـارَكاً فيه، غَيْرَ مَكْفِيٍّ وَلا مُوَدَّعٍ وَلا مُسْتَغْـنىً عَنْـهُ رَبَّـنا",hadithReference:"صحيح البخاري، المجلد ٦، الصفحة ٢١٤",authenticity:"صحيح"},
+  {category:"food",number:"182",title:"الدعاء لمن أطعم",body:"اللّهُـمَّ بارِكْ لَهُمْ فيما رَزَقْـتَهُم، وَاغْفِـرْ لَهُـمْ وَارْحَمْهُمْ",hadithReference:"صحيح مسلم، رقم ٢٠٤٢",authenticity:"صحيح"},
+  {category:"food",number:"183",title:"الدعاء لمن سقى",body:"اللّهُـمَّ أَطْعِمْ مَن أَطْعَمَني، وَاسْقِ مَن سقاني",hadithReference:"صحيح مسلم، رقم ٢٠٥٥",authenticity:"صحيح"},
+];
+const TRAVEL: HisnSource[] = [
+  {category:"travel",number:"206",title:"دعاء الركوب",body:"بِسْـمِ اللهِ وَالْحَمْـدُ لله، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ﴾ الْحَمْـدُ لله، الْحَمْـدُ لله، الْحَمْـدُ لله، اللهُ أَكْـبَر، اللهُ أَكْـبَر، اللهُ أَكْـبَر، سُـبْحانَكَ اللّهُـمَّ إِنّي ظَلَـمْتُ نَفْسي فَاغْـفِرْ لي، فَإِنَّهُ لا يَغْفِـرُ الذُّنوبَ إِلاّ أَنْـت",hadithReference:"سنن أبي داود، المجلد ٣، الصفحة ٣٤؛ صحيح الترمذي، المجلد ٣، الصفحة ١٥٦",authenticity:"صحيح"},
+  {category:"travel",number:"207",title:"دعاء السفر",body:"اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ﴾ اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ\nآيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ",hadithReference:"صحيح مسلم، المجلد ٢، الصفحة ٩٧٨",authenticity:"صحيح"},
+  {category:"travel",number:"211",title:"دعاء المسافر للمقيم",body:"أَسْتَـوْدِعُكُـمُ اللَّهَ الَّذي لا تَضـيعُ وَدائِعُـه",hadithReference:"صحيح ابن ماجه، المجلد ٢، الصفحة ١٣٣",authenticity:"صحيح"},
+  {category:"travel",number:"212",title:"دعاء المقيم للمسافر",body:"أَسْتَـوْدِعُ اللَّهَ ديـنَكَ وَأَمانَتَـكَ، وَخَـواتيـمَ عَمَـلِك",hadithReference:"صحيح الترمذي، المجلد ٢، الصفحة ١٥٥",authenticity:"صحيح"},
+  {category:"travel",number:"216",title:"دعاء نزول المكان في السفر",body:"أَعـوذُ بِكَلِـماتِ اللّهِ التّـامّاتِ مِنْ شَـرِّ ما خَلَـق",hadithReference:"صحيح مسلم، المجلد ٤، الصفحة ٢٠٨٠",authenticity:"صحيح"},
+  {category:"travel",number:"217",title:"ذكر الرجوع من السفر",body:"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",repetition:"يكبر على كل شرف ثلاث تكبيرات قبل هذا الذكر",hadithReference:"صحيح البخاري، المجلد ٧، الصفحة ١٦٣؛ صحيح مسلم، المجلد ٢، الصفحة ٩٨٠",authenticity:"صحيح"},
+];
+const MISC_DUAS: HisnSource[] = [
+  {category:"dua",number:"88",title:"يا حي يا قيوم برحمتك أستغيث",body:"يا حَـيُّ يا قَيّـومُ بِـرَحْمَـتِكَ أَسْتَـغـيث ، أَصْلِـحْ لي شَـأْنـي كُلَّـه ، وَلا تَكِلـني إِلى نَفْـسي طَـرْفَةَ عَـين",hadithReference:"المستدرك على الصحيحين، المجلد ١، الصفحة ٥٤٥؛ صحيح الترغيب والترهيب، المجلد ١، الصفحة ٢٧٣",authenticity:"صحيح"},
+  {category:"dua",number:"203",title:"اللهم إني أعوذ بك أن أشرك بك",body:"اللّهُـمَّ إِنّـي أَعـوذُبِكَ أَنْ أُشْـرِكَ بِكَ وَأَنا أَعْـلَمْ، وَأَسْتَـغْفِرُكَ لِما لا أَعْـلَم",hadithReference:"صحيح الجامع، المجلد ٣، الصفحة ٢٣٣؛ صحيح الترغيب والترهيب، المجلد ١، الصفحة ١٩",authenticity:"صحيح"},
+];
 const PRAYER: HisnSource[] = [
   {category:"prayer",number:"27",title:"دعاء الاستفتاح",body:"اللّهُـمَّ باعِـدْ بَيـني وَبَيْنَ خَطـايايَ كَما باعَدْتَ بَيْنَ المَشْرِقِ وَالمَغْرِبْ ، اللّهُـمَّ نَقِّنـي مِنْ خَطايايَ كَمـا يُـنَقَّى الثَّـوْبُ الأَبْيَضُ مِنَ الدَّنَسْ ، اللّهُـمَّ اغْسِلْنـي مِنْ خَطايـايَ بِالثَّلـجِ وَالمـاءِ وَالْبَرَدْ.",hadithReference:"صحيح البخاري 1/181 وصحيح مسلم 1/419",authenticity:"صحيح"},
   {category:"prayer",number:"28",title:"سبحانك اللهم وبحمدك",body:"سُبْـحانَكَ اللّهُـمَّ وَبِحَمْـدِكَ وَتَبارَكَ اسْمُـكَ وَتَعـالى جَـدُّكَ وَلا إِلهَ غَيْرُك",hadithReference:"أبو داود وابن ماجه والنسائي والترمذي؛ صححه الألباني",authenticity:"صحيح"},
@@ -175,8 +206,17 @@ const sourceGroups: Record<string, HisnSource[]> = {
   prayer: [...PRAYER, ...DUAS],
   wudu: WUDU,
   mosque: MOSQUE,
+  home: HOME,
+  food: FOOD,
+  travel: TRAVEL,
+  dua: MISC_DUAS,
 };
-const HISN_BUILTIN_CONTENT: ContentRecord[] = Object.entries(sourceGroups).flatMap(([category, items]) =>
-  items.map((item, index) => hisnEntry(category, index + (["morning", "evening", "after_prayer", "sleep_wake", "istighfar", "salawat", "dua"].includes(category) ? 2 : 1), item)),
+const EXTRA_SECTION_IDS = new Set(["home", "food", "travel"]);
+const HISN_BUILTIN_CONTENT: ContentRecord[] = Object.entries(sourceGroups).flatMap(([section, items]) =>
+  items.map((item, index) => {
+    const contentCategory = EXTRA_SECTION_IDS.has(section) ? "dua" : section;
+    const sequenceOffset = ["morning", "evening", "after_prayer", "sleep_wake", "istighfar", "salawat"].includes(section) ? 2 : 1;
+    return hisnEntry(contentCategory, index + sequenceOffset, item, section);
+  }),
 );
 export const BUILTIN_CONTENT: ContentRecord[] = [...LEGACY_BUILTIN_CONTENT, ...HISN_BUILTIN_CONTENT];

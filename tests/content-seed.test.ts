@@ -15,6 +15,28 @@ describe("offline religious content seed", () => {
     }
   });
 
+  it("keeps the eight original built-in identifiers unchanged", () => {
+    const legacyIds = [
+      "builtin-morning-001", "builtin-evening-001", "builtin-after-prayer-001",
+      "builtin-sleep-wake-001", "builtin-istighfar-001", "builtin-salawat-001",
+      "builtin-dua-quran-001", "builtin-quran-001",
+    ];
+    for (const id of legacyIds) {
+      expect(BUILTIN_CONTENT.some((entry) => entry.id === id)).toBe(true);
+    }
+  });
+
+  it("exposes the added home, food, and travel sections with Arabic sourced text", () => {
+    for (const prefix of ["builtin-home-", "builtin-food-", "builtin-travel-"]) {
+      const entries = BUILTIN_CONTENT.filter((entry) => entry.id.startsWith(prefix));
+      expect(entries.length).toBeGreaterThan(0);
+      for (const entry of entries) {
+        expect(entry.title + entry.body + entry.sourceName + entry.sourceReference).not.toMatch(/[A-Za-z]/);
+        expect(entry.sourceReference).toMatch(/؛ (صحيح|حسن)$/);
+      }
+    }
+  });
+
   it("keeps the Qur'an verse reference and source together", () => {
     const verse = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-quran-001");
     expect(verse?.sourceReference).toBe("سورة الرعد، الآية 28");

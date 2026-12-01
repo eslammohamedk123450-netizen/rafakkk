@@ -43,7 +43,15 @@ describe("validateContentPack", () => {
 
 describe("Hisn al-Muslim built-in adhkar library", () => {
   const sourceName = HISN_SOURCE_NAME;
-  const sourced = BUILTIN_CONTENT.filter((item) => item.sourceName === sourceName);
+  const sourced = BUILTIN_CONTENT.filter((item) =>
+    item.sourceName === sourceName || item.sourceName === "الموسوعة الحديثية - الدرر السنية"
+  );
+  const sectionEntries = (section: string) =>
+    section === "home" || section === "food" || section === "travel"
+      ? sourced.filter((item) => item.id.startsWith(`builtin-${section}-`))
+      : sourced.filter((item) =>
+          item.category === section && !/^(builtin-home-|builtin-food-|builtin-travel-)/.test(item.id)
+        );
   const minimums: Record<string, number> = {
     morning: 10,
     evening: 10,
@@ -54,34 +62,41 @@ describe("Hisn al-Muslim built-in adhkar library", () => {
     wudu: 2,
     mosque: 3,
     prayer: 14,
+    home: 3,
+    food: 6,
+    travel: 6,
+    dua: 2,
   };
 
   it("ships the next built-in content version", () => {
-    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-4");
+    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-5");
   });
 
   it("meets every requested category minimum", () => {
     for (const [category, minimum] of Object.entries(minimums)) {
-      expect(sourced.filter((item) => item.category === category).length).toBeGreaterThanOrEqual(minimum);
+      expect(sectionEntries(category).length).toBeGreaterThanOrEqual(minimum);
     }
-    expect(sourced).toHaveLength(56);
+    expect(sourced).toHaveLength(73);
   });
 
-  it("gives every Hisn item a unique builtin id, non-empty text, repetition and a page link", () => {
+  it("gives every sourced item a unique builtin id, non-empty text, optional repetition and a source reference", () => {
     const ids = sourced.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const item of sourced) {
-      expect(item.id).toMatch(/^builtin-(morning|evening|after_prayer|sleep_wake|istighfar|salawat|dua|wudu|mosque|prayer)-\d{3}$/);
+      expect(item.id).toMatch(/^builtin-(morning|evening|after_prayer|sleep_wake|istighfar|salawat|dua|wudu|mosque|prayer|home|food|travel)-\d{3}$/);
       expect(item.body.trim().length).toBeGreaterThan(0);
-      expect(item.repetition?.trim().length).toBeGreaterThan(0);
-      expect(item.sourceUrl).toMatch(/^https:\/\/sunnah\.com\/hisn:\d+[a-z]?$/);
-      expect(item.sourceReference).toContain("حصن المسلم");
+      if (item.repetition !== null && item.repetition !== undefined) {
+        expect(item.repetition.trim().length).toBeGreaterThan(0);
+      }
+      expect(item.sourceUrl).toMatch(/^https:\/\/(sunnah\.com\/hisn:\d+[a-z]?|dorar\.net\/h\/[A-Za-z0-9]+)$/);
+      expect(item.sourceReference).toMatch(/(حصن المسلم|سنن الترمذي)/);
+      expect(item.sourceReference).toMatch(/؛ (صحيح|حسن)$/);
       expect(item.authenticity === "صحيح" || item.authenticity === "حسن").toBe(true);
     }
   });
 
   it("accepts the added categories in published content packs", () => {
-    for (const category of ["wudu", "mosque", "prayer"]) {
+    for (const category of ["wudu", "mosque", "prayer", "dua"]) {
       expect(validateContentPack({ version: "4", entries: [{ ...entry, category }] }).entries[0].category).toBe(category);
     }
   });
