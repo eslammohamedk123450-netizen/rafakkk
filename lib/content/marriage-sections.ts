@@ -7,8 +7,8 @@ export const MARRIAGE_SECTIONS: FamilySection[] = [
   {
     id: "choose-partner",
     title: "اختيار شريك الحياة",
-    description: "معيار الدين والخلق، والاستخارة، والنظر إلى المخطوبة.",
-    topics: pick(["partner-criteria", "istikhara", "nazar"]),
+    description: "معيار الدين والخلق، والاستخارة، والنظر إلى المخطوبة، والكفاءة.",
+    topics: pick(["partner-criteria", "istikhara", "nazar", "kafaa"]),
   },
   {
     id: "khitba",
