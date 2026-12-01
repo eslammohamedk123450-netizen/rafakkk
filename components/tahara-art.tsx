@@ -4,7 +4,7 @@ import Svg, { Circle, Ellipse, G, Line, Path, Rect } from "react-native-svg";
 // بلا وجوه ولا أشخاص: أيدٍ وأقدام ورأس مجرد بلا ملامح، مع قطرات ماء وأسهم.
 export type TaharaArtKind =
   | "hands" | "rinse" | "face" | "arms" | "head" | "ears" | "feet"
-  | "pour" | "wash" | "earth" | "pray";
+  | "pour" | "wash" | "earth" | "pray" | "intention" | "sides";
 
 function Drop({ x, y, s = 1, fill }: { x: number; y: number; s?: number; fill: string }) {
   return <Path d={`M ${x} ${y - 8 * s} C ${x + 6 * s} ${y}, ${x + 6 * s} ${y + 6 * s}, ${x} ${y + 6 * s} C ${x - 6 * s} ${y + 6 * s}, ${x - 6 * s} ${y}, ${x} ${y - 8 * s} Z`} fill={fill} opacity={0.85} />;
@@ -121,6 +121,28 @@ export function TaharaArt({ kind, stroke, accent, width = 220 }: { kind: string;
           <Path d="M 18 62 C 44 50 60 74 86 62 C 112 50 128 74 150 62" fill="none" stroke={water} strokeWidth={3} />
           <Path d="M 18 84 C 44 72 60 96 86 84 C 112 72 128 96 150 84" fill="none" stroke={water} strokeWidth={3} />
           <Drop x={44} y={16} fill={water} /><Drop x={80} y={14} s={1.1} fill={water} /><Drop x={116} y={16} fill={water} />
+        </G>
+      );
+      break;
+    case "intention":
+      body = (
+        <G>
+          <Path d="M 80 94 C 30 62 38 24 62 24 C 72 24 78 30 80 36 C 82 30 88 24 98 24 C 122 24 130 62 80 94 Z" fill={accent} opacity={0.3} stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />
+          <Line x1={80} y1={8} x2={80} y2={16} stroke={accent} strokeWidth={3} strokeLinecap="round" />
+          <Line x1={44} y1={14} x2={50} y2={20} stroke={accent} strokeWidth={3} strokeLinecap="round" />
+          <Line x1={116} y1={14} x2={110} y2={20} stroke={accent} strokeWidth={3} strokeLinecap="round" />
+          <Drop x={80} y={60} s={1.2} fill={water} />
+        </G>
+      );
+      break;
+    case "sides":
+      body = (
+        <G>
+          <Path d="M 80 14 L 80 100" stroke={stroke} strokeWidth={2} strokeDasharray="5 5" />
+          <Path d="M 80 16 L 130 16 C 138 16 140 22 140 28 L 140 88 C 140 96 134 100 126 100 L 80 100 Z" fill={water} opacity={0.4} stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />
+          <Path d="M 80 16 L 30 16 C 22 16 20 22 20 28 L 20 88 C 20 96 26 100 34 100 L 80 100 Z" fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />
+          <Arrow x1={118} y1={58} x2={42} y2={58} color={accent} />
+          <Drop x={110} y={34} fill={water} /><Drop x={126} y={76} s={0.9} fill={water} />
         </G>
       );
       break;
