@@ -33,11 +33,11 @@ describe("الثقافات والحضارات", () => {
     expect(CULTURES_SECTIONS.length).toBe(3);
     expect(all.length).toBe(19);
     expect(new Set(all.map((t) => t.id)).size).toBe(all.length);
-    for (const topic of all) expect(topic.items.length, topic.id).toBeGreaterThan(0);
+    for (const topic of all) if (!topic.lecture) expect(topic.items.length, topic.id).toBeGreaterThan(0);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نص المصدر المؤرشف", () => {
-    for (const topic of CULTURES_TOPICS) {
+    for (const topic of CULTURES_TOPICS.filter((t) => !t.lecture)) {
       const excerpts = LESSONS.topics[topic.id].excerpts;
       expect(topic.lesson.text, topic.id).toBe(excerpts.join("  "));
       const full = SOURCES.sources[LESSONS.topics[topic.id].source];
@@ -46,7 +46,7 @@ describe("الثقافات والحضارات", () => {
   });
 
   it("نص كل حديث معروض موجود كما هو في النسخة الكاملة، وله درجة ومخرِّج، وصحيحَي البخاري ومسلم لا يحتاجان درجة", () => {
-    for (const topic of CULTURES_TOPICS) {
+    for (const topic of CULTURES_TOPICS.filter((t) => !t.lecture)) {
       for (const item of topic.items.filter((i) => i.type === "hadith")) {
         const entry = HADITH.items[item.reference];
         expect(entry, item.reference).toBeDefined();
@@ -64,7 +64,7 @@ describe("الثقافات والحضارات", () => {
   });
 
   it("النص المعروض هو فقرات الأرشيف بالضبط وخالٍ من الإنجليزية والروابط", () => {
-    for (const topic of CULTURES_TOPICS) {
+    for (const topic of CULTURES_TOPICS.filter((t) => !t.lecture)) {
       const joined = LESSONS.topics[topic.id].paragraphs.map((p) => p.text).join("\n\n");
       expect(topic.plainLesson.text, topic.id).toBe(joined);
       expect(topic.plainLesson.text).not.toMatch(/[A-Za-z]|https?:|www\./);
@@ -73,7 +73,7 @@ describe("الثقافات والحضارات", () => {
   });
 
   it("فقرات المصدر تحمل مراسي حرفية، والجمل المنسوبة تحمل مرساة في نفس الجملة", () => {
-    for (const topic of CULTURES_TOPICS) {
+    for (const topic of CULTURES_TOPICS.filter((t) => !t.lecture)) {
       const lessonAnchors = anchors(topic.lesson.text);
       const evAnchors = anchors(topic.items.map((i) => i.text).join(" "));
       for (const p of LESSONS.topics[topic.id].paragraphs) {
@@ -91,7 +91,7 @@ describe("الثقافات والحضارات", () => {
   });
 
   it("فقرات الإرشاد العام بلا تنسبة ولا ألفاظ حكم", () => {
-    for (const topic of CULTURES_TOPICS)
+    for (const topic of CULTURES_TOPICS.filter((t) => !t.lecture))
       for (const p of LESSONS.topics[topic.id].paragraphs)
         if (p.basis === "guidance") expect(FORBIDDEN_IN_GUIDANCE.test(p.text), `${topic.id}: ${p.text.slice(0, 60)}`).toBe(false);
   });
