@@ -6,6 +6,7 @@ import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, use
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
 import { ad } from "@/lib/arabic-digits";
+import { summarizeKhatma } from "@/lib/quran/khatma";
 
 const modes = [
   { id: "pages", label: "صفحات", unit: "صفحة" },
@@ -38,6 +39,9 @@ export default function QuranScreen() {
   const selectedMode = modes.find((item) => item.id === mode) ?? modes[0];
   const remaining = Math.max(0, Number(target) - progress);
   const endDateDays = store.quranPlan.targetEndDate ? Math.ceil((Date.parse(`${store.quranPlan.targetEndDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000) : null;
+
+  const khatma = summarizeKhatma({ pagesReadByDate: store.quranReader.pagesReadByDate, startDate: store.quranPlan.khatmaStartDate, mode: store.quranPlan.mode, target: store.quranPlan.target, daysLeftToEndDate: endDateDays });
+  const startNewKhatma = () => updateStore((current) => ({ ...current, quranPlan: { ...current.quranPlan, khatmaStartDate: today, khatmasCompleted: (current.quranPlan.khatmasCompleted ?? 0) + (khatma.completed ? 1 : 0) } }));
 
   const savePlan = () => {
     setNotice("");
@@ -96,6 +100,17 @@ export default function QuranScreen() {
         {store.quranPlan.targetEndDate ? <Text style={{ color: colors.muted, textAlign: "right" }}>موعد هدف الختم: {store.quranPlan.targetEndDate}{endDateDays !== null ? endDateDays >= 0 ? ` · متبقٍ ${ad(endDateDays)} يومًا` : " · تجاوز الموعد المحدد" : ""}</Text> : null}
         {store.quranPlan.mode === "pages" ? <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>يُحدّث تقدم الصفحات تلقائيًا عند تسجيل قراءة الصفحة في المصحف.</Text> : <View style={{ flexDirection: "row", gap: 10 }}><SulyButton title={`أتممت ${store.quranPlan.mode === "minutes" ? "١٠ دقائق" : "وحدة واحدة"}`} onPress={() => addProgress(store.quranPlan.mode === "minutes" ? 10 : 1)} /><View style={{ width: 92 }}><SulyButton title="تراجع" secondary onPress={() => addProgress(store.quranPlan.mode === "minutes" ? -10 : -1)} /></View></View>}
         <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>التقدم محفوظ على هذا الجهاز، ويمكن تعديله في أي وقت.</Text>
+      </SulyCard>
+
+      <SulyCard style={{ backgroundColor: colors.card, gap: 12 }}>
+        <Text style={{ color: colors.text, textAlign: "right", fontWeight: "700", fontSize: 18 }}>ختمتك</Text>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Text style={{ color: colors.muted }}>متبقي {ad(khatma.pagesRemaining)} صفحة</Text><Text style={{ color: colors.text, fontSize: 24, fontWeight: "800" }}>{ad(khatma.pagesRead)} / ٦٠٤</Text></View>
+        <ProgressBar value={khatma.pagesRead} max={604} color={colors.gold} />
+        <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>أنجزت {ad(khatma.percent)} بالمئة من المصحف. تُحسب الصفحات التي تسجّل قراءتها في المصحف دون تكرار.</Text>
+        {khatma.completed ? <Text style={{ color: colors.gold, textAlign: "right", fontWeight: "700" }}>تمت الختمة، تقبّل الله منك. يمكنك أن تبدأ ختمة جديدة.</Text> : khatma.daysToFinish !== null ? <Text style={{ color: colors.muted, textAlign: "right" }}>بوردك الحالي تختم بعد نحو {ad(khatma.daysToFinish)} يومًا.</Text> : <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>اختر الصفحات أو الأجزاء وحدةً للورد ليُقدَّر موعد الختم.</Text>}
+        {khatma.pagesPerDayNeeded !== null ? <Text style={{ color: colors.muted, textAlign: "right" }}>لتختم في موعدك تحتاج نحو {ad(khatma.pagesPerDayNeeded)} صفحة يوميًا.</Text> : null}
+        {(store.quranPlan.khatmasCompleted ?? 0) > 0 ? <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>الختمات المكتملة: {ad(store.quranPlan.khatmasCompleted ?? 0)}</Text> : null}
+        {khatma.completed || khatma.pagesRead > 0 ? <SulyButton title={khatma.completed ? "ابدأ ختمة جديدة" : "ابدأ الختمة من جديد"} secondary={!khatma.completed} onPress={startNewKhatma} /> : null}
       </SulyCard>
 
       <SulyCard>

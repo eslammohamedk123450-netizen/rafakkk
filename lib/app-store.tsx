@@ -25,6 +25,8 @@ export type AppStore = {
     surahName?: string;
     passage?: string;
     targetEndDate?: string;
+    khatmaStartDate?: string;
+    khatmasCompleted?: number;
   };
   quranHistory: Record<string, number>;
   quranHistoryModes: Record<string, QuranPlanMode>;
