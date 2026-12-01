@@ -21,7 +21,6 @@ describe("تنظيم التابات", () => {
   it("يزيل العناصر المكررة من قائمة المزيد", () => {
     const explore = source("../app/(tabs)/explore.tsx");
     for (const route of [
-      "/(tabs)/prayer",
       "/(tabs)/adhkar",
       "/quran-reader",
       "/audio",
@@ -34,6 +33,13 @@ describe("تنظيم التابات", () => {
     for (const title of ["وردي اليوم", "أوقات الصلاة", "اتجاه القبلة", "التقويم الهجري", "شرح الصلاة", "أذكار المسلم", "القرآن الكريم", "إذاعة القرآن"]) {
       expect(explore).not.toContain(title);
     }
+  });
+
+  // بطلب المستخدم (١ ديسمبر ٢٠٢٦): مدخل مقصود لأدوات الصلاة في قائمة المزيد مع بقاء تبويب الصلاة كما هو
+  it("يعرض مدخل أدوات الصلاة في قائمة المزيد ويفتح قسم الصلاة", () => {
+    const explore = source("../app/(tabs)/explore.tsx");
+    expect(explore).toContain('title: "أدوات الصلاة"');
+    expect(explore).toContain('route: "/(tabs)/prayer"');
   });
 
   it("يفتح زر المفضلة من شاشة الأذكار", () => {
