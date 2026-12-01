@@ -44,3 +44,4 @@ pnpm exec expo export --platform web --output-dir /tmp/suly-web-export
 ## بناء Android
 
 مشروع Expo معدّ للبناء على Android ويحافظ على `applicationId` وscheme المولّدين. إصدار APK أو AAB يتم من لوحة المشروع عبر إجراء بناء Android؛ لا تُنفّذ EAS أو بناء إصدار Android داخل Sandbox. الإصدار القادم هو `1.0.3` / `versionCode 4`؛ يُبنى من لوحة المشروع بعد حفظ checkpoint. لم يتوفر تثبيت أو فحص فعلي على جهاز Android لهذه النسخة، لذا لا تدّعي معاينة الويب أو اختبارات TypeScript وحدها أن التنبيهات والتخزين الأصليين قد اختُبرا.
+مصدر شرح قصة يوسف: [Quran.com API — تفسير السعدي، المورد 91](https://api.quran.com/api/v4/tafsirs/91/by_chapter/12?per_page=300).
