@@ -88,7 +88,7 @@ const LEGACY_BUILTIN_CONTENT: ContentRecord[] = [
 type HisnSource = {
   category: string; number: string; title: string; body: string;
   repetition?: string; hadithReference: string; authenticity: "صحيح" | "حسن";
-  sourceName?: string; sourceReference?: string; sourceUrl?: string;
+  sourceName?: string; sourceReference?: string; sourceUrl?: string; idSequence?: number;
 };
 export const HISN_SOURCE_NAME = "حصن المسلم، سعيد بن علي بن وهف القحطاني";
 const toArabicNumerals = (value: string) =>
@@ -118,6 +118,17 @@ const MORNING_EVENING: HisnSource[] = [
   {category:"morning",number:"83",title:"حسبي الله لا إله إلا هو",body:"حَسْبِـيَ اللّهُ لا إلهَ إلاّ هُوَ عَلَـيهِ تَوَكَّـلتُ وَهُوَ رَبُّ العَرْشِ العَظـيم.",repetition:"سبع مرات",hadithReference:"أبو داود 4/321؛ إسناده صحيح",authenticity:"صحيح"},
   {category:"morning",number:"86",title:"بسم الله الذي لا يضر مع اسمه شيء",body:"بِسـمِ اللهِ الذي لا يَضُـرُّ مَعَ اسمِـهِ شَيءٌ في الأرْضِ وَلا في السّمـاءِ وَهـوَ السّمـيعُ العَلـيم .",repetition:"ثلاث مرات",hadithReference:"أبو داود 4/323 والترمذي 5/465؛ إسناده حسن",authenticity:"حسن"},
   {category:"morning",number:"87",title:"رضيت بالله ربًا",body:"رَضيـتُ بِاللهِ رَبَّـاً وَبِالإسْلامِ ديـناً وَبِمُحَـمَّدٍ نَبِيّـاً .",repetition:"ثلاث مرات",hadithReference:"أحمد 4/337 والترمذي 5/465؛ إسناده حسن",authenticity:"حسن"},
+];
+const EVENING: HisnSource[] = [
+  {category:"evening",number:"89",title:"أمسينا وأمسى الملك لله رب العالمين",body:"أَمْسَيْـنا وَأَمْسـى المُـلكُ للهِ رَبِّ العـالَمـين ، اللّهُـمَّ إِنِّـي أسْـأَلُـكَ خَـيْرَ هـذهِ اللَّـيْلَة ، فَتْحَهـا ، وَنَصْـرَهـا ، وَنـورَهـا وَبَـرَكَتَـهـا ، وَهُـداهـا ، وَأَعـوذُ بِـكَ مِـنْ شَـرِّ ما فـيهـاِ وَشَـرِّ ما بَعْـدَهـا",repetition:"مرة مساءً",hadithReference:"أبو داود 4/322؛ إسناده حسن",authenticity:"حسن",idSequence:2},
+  {category:"evening",number:"75",title:"آية الكرسي",body:"(أعوذ بالله من الشيطان الرجيم) ﴿اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",repetition:"مرة صباحًا ومرة مساءً",hadithReference:"الحاكم 1/562؛ صححه الألباني",authenticity:"صحيح",idSequence:3},
+{category:"evening",number:"77",title:"أمسينا وأمسى الملك لله",body:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَىْءٍ قَدِيرٌ اللّهُمَّ أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ وَأَعُوذُ بِكَ مِنْ شَرِّ هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا اللّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ اللّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",hadithReference:"صحيح مسلم ٢٧٢٣",authenticity:"صحيح",sourceName:"صحيح مسلم",sourceReference:"صحيح مسلم، حديث ٢٧٢٣؛ عن عبد الله بن مسعود",sourceUrl:"https://sunnah.com/muslim:2723",idSequence:4},
+  {category:"evening",number:"78",title:"اللهم بك أمسينا",body:"اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير",hadithReference:"صحيح الترمذي 3/142",authenticity:"صحيح",idSequence:5},
+  {category:"evening",number:"79",title:"سيد الاستغفار",body:"اللّهـمَّ أَنْتَ رَبِّـي لا إلهَ إلاّ أَنْتَ خَلَقْتَنـي وَأَنا عَبْـدُك وَأَنا عَلـى عَهْـدِكَ وَوَعْـدِكَ ما اسْتَـطَعْـت أَعـوذُ بِكَ مِنْ شَـرِّ ما صَنَـعْت أَبـوءُ لَـكَ بِنِعْـمَتِـكَ عَلَـيَّ وَأَبـوءُ بِذَنْـبي فَاغْفـِرْ لي فَإِنَّـهُ لا يَغْـفِرُ الذُّنـوبَ إِلاّ أَنْتَ",hadithReference:"صحيح البخاري 7/150",authenticity:"صحيح",idSequence:6},
+  {category:"evening",number:"82",title:"اللهم عافني في بدني",body:"اللّهُـمَّ عافِـني في بَدَنـي، اللّهُـمَّ عافِـني في سَمْـعي، اللّهُـمَّ عافِـني في بَصَـري، لا إلهَ إلاّ اللّه أَنْـتَ. اللّهُـمَّ إِنّـي أَعـوذُبِكَ مِنَ الْكُـفر، وَالفَـقر، وَأَعـوذُ بِكَ مِنْ عَذابِ القَـبْر، لا إلهَ إلاّ أَنْـتَ.",repetition:"ثلاث مرات",hadithReference:"أبو داود 4/324؛ إسناده حسن",authenticity:"حسن",idSequence:8},
+  {category:"evening",number:"83",title:"حسبي الله لا إله إلا هو",body:"حَسْبِـيَ اللّهُ لا إلهَ إلاّ هُوَ عَلَـيهِ تَوَكَّـلتُ وَهُوَ رَبُّ العَرْشِ العَظـيم.",repetition:"سبع مرات",hadithReference:"أبو داود 4/321؛ إسناده صحيح",authenticity:"صحيح",idSequence:9},
+  {category:"evening",number:"86",title:"بسم الله الذي لا يضر مع اسمه شيء",body:"بِسـمِ اللهِ الذي لا يَضُـرُّ مَعَ اسمِـهِ شَيءٌ في الأرْضِ وَلا في السّمـاءِ وَهـوَ السّمـيعُ العَلـيم .",repetition:"ثلاث مرات",hadithReference:"أبو داود 4/323 والترمذي 5/465؛ إسناده حسن",authenticity:"حسن",idSequence:10},
+  {category:"evening",number:"87",title:"رضيت بالله ربًا",body:"رَضيـتُ بِاللهِ رَبَّـاً وَبِالإسْلامِ ديـناً وَبِمُحَـمَّدٍ نَبِيّـاً .",repetition:"ثلاث مرات",hadithReference:"أحمد 4/337 والترمذي 5/465؛ إسناده حسن",authenticity:"حسن",idSequence:11},
 ];
 const AFTER_PRAYER: HisnSource[] = [
   {category:"after_prayer",number:"66",title:"أستغفر الله، اللهم أنت السلام",body:"أَسْـتَغْفِرُ الله (ثَلاثاً) اللّهُـمَّ أَنْـتَ السَّلامُ وَمِـنْكَ السَّلام تَبارَكْتَ يا ذا الجَـلالِ وَالإِكْـرام",repetition:"الاستغفار ثلاث مرات؛ ثم الدعاء مرة",hadithReference:"صحيح مسلم 1/414",authenticity:"صحيح"},
@@ -197,7 +208,7 @@ const PRAYER: HisnSource[] = [
 ];
 const sourceGroups: Record<string, HisnSource[]> = {
   morning: MORNING_EVENING,
-  evening: MORNING_EVENING,
+  evening: EVENING,
   after_prayer: AFTER_PRAYER,
   sleep_wake: SLEEP_WAKE,
   istighfar: ISTIGHFAR,
@@ -215,7 +226,7 @@ const HISN_BUILTIN_CONTENT: ContentRecord[] = Object.entries(sourceGroups).flatM
   items.map((item, index) => {
     const contentCategory = EXTRA_SECTION_IDS.has(section) ? "dua" : section;
     const sequenceOffset = ["morning", "evening", "after_prayer", "sleep_wake", "istighfar", "salawat"].includes(section) ? 2 : 1;
-    return hisnEntry(contentCategory, index + sequenceOffset, item, section);
+    return hisnEntry(contentCategory, item.idSequence ?? index + sequenceOffset, item, section);
   }),
 );
 export const BUILTIN_CONTENT: ContentRecord[] = [...LEGACY_BUILTIN_CONTENT, ...HISN_BUILTIN_CONTENT];
