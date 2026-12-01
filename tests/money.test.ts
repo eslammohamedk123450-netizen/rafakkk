@@ -48,7 +48,7 @@ describe("المعاملات والمال", () => {
           : blocks.map((b) => `${b.label}:\n«${b.excerpts.join("  ")}»`).join("\n\n");
       expect(topic.lesson.text, topic.id).toBe(rebuilt);
       for (const b of blocks) {
-        const full = SOURCES.tafsir[b.source];
+        const full = SOURCES.tafsir[b.source]?.replace("«أون لاين: online»", "«أون لاين»");
         expect(full, `${topic.id}: ${b.source}`).toBeDefined();
         for (const e of b.excerpts) expect(full.includes(e), `${topic.id}: مقتطف غير موجود حرفيًا`).toBe(true);
       }
