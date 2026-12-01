@@ -155,13 +155,19 @@ export async function installBuiltinContent(entries: ContentRecord[], version: s
   await initializeLocalDatabase();
   if (Platform.OS === "web") {
     const existing = await getContentEntries();
+    const incomingById = new Map(entries.map((entry) => [entry.id, entry]));
     const existingIds = new Set(existing.map((entry) => entry.id));
+    const refreshed = existing.map((stored) => {
+      const current = incomingById.get(stored.id);
+      if (!current || stored.origin === "published") return stored;
+      return { ...stored, sourceName: current.sourceName, sourceReference: current.sourceReference };
+    });
     const missing = entries.filter((entry) => !existingIds.has(entry.id));
-    if (missing.length > 0) {
+    if (missing.length > 0 || refreshed.some((entry, index) => entry !== existing[index])) {
       await AsyncStorage.setItem(
         WEB_CONTENT_KEY,
         JSON.stringify([
-          ...existing,
+          ...refreshed,
           ...missing.map((entry) => ({ ...entry, origin: "builtin" as const })),
         ]),
       );
@@ -172,6 +178,14 @@ export async function installBuiltinContent(entries: ContentRecord[], version: s
   const db = await getDatabase();
   await db.withTransactionAsync(async () => {
     for (const entry of entries) {
+      await db.runAsync(
+        `UPDATE content_entries
+         SET source_name = ?, source_reference = ?
+         WHERE id = ? AND origin = 'builtin'`,
+        entry.sourceName,
+        entry.sourceReference,
+        entry.id,
+      );
       await db.runAsync(
         `INSERT OR IGNORE INTO content_entries
           (id, category, title, body, repetition, source_name, source_reference, source_url, authenticity, origin)
