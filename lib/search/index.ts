@@ -10,6 +10,7 @@ import { HOME_ETHICS_SECTIONS } from "../content/home-ethics-sections";
 import { RELIGIONS_SECTIONS } from "../content/religions-sections";
 import { STORIES_REAL_SECTIONS } from "../content/stories-real-sections";
 import { EXCUSES_SECTIONS } from "../content/excuses-sections";
+import { HEALTH_SECTIONS } from "../content/health-sections";
 import { CHILDCARE_SECTIONS } from "../content/childcare-sections";
 import { HAJJ_SECTIONS } from "../content/hajj-sections";
 import { RUQYA_SECTIONS } from "../content/ruqya-sections";
@@ -44,6 +45,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/science", sections: SCIENCE_SECTIONS },
   { route: "/home-ethics", sections: HOME_ETHICS_SECTIONS },
   { route: "/excuses", sections: EXCUSES_SECTIONS },
+  { route: "/health", sections: HEALTH_SECTIONS },
   { route: "/childcare", sections: CHILDCARE_SECTIONS },
   { route: "/ruqya", sections: RUQYA_SECTIONS },
   { route: "/ramadan", sections: RAMADAN_SECTIONS },
