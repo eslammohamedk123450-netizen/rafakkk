@@ -4,6 +4,7 @@ import { localDateKey, useAppStore } from "@/lib/app-store";
 import { buildPrayerScheduleDays, shiftDateKey } from "@/lib/prayer/dates";
 import { reschedulePrayerNotifications } from "@/lib/notifications";
 import { rescheduleMotivationNotifications } from "@/lib/notifications/motivation";
+import { rescheduleMemorizeNotifications } from "@/lib/notifications/memorize";
 import { localDateTimeToUtc } from "@/lib/time-zones";
 
 let scheduleQueue = Promise.resolve();
@@ -83,8 +84,9 @@ export function NotificationReconciler() {
         },
       );
       await rescheduleMotivationNotifications(store);
+      await rescheduleMemorizeNotifications(store);
     });
-  }, [hydrated, foregroundCycle, dayCycle, systemTimeZone, store.location?.latitude, store.location?.longitude, store.location?.timeZone, store.location?.source, store.calculationMethod, store.asrSchool, store.notificationPrefs, store.prayerLogs]);
+  }, [hydrated, foregroundCycle, dayCycle, systemTimeZone, store.location?.latitude, store.location?.longitude, store.location?.timeZone, store.location?.source, store.calculationMethod, store.asrSchool, store.notificationPrefs, store.prayerLogs, store.memorize]);
 
   return null;
 }

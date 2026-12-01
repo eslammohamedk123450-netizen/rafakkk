@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { initializeLocalDatabase, installBuiltinContent, readLocalState, writeLocalState } from "@/lib/local-db";
 import { BUILTIN_CONTENT, BUILTIN_CONTENT_VERSION } from "@/lib/content/seed";
 import type { QuranPlanMode } from "@/lib/quran/progress";
+import { DEFAULT_MEMORIZE_STATE, type MemorizeState } from "@/lib/memorize/plan";
 
 export type ThemeChoice = "system" | "light" | "dark";
 export type PrayerId = "fajr" | "dhuhr" | "asr" | "maghrib" | "isha";
@@ -59,6 +60,7 @@ export type AppStore = {
     quietEnd: string;
   };
   scoreEnabled: boolean;
+  memorize: MemorizeState;
 }
 
 const defaultStore: AppStore = {
@@ -104,6 +106,7 @@ const defaultStore: AppStore = {
     quietEnd: "07:00",
   },
   scoreEnabled: false,
+  memorize: DEFAULT_MEMORIZE_STATE,
 };
 
 const StoreContext = createContext<{
@@ -129,6 +132,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
         const merged: AppStore = {
           ...defaultStore,
           ...saved,
+          memorize: { ...DEFAULT_MEMORIZE_STATE, ...saved.memorize, reminders: { ...DEFAULT_MEMORIZE_STATE.reminders, ...saved.memorize?.reminders } },
           notificationPrefsVersion: saved.notificationPrefsVersion ?? 0,
           notificationPrefs: {
             ...defaultStore.notificationPrefs,
