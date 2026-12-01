@@ -1,6 +1,6 @@
 import type { ContentRecord } from "@/lib/local-db";
 
-const ALLOWED_CATEGORIES = new Set(["morning", "evening", "after_prayer", "sleep_wake", "istighfar", "salawat", "quran", "dua", "encouragement"]);
+const ALLOWED_CATEGORIES = new Set(["morning", "evening", "after_prayer", "sleep_wake", "istighfar", "salawat", "quran", "dua", "encouragement", "wudu", "mosque", "prayer"]);
 const MAX_ENTRIES = 2000;
 
 export function isNewerPublishedVersion(candidate: string, current: string): boolean {
