@@ -34,9 +34,12 @@ function applyCuts(source: string, cuts: { removed: string }[]): string {
   return out;
 }
 
-const HADITH_SOURCE: { items: Record<string, SourceItem> } = JSON.parse(
-  readFileSync(new URL("../data/source/family-parents-hadith.json", import.meta.url), "utf8")
-);
+const HADITH_SOURCE: { items: Record<string, SourceItem> } = {
+  items: {
+    ...JSON.parse(readFileSync(new URL("../data/source/family-parents-hadith.json", import.meta.url), "utf8")).items,
+    ...JSON.parse(readFileSync(new URL("../data/source/family-life-hadith.json", import.meta.url), "utf8")).items,
+  },
+};
 
 // مقارنة الكلمات فقط: نحذف التشكيل وعلامات الترقيم ونوحّد الألف والياء والتاء المربوطة،
 // ثم نتأكد أن نص البطاقة هو مقطع حرفي من نص الحديث الكامل المحفوظ في ملف المصدر.
@@ -94,10 +97,12 @@ describe("محتوى قسم الأسرة", () => {
     }
   });
 
-  it("تبقى أدلة الزوجين والأبناء آيات قرآنية بمراجع عربية", () => {
+  it("تبقى أدلة الزوجين والأبناء آيات وأحاديث بمراجع عربية", () => {
     for (const topic of [...SPOUSES_TOPICS, ...CHILDREN_TOPICS]) {
+      expect(topic.items.some((item) => item.type === "quran"), topic.id).toBe(true);
+      expect(topic.items.some((item) => item.type === "hadith"), topic.id).toBe(true);
       for (const item of topic.items) {
-        expect(item.type).toBe("quran");
+        expect(["quran", "hadith"], topic.id).toContain(item.type);
         expect(item.text.length).toBeGreaterThan(20);
         expect(item.text).not.toMatch(hasLatin);
         expect(item.reference).not.toMatch(hasLatin);
@@ -114,7 +119,7 @@ describe("محتوى قسم الأسرة", () => {
       expect(topic.title).not.toMatch(hasLatin);
       expect(topic.icon.length).toBeGreaterThan(2);
       expect(topic.items.length).toBeGreaterThanOrEqual(2);
-      expect(topic.items.length).toBeLessThanOrEqual(8);
+      expect(topic.items.length).toBeLessThanOrEqual(10);
       expect(topic.items.some((item) => item.type === "hadith")).toBe(true);
     }
   });
@@ -148,7 +153,6 @@ describe("محتوى قسم الأسرة", () => {
   it("يطابق نص كل حديث النسخة الكاملة المحفوظة في ملف المصدر", () => {
     const hadiths = PARENT_TOPICS.flatMap((topic) => topic.items).filter((item) => item.type === "hadith");
     expect(hadiths.length).toBeGreaterThanOrEqual(12);
-    expect(hadiths.length).toBe(Object.keys(HADITH_SOURCE.items).length);
     for (const item of hadiths) {
       const source = HADITH_SOURCE.items[item.reference];
       expect(source, item.reference).toBeDefined();
