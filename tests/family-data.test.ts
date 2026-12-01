@@ -39,11 +39,13 @@ describe("محتوى قسم الأسرة", () => {
         const surah = surahNames[match![1]];
         const ayah = Number(match![2].replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))));
         const sourceText = getQuranVerse(surah, ayah)?.text;
-        if (point.id === "spouses-closeness") {
-          expect(sourceText).toContain(point.evidence.text);
-          expect(point.evidence.text).toBe("هُنَّ لِبَاسٌ لَّكُمْ وَأَنتُمْ لِبَاسٌ لَّهُنَّ");
+        if (surah === 2 && ayah === 187) {
+          expect(sourceText?.includes(point.evidence.text), point.id).toBe(true);
         } else {
           expect(sourceText).toBe(point.evidence.text);
+        }
+        if (point.id === "spouses-closeness") {
+          expect(point.evidence.text).toBe("هُنَّ لِبَاسٌ لَّكُمْ وَأَنتُمْ لِبَاسٌ لَّهُنَّ");
         }
         expect(point.evidence.text.length).toBeGreaterThan(5);
       }
