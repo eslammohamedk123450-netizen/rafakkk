@@ -25,6 +25,7 @@ const items: ExploreItem[] = [
   { title: "حفظ اللسان", subtitle: "الصدق والكذب والغيبة والنميمة والإصلاح بين الناس", icon: "message-alert-outline", route: "/tongue" },
   { title: "العلوم", subtitle: "أقسام العلوم الشرعية والعقلية والكونية من مقدمة ابن خلدون", icon: "atom", route: "/science" },
   { title: "الثقافات والحضارات", subtitle: "مراكز العلم وعلماء الأمم ومقارنات بين الثقافات", icon: "earth", route: "/cultures" },
+  { title: "بيت الأخلاق والمودة", subtitle: "الرفق والسلام والتعاون والكرم وضبط الغضب", icon: "home-heart", route: "/home-ethics" },
   { title: "أدوات الصلاة", subtitle: "المواقيت والقبلة والتقويم في مكان واحد", icon: "clock-time-four-outline", route: "/(tabs)/prayer" },
   { title: "المساجد القريبة", subtitle: "افتح البحث عن المساجد حول موقعك", icon: "mosque", action: "mosques" },
   { title: "المفضلة", subtitle: "الأذكار والأحاديث التي احتفظت بها", icon: "heart-outline", route: "/(tabs)/favorites" },
