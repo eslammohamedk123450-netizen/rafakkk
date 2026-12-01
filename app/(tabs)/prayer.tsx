@@ -52,7 +52,7 @@ export default function PrayerScreen() {
 
       {store.location ? (
         <SulyCard>
-          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Text style={{ color: colors.text, fontWeight: "700" }}>مواقيت {store.location.name}</Text><Text style={{ color: colors.muted, fontSize: 12 }}>{store.calculationMethod === "Egyptian" ? "طريقة الحساب المصرية" : store.calculationMethod}</Text></View>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Text style={{ color: colors.text, fontWeight: "700" }}>مواقيت {store.location.name}</Text><Text style={{ color: colors.muted, fontSize: 12 }}>{CALCULATION_METHODS.find((method) => method.id === store.calculationMethod)?.label ?? "طريقة الحساب المصرية"}</Text></View>
           {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => {
             const completed = log[id] === "completed";
             return <Pressable key={id} onPress={() => togglePrayer(id)} accessibilityRole="checkbox" accessibilityState={{ checked: completed }} style={{ minHeight: 58, borderTopWidth: 1, borderTopColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 7 }}>
