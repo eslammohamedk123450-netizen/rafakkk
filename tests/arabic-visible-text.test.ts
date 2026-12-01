@@ -58,12 +58,19 @@ describe("Arabic-only user-facing text", () => {
   });
 
   it("keeps every displayed Quran story field and page fully Arabic", () => {
-    expect(STORIES).toHaveLength(8);
+    expect(STORIES).toHaveLength(9);
     for (const story of STORIES) {
       for (const value of [story.title, story.reference, story.lesson]) {
         expect(value).not.toMatch(hasLatin);
       }
-      for (const page of story.pages) expect(page.text).not.toMatch(hasLatin);
+      for (const page of story.pages) {
+        expect(page.text).not.toMatch(hasLatin);
+        if (page.title) expect(page.title).not.toMatch(hasLatin);
+        if (page.ayah) {
+          expect(page.ayah.text).not.toMatch(hasLatin);
+          expect(page.ayah.reference).not.toMatch(hasLatin);
+        }
+      }
     }
   });
 
