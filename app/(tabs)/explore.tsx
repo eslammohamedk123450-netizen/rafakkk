@@ -14,7 +14,7 @@ type ExploreItem = {
 };
 
 const items: ExploreItem[] = [
-  { title: "الأحاديث", subtitle: "أحاديث موثقة حسب الموضوع", icon: "book-open-variant", route: "/hadith" },
+  { title: "الأحاديث", subtitle: "أحاديث موثقة حسب الموضوع", icon: "format-quote-close", route: "/hadith" },
   { title: "المكتبة", subtitle: "كتب الأحاديث والبحث فيها", icon: "book-open-page-variant", route: "/library" },
   { title: "القصص الإسلامية", subtitle: "قصص قرآنية مختصرة مع مراجع الآيات", icon: "book-heart-outline", route: "/islamic-stories" },
   { title: "الطهارة والصلاة", subtitle: "الوضوء والغسل والتيمم خطوة بخطوة برسومات", icon: "water-outline", route: "/tahara" },

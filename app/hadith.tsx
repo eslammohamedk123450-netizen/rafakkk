@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Clipboard from "expo-clipboard";
+import { IconChipGrid } from "@/components/icon-chip-grid";
 import { AppScreen, ScreenHeading, SulyCard, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { useAppStore } from "@/lib/app-store";
 import {
@@ -14,6 +15,17 @@ import {
 } from "@/lib/content/hadith-data";
 
 const FAVORITE_PREFIX = "حديث-";
+const FILTER_ICONS: Record<string, React.ComponentProps<typeof import("@expo/vector-icons").MaterialCommunityIcons>["name"]> = {
+  "الكل": "view-grid-outline",
+  "الإخلاص والنية": "lightbulb-on-outline",
+  "الأخلاق": "hand-heart-outline",
+  "الرحمة والرفق": "heart-outline",
+  "الصلاة": "mosque",
+  "العلم": "book-open-variant",
+  "الأسرة": "account-group-outline",
+  "الصدق والأمانة": "scale-balance",
+};
+
 const FILTERS: Array<HadithCategory | "الكل"> = ["الكل", ...HADITH_CATEGORIES];
 
 function HadithAction({
@@ -173,20 +185,15 @@ export default function HadithScreen() {
         </Text>
       </SulyCard>
 
-      <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>
-        {FILTERS.map((category) => (
-          <TinyTag
-            key={category}
-            title={category}
-            selected={activeCategory === category}
-            onPress={() => {
-              setActiveCategory(category);
-              setCopiedId(null);
-              setCopyErrorId(null);
-            }}
-          />
-        ))}
-      </View>
+      <IconChipGrid
+        items={FILTERS.map((category) => ({ id: category, label: category, icon: FILTER_ICONS[category] ?? "star-outline" }))}
+        selected={activeCategory}
+        onSelect={(category) => {
+          setActiveCategory(category as typeof activeCategory);
+          setCopiedId(null);
+          setCopyErrorId(null);
+        }}
+      />
 
       <View style={{ gap: 12 }}>
         {visibleHadiths.map((hadith) => {

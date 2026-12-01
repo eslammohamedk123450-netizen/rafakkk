@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useFocusEffect, useRouter } from "expo-router";
+import { IconChipGrid, type IconChip } from "@/components/icon-chip-grid";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme, ProgressBar } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
@@ -24,6 +25,25 @@ const categories = [
   { id: "favorites", label: "المفضلة" },
   { id: "custom", label: "مخصص" },
 ];
+
+const CATEGORY_ICONS: Record<string, IconChip["icon"]> = {
+  morning: "weather-sunset-up",
+  evening: "weather-sunset-down",
+  after_prayer: "hands-pray",
+  sleep_wake: "bed-clock",
+  home: "home-outline",
+  food: "food-fork-drink",
+  travel: "airplane",
+  istighfar: "restore",
+  salawat: "star-crescent",
+  quran: "book-open-variant",
+  dua: "hand-heart-outline",
+  wudu: "water",
+  mosque: "mosque",
+  prayer: "human-handsup",
+  favorites: "heart",
+  custom: "pencil-outline",
+};
 
 type DisplayEntry = StoredContentRecord & { custom?: boolean };
 
@@ -113,7 +133,7 @@ export default function AdhkarScreen() {
         </View>
       </SulyCard>
 
-      <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>{categories.map((item) => <TinyTag key={item.id} title={item.label} selected={category === item.id} onPress={() => setCategory(item.id)} />)}</View>
+      <IconChipGrid items={categories.map((item) => ({ ...item, icon: CATEGORY_ICONS[item.id] ?? "star-outline" }))} selected={category} onSelect={setCategory} />
 
       {visibleEntries.length === 0 ? (
         <SulyCard><Text style={{ color: colors.text, fontWeight: "700", textAlign: "right" }}>{category === "favorites" ? "لا توجد أذكار مفضلة بعد" : category === "custom" ? "لم تضف أذكارًا مخصصة بعد" : "لا يوجد محتوى في هذا القسم حاليًا"}</Text><Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>يمكنك إضافة نصوصك الخاصة أو تحديث المكتبة عند توفر حزمة منشورة. المحتوى الأساسي المتوفر يعمل دون اتصال.</Text></SulyCard>
