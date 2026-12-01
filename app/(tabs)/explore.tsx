@@ -29,6 +29,7 @@ const items: ExploreItem[] = [
   { title: "الأديان والملل", subtitle: "تعريفات ثقافية محايدة من تفسير ابن كثير وفهرست ابن النديم", icon: "book-open-variant", route: "/religions" },
   { title: "أحكام الأعذار", subtitle: "الحيض والنفاس والاستحاضة وقضاء الصوم", icon: "hand-wash-outline", route: "/excuses" },
   { title: "رعاية الطفل", subtitle: "حقوق الطفل والرضاعة والتسمية والعقيقة وتعليمه العبادة", icon: "baby-carriage", route: "/childcare" },
+  { title: "الحج والعمرة والمناسك", subtitle: "الإحرام والطواف والسعي وعرفة والرمي والهدي والفدية", icon: "airplane-takeoff", route: "/hajj" },
   { title: "المدرسة الدينية", subtitle: "العبادات والقلب والمعاملات والصحة والجنائز والعلم من القرآن والسنة", icon: "school", route: "/school" },
   { title: "رمضان والصيام والأعياد", subtitle: "الصيام والتراويح وليلة القدر وزكاة الفطر والعيد والأضحية", icon: "weather-night", route: "/ramadan" },
   { title: "أدوات الصلاة", subtitle: "المواقيت والقبلة والتقويم في مكان واحد", icon: "clock-time-four-outline", route: "/(tabs)/prayer" },
