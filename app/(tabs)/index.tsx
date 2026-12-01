@@ -10,7 +10,7 @@ import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
 import { calculatePrayerTimes, formatPrayerCountdown, formatPrayerTime, getNextPrayer, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
-import { formatHijriDate, gregorianToHijri } from "@/lib/hijri/umalqura";
+import { formatHijriDate, gregorianToHijri, toArabicDigits } from "@/lib/hijri/umalqura";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -52,7 +52,7 @@ export default function HomeScreen() {
   const nextPrayerLabel = nextPrayer && !nextPrayerToday && nextPrayer.id === "fajr" ? "فجر بكرة" : nextPrayer?.name;
   const remainingTimeLabel = nextPrayer ? formatPrayerCountdown(nextPrayer.time, now) : null;
   const nextPrayerIcon = nextPrayer?.id === "maghrib" ? "weather-sunset" : nextPrayer?.id === "dhuhr" || nextPrayer?.id === "asr" ? "white-balance-sunny" : "weather-night";
-  const pageTitle = new Intl.DateTimeFormat("ar", {
+  const pageTitle = new Intl.DateTimeFormat("ar-EG-u-nu-arab", {
     weekday: "long", day: "numeric", month: "long", timeZone: store.location?.timeZone,
   }).format(now);
 
@@ -112,10 +112,10 @@ export default function HomeScreen() {
       <Pressable
         onPress={() => router.push("/(tabs)/prayer")}
         accessibilityRole="button"
-        accessibilityLabel={`${completedPrayers} من 5 مسجلة، افتح الصلاة`}
+        accessibilityLabel={`${toArabicDigits(completedPrayers)} من ٥ مسجلة، افتح الصلاة`}
         style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16 }}
       >
-        <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15 }}>{completedPrayers} من 5 مسجلة</Text>
+        <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15 }}>{toArabicDigits(completedPrayers)} من ٥ مسجلة</Text>
         <MaterialCommunityIcons name="chevron-left" size={22} color={colors.gold} />
       </Pressable>
 
@@ -137,7 +137,7 @@ export default function HomeScreen() {
 
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><MaterialCommunityIcons name="book-open-page-variant-outline" size={22} color={colors.gold} /><Text style={{ color: colors.text, fontWeight: "700" }}>الورد اليومي</Text></View>
-        <Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: "right" }}>{quranDone} / {store.quranPlan.target} {store.quranPlan.mode === "pages" ? "صفحة" : store.quranPlan.mode === "juz" ? "جزء" : store.quranPlan.mode === "minutes" ? "دقيقة" : "مقطع"}</Text>
+        <Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: "right" }}>{toArabicDigits(quranDone)} / {toArabicDigits(store.quranPlan.target)} {store.quranPlan.mode === "pages" ? "صفحة" : store.quranPlan.mode === "juz" ? "جزء" : store.quranPlan.mode === "minutes" ? "دقيقة" : "مقطع"}</Text>
         <ProgressBar value={quranDone} max={store.quranPlan.target} />
         <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>متبقي {Math.max(0, store.quranPlan.target - quranDone)}</Text>
         <SulyButton title="متابعة الورد" secondary onPress={() => router.push("/(tabs)/quran")} />

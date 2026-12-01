@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { toArabicDigits } from "@/lib/hijri/umalqura";
 import { Platform, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
@@ -75,7 +76,7 @@ export default function PrayerScreen() {
     const tomorrow = calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(shiftDateKey(todayKey, 1)), store.calculationMethod, store.asrSchool);
     return { id: "fajr" as PrayerId, time: tomorrow.fajr };
   }, [store.location, store.calculationMethod, store.asrSchool, todayTimes, todayKey, now]);
-  const dateLabel = new Intl.DateTimeFormat("ar", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(dateFromKey(selectedDay));
+  const dateLabel = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(dateFromKey(selectedDay));
 
   const togglePrayer = (id: PrayerId) => {
     const next = { ...log };
@@ -206,7 +207,7 @@ export default function PrayerScreen() {
           <View style={{ alignItems: "center", flex: 1 }}><Text style={{ color: colors.text, fontWeight: "700", fontSize: 17, textAlign: "center" }}>{selectedDay === todayKey ? "اليوم" : dateLabel}</Text><Text style={{ color: colors.muted, fontSize: 12, marginTop: 3 }}>{dateLabel}</Text></View>
           <Pressable onPress={() => setSelectedDay((day) => shiftDateKey(day, -1))} style={{ padding: 9 }}><MaterialCommunityIcons name="chevron-right" size={24} color={colors.text} /></Pressable>
         </View>
-        <Text style={{ color: colors.gold, fontSize: 16, fontWeight: "700", textAlign: "center" }}>{completedCount} من 5 صلوات مسجلة</Text>
+        <Text style={{ color: colors.gold, fontSize: 16, fontWeight: "700", textAlign: "center" }}>{toArabicDigits(completedCount)} من ٥ صلوات مسجلة</Text>
         <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center" }}>غير المسجل لا يعني بالضرورة أنه لم يُؤدَّ. يمكنك تعديل سجل أي يوم.</Text>
       </SulyCard>
 
