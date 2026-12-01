@@ -20,6 +20,20 @@ const LESSONS_SOURCE: { lessons: Record<string, { ayah: string; reference: strin
   readFileSync(new URL("../data/source/family-lessons.json", import.meta.url), "utf8")
 );
 
+const ISNAD_CUTS: { topics: Record<string, { source: string; cuts: { kind: string; removed: string }[] }> } = JSON.parse(
+  readFileSync(new URL("../data/source/family-isnad-cuts.json", import.meta.url), "utf8")
+);
+
+function applyCuts(source: string, cuts: { removed: string }[]): string {
+  let out = source;
+  for (const cut of cuts) {
+    const at = out.indexOf(cut.removed);
+    if (at === -1) throw new Error("مقطع محذوف غير موجود في المصدر");
+    out = out.slice(0, at) + out.slice(at + cut.removed.length);
+  }
+  return out;
+}
+
 const HADITH_SOURCE: { items: Record<string, SourceItem> } = JSON.parse(
   readFileSync(new URL("../data/source/family-parents-hadith.json", import.meta.url), "utf8")
 );
@@ -69,11 +83,14 @@ describe("محتوى قسم الأسرة", () => {
       expect(source, topic.id).toBeDefined();
       expect(source.text, topic.id).toBeDefined();
       expect(topic.lesson.text).toBe(source.text);
+      const cuts = ISNAD_CUTS.topics[topic.id];
+      if (cuts) expect(topic.lesson.text).toBe(applyCuts(cuts.source, cuts.cuts));
       expect(topic.lesson.text.length).toBeGreaterThan(250);
       expect(topic.lesson.text).not.toMatch(hasLatin);
       expect(topic.lesson.reference).not.toMatch(hasLatin);
-      // النص المعروض مقطع حرفي متصل من نص التفسير الكامل المحفوظ
-      expect(lettersOnly(source.fullText).includes(lettersOnly(source.text!)), topic.id).toBe(true);
+      // النص المعروض مقطع حرفي متصل من نص التفسير الكامل المحفوظ (بعد إزالة الأسانيد الموثقة)
+      const cuts2 = ISNAD_CUTS.topics[topic.id];
+      expect(lettersOnly(source.fullText).includes(lettersOnly(cuts2 ? cuts2.source : source.text!)), topic.id).toBe(true);
     }
   });
 
@@ -146,9 +163,10 @@ describe("محتوى قسم الأسرة", () => {
       expect(source, topic.id).toBeDefined();
       expect(topic.lesson.text.length).toBeGreaterThan(100);
       expect(topic.lesson.text).not.toMatch(hasLatin);
-      expect(topic.lesson.text).toBe(source.fullText);
+      const cuts = ISNAD_CUTS.topics[topic.id];
+      expect(topic.lesson.text).toBe(cuts ? applyCuts(cuts.source, cuts.cuts) : source.fullText);
       expect(topic.lesson.reference).not.toMatch(hasLatin);
-      expect(source.fullText.length).toBe(topic.lesson.text.length);
+      if (!cuts) expect(source.fullText.length).toBe(topic.lesson.text.length);
     }
   });
 
@@ -183,11 +201,12 @@ describe("محتوى قسم الأسرة", () => {
     }
   });
 
-  it("لا يعرض اسم كتاب الحديث أو رقمه داخل الشاشة", () => {
+  it("يعرض اسم المصدر تحت كل دليل وتحت الدرس، بلا درجات ولا روابط", () => {
     const screen = readFileSync(new URL("../app/family.tsx", import.meta.url), "utf8");
-    expect(screen).toContain('item.type === "quran" ?');
-    expect(screen).not.toMatch(/item\.grade|item\.gradeBy|sunnah\.com|quran\.com/);
-    expect(screen).not.toContain("lesson.reference");
+    expect(screen).toContain("item.reference");
+    expect(screen).toContain("تفسير ابن كثير");
+    expect(screen).toContain("lesson.reference");
+    expect(screen).not.toMatch(/item\.grade|item\.gradeBy|sunnah\.com|quran\.com|https?:/);
     expect(screen).toContain("lesson.text");
     expect(screen).toContain("toArabicDigits");
   });

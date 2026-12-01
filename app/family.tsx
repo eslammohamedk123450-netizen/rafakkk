@@ -85,9 +85,7 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
         <View style={{ flex: 1, height: 1, backgroundColor: colors.border }} />
       </View>
       <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{item.text}</Text>
-      {item.type === "quran" ? (
-        <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>{item.reference}</Text>
-      ) : null}
+      <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>{item.reference}</Text>
     </View>
   );
 }
@@ -124,6 +122,9 @@ export default function FamilyScreen() {
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الشرح</Text>
               <Text style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.lesson.text}</Text>
+              <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>
+                {"تفسير ابن كثير · " + activeTopic.lesson.reference}
+              </Text>
             </View>
             <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: "right" }}>الأدلة</Text>
             {activeTopic.items.map((item, index) => (
