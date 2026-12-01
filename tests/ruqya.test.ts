@@ -33,12 +33,13 @@ const SOURCE_KEY: Record<string, string[]> = {
   eye: ["dar-15621"],
   protect: ["dar-15621"],
   charlatans: ["dar-11044", "dar-17034"],
+  sihr: ["dar-11597"],
 };
 
 describe("الرقية الشرعية", () => {
-  it("القسم مسجل وفيه ستة مواضيع", () => {
-    expect(RUQYA_SECTIONS[0].topics?.length).toBe(6);
-    expect(RUQYA_TOPICS.map((t) => t.id)).toEqual(["rules", "fatiha", "prophetic", "eye", "protect", "charlatans"]);
+  it("القسم مسجل وفيه سبعة مواضيع", () => {
+    expect(RUQYA_SECTIONS[0].topics?.length).toBe(7);
+    expect(RUQYA_TOPICS.map((t) => t.id)).toEqual(["rules", "fatiha", "prophetic", "eye", "protect", "charlatans", "sihr"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
