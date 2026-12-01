@@ -39,7 +39,7 @@ export async function rescheduleMotivationNotifications(store: AppStore) {
   const seenByCategory = new Map<MessageCategory, number>();
   const firstDayOffset = Math.floor(Date.parse(`${days[0]?.key ?? "1970-01-01"}T00:00:00Z`) / 86_400_000);
   const now = Date.now();
-  const jobs: Array<Promise<string>> = [];
+  const jobs: Promise<string>[] = [];
   days.forEach(({ key }, dayIndex) => {
     times.forEach((clock, timeIndex) => {
       if (isQuietTime(clock, prefs.quietStart, prefs.quietEnd)) return;

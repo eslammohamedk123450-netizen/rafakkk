@@ -73,7 +73,7 @@ export async function requestNotificationPermission() {
 export async function reschedulePrayerNotifications(
   enabled: boolean,
   preferences: PrayerNotificationPrefs,
-  days: Array<{ date: Date; dateKey: string; times: DailyPrayerTimes }>,
+  days: { date: Date; dateKey: string; times: DailyPrayerTimes }[],
   prayerLogs: Record<string, Partial<Record<PrayerId, "completed" | "noted">>> = {},
   globalPreferences: PrayerNotificationGlobalPrefs = {},
 ) {
@@ -88,7 +88,7 @@ export async function reschedulePrayerNotifications(
 
   await prepareNotificationChannel();
   const now = Date.now();
-  const schedules: Array<Promise<string>> = [];
+  const schedules: Promise<string>[] = [];
   for (const day of days) {
     for (const prayerId of Object.keys(PRAYER_LABELS) as PrayerId[]) {
       const prefs = preferences[prayerId];
@@ -101,7 +101,7 @@ export async function reschedulePrayerNotifications(
           ? false
           : prefs.silent;
       const selectedSound = globalPreferences.adhanSound ?? "adhan_1";
-      const alerts: Array<{ at: Date; suffix: string; phase: "time" | "before" | "followup" }> = [];
+      const alerts: { at: Date; suffix: string; phase: "time" | "before" | "followup" }[] = [];
       if (prefs.atTime) alerts.push({ at: prayerTime, suffix: "دخل وقت", phase: "time" });
       if (beforeMinutes > 0) {
         alerts.push({ at: new Date(prayerTime.getTime() - beforeMinutes * 60_000), suffix: `باقي ${beforeMinutes.toLocaleString("ar-EG")} دقيقة على`, phase: "before" });

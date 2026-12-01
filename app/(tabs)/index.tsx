@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { AppState } from "react-native";
-import { Pressable, Text, View } from "react-native";
+import { AppState, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { LiveClock } from "@/components/live-clock";

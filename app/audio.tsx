@@ -20,7 +20,7 @@ const OFFICIAL_RADIO_STATIONS: RadioStation[] = [
   { id: "saudi-mecca", name: "إذاعة القرآن الكريم السعودية", country: "المملكة العربية السعودية", flag: "🇸🇦", city: "مكة المكرمة", description: "بث إذاعي قرآني سعودي متواصل، مع تلاوات وبرامج دينية من الإذاعة السعودية.", url: "https://n12.radiojar.com/0tpy1h0kxtzuv", sourceLabel: "بث إذاعة السعودية" },
 ];
 const SURAH_NAMES = QURAN_SURAHS.map((surah) => surah.name);
-const RECITER_PHOTOS: Array<{ match: string[]; uri: string; credit: string }> = [
+const RECITER_PHOTOS: { match: string[]; uri: string; credit: string }[] = [
   { match: ["الحصري", "الحصرى", "Husary", "Hussary"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Hussary.jpg?width=480", credit: "ويكيميديا كومنز • الملكية العامة" },
   { match: ["المنشاوي", "المنشاوى", "Minshawi", "Minshawy"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Elminshwey.jpg?width=480", credit: "ويكيميديا كومنز • الملكية العامة" },
   { match: ["عبد الباسط", "عبدالباسط", "Abdul Basit", "Abdel Basit"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_%283%29_%28cropped%29.jpg?width=480", credit: "ويكيميديا كومنز • الملكية العامة" },

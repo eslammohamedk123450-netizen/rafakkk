@@ -1,4 +1,5 @@
 import { localDateKey } from "@/lib/app-store";
+import { calculatePrayerTimes } from "@/lib/prayer/calculations";
 
 export function dateKeyInZone(date: Date, timeZone?: string) {
   return localDateKey(date, timeZone);
@@ -40,4 +41,3 @@ export function buildPrayerScheduleDays(
     return calculatePrayerTimes(location.latitude, location.longitude, date, method, asrSchool);
   }
 }
-import { calculatePrayerTimes } from "@/lib/prayer/calculations";

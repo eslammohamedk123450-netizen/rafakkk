@@ -35,7 +35,7 @@ const MONTH_NAMES = [
   "ذو الحجة",
 ] as const;
 
-const MONTH_STARTS: ReadonlyArray<readonly [number, number, string, number]> = [
+const MONTH_STARTS: readonly (readonly [number, number, string, number])[] = [
   [1447, 1, "2025-06-26", 30],
   [1447, 2, "2025-07-26", 29],
   [1447, 3, "2025-08-24", 30],
