@@ -1,10 +1,10 @@
 import { useState } from "react";
 import Constants from "expo-constants";
-import { Linking, Pressable, ScrollView, Text, View } from "react-native";
+import { Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
-import { useAppStore, type PrayerId } from "@/lib/app-store";
+import { activatePrayerNotifications, useAppStore, type PrayerId } from "@/lib/app-store";
 import { CALCULATION_METHODS, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { requestNotificationPermission } from "@/lib/notifications";
 
@@ -93,7 +93,7 @@ export default function SettingsScreen() {
   };
 
   const setPrayerPreference = (id: PrayerId, field: "enabled" | "atTime" | "silent" | "beforeMinutes" | "followupMinutes", value: boolean | number) => {
-    updateStore((current) => ({ ...current, notificationPrefs: { ...current.notificationPrefs, prayers: { ...current.notificationPrefs.prayers, [id]: { ...current.notificationPrefs.prayers[id], [field]: value } } } }));
+    updateStore((current) => ({ ...current, notificationPrefsVersion: 2, notificationPrefs: { ...current.notificationPrefs, prayers: { ...current.notificationPrefs.prayers, [id]: { ...current.notificationPrefs.prayers[id], [field]: value } } } }));
   };
 
   const toggleMasterNotifications = async () => {
@@ -109,8 +109,48 @@ export default function SettingsScreen() {
         return;
       }
     }
-    updateStore((current) => ({ ...current, notificationPrefs: { ...current.notificationPrefs, enabled: enabling } }));
+    updateStore((current) => enabling
+      ? activatePrayerNotifications(current)
+      : { ...current, notificationPrefsVersion: 2, notificationPrefs: { ...current.notificationPrefs, enabled: false } });
   };
+
+  const setGlobalBeforeMinutes = (minutes: number) => {
+    updateStore((current) => ({
+      ...current,
+      notificationPrefsVersion: current.notificationPrefs.enabled ? 2 : Math.max(current.notificationPrefsVersion, 1),
+      notificationPrefs: {
+        ...current.notificationPrefs,
+        beforeMinutes: minutes,
+        prayers: Object.fromEntries((Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => [
+          id,
+          { ...current.notificationPrefs.prayers[id], beforeMinutes: minutes },
+        ])) as typeof current.notificationPrefs.prayers,
+      },
+    }));
+  };
+
+  const setGlobalAdhanMode = (mode: "adhan" | "silent") => {
+    updateStore((current) => ({
+      ...current,
+      notificationPrefsVersion: current.notificationPrefs.enabled ? 2 : Math.max(current.notificationPrefsVersion, 1),
+      notificationPrefs: {
+        ...current.notificationPrefs,
+        adhanMode: mode,
+        prayers: Object.fromEntries((Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => [
+          id,
+          { ...current.notificationPrefs.prayers[id], silent: mode === "silent" },
+        ])) as typeof current.notificationPrefs.prayers,
+      },
+    }));
+  };
+
+  const beforeValues = Object.values(store.notificationPrefs.prayers).map((item) => item.beforeMinutes);
+  const allBeforeValuesMatch = beforeValues.length > 0 && beforeValues.every((value) => value === beforeValues[0]);
+  const globalBeforeMinutes = store.notificationPrefs.beforeMinutes
+    ?? (allBeforeValuesMatch ? (beforeValues[0] > 0 ? beforeValues[0] : 10) : -1);
+  const silentValues = Object.values(store.notificationPrefs.prayers).map((item) => item.silent);
+  const globalAdhanMode = store.notificationPrefs.adhanMode
+    ?? (silentValues.every(Boolean) ? "silent" : silentValues.every((value) => !value) ? "adhan" : null);
 
   const toggleGentleMessages = async () => {
     const enabling = !store.notificationPrefs.gentleMessages;
@@ -222,16 +262,37 @@ export default function SettingsScreen() {
       </SulyCard>
 
       <SulyCard>
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Pressable onPress={toggleMasterNotifications}><Text style={{ color: store.notificationPrefs.enabled ? colors.gold : colors.muted, fontWeight: "700" }}>{store.notificationPrefs.enabled ? "مفعّلة" : "متوقفة"}</Text></Pressable><Text style={{ color: colors.text, fontSize: 18, fontWeight: "700" }}>تنبيهات الصلاة</Text></View>
-        <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>تُجدول التنبيهات محليًا على الهاتف. قد يؤخر أندرويد بعض التنبيهات عند تفعيل توفير البطارية.</Text>
-        {!store.location ? <Text style={{ color: colors.gold, textAlign: "right" }}>اختر موقعًا لتفعيل الجدولة.</Text> : null}
-        {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => {
-          const prefs = store.notificationPrefs.prayers[id];
-          return <View key={id} style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 8 }}>
-            <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Pressable onPress={() => setPrayerPreference(id, "enabled", !prefs.enabled)}><Text style={{ color: prefs.enabled ? colors.gold : colors.muted, fontWeight: "700" }}>{prefs.enabled ? "مفعّل" : "متوقف"}</Text></Pressable><Text style={{ color: colors.text, fontWeight: "700" }}>{PRAYER_LABELS[id]}</Text></View>
-            <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 7 }}><TinyTag title="عند الوقت" selected={prefs.atTime} onPress={() => setPrayerPreference(id, "atTime", !prefs.atTime)} /><TinyTag title={`قبل ${prefs.beforeMinutes || 0} د`} selected={prefs.beforeMinutes > 0} onPress={() => setPrayerPreference(id, "beforeMinutes", prefs.beforeMinutes ? 0 : 10)} /><TinyTag title={prefs.silent ? "صامت" : "صوت"} selected={prefs.silent} onPress={() => setPrayerPreference(id, "silent", !prefs.silent)} /></View>
-          </View>;
-        })}
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+          {Platform.OS === "web" ? <Text style={{ color: colors.gold, fontWeight: "700" }}>التنبيهات متاحة على تطبيق أندرويد</Text> : (
+            <Pressable onPress={toggleMasterNotifications}>
+              <Text style={{ color: store.notificationPrefs.enabled ? colors.gold : colors.muted, fontWeight: "700" }}>
+                {store.notificationPrefs.enabled ? "إيقاف التنبيهات" : "تفعيل التنبيهات"}
+              </Text>
+            </Pressable>
+          )}
+          <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700" }}>تنبيهات الصلاة</Text>
+        </View>
+        {Platform.OS !== "web" ? (
+          <>
+            <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>تُجدول التنبيهات محليًا على الهاتف. قد يؤخر أندرويد بعض التنبيهات عند تفعيل توفير البطارية.</Text>
+            {!store.location ? <Text style={{ color: colors.gold, textAlign: "right" }}>اختر موقعًا لتفعيل الجدولة.</Text> : null}
+            <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, gap: 9 }}>
+              <Text style={{ color: colors.text, textAlign: "right", fontWeight: "700" }}>قبل الصلاة</Text>
+              <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 7 }}>
+                {[{ value: 0, label: "إيقاف" }, { value: 5, label: "٥ دقائق" }, { value: 10, label: "١٠ دقائق" }, { value: 15, label: "١٥ دقيقة" }].map((item) => (
+                  <TinyTag key={item.value} title={item.label} selected={globalBeforeMinutes === item.value} onPress={() => setGlobalBeforeMinutes(item.value)} />
+                ))}
+              </View>
+            </View>
+            <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, gap: 9 }}>
+              <Text style={{ color: colors.text, textAlign: "right", fontWeight: "700" }}>الأذان في الوقت</Text>
+              <View style={{ flexDirection: "row-reverse", gap: 7 }}>
+                <TinyTag title="أذان" selected={globalAdhanMode === "adhan"} onPress={() => setGlobalAdhanMode("adhan")} />
+                <TinyTag title="صامت" selected={globalAdhanMode === "silent"} onPress={() => setGlobalAdhanMode("silent")} />
+              </View>
+            </View>
+          </>
+        ) : null}
       </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card }}>

@@ -1,11 +1,13 @@
-import { useMemo, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { useEffect, useMemo, useState } from "react";
+import { Platform, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, useSulyTheme } from "@/components/suly-ui";
-import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
+import { activatePrayerNotifications, localDateKey, useAppStore, type AdhanSoundId, type PrayerId } from "@/lib/app-store";
 import { calculatePrayerTimes, formatPrayerTime, PRAYER_LABELS, CALCULATION_METHODS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
+import { requestNotificationPermission } from "@/lib/notifications";
 
 const NAFILAH = [
   { id: "rawatib", label: "السنن الرواتب" },
@@ -20,15 +22,59 @@ const PRAYER_TOOLS = [
   { title: "التقويم الهجري", icon: "calendar-month-outline", route: "/hijri-calendar" },
 ] as const;
 
+const ADHAN_SOUNDS = [
+  { id: "adhan_1", label: "المؤذن الأول", source: require("@/assets/sounds/adhan_1.mp3") },
+  { id: "adhan_2", label: "المؤذن الثاني", source: require("@/assets/sounds/adhan_2.m4a") },
+  { id: "adhan_3", label: "المؤذن الثالث", source: require("@/assets/sounds/adhan_3.mp3") },
+] as const;
+
+const PRAYER_IDS = Object.keys(PRAYER_LABELS) as PrayerId[];
+
+function arabicDigits(value: number) {
+  return String(value).replace(/\d/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]);
+}
+
+function formatCountdown(target: Date, now: number) {
+  const seconds = Math.max(0, Math.floor((target.getTime() - now) / 1000));
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const remainder = seconds % 60;
+  return [hours, minutes, remainder].map((value) => arabicDigits(value).padStart(2, "٠")).join(":");
+}
+
 export default function PrayerScreen() {
   const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
   const todayKey = localDateKey(new Date(), store.location?.timeZone);
   const [selectedDay, setSelectedDay] = useState(todayKey);
+  const [now, setNow] = useState(Date.now());
+  const [soundPickerOpen, setSoundPickerOpen] = useState(false);
+  const [playingSound, setPlayingSound] = useState<AdhanSoundId | null>(null);
+  const [alertNotice, setAlertNotice] = useState("");
+  const selectedSound = store.notificationPrefs.adhanSound ?? "adhan_1";
+  const player = useAudioPlayer(ADHAN_SOUNDS[0].source);
+  const playerStatus = useAudioPlayerStatus(player);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   const log = store.prayerLogs[selectedDay] ?? {};
   const completedCount = Object.values(log).filter((value) => value === "completed").length;
   const times = useMemo(() => store.location ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(selectedDay), store.calculationMethod, store.asrSchool) : null, [store.location, store.calculationMethod, store.asrSchool, selectedDay]);
+  const todayTimes = useMemo(() => store.location ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(todayKey), store.calculationMethod, store.asrSchool) : null, [store.location, store.calculationMethod, store.asrSchool, todayKey]);
+  const nextPrayer = useMemo(() => {
+    if (!store.location || !todayTimes) return null;
+    const next = PRAYER_IDS
+      .map((id) => ({ id, time: todayTimes[id] }))
+      .filter((item) => item.time.getTime() > now)
+      .sort((a, b) => a.time.getTime() - b.time.getTime())[0];
+    if (next) return next;
+    const tomorrow = calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(shiftDateKey(todayKey, 1)), store.calculationMethod, store.asrSchool);
+    return { id: "fajr" as PrayerId, time: tomorrow.fajr };
+  }, [store.location, store.calculationMethod, store.asrSchool, todayTimes, todayKey, now]);
   const dateLabel = new Intl.DateTimeFormat("ar", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(dateFromKey(selectedDay));
 
   const togglePrayer = (id: PrayerId) => {
@@ -37,6 +83,71 @@ export default function PrayerScreen() {
     else next[id] = "completed";
     updateStore((current) => ({ ...current, prayerLogs: { ...current.prayerLogs, [selectedDay]: next } }));
   };
+
+  const togglePrayerAlert = async (id: PrayerId) => {
+    const currentPreference = store.notificationPrefs.prayers[id];
+    const enabling = !currentPreference.enabled;
+    setAlertNotice("");
+    if (Platform.OS === "web") {
+      setAlertNotice("التنبيهات متاحة على تطبيق أندرويد.");
+      return;
+    }
+    if (enabling) {
+      const granted = await requestNotificationPermission();
+      if (!granted) {
+        setAlertNotice("لم يُمنح إذن التنبيهات. يمكنك تفعيله من إعدادات الهاتف.");
+        return;
+      }
+      updateStore((current) => {
+        const activated = activatePrayerNotifications(current);
+        return {
+          ...activated,
+          notificationPrefs: {
+            ...activated.notificationPrefs,
+            prayers: {
+              ...activated.notificationPrefs.prayers,
+              [id]: { ...activated.notificationPrefs.prayers[id], enabled: true },
+            },
+          },
+        };
+      });
+      return;
+    }
+    updateStore((current) => ({
+      ...current,
+      notificationPrefsVersion: 2,
+      notificationPrefs: {
+        ...current.notificationPrefs,
+        prayers: {
+          ...current.notificationPrefs.prayers,
+          [id]: { ...current.notificationPrefs.prayers[id], enabled: false },
+        },
+      },
+    }));
+  };
+
+  const selectAdhanSound = (id: AdhanSoundId) => {
+    updateStore((current) => ({
+      ...current,
+      notificationPrefs: { ...current.notificationPrefs, adhanSound: id },
+    }));
+  };
+
+  const previewAdhanSound = (id: AdhanSoundId) => {
+    const item = ADHAN_SOUNDS.find((sound) => sound.id === id);
+    if (!item) return;
+    if (playingSound === id && playerStatus.playing) {
+      player.pause();
+      setPlayingSound(null);
+      return;
+    }
+    player.pause();
+    player.replace(item.source);
+    player.seekTo(0);
+    player.play();
+    setPlayingSound(id);
+  };
+
   const toggleNafl = (id: string) => {
     const current = store.naflLogs[selectedDay] ?? [];
     const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
@@ -45,12 +156,55 @@ export default function PrayerScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading title="الصلاة" subtitle="سجلّك اليومي، كما تختار أنت" action={<Pressable onPress={() => router.push("/settings")} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="cog-outline" size={22} color={colors.gold} /></Pressable>} />
+      <ScreenHeading title="الصلاة" subtitle="مواقيتك وسجلّك اليومي" action={<Pressable onPress={() => router.push("/settings")} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="cog-outline" size={22} color={colors.gold} /></Pressable>} />
+
+      {nextPrayer && store.location ? (
+        <View style={{ backgroundColor: "#1D654B", borderRadius: 22, padding: 20, gap: 7 }}>
+          <Text style={{ color: "#D7EBDD", textAlign: "right", fontSize: 13, fontWeight: "600" }}>الصلاة القادمة</Text>
+          <Text style={{ color: "#FFFFFF", textAlign: "right", fontSize: 25, fontWeight: "800" }}>{PRAYER_LABELS[nextPrayer.id]}</Text>
+          <Text style={{ color: "#FFFFFF", textAlign: "right", fontSize: 17, fontWeight: "700" }}>{formatPrayerTime(nextPrayer.time, store.location.timeZone)}</Text>
+          <Text style={{ color: "#F0DFAE", textAlign: "right", fontSize: 27, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{formatCountdown(nextPrayer.time, now)}</Text>
+          <View style={{ height: 1, backgroundColor: "rgba(255,255,255,0.24)", marginVertical: 3 }} />
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 7 }}>
+            <Text style={{ color: "#FFFFFF", fontSize: 13 }}>{store.location.name}</Text>
+            <MaterialCommunityIcons name="map-marker-outline" size={17} color="#D7EBDD" />
+          </View>
+        </View>
+      ) : null}
+
+      <SulyCard>
+        <Pressable onPress={() => setSoundPickerOpen((open) => !open)} style={{ minHeight: 42, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <MaterialCommunityIcons name={soundPickerOpen ? "chevron-up" : "chevron-down"} size={20} color={colors.gold} />
+            <Text style={{ color: colors.gold, fontWeight: "700" }}>{ADHAN_SOUNDS.find((sound) => sound.id === selectedSound)?.label ?? "المؤذن الأول"}</Text>
+          </View>
+          <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700" }}>اختيار صوت الأذان</Text>
+        </Pressable>
+        {soundPickerOpen ? ADHAN_SOUNDS.map((sound) => {
+          const selected = selectedSound === sound.id;
+          const playing = playingSound === sound.id && playerStatus.playing;
+          return (
+            <View key={sound.id} style={{ minHeight: 54, borderTopWidth: 1, borderTopColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+              <Pressable onPress={() => previewAdhanSound(sound.id)} style={{ minWidth: 92, minHeight: 38, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: 9 }}>
+                <MaterialCommunityIcons name={playing ? "stop" : "play"} size={17} color={colors.gold} />
+                <Text style={{ color: colors.text, fontSize: 12, fontWeight: "600" }}>{playing ? "إيقاف" : "استماع"}</Text>
+              </Pressable>
+              <Pressable onPress={() => selectAdhanSound(sound.id)} style={{ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 9, minHeight: 44 }}>
+                <Text style={{ color: selected ? colors.gold : colors.text, fontWeight: selected ? "800" : "600" }}>{sound.label}</Text>
+                <MaterialCommunityIcons name={selected ? "check-circle" : "circle-outline"} size={21} color={selected ? colors.gold : colors.muted} />
+              </Pressable>
+            </View>
+          );
+        }) : null}
+      </SulyCard>
+
+      {alertNotice ? <Text style={{ color: colors.gold, textAlign: "right", lineHeight: 21 }}>{alertNotice}</Text> : null}
+
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-          <Pressable onPress={() => setSelectedDay((day) => shiftDateKey(day, 1))} accessibilityLabel="اليوم التالي" style={{ padding: 9 }}><MaterialCommunityIcons name="chevron-left" size={24} color={colors.text} /></Pressable>
+          <Pressable onPress={() => setSelectedDay((day) => shiftDateKey(day, 1))} style={{ padding: 9 }}><MaterialCommunityIcons name="chevron-left" size={24} color={colors.text} /></Pressable>
           <View style={{ alignItems: "center", flex: 1 }}><Text style={{ color: colors.text, fontWeight: "700", fontSize: 17, textAlign: "center" }}>{selectedDay === todayKey ? "اليوم" : dateLabel}</Text><Text style={{ color: colors.muted, fontSize: 12, marginTop: 3 }}>{dateLabel}</Text></View>
-          <Pressable onPress={() => setSelectedDay((day) => shiftDateKey(day, -1))} accessibilityLabel="اليوم السابق" style={{ padding: 9 }}><MaterialCommunityIcons name="chevron-right" size={24} color={colors.text} /></Pressable>
+          <Pressable onPress={() => setSelectedDay((day) => shiftDateKey(day, -1))} style={{ padding: 9 }}><MaterialCommunityIcons name="chevron-right" size={24} color={colors.text} /></Pressable>
         </View>
         <Text style={{ color: colors.gold, fontSize: 16, fontWeight: "700", textAlign: "center" }}>{completedCount} من 5 صلوات مسجلة</Text>
         <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center" }}>غير المسجل لا يعني بالضرورة أنه لم يُؤدَّ. يمكنك تعديل سجل أي يوم.</Text>
@@ -58,15 +212,39 @@ export default function PrayerScreen() {
 
       {store.location ? (
         <SulyCard>
-          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Text style={{ color: colors.text, fontWeight: "700" }}>مواقيت {store.location.name}</Text><Text style={{ color: colors.muted, fontSize: 12 }}>{CALCULATION_METHODS.find((method) => method.id === store.calculationMethod)?.label ?? "طريقة الحساب المصرية"}</Text></View>
-          {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => {
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+            <Text style={{ color: colors.text, fontWeight: "700" }}>مواقيت {store.location.name}</Text>
+            <Text style={{ color: colors.muted, fontSize: 12 }}>{CALCULATION_METHODS.find((method) => method.id === store.calculationMethod)?.label ?? "طريقة الحساب المصرية"}</Text>
+          </View>
+          {PRAYER_IDS.map((id) => {
             const completed = log[id] === "completed";
-            return <Pressable key={id} onPress={() => togglePrayer(id)} accessibilityRole="checkbox" accessibilityState={{ checked: completed }} style={{ minHeight: 58, borderTopWidth: 1, borderTopColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 7 }}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}><MaterialCommunityIcons name={completed ? "check-circle" : "circle-outline"} size={24} color={completed ? colors.gold : colors.muted} /><Text style={{ color: completed ? colors.gold : colors.muted, fontSize: 13 }}>{completed ? "سُجّلت" : "غير مسجلة"}</Text></View>
-              <View style={{ flex: 1, alignItems: "flex-end", marginRight: 12 }}><Text style={{ color: colors.text, fontWeight: "700", fontSize: 16 }}>{PRAYER_LABELS[id]}</Text>{times ? <Text style={{ color: colors.muted, fontSize: 13, marginTop: 2 }}>{formatPrayerTime(times[id], store.location?.timeZone)}</Text> : null}</View>
-              <MaterialCommunityIcons name="clock-outline" size={20} color={colors.gold} />
-            </Pressable>;
+            const alertEnabled = store.notificationPrefs.prayers[id]?.enabled ?? false;
+            return (
+              <View key={id} style={{ minHeight: 62, borderTopWidth: 1, borderTopColor: colors.border, flexDirection: "row", alignItems: "center", paddingVertical: 7, gap: 10 }}>
+                <Pressable onPress={() => togglePrayer(id)} accessibilityRole="checkbox" accessibilityState={{ checked: completed }} style={{ flex: 1, minHeight: 48, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}>
+                    <MaterialCommunityIcons name={completed ? "check-circle" : "circle-outline"} size={23} color={completed ? colors.gold : colors.muted} />
+                    <Text style={{ color: completed ? colors.gold : colors.muted, fontSize: 12 }}>{completed ? "سُجّلت" : "غير مسجلة"}</Text>
+                  </View>
+                  <View style={{ flex: 1, alignItems: "flex-end", marginRight: 8 }}>
+                    <Text style={{ color: colors.text, fontWeight: "700", fontSize: 16 }}>{PRAYER_LABELS[id]}</Text>
+                    {times ? <Text style={{ color: colors.muted, fontSize: 13, marginTop: 2 }}>{formatPrayerTime(times[id], store.location?.timeZone)}</Text> : null}
+                  </View>
+                </Pressable>
+                <Pressable
+                  onPress={() => togglePrayerAlert(id)}
+                  disabled={Platform.OS === "web"}
+                  accessibilityRole="button"
+                  accessibilityLabel={`تنبيه صلاة ${PRAYER_LABELS[id]}`}
+                  accessibilityState={{ disabled: Platform.OS === "web", checked: alertEnabled }}
+                  style={{ width: 42, height: 42, borderRadius: 13, backgroundColor: alertEnabled ? colors.surface : "transparent", borderWidth: 1, borderColor: alertEnabled ? colors.gold : colors.border, alignItems: "center", justifyContent: "center", opacity: Platform.OS === "web" ? 0.5 : 1 }}
+                >
+                  <MaterialCommunityIcons name={alertEnabled ? "bell-ring-outline" : "bell-outline"} size={21} color={alertEnabled ? colors.gold : colors.muted} />
+                </Pressable>
+              </View>
+            );
           })}
+          {Platform.OS === "web" ? <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>التنبيهات متاحة على تطبيق أندرويد.</Text> : null}
         </SulyCard>
       ) : (
         <SulyCard>

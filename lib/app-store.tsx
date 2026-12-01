@@ -6,6 +6,7 @@ import type { QuranPlanMode } from "@/lib/quran/progress";
 export type ThemeChoice = "system" | "light" | "dark";
 export type PrayerId = "fajr" | "dhuhr" | "asr" | "maghrib" | "isha";
 export type PrayerStatus = "completed" | "noted";
+export type AdhanSoundId = "adhan_1" | "adhan_2" | "adhan_3";
 
 export type AppStore = {
   theme: ThemeChoice;
@@ -43,8 +44,12 @@ export type AppStore = {
   }>;
   dhikrGoal: number | null;
   tasbeehGoal: number | null;
+  notificationPrefsVersion: number;
   notificationPrefs: {
     enabled: boolean;
+    beforeMinutes?: number;
+    adhanMode?: "adhan" | "silent";
+    adhanSound?: AdhanSoundId;
     prayers: Record<PrayerId, { enabled: boolean; atTime: boolean; beforeMinutes: number; followupMinutes: number; silent: boolean }>;
     gentleMessages: boolean;
     messageCategories: Record<"prayer" | "repentance" | "istighfar" | "quran" | "dhikr" | "encouragement", boolean>;
@@ -81,6 +86,7 @@ const defaultStore: AppStore = {
   customDhikr: [],
   dhikrGoal: null,
   tasbeehGoal: null,
+  notificationPrefsVersion: 0,
   notificationPrefs: {
     enabled: false,
     prayers: {
@@ -119,7 +125,18 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       .then(() => readLocalState<AppStore>("app", defaultStore))
       .then((saved) => {
         if (!active) return;
-        const merged = { ...defaultStore, ...saved };
+        const savedPrefs = saved.notificationPrefs ?? defaultStore.notificationPrefs;
+        const merged: AppStore = {
+          ...defaultStore,
+          ...saved,
+          notificationPrefsVersion: saved.notificationPrefsVersion ?? 0,
+          notificationPrefs: {
+            ...defaultStore.notificationPrefs,
+            ...savedPrefs,
+            prayers: { ...defaultStore.notificationPrefs.prayers, ...savedPrefs.prayers },
+            messageCategories: { ...defaultStore.notificationPrefs.messageCategories, ...savedPrefs.messageCategories },
+          },
+        };
         currentRef.current = merged;
         setStore(merged);
       })
@@ -172,6 +189,57 @@ export function localDateKey(date = new Date(), timeZone?: string) {
   const month = `${date.getMonth() + 1}`.padStart(2, "0");
   const day = `${date.getDate()}`.padStart(2, "0");
   return `${year}-${month}-${day}`;
+}
+
+export function isLegacyPrayerNotificationsUnchanged(preferences: AppStore["notificationPrefs"]) {
+  return !preferences.enabled && Object.values(preferences.prayers).every((item) =>
+    !item.enabled && item.atTime && item.beforeMinutes === 0 && item.followupMinutes === 0 && !item.silent
+  );
+}
+
+export function activatePrayerNotifications(current: AppStore): AppStore {
+  const prayerPrefs = current.notificationPrefs.prayers;
+  const allPrayersDisabled = Object.values(prayerPrefs).every((item) => !item.enabled);
+  const hasNewGlobalSettings = current.notificationPrefs.beforeMinutes !== undefined
+    || current.notificationPrefs.adhanMode !== undefined;
+  const shouldApplyNewDefaults = current.notificationPrefsVersion < 2
+    && !current.notificationPrefs.enabled
+    && allPrayersDisabled
+    && (isLegacyPrayerNotificationsUnchanged(current.notificationPrefs) || hasNewGlobalSettings);
+  if (!shouldApplyNewDefaults) {
+    return {
+      ...current,
+      notificationPrefsVersion: 2,
+      notificationPrefs: { ...current.notificationPrefs, enabled: true },
+    };
+  }
+  const allBeforeValuesAreDefault = Object.values(prayerPrefs).every((item) => item.beforeMinutes === 0);
+  const allSilentValuesAreDefault = Object.values(prayerPrefs).every((item) => !item.silent);
+  const beforeMinutes = current.notificationPrefs.beforeMinutes ?? (allBeforeValuesAreDefault ? 10 : undefined);
+  const adhanMode = current.notificationPrefs.adhanMode ?? (allSilentValuesAreDefault ? "adhan" : undefined);
+  const prayers = Object.fromEntries(
+    (Object.keys(prayerPrefs) as PrayerId[]).map((id) => [
+      id,
+      {
+        ...prayerPrefs[id],
+        enabled: true,
+        beforeMinutes: beforeMinutes ?? prayerPrefs[id].beforeMinutes,
+        silent: adhanMode ? adhanMode === "silent" : prayerPrefs[id].silent,
+      },
+    ]),
+  ) as AppStore["notificationPrefs"]["prayers"];
+  return {
+    ...current,
+    notificationPrefsVersion: 2,
+    notificationPrefs: {
+      ...current.notificationPrefs,
+      enabled: true,
+      beforeMinutes,
+      adhanMode,
+      adhanSound: current.notificationPrefs.adhanSound ?? "adhan_1",
+      prayers,
+    },
+  };
 }
 
 export { defaultStore };
