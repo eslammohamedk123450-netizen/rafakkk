@@ -72,10 +72,10 @@ describe("Hisn al-Muslim built-in adhkar library", () => {
     const ids = sourced.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const item of sourced) {
-      expect(item.id).toMatch(/^builtin-(morning|evening|after_prayer|sleep_wake|istighfar|salawat|dua|wudu|mosque|prayer)-\\d{3}$/);
+      expect(item.id).toMatch(/^builtin-(morning|evening|after_prayer|sleep_wake|istighfar|salawat|dua|wudu|mosque|prayer)-\d{3}$/);
       expect(item.body.trim().length).toBeGreaterThan(0);
       expect(item.repetition?.trim().length).toBeGreaterThan(0);
-      expect(item.sourceUrl).toMatch(/^https:\/\/sunnah\\.com\/hisn:\\d+[a-z]?$/);
+      expect(item.sourceUrl).toMatch(/^https:\/\/sunnah\.com\/hisn:\d+[a-z]?$/);
       expect(item.sourceReference).toContain("Hisn al-Muslim");
       expect(item.authenticity === "صحيح" || item.authenticity === "حسن").toBe(true);
     }
