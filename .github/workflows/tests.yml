@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/adhkar-library-sourced-expansion
+      - main
   pull_request:
     branches:
       - fix/builtin-content-version-upgrade
@@ -29,5 +30,7 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: TypeScript check
+        run: pnpm check
       - name: Run tests
         run: npx vitest run
