@@ -90,7 +90,40 @@ jobs:
         working-directory: android
         env:
           GITHUB_SHA: ${{ github.sha }}
-        run: ./gradlew assembleRelease
+        run: |
+          set -o pipefail
+          ./gradlew assembleRelease --stacktrace --no-daemon 2>&1 | tee gradle.log
+
+      - name: Add Gradle diagnostics to job summary
+        if: always()
+        working-directory: android
+        run: |
+          {
+            echo "## Gradle build diagnostics"
+            echo
+            echo "### What went wrong"
+            if [ -f gradle.log ]; then
+              if grep -n -m 1 -A 30 "What went wrong:" gradle.log; then
+                :
+              else
+                echo "No 'What went wrong' section found in gradle.log."
+              fi
+              echo
+              echo "### Last 60 lines of gradle.log"
+              tail -n 60 gradle.log
+            else
+              echo "gradle.log was not created."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Gradle log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-log-${{ steps.metadata.outputs.sha7 }}
+          path: android/gradle.log
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Name APK with commit SHA
         run: cp android/app/build/outputs/apk/release/app-release.apk "rafeeq-${GITHUB_SHA:0:7}.apk"
