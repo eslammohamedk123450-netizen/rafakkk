@@ -1,4 +1,4 @@
-import { Linking, Pressable, Text, View } from "react-native";
+import { Linking, Platform, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter, type Href } from "expo-router";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
@@ -75,7 +75,7 @@ export default function ExploreScreen() {
             </View>
             <View style={{ alignItems: "flex-end", gap: 4 }}>
               <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800", textAlign: "right" }}>{item.title}</Text>
-              <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 17, textAlign: "right" }}>{item.comingSoon ? "قريبًا" : item.subtitle}</Text>
+              <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 17, textAlign: "right" }}>{item.comingSoon ? "قريبًا" : item.title === "اتجاه القبلة" && Platform.OS === "web" ? "على الهاتف فقط، البوصلة مش متاحة في المتصفح" : item.subtitle}</Text>
             </View>
           </Pressable>
         ))}
