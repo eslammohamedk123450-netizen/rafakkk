@@ -6,6 +6,7 @@ import { IconChipGrid, type IconChip } from "@/components/icon-chip-grid";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme, ProgressBar } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
+import { ad } from "@/lib/arabic-digits";
 
 const categories = [
   { id: "morning", label: "الصباح" },
@@ -71,7 +72,7 @@ export default function AdhkarScreen() {
       category: item.category,
       title: item.title,
       body: item.body,
-      repetition: `${item.target} مرة كهدف شخصي`,
+      repetition: `${ad(item.target)} مرة كهدف شخصي`,
       sourceName: "نص مخصص من المستخدم",
       sourceReference: "لم تتم مراجعته كمصدر ديني",
       sourceUrl: "",
@@ -111,7 +112,7 @@ export default function AdhkarScreen() {
     <AppScreen>
       <ScreenHeading
         title="الأذكار"
-        subtitle={`${totalCount} مرة مما سجلته اليوم`}
+        subtitle={`${ad(totalCount)} مرة مما سجلته اليوم`}
         action={
           <View style={{ flexDirection: "row", gap: 8 }}>
             <Pressable onPress={() => router.push("/(tabs)/favorites")} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }} accessibilityRole="button" accessibilityLabel="المفضلة">
@@ -129,7 +130,7 @@ export default function AdhkarScreen() {
         {store.tasbeehGoal ? <><ProgressBar value={store.tasbeehCounts[today] ?? 0} max={store.tasbeehGoal} color={colors.gold} /><Text style={{ color: colors.muted, textAlign: "center" }}>هدفك الاختياري: {store.tasbeehGoal}</Text></> : <Text style={{ color: colors.muted, textAlign: "center" }}>لا يوجد هدف يومي محدد</Text>}
         <View style={{ flexDirection: "row", gap: 10 }}>
           <SulyButton title="تسبيحة" onPress={() => updateStore((current) => ({ ...current, tasbeehCounts: { ...current.tasbeehCounts, [today]: (current.tasbeehCounts[today] ?? 0) + 1 } }))} />
-          <SulyButton title={store.tasbeehGoal ? `الهدف ${store.tasbeehGoal}` : "هدف اختياري"} secondary onPress={() => updateStore((current) => ({ ...current, tasbeehGoal: current.tasbeehGoal ? null : 33 }))} />
+          <SulyButton title={store.tasbeehGoal ? `الهدف ${ad(store.tasbeehGoal)}` : "هدف اختياري"} secondary onPress={() => updateStore((current) => ({ ...current, tasbeehGoal: current.tasbeehGoal ? null : 33 }))} />
         </View>
       </SulyCard>
 
@@ -151,7 +152,7 @@ export default function AdhkarScreen() {
               <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceReference}</Text>
               {entry.authenticity && entry.authenticity !== "مخصص" ? <Text style={{ color: colors.accent, fontSize: 12, textAlign: "right" }}>الحكم المنقول: {entry.authenticity}</Text> : <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>نص مخصص؛ لم تتم مراجعته كمصدر ديني.</Text>}
             </View>
-            <SulyButton title={`سجّل الذكر · ${count} اليوم`} secondary onPress={() => addCount(entry.id)} />
+            <SulyButton title={`سجّل الذكر · ${ad(count)} اليوم`} secondary onPress={() => addCount(entry.id)} />
           </SulyCard>
         );
       })}

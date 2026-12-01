@@ -11,6 +11,7 @@ import { calculatePrayerTimes, formatPrayerCountdown, formatPrayerTime, getNextP
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
 import { formatHijriDate, gregorianToHijri } from "@/lib/hijri/umalqura";
+import { ad } from "@/lib/arabic-digits";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -112,10 +113,10 @@ export default function HomeScreen() {
       <Pressable
         onPress={() => router.push("/(tabs)/prayer")}
         accessibilityRole="button"
-        accessibilityLabel={`${completedPrayers} من 5 مسجلة، افتح الصلاة`}
+        accessibilityLabel={`${ad(completedPrayers)} من ٥ مسجلة، افتح الصلاة`}
         style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16 }}
       >
-        <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15 }}>{completedPrayers} من 5 مسجلة</Text>
+        <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15 }}>{ad(completedPrayers)} من ٥ مسجلة</Text>
         <MaterialCommunityIcons name="chevron-left" size={22} color={colors.gold} />
       </Pressable>
 
@@ -149,8 +150,8 @@ export default function HomeScreen() {
         </Pressable>
         <View style={{ flex: 1, alignItems: "flex-end", gap: 4 }}>
           <Text style={{ color: colors.muted, fontSize: 13 }}>إجمالي الأذكار اليوم</Text>
-          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 24 }}>{totalDhikr} مرة</Text>
-          <Text style={{ color: colors.muted, fontSize: 12 }}>عداد التسبيح: {tasbeehCount} مرة</Text>
+          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 24 }}>{ad(totalDhikr)} مرة</Text>
+          <Text style={{ color: colors.muted, fontSize: 12 }}>عداد التسبيح: {ad(tasbeehCount)} مرة</Text>
           <SulyButton title="افتح الأذكار" secondary onPress={() => router.push("/(tabs)/adhkar")} />
         </View>
         <MaterialCommunityIcons name="hand-heart-outline" size={25} color={colors.gold} />

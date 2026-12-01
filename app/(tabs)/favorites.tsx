@@ -6,6 +6,7 @@ import { AppScreen, ScreenHeading, SulyCard, SulyButton, useSulyTheme } from "@/
 import { useAppStore } from "@/lib/app-store";
 import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
 import { HADITHS, formatHadithReference } from "@/lib/content/hadith-data";
+import { ad } from "@/lib/arabic-digits";
 
 type FavoriteEntry = StoredContentRecord & { custom?: boolean };
 
@@ -26,7 +27,7 @@ export default function FavoritesScreen() {
     category: item.category,
     title: item.title,
     body: item.body,
-    repetition: `${item.target} مرة كهدف شخصي`,
+    repetition: `${ad(item.target)} مرة كهدف شخصي`,
     sourceName: "نص مخصص من المستخدم",
     sourceReference: "لم تتم مراجعته كمصدر ديني",
     sourceUrl: "",
