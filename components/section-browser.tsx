@@ -5,6 +5,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { FamilySection } from "@/lib/content/family-data";
 import type { FamilyEvidence, FamilyStep, FamilyTopic } from "@/lib/content/family-parents-data";
+import { DISPUTED_HADITH_LABEL, isDisputedHadith } from "@/lib/content/hadith-disputed";
 import { TaharaArt } from "@/components/tahara-art";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
 
@@ -145,6 +146,12 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
           <Text style={{ color: colors.gold, fontWeight: "900", fontSize: 12 }}>{toArabicDigits(index + 1)}</Text>
         </View>
         <View style={{ flex: 1, height: 1, backgroundColor: colors.border }} />
+        {item.type === "hadith" && isDisputedHadith(item.reference) ? (
+          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 5, backgroundColor: colors.card, borderColor: colors.gold, borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
+            <MaterialCommunityIcons name="alert-circle-outline" size={14} color={colors.gold} />
+            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{DISPUTED_HADITH_LABEL}</Text>
+          </View>
+        ) : null}
       </View>
       <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{item.text}</Text>
       <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>{item.reference}</Text>
