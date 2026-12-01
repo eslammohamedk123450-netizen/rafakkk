@@ -3,7 +3,7 @@ import { Modal, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useFocusEffect, useRouter } from "expo-router";
 import { IconChipGrid, type IconChip } from "@/components/icon-chip-grid";
-import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme, ProgressBar } from "@/components/suly-ui";
+import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, useSulyTheme, ProgressBar } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
 import { ad } from "@/lib/arabic-digits";
