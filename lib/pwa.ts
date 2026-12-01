@@ -7,7 +7,8 @@ let deferred: InstallPrompt | null = null;
 let started = false;
 const listeners = new Set<() => void>();
 
-export const PWA_BASE = "/rafakkk/";
+export const PWA_BASE = "/";
+export const SITE_URL = "https://rafeeq.suly.cloud/";
 
 function notify() {
   listeners.forEach((fn) => fn());
@@ -26,6 +27,11 @@ export function startPwa(): void {
     addTag("link", { rel: "manifest", href: PWA_BASE + "manifest.webmanifest" });
     addTag("meta", { name: "theme-color", content: "#213D33" });
     addTag("link", { rel: "apple-touch-icon", href: PWA_BASE + "icons/icon-192.png" });
+    addTag("link", { rel: "canonical", href: SITE_URL });
+    addTag("meta", { property: "og:url", content: SITE_URL });
+    addTag("meta", { property: "og:type", content: "website" });
+    addTag("meta", { property: "og:title", content: "رفيق" });
+    addTag("meta", { property: "og:image", content: SITE_URL + "icons/icon-512.png" });
   }
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();

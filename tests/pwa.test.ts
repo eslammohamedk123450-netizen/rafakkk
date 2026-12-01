@@ -6,8 +6,9 @@ describe("تثبيت التطبيق على الويب", () => {
   const manifest = JSON.parse(rd("public/manifest.webmanifest"));
   it("ملف الوصف كامل داخل مسار الموقع", () => {
     expect(manifest.display).toBe("standalone");
-    expect(manifest.start_url).toBe("/rafakkk/");
-    expect(manifest.scope).toBe("/rafakkk/");
+    expect(manifest.id).toBe("/");
+    expect(manifest.start_url).toBe("/");
+    expect(manifest.scope).toBe("/");
     expect(manifest.lang).toBe("ar");
     const sizes = manifest.icons.map((i: { sizes: string }) => i.sizes);
     expect(sizes).toContain("192x192");
