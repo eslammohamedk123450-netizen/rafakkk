@@ -147,9 +147,7 @@ export default function SettingsScreen() {
   const beforeValues = Object.values(store.notificationPrefs.prayers).map((item) => item.beforeMinutes);
   const allBeforeValuesMatch = beforeValues.length > 0 && beforeValues.every((value) => value === beforeValues[0]);
   const globalBeforeMinutes = store.notificationPrefs.beforeMinutes
-    ?? (allBeforeValuesMatch
-      ? (store.notificationPrefs.enabled || store.notificationPrefsVersion > 0 || beforeValues[0] > 0 ? beforeValues[0] : 10)
-      : -1);
+    ?? (allBeforeValuesMatch ? (beforeValues[0] > 0 ? beforeValues[0] : 10) : -1);
   const silentValues = Object.values(store.notificationPrefs.prayers).map((item) => item.silent);
   const globalAdhanMode = store.notificationPrefs.adhanMode
     ?? (silentValues.every(Boolean) ? "silent" : silentValues.every((value) => !value) ? "adhan" : null);
