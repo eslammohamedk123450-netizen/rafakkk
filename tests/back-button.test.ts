@@ -5,7 +5,7 @@ const source = (path: string) =>
   readFileSync(new URL(path, import.meta.url), "utf8");
 
 const secondaryScreens = [
-  "../app/family.tsx",
+  "../components/section-browser.tsx",
   "../app/hijri-calendar.tsx",
   "../app/islamic-stories.tsx",
   "../app/prayer-guide.tsx",
