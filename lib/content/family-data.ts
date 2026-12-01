@@ -1,4 +1,5 @@
 import { CHILDREN_TOPICS, SPOUSES_TOPICS } from "./family-life-data";
+import { INHERITANCE_TOPICS } from "./family-society-data";
 import { PARENT_TOPICS, type FamilyTopic } from "./family-parents-data";
 
 export type FamilySection = {
@@ -26,5 +27,11 @@ export const FAMILY_SECTIONS: FamilySection[] = [
     title: "بر الوالدين",
     description: "مكانة الوالدين، والإحسان إليهما، وصلة الرحم، والتحذير من العقوق.",
     topics: PARENT_TOPICS,
+  },
+  {
+    id: "inheritance",
+    title: "المواريث وحقوق الورثة",
+    description: "حق البنات والنساء والصغار في الميراث، ومال اليتيم، وحدود الله في القسمة.",
+    topics: INHERITANCE_TOPICS,
   },
 ];

@@ -12,6 +12,7 @@ const SECTION_ICONS: Record<string, IconName> = {
   spouses: "handshake-outline",
   children: "human-child",
   parents: "human-male-female-child",
+  inheritance: "scale-balance",
 };
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
