@@ -66,9 +66,11 @@ export default function HomeScreen() {
         {prayerTimes ? (
           <>
             <View style={{ backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.gold + "66", padding: 16, alignItems: "center", gap: 4 }}>
-              <Text style={{ color: colors.muted, fontSize: 13 }}>صلاة العصر</Text>
-              <Text style={{ color: colors.text, fontSize: 32, fontWeight: "900" }}>{formatPrayerTime(prayerTimes.asr, store.location?.timeZone)}</Text>
-              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "700" }}>موعد صلاة العصر اليوم</Text>
+              <Text style={{ color: colors.muted, fontSize: 13 }}>الصلاة القادمة</Text>
+              <MaterialCommunityIcons name={nextPrayer?.id === "maghrib" ? "weather-sunset" : nextPrayer?.id === "dhuhr" || nextPrayer?.id === "asr" ? "white-balance-sunny" : "weather-night"} size={28} color={colors.gold} />
+              <Text style={{ color: colors.text, fontSize: 26, fontWeight: "900" }}>{nextPrayer?.id === "fajr" && nextPrayer.time.getTime() > now.getTime() && !nextPrayerToday ? "فجر بكرة" : nextPrayer?.name}</Text>
+              <Text style={{ color: colors.text, fontSize: 32, fontWeight: "900" }}>{nextPrayer ? formatPrayerTime(nextPrayer.time, store.location?.timeZone) : "--:--"}</Text>
+              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "700" }}>{nextPrayer ? `متبقي ${(() => { const ms = Math.max(0, nextPrayer.time.getTime() - now.getTime()); const hours = Math.floor(ms / 3_600_000); const minutes = Math.floor((ms % 3_600_000) / 60_000); return hours ? `${hours} ساعة و ${minutes} دقيقة` : `${minutes} دقيقة`; })()}` : "حدد موقعك لعرض الصلاة القادمة"}</Text>
               <Text style={{ color: colors.muted, fontSize: 11 }}>{store.location?.name}</Text>
             </View>
             <View style={{ flexDirection: "row-reverse", gap: 5 }}>
@@ -82,7 +84,7 @@ export default function HomeScreen() {
           </>
         ) : (
           <View style={{ gap: 10, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 13, marginTop: 6 }}>
-            <Text style={{ color: colors.muted, textAlign: "right" }}>حدّد مدينتك لعرض صلاة العصر وباقي المواقيت المحسوبة على جهازك.</Text>
+            <Text style={{ color: colors.muted, textAlign: "right" }}>حدّد مدينتك لعرض المواقيت المحسوبة على جهازك.</Text>
             <SulyButton title="إعداد مواقيت الصلاة" secondary onPress={() => router.push("/settings")} />
           </View>
         )}
