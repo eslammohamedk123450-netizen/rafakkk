@@ -30,7 +30,7 @@ export default function AdminScreen() {
   const beginLogin = async () => {
     setNotice("");
     try {
-      if (typeof window === "undefined") throw new Error("Browser is unavailable");
+      if (typeof window === "undefined") throw new Error("تعذر فتح نافذة تسجيل الدخول");
       const apiOrigin = getApiBaseUrl();
       const response = await fetch(`${apiOrigin}/api/oauth/start`, {
         method: "POST",
@@ -39,10 +39,10 @@ export default function AdminScreen() {
         body: JSON.stringify({ apiOrigin, frontendOrigin: window.location.origin }),
       });
       const result = (await response.json()) as { loginUrl?: unknown };
-      if (!response.ok || typeof result.loginUrl !== "string") throw new Error("OAuth start failed");
+      if (!response.ok || typeof result.loginUrl !== "string") throw new Error("تعذر بدء تسجيل الدخول");
       window.location.assign(result.loginUrl);
     } catch {
-      setNotice("تعذر بدء تسجيل الدخول. تحقق من إعدادات Manus OAuth.");
+      setNotice("تعذر بدء تسجيل الدخول. تحقق من إعدادات إعدادات تسجيل الدخول.");
     }
   };
 
@@ -61,11 +61,11 @@ export default function AdminScreen() {
   }
 
   if (!user) {
-    return <AppScreen noBottomSpace><ScreenHeading title="لوحة الإدارة" subtitle="دخول محمي بحساب Manus" action={<Pressable onPress={() => router.back()}><MaterialCommunityIcons name="arrow-left" size={23} color={colors.gold} /></Pressable>} /><SulyCard><Text style={{ color: colors.text, textAlign: "right", lineHeight: 23 }}>سجّل الدخول بحساب Manus المرتبط بمالك المشروع. لا تمنح الواجهة نفسها صلاحية المشرف؛ يتحقق الخادم من الدور عند كل عملية إدارة.</Text><SulyButton title="تسجيل الدخول للمشرف" onPress={beginLogin} /></SulyCard>{notice ? <Text style={{ color: colors.gold, textAlign: "right" }}>{notice}</Text> : null}</AppScreen>;
+    return <AppScreen noBottomSpace><ScreenHeading title="لوحة الإدارة" subtitle="دخول محمي بحساب مالك المشروع" action={<Pressable onPress={() => router.back()}><MaterialCommunityIcons name="arrow-left" size={23} color={colors.gold} /></Pressable>} /><SulyCard><Text style={{ color: colors.text, textAlign: "right", lineHeight: 23 }}>سجّل الدخول بحساب مالك المشروع المرتبط بمالك المشروع. لا تمنح الواجهة نفسها صلاحية المشرف؛ يتحقق الخادم من الدور عند كل عملية إدارة.</Text><SulyButton title="تسجيل الدخول للمشرف" onPress={beginLogin} /></SulyCard>{notice ? <Text style={{ color: colors.gold, textAlign: "right" }}>{notice}</Text> : null}</AppScreen>;
   }
 
   if (user.role !== "admin") {
-    return <AppScreen noBottomSpace><ScreenHeading title="لوحة الإدارة" subtitle="صلاحيات محدودة" action={<Pressable onPress={() => router.back()}><MaterialCommunityIcons name="arrow-left" size={23} color={colors.gold} /></Pressable>} /><SulyCard><Text style={{ color: colors.text, textAlign: "right" }}>الحساب الحالي ليس لديه دور مشرف. إدارة المحتوى مقصورة على مالك المشروع المصرح به.</Text><Text style={{ color: colors.muted, textAlign: "right" }}>{user.name || user.email || "حساب Manus"}</Text></SulyCard></AppScreen>;
+    return <AppScreen noBottomSpace><ScreenHeading title="لوحة الإدارة" subtitle="صلاحيات محدودة" action={<Pressable onPress={() => router.back()}><MaterialCommunityIcons name="arrow-left" size={23} color={colors.gold} /></Pressable>} /><SulyCard><Text style={{ color: colors.text, textAlign: "right" }}>الحساب الحالي ليس لديه دور مشرف. إدارة المحتوى مقصورة على مالك المشروع المصرح به.</Text><Text style={{ color: colors.muted, textAlign: "right" }}>{user.name || user.email || "حساب مالك المشروع"}</Text></SulyCard></AppScreen>;
   }
 
   const entries = listQuery.data ?? [];
