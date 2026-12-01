@@ -7,12 +7,15 @@ import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
 import { calculatePrayerTimes, formatPrayerTime, getNextPrayer, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
+import { formatHijriDate, gregorianToHijri } from "@/lib/hijri/umalqura";
 
 export default function HomeScreen() {
   const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
   const today = localDateKey(new Date(), store.location?.timeZone);
+  const hijriToday = gregorianToHijri(today);
+  const hijriTodayLabel = hijriToday ? formatHijriDate(hijriToday) : "التاريخ خارج النطاق المدعوم";
   const todayLog = store.prayerLogs[today] ?? {};
   const completedPrayers = Object.values(todayLog).filter((status) => status === "completed").length;
   const quranDone = calculateQuranDayProgress({
@@ -64,6 +67,7 @@ export default function HomeScreen() {
             <Text style={{ color: colors.muted, fontSize: 14 }}>السلام عليكم</Text>
             <Text style={{ color: colors.text, fontSize: 21, fontWeight: "700", marginTop: 4, textAlign: "right" }}>رفيقك نحو الالتزام</Text>
             <Text style={{ color: colors.muted, fontSize: 12, marginTop: 3 }}>{pageTitle}</Text>
+            <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "700", marginTop: 3 }}>{hijriTodayLabel}</Text>
           </View>
           <MaterialCommunityIcons name="weather-night" size={30} color={colors.gold} />
         </View>
