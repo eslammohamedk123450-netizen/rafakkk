@@ -121,7 +121,9 @@ export default function FamilyScreen() {
           <>
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الدرس</Text>
-              <Text style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.plainLesson.text}</Text>
+              {activeTopic.plainLesson.text.split("\n\n").map((paragraph, index) => (
+                <Text key={index} style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
+              ))}
             </View>
             <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: "right" }}>الأدلة</Text>
             {activeTopic.items.map((item, index) => (
