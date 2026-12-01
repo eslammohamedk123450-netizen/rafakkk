@@ -25,6 +25,7 @@ function lettersOnly(value: string): string {
     .replace(/[ً-ْ]/g, "")
     .replace(/ٰ/g, "ا")
     .replace(/ـ/g, "")
+    .replace(/ٱ/g, "ا")
     .replace(/[^ء-ي]/g, "")
     .replace(/[ءأإآ]/g, "ا")
     .replace(/ى/g, "ي")
