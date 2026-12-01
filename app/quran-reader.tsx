@@ -1,14 +1,12 @@
 import { useMemo, useState } from "react";
-import { Linking, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, useSulyTheme } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import {
   getQuranPage,
   getSurahStartPage,
-  QURAN_LICENSE_URL,
   QURAN_PAGE_COUNT,
-  QURAN_SOURCE_URL,
   QURAN_SURAHS,
 } from "@/lib/quran";
 
@@ -93,10 +91,6 @@ export default function QuranReaderScreen() {
     if (startPage) goToPage(startPage);
   };
 
-  const openExternal = (url: string) => {
-    void Linking.openURL(url).catch(() => setNotice("تعذر فتح صفحة المصدر على هذا الجهاز."));
-  };
-
   return (
     <AppScreen>
       <ScreenHeading
@@ -163,11 +157,7 @@ export default function QuranReaderScreen() {
       </SulyCard>
 
       <View style={{ alignItems: "center", gap: 6, paddingHorizontal: 8, paddingBottom: 12 }}>
-        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 12 }}>نص الرسم العثماني من مشروع Tanzil، محفوظ في التطبيق للقراءة دون إنترنت، ولم يُغيّر.</Text>
-        <View style={{ flexDirection: "row-reverse", gap: 18 }}>
-          <Pressable onPress={() => openExternal(QURAN_SOURCE_URL)}><Text style={{ color: colors.gold, fontSize: 12, textDecorationLine: "underline" }}>المصدر Tanzil</Text></Pressable>
-          <Pressable onPress={() => openExternal(QURAN_LICENSE_URL)}><Text style={{ color: colors.gold, fontSize: 12, textDecorationLine: "underline" }}>الترخيص CC BY 3.0</Text></Pressable>
-        </View>
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 12 }}>نص الرسم العثماني محفوظ داخل التطبيق للقراءة دون إنترنت، ولم يُغيّر.</Text>
       </View>
 
       <Modal visible={surahPickerVisible} transparent animationType="slide" onRequestClose={() => setSurahPickerVisible(false)}>
