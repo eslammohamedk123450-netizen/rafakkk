@@ -127,7 +127,8 @@ export function SectionBrowser({ sections, title, subtitle, footer }: { sections
       setActiveTopicId(String(params.topic));
     }
   }, [params.section, params.topic]);
-  const activeSection = sections.find((section) => section.id === activeSectionId) ?? null;
+  const soleSection = sections.length === 1 && sections[0].topics ? sections[0] : null;
+  const activeSection = soleSection ?? sections.find((section) => section.id === activeSectionId) ?? null;
   const activeTopic = activeSection?.topics?.find((topic) => topic.id === activeTopicId) ?? null;
 
   const floating = useFloatingBack();
@@ -137,6 +138,7 @@ export function SectionBrowser({ sections, title, subtitle, footer }: { sections
       setActiveTopicId(null);
       return;
     }
+    if (soleSection) return;
     setActiveSectionId(null);
   };
 
@@ -149,10 +151,10 @@ export function SectionBrowser({ sections, title, subtitle, footer }: { sections
         contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 10, paddingBottom: 18, gap: 14 }}
       >
         <ScreenHeading
-          title={activeTopic?.title ?? activeSection?.title ?? title}
-          subtitle={activeTopic ? "آيات وأحاديث في هذا الموضوع" : activeSection?.description ?? subtitle}
+          title={activeTopic?.title ?? (soleSection ? title : activeSection?.title) ?? title}
+          subtitle={activeTopic ? "آيات وأحاديث في هذا الموضوع" : (soleSection ? subtitle : activeSection?.description) ?? subtitle}
           showBack
-          onBack={activeSection ? goBack : undefined}
+          onBack={activeTopic || (activeSection && !soleSection) ? goBack : undefined}
         />
         {activeTopic ? (
           <>
@@ -219,7 +221,7 @@ export function SectionBrowser({ sections, title, subtitle, footer }: { sections
           {footer ?? "إرشادات عامة للتذكير، وفي المسائل الخاصة يُرجع إلى أهل العلم والاختصاص"}
         </Text>
       </View>
-          <FloatingBackButton visible={floating.visible} onPress={activeSection ? goBack : undefined} />
+          <FloatingBackButton visible={floating.visible} onPress={activeTopic || (activeSection && !soleSection) ? goBack : undefined} />
     </SafeAreaView>
   );
 }
