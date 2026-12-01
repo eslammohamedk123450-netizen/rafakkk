@@ -14,6 +14,7 @@ import { HEALTH_SECTIONS } from "../content/health-sections";
 import { CHILDCARE_SECTIONS } from "../content/childcare-sections";
 import { HAJJ_SECTIONS } from "../content/hajj-sections";
 import { RUQYA_SECTIONS } from "../content/ruqya-sections";
+import { PEOPLE_SECTIONS } from "../content/people-sections";
 import { SCHOOL_SECTIONS } from "../content/school-sections";
 import { RAMADAN_SECTIONS } from "../content/ramadan-sections";
 import { SITUATIONS_SECTIONS } from "../content/situations-data";
@@ -37,6 +38,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/tahara", sections: TAHARA_SECTIONS },
   { route: "/marriage", sections: MARRIAGE_SECTIONS },
   { route: "/tongue", sections: TONGUE_SECTIONS },
+  { route: "/people", sections: PEOPLE_SECTIONS },
   { route: "/school", sections: SCHOOL_SECTIONS },
   { route: "/situations", sections: SITUATIONS_SECTIONS },
   { route: "/religions", sections: RELIGIONS_SECTIONS },
