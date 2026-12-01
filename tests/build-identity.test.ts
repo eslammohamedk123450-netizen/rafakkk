@@ -93,8 +93,10 @@ describe("هوية بناء رفيق", () => {
 
   it("يزيل هوية Manus القديمة ويحافظ على أرقام الإصدار ومسار الويب", () => {
     expect(`${appConfig.scheme} ${appConfig.android?.package} ${oauthSource}`).not.toMatch(/manus/i);
-    expect(appConfig.version).toBe("1.0.3");
-    expect(appConfig.android?.versionCode).toBe(4);
+    // بطلب من المالك: إصدار الإطلاق 2.10.5، ورقم البناء يزيد تلقائيًا مع كل بناء
+    // (1000 + رقم تشغيل سير البناء في CI) حتى يقبل أندرويد التحديث فوق النسخة السابقة.
+    expect(appConfig.version).toBe("2.10.5");
+    expect(appConfig.android?.versionCode).toBeGreaterThanOrEqual(1004);
     expect(appConfig.experiments?.baseUrl).toBe("/rafakkk");
   });
 });
