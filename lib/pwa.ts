@@ -1,0 +1,71 @@
+import { Platform } from "react-native";
+
+// تثبيت التطبيق على الويب: ملف الوصف وخدمة العمل دون إنترنت وزر التثبيت. لا يعمل إلا في المتصفح.
+type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
+
+let deferred: InstallPrompt | null = null;
+let started = false;
+const listeners = new Set<() => void>();
+
+export const PWA_BASE = "/rafakkk/";
+
+function notify() {
+  listeners.forEach((fn) => fn());
+}
+
+function addTag(tag: string, attrs: Record<string, string>) {
+  const el = document.createElement(tag);
+  Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+  document.head.appendChild(el);
+}
+
+export function startPwa(): void {
+  if (Platform.OS !== "web" || typeof window === "undefined" || started) return;
+  started = true;
+  if (!document.querySelector('link[rel="manifest"]')) {
+    addTag("link", { rel: "manifest", href: PWA_BASE + "manifest.webmanifest" });
+    addTag("meta", { name: "theme-color", content: "#213D33" });
+    addTag("link", { rel: "apple-touch-icon", href: PWA_BASE + "icons/icon-192.png" });
+  }
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferred = event as InstallPrompt;
+    notify();
+  });
+  window.addEventListener("appinstalled", () => {
+    deferred = null;
+    notify();
+  });
+  if ("serviceWorker" in navigator) {
+    const register = () => void navigator.serviceWorker.register(PWA_BASE + "sw.js", { scope: PWA_BASE }).catch(() => undefined);
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register);
+  }
+}
+
+export function canInstall(): boolean {
+  return deferred !== null;
+}
+
+export function isStandalone(): boolean {
+  if (Platform.OS !== "web" || typeof window === "undefined") return false;
+  return window.matchMedia?.("(display-mode: standalone)").matches === true || (navigator as unknown as { standalone?: boolean }).standalone === true;
+}
+
+export function isIosBrowser(): boolean {
+  if (Platform.OS !== "web" || typeof navigator === "undefined") return false;
+  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+}
+
+export async function promptInstall(): Promise<void> {
+  if (!deferred) return;
+  await deferred.prompt();
+  await deferred.userChoice;
+  deferred = null;
+  notify();
+}
+
+export function subscribeInstall(fn: () => void): () => void {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
