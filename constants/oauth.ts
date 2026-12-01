@@ -4,12 +4,14 @@ import * as ReactNative from "react-native";
 import * as SecureStore from "expo-secure-store";
 import * as Crypto from "expo-crypto";
 
-// Extract scheme from bundle ID (last segment timestamp, prefixed with "manus")
-// e.g., "space.manus.my.app.t20240115103045" -> "manus20240115103045"
-const bundleId = "space.manus.suly.t041874444151568";
-const timestamp = bundleId.split(".").pop()?.replace(/^t/, "") ?? "";
-const schemeFromBundleId = `manus${timestamp}`;
-
+// Resolve the native deep-link scheme from Expo config.
+const configuredScheme = Constants.expoConfig?.scheme;
+const deepLinkScheme =
+  typeof configuredScheme === "string"
+    ? configuredScheme
+    : Array.isArray(configuredScheme) && typeof configuredScheme[0] === "string"
+      ? configuredScheme[0]
+      : "rafeeq";
 const extra = (Constants.expoConfig?.extra ?? {}) as Record<string, string | undefined>;
 
 const env = {
@@ -19,7 +21,7 @@ const env = {
   ownerId: process.env.EXPO_PUBLIC_OWNER_OPEN_ID ?? "",
   ownerName: process.env.EXPO_PUBLIC_OWNER_NAME ?? "",
   apiBaseUrl: extra.apiBaseUrl ?? process.env.EXPO_PUBLIC_API_BASE_URL ?? "",
-  deepLinkScheme: schemeFromBundleId,
+  deepLinkScheme,
 };
 
 export const OAUTH_PORTAL_URL = env.portal;
@@ -29,7 +31,7 @@ export const OWNER_OPEN_ID = env.ownerId;
 export const OWNER_NAME = env.ownerName;
 export const API_BASE_URL = env.apiBaseUrl;
 export const SESSION_TOKEN_KEY = "app_session_token";
-export const USER_INFO_KEY = "manus-runtime-user-info";
+export const USER_INFO_KEY = "rafeeq-runtime-user-info";
 const NATIVE_OAUTH_NONCE_KEY = "suly_native_oauth_nonce";
 
 /**
@@ -69,7 +71,7 @@ function decodeState(value: string) {
 }
 
 export async function getLoginUrl(): Promise<string> {
-  if (!OAUTH_PORTAL_URL || !APP_ID) throw new Error("Manus login configuration is unavailable");
+  if (!OAUTH_PORTAL_URL || !APP_ID) throw new Error("OAuth login configuration is unavailable");
   const redirectUri = getRedirectUri();
   let state: string;
   if (ReactNative.Platform.OS === "web") {
@@ -110,7 +112,7 @@ export async function startOAuthLogin(): Promise<string | null> {
     return null;
   }
   const supported = await Linking.canOpenURL(loginUrl);
-  if (!supported) throw new Error("Cannot open the Manus login URL");
+  if (!supported) throw new Error("Cannot open the OAuth login URL");
   await Linking.openURL(loginUrl);
   return null;
 }
