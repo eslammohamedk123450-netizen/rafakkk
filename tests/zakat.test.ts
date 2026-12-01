@@ -65,6 +65,10 @@ describe("حاسبة الزكاة", () => {
     expect(parseAmount("٣٠٠٠")).toBe(3000);
     expect(parseAmount("1500.5")).toBe(1500.5);
     expect(parseAmount("١٢٫٥")).toBe(12.5);
+    expect(parseAmount("1,000,000")).toBe(1000000);
+    expect(parseAmount("٣,٠٠٠")).toBe(3000);
+    expect(parseAmount("12,5")).toBe(12.5);
+    expect(parseAmount("1,234.5")).toBe(1234.5);
     expect(parseAmount("abc")).toBe(0);
     expect(parseAmount("")).toBe(0);
   });
