@@ -6,6 +6,33 @@ import { PRAYER_GUIDE_SECTIONS, PRAYER_GUIDE_SOURCES } from "../lib/content/pray
 const hasLatin = /[A-Za-z]/;
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 
+// Remove JSX expression containers before scanning text nodes. This prevents
+// comparison operators and identifiers inside expressions from being treated as UI copy.
+function withoutJsxExpressions(source: string): string {
+  let output = "";
+  let depth = 0;
+  let quote: "'" | '"' | "`" | null = null;
+  let escaped = false;
+  for (let i = 0; i < source.length; i++) {
+    const char = source[i];
+    if (depth > 0) {
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (char === "\\\\") escaped = true;
+        else if (char === quote) quote = null;
+        continue;
+      }
+      if (char === "'" || char === '"' || char === "`") { quote = char; continue; }
+      if (char === "{") depth++;
+      else if (char === "}") depth--;
+      continue;
+    }
+    if (char === "{") { depth = 1; continue; }
+    output += char;
+  }
+  return output;
+}
+
 describe("Arabic-only user-facing text", () => {
   it("keeps built-in source names and references fully Arabic", () => {
     for (const entry of BUILTIN_CONTENT) {
@@ -57,9 +84,10 @@ describe("Arabic-only user-facing text", () => {
     const textPattern = />([^<>{}\\n]+)</g;
     for (const path of screens) {
       const source = read(path);
+      const jsx = withoutJsxExpressions(source);
       const visible = [
         ...[...source.matchAll(propPattern)].map((match) => match[1]),
-        ...[...source.matchAll(textPattern)].map((match) => match[1].trim()).filter(Boolean),
+        ...[...jsx.matchAll(textPattern)].map((match) => match[1].trim()).filter(Boolean),
       ];
       for (const value of visible) expect(value, path).not.toMatch(hasLatin);
     }
