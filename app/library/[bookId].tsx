@@ -1,0 +1,74 @@
+import { useMemo, useState } from "react";
+import { FlatList, Pressable, Text, View } from "react-native";
+import { useLocalSearchParams } from "expo-router";
+import * as Clipboard from "expo-clipboard";
+import { AppScreen, ScreenHeading, SulyCard, SulyInput, useSulyTheme } from "@/components/suly-ui";
+import { getPack } from "@/lib/library/registry";
+import { searchEntries } from "@/lib/library/search";
+
+const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+function toArabicDigits(value: number): string {
+  return String(value).replace(/[0-9]/g, (digit) => ARABIC_DIGITS[Number(digit)]);
+}
+
+export default function LibraryBookScreen() {
+  const { bookId } = useLocalSearchParams<{ bookId: string }>();
+  const pack = getPack(bookId);
+  const { colors } = useSulyTheme();
+  const [query, setQuery] = useState("");
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const entries = useMemo(() => pack ? searchEntries(pack, query) : [], [pack, query]);
+
+  if (!pack) {
+    return (
+      <AppScreen>
+        <ScreenHeading title="المكتبة" showBack />
+        <SulyCard>
+          <Text style={{ color: colors.text, fontSize: 16, textAlign: "right" }}>الكتاب غير موجود</Text>
+        </SulyCard>
+      </AppScreen>
+    );
+  }
+
+  return (
+    <AppScreen noBottomSpace>
+      <ScreenHeading title={pack.title} subtitle={pack.author} showBack />
+      <SulyInput label="بحث في الكتاب" value={query} onChangeText={setQuery} placeholder="اكتب كلمة أو عبارة" />
+      <FlatList
+        data={entries}
+        keyExtractor={(entry) => entry.id}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ gap: 12, paddingBottom: 24 }}
+        ListEmptyComponent={
+          <SulyCard>
+            <Text style={{ color: colors.muted, textAlign: "right" }}>لا توجد نتائج</Text>
+          </SulyCard>
+        }
+        renderItem={({ item }) => (
+          <SulyCard style={{ gap: 12 }}>
+            {item.chapter ? (
+              <View style={{ alignSelf: "flex-end", backgroundColor: colors.card, borderRadius: 999, paddingHorizontal: 11, paddingVertical: 6 }}>
+                <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800" }}>{item.chapter}</Text>
+              </View>
+            ) : null}
+            {item.title ? <Text style={{ color: colors.text, fontWeight: "800", textAlign: "right" }}>{item.title}</Text> : null}
+            <Text selectable style={{ color: colors.text, fontSize: 18, lineHeight: 34, textAlign: "right" }}>{item.text}</Text>
+            {item.narrator ? <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>الراوي: {item.narrator}</Text> : null}
+            <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: "right" }}>{item.reference}</Text>
+            <Pressable
+              onPress={async () => {
+                const copied = await Clipboard.setStringAsync([item.text, item.narrator ? "الراوي: " + item.narrator : "", item.reference].filter(Boolean).join("\n"));
+                setCopiedId(copied ? item.id : null);
+              }}
+              accessibilityRole="button"
+              style={{ alignSelf: "flex-start", borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingVertical: 9, paddingHorizontal: 14 }}
+            >
+              <Text style={{ color: colors.text, fontWeight: "700" }}>{copiedId === item.id ? "تم النسخ" : "نسخ"}</Text>
+            </Pressable>
+          </SulyCard>
+        )}
+      />
+    </AppScreen>
+  );
+}
