@@ -116,8 +116,8 @@ export default function FamilyScreen() {
         contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 10, paddingBottom: 18, gap: 14 }}
       >
         <ScreenHeading
-          title={activeTopic?.title ?? activeSection?.title ?? "الأسرة"}
-          subtitle={activeTopic ? "آيات وأحاديث في هذا الموضوع" : activeSection?.description ?? "إرشادات من القرآن الكريم والسنة لبناء المودة والرحمة وحسن المعاملة."}
+          title={activeTopic?.title ?? activeSection?.title ?? "الأسرة والمجتمع"}
+          subtitle={activeTopic ? "آيات وأحاديث في هذا الموضوع" : activeSection?.description ?? "إرشادات من القرآن الكريم والسنة لبناء المودة والرحمة وحسن المعاملة في البيت ومع الناس."}
           showBack
           onBack={activeSection ? goBack : undefined}
         />
