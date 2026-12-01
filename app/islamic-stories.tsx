@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocalSearchParams } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
@@ -112,6 +113,15 @@ export default function IslamicStoriesScreen() {
   const [activeGroupId, setActiveGroupId] = useState<StoryGroupId | null>(null);
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
+  const { story: storyParam } = useLocalSearchParams<{ story?: string }>();
+  useEffect(() => {
+    const target = storyParam ? STORIES.find((story) => story.id === String(storyParam)) : undefined;
+    if (target) {
+      setActiveGroupId(target.group);
+      setActiveStoryId(target.id);
+      setPageIndex(0);
+    }
+  }, [storyParam]);
   const activeStory = STORIES.find((story) => story.id === activeStoryId) ?? null;
   const activePage = activeStory?.pages[pageIndex] ?? null;
   const isLastPage = !!activeStory && pageIndex === activeStory.pages.length - 1;
