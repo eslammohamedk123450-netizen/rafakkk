@@ -3,9 +3,10 @@ import { ActivityIndicator, Animated, Image, Platform, Pressable, Text, TextInpu
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as FileSystem from "expo-file-system/legacy";
 import { useRouter } from "expo-router";
-import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
+import { setAudioModeAsync, useAudioPlayerStatus } from "expo-audio";
 import { AppScreen, ScreenHeading, SulyCard, SulyButton, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { QURAN_SURAHS } from "@/lib/quran";
+import { getPlayer, pause, play, resume, stop } from "../lib/audio/player";
 
 type Moshaf = { id: number; name: string; server: string; surah_total: number; surah_list?: string };
 type Reciter = { id: number; name: string; moshaf?: Moshaf[] };
@@ -48,10 +49,12 @@ function getReciterPhoto(name: string) {
   return RECITER_PHOTOS.find((item) => item.match.some((part) => normalized.includes(part.toLocaleLowerCase())));
 }
 
+let audioModeConfigured = false;
+
 export default function AudioScreen() {
   const router = useRouter();
   const { colors } = useSulyTheme();
-  const player = useAudioPlayer(null, { updateInterval: 500 });
+  const player = getPlayer();
   const status = useAudioPlayerStatus(player);
   const [section, setSection] = useState<"reciters" | "radio" | "downloads">("reciters");
   const [reciters, setReciters] = useState<Reciter[]>([]);
@@ -71,7 +74,10 @@ export default function AudioScreen() {
   const rotation = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: "doNotMix" }).catch(() => setNotice("تعذر تهيئة الصوت على هذا الجهاز."));
+    if (!audioModeConfigured) {
+      audioModeConfigured = true;
+      void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: "doNotMix" }).catch(() => setNotice("تعذر تهيئة الصوت على هذا الجهاز."));
+    }
     void AsyncStorage.getItem(DOWNLOADS_KEY).then((value) => {
       if (value) setSavedTracks(JSON.parse(value) as SavedTrack[]);
     }).catch(() => undefined);
@@ -125,10 +131,7 @@ export default function AudioScreen() {
       setTrackTitle(title);
       setTrackArtist(artist);
       setIsLive(live);
-      player.pause();
-      player.replace(url);
-      player.setActiveForLockScreen(true, { title, artist, albumTitle: "رفيقك نحو الالتزام" }, { isLiveStream: live });
-      player.play();
+      play(url, { title, artist, live });
       setNotice("");
     } catch { setNotice("تعذر تشغيل هذا المصدر. جرّب مصدرًا آخر."); }
   };
@@ -145,10 +148,7 @@ export default function AudioScreen() {
     setTrackArtist(track.reciterName);
     setIsLive(false);
     try {
-      player.pause();
-      player.replace(track.uri);
-      player.setActiveForLockScreen(true, { title: track.surahName, artist: track.reciterName, albumTitle: "رفيقك نحو الالتزام" });
-      player.play();
+      play(track.uri, { title: track.surahName, artist: track.reciterName, live: false });
       setNotice("");
     } catch { setNotice("تعذر تشغيل الملف المحفوظ."); }
   };
@@ -186,9 +186,7 @@ export default function AudioScreen() {
   };
 
   const stopAudio = () => {
-    player.pause();
-    void player.seekTo(0).catch(() => undefined);
-    player.clearLockScreenControls();
+    stop();
     setNotice("تم إيقاف التشغيل.");
   };
   const formatTime = (seconds: number) => {
@@ -229,7 +227,7 @@ export default function AudioScreen() {
             <View style={{ flexDirection: "row", justifyContent: "space-between" }}><Text style={{ color: colors.muted, fontSize: 11 }}>{formatTime(status.currentTime)}</Text><Text style={{ color: colors.muted, fontSize: 11 }}>{formatTime(status.duration)}</Text></View>
           </View> : null}
           <View style={{ flexDirection: "row", gap: 10, marginTop: 14 }}>
-            <SulyButton title={status.playing ? "إيقاف مؤقت" : "استكمال"} secondary onPress={() => status.playing ? player.pause() : player.play()} disabled={trackTitle === "اختر قارئًا أو إذاعة"} />
+            <SulyButton title={status.playing ? "إيقاف مؤقت" : "استكمال"} secondary onPress={() => status.playing ? pause() : resume()} disabled={trackTitle === "اختر قارئًا أو إذاعة"} />
             <SulyButton title="إيقاف" secondary onPress={stopAudio} disabled={trackTitle === "اختر قارئًا أو إذاعة"} />
           </View>
         </View>
