@@ -15,7 +15,6 @@ import type { Metrics } from "react-native-safe-area-context";
 const DEBUG = true;
 const log = (_msg: string) => {
   if (!DEBUG) return;
-  console.log("[ManusRuntime] lifecycle event");
 };
 
 type MessageType = "appDevServerReady";
