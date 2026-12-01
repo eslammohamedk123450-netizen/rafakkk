@@ -46,7 +46,12 @@ describe("قصص الأنبياء والصحابة والأئمة", () => {
       expect(story.reference.trim()).not.toBe("");
       expect(story.reference).not.toMatch(hasLatin);
       expect(story.title).not.toMatch(hasLatin);
-      if (story.lesson) expect(story.lesson).not.toMatch(hasLatin);
+      if (story.lessons) {
+        for (const storyLesson of story.lessons) {
+          expect(storyLesson.text).not.toMatch(hasLatin);
+          expect(storyLesson.application).not.toMatch(hasLatin);
+        }
+      }
       if (story.icon) expect(story.icon.length).toBeGreaterThan(2);
       expect("url" in story).toBe(false);
     }
@@ -60,7 +65,7 @@ describe("قصص الأنبياء والصحابة والأئمة", () => {
         );
         expect("scene" in page).toBe(false);
       }
-      const expectedKeys = ["group", "id", "pages", "reference", "title", ...(story.icon ? ["icon"] : []), ...(story.lesson ? ["lesson"] : [])].sort();
+      const expectedKeys = ["group", "id", "pages", "reference", "title", ...(story.icon ? ["icon"] : []), ...(story.lessons ? ["lessons"] : [])].sort();
       expect(Object.keys(story).sort()).toEqual(expectedKeys);
     }
   });
