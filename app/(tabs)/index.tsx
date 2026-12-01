@@ -98,7 +98,17 @@ export default function HomeScreen() {
         )}
       </SulyCard>
 
-      <SectionTitle trailing={<Text style={{ color: colors.muted, fontSize: 13 }}>{completedPrayers} من 5 مسجلة</Text>}>صلوات اليوم</SectionTitle>
+      <Pressable
+        onPress={() => router.push("/(tabs)/prayer")}
+        accessibilityRole="button"
+        accessibilityLabel={`${completedPrayers} من 5 مسجلة، افتح الصلاة`}
+        style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16 }}
+      >
+        <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15 }}>{completedPrayers} من 5 مسجلة</Text>
+        <MaterialCommunityIcons name="chevron-left" size={22} color={colors.gold} />
+      </Pressable>
+
+      <SectionTitle>التسجيل السريع للصلوات</SectionTitle>
       <SulyCard style={{ padding: 12 }}>
         <View style={{ flexDirection: "row-reverse", gap: 6 }}>
           {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => {
@@ -114,30 +124,23 @@ export default function HomeScreen() {
         <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>غير المسجلة هنا لا تعني بالضرورة أنك لم تصلِّ؛ عدّل السجل متى احتجت.</Text>
       </SulyCard>
 
-      <View style={{ flexDirection: "row", gap: 10 }}>
-        <SulyCard style={{ flex: 1 }}>
-          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><MaterialCommunityIcons name="book-open-page-variant-outline" size={22} color={colors.gold} /><Text style={{ color: colors.text, fontWeight: "700" }}>الورد اليومي</Text></View>
-          <Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: "right" }}>{quranDone} / {store.quranPlan.target} {store.quranPlan.mode === "pages" ? "صفحة" : store.quranPlan.mode === "juz" ? "جزء" : store.quranPlan.mode === "minutes" ? "دقيقة" : "مقطع"}</Text>
-          <ProgressBar value={quranDone} max={store.quranPlan.target} />
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>متبقي {Math.max(0, store.quranPlan.target - quranDone)}</Text>
-          <SulyButton title="متابعة الورد" secondary onPress={() => router.push("/quran")} />
-        </SulyCard>
-        <SulyCard style={{ flex: 1 }}>
-          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><MaterialCommunityIcons name="heart-outline" size={22} color={colors.gold} /><Text style={{ color: colors.text, fontWeight: "700" }}>الأذكار</Text></View>
-          <Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: "right" }}>{totalDhikr} مرة</Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>ما سجلته اليوم</Text>
-          <View style={{ flex: 1 }} />
-          <SulyButton title="افتح الأذكار" secondary onPress={() => router.push("/adhkar")} />
-        </SulyCard>
-      </View>
+      <SulyCard style={{ backgroundColor: colors.card }}>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><MaterialCommunityIcons name="book-open-page-variant-outline" size={22} color={colors.gold} /><Text style={{ color: colors.text, fontWeight: "700" }}>الورد اليومي</Text></View>
+        <Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: "right" }}>{quranDone} / {store.quranPlan.target} {store.quranPlan.mode === "pages" ? "صفحة" : store.quranPlan.mode === "juz" ? "جزء" : store.quranPlan.mode === "minutes" ? "دقيقة" : "مقطع"}</Text>
+        <ProgressBar value={quranDone} max={store.quranPlan.target} />
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>متبقي {Math.max(0, store.quranPlan.target - quranDone)}</Text>
+        <SulyButton title="متابعة الورد" secondary onPress={() => router.push("/(tabs)/quran")} />
+      </SulyCard>
 
-      <SulyCard style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+      <SulyCard style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <Pressable onPress={() => updateStore((current) => ({ ...current, tasbeehCounts: { ...current.tasbeehCounts, [today]: (current.tasbeehCounts[today] ?? 0) + 1 } }))} accessibilityRole="button" accessibilityLabel="زيادة عداد التسبيح" style={{ width: 58, height: 58, borderRadius: 20, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center" }}>
           <MaterialCommunityIcons name="plus" size={26} color="#17392F" />
         </Pressable>
-        <View style={{ alignItems: "flex-end", flex: 1, marginRight: 12 }}>
-          <Text style={{ color: colors.muted, fontSize: 13 }}>عداد التسبيح السريع</Text>
-          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 24 }}>{tasbeehCount} مرة</Text>
+        <View style={{ flex: 1, alignItems: "flex-end", gap: 4 }}>
+          <Text style={{ color: colors.muted, fontSize: 13 }}>إجمالي الأذكار اليوم</Text>
+          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 24 }}>{totalDhikr} مرة</Text>
+          <Text style={{ color: colors.muted, fontSize: 12 }}>عداد التسبيح: {tasbeehCount} مرة</Text>
+          <SulyButton title="افتح الأذكار" secondary onPress={() => router.push("/(tabs)/adhkar")} />
         </View>
         <MaterialCommunityIcons name="hand-heart-outline" size={25} color={colors.gold} />
       </SulyCard>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter, type Href } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme, ProgressBar } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
@@ -72,14 +73,24 @@ export default function QuranScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading title="الورد القرآني" subtitle="خطة تناسب وقتك، وخطوة في كل مرة" showBack action={<Pressable onPress={() => router.push("/settings")}><Text style={{ color: colors.gold, fontWeight: "700" }}>الإعدادات</Text></Pressable>} />
-      <SulyButton title="القراء والتلاوات · إذاعة القرآن" secondary onPress={() => router.push("/audio")} />
+      <ScreenHeading title="القرآن" subtitle="وردك اليومي وخيارات القراءة والاستماع" action={<Pressable onPress={() => router.push("/settings")}><Text style={{ color: colors.gold, fontWeight: "700" }}>الإعدادات</Text></Pressable>} />
+      <View style={{ flexDirection: "row-reverse", gap: 10 }}>
+        <Pressable onPress={() => router.push("/quran-reader" as Href)} accessibilityRole="button" style={{ flex: 1, minHeight: 104, borderRadius: 18, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, padding: 14, justifyContent: "center", gap: 8 }}>
+          <MaterialCommunityIcons name="book-open-variant" size={24} color={colors.gold} />
+          <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: "right" }}>افتح المصحف</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>آخر صفحة: {lastPage}</Text>
+        </Pressable>
+        <Pressable onPress={() => router.push("/audio")} accessibilityRole="button" style={{ flex: 1, minHeight: 104, borderRadius: 18, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, padding: 14, justifyContent: "center", alignItems: "flex-end", gap: 8 }}>
+          <MaterialCommunityIcons name="headphones" size={24} color={colors.gold} />
+          <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: "right" }}>التلاوات والإذاعة</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>القراء والمحطات</Text>
+        </Pressable>
+      </View>
       <SulyCard style={{ backgroundColor: colors.card, gap: 14 }}>
         <Text style={{ color: colors.muted, textAlign: "right" }}>ورد اليوم</Text>
         <Text style={{ color: colors.text, textAlign: "right", fontSize: 19, fontWeight: "700" }}>{goalCaption}</Text>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Text style={{ color: colors.muted }}>متبقي {remaining} {selectedMode.unit}</Text><Text style={{ color: colors.text, fontSize: 27, fontWeight: "800" }}>{progress} / {store.quranPlan.target}</Text></View>
         <ProgressBar value={progress} max={store.quranPlan.target} color={colors.gold} />
-        <SulyButton title={`افتح المصحف · الصفحة ${lastPage}`} secondary onPress={() => router.push("/quran-reader" as Href)} />
         <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>الصفحات التي سجّلت قراءتها اليوم: {pagesReadToday}</Text>
         {store.quranPlan.targetEndDate ? <Text style={{ color: colors.muted, textAlign: "right" }}>موعد هدف الختم: {store.quranPlan.targetEndDate}{endDateDays !== null ? endDateDays >= 0 ? ` · متبقٍ ${endDateDays} يومًا` : " · تجاوز الموعد المحدد" : ""}</Text> : null}
         {store.quranPlan.mode === "pages" ? <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>يُحدّث تقدم الصفحات تلقائيًا عند تسجيل قراءة الصفحة في المصحف.</Text> : <View style={{ flexDirection: "row", gap: 10 }}><SulyButton title={`أتممت ${store.quranPlan.mode === "minutes" ? "10 دقائق" : "وحدة واحدة"}`} onPress={() => addProgress(store.quranPlan.mode === "minutes" ? 10 : 1)} /><View style={{ width: 92 }}><SulyButton title="تراجع" secondary onPress={() => addProgress(store.quranPlan.mode === "minutes" ? -10 : -1)} /></View></View>}

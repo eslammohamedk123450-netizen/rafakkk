@@ -44,7 +44,7 @@ export default function FavoritesScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading title="المفضلة" subtitle="الأذكار والأحاديث التي اخترت الاحتفاظ بها" />
+      <ScreenHeading title="المفضلة" subtitle="الأذكار والأحاديث التي اخترت الاحتفاظ بها" showBack />
       {entries.length === 0 && hadithEntries.length === 0 ? (
         <SulyCard>
           <MaterialCommunityIcons name="heart-outline" size={34} color={colors.gold} />

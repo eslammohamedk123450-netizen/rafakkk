@@ -14,6 +14,12 @@ const NAFILAH = [
   { id: "qiyam", label: "قيام الليل" },
 ];
 
+const PRAYER_TOOLS = [
+  { title: "اتجاه القبلة", icon: "compass-outline", route: "/qibla" },
+  { title: "شرح الصلاة", icon: "book-open-page-variant", route: "/prayer-guide" },
+  { title: "التقويم الهجري", icon: "calendar-month-outline", route: "/hijri-calendar" },
+] as const;
+
 export default function PrayerScreen() {
   const router = useRouter();
   const { store, updateStore } = useAppStore();
@@ -69,6 +75,16 @@ export default function PrayerScreen() {
           <SulyButton title="إعداد الموقع وطريقة الحساب" onPress={() => router.push("/settings")} />
         </SulyCard>
       )}
+
+      <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: "right", marginTop: 2 }}>أدوات الصلاة</Text>
+      <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>
+        {PRAYER_TOOLS.map((item) => (
+          <Pressable key={item.route} onPress={() => router.push(item.route)} accessibilityRole="button" style={{ flex: 1, minWidth: "30%", minHeight: 100, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 12, justifyContent: "center", alignItems: "flex-end", gap: 8 }}>
+            <MaterialCommunityIcons name={item.icon} size={23} color={colors.gold} />
+            <Text style={{ color: colors.text, fontSize: 13, fontWeight: "700", textAlign: "right" }}>{item.title}</Text>
+          </Pressable>
+        ))}
+      </View>
 
       <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: "right", marginTop: 2 }}>النوافل (اختياري)</Text>
       <SulyCard>
