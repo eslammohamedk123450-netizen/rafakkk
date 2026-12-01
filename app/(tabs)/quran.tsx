@@ -46,7 +46,7 @@ export default function QuranScreen() {
     if (sessionTimes.length !== enteredTimes.length) { setNotice("اكتب مواعيد الجلسات بصيغة 24 ساعة مثل 08:00."); return; }
     if (sessionTimes.length > 0 && sessionTimes.length !== sessionCount) { setNotice("عدد المواعيد يجب أن يساوي عدد الجلسات، أو اترك خانة المواعيد فارغة."); return; }
     const cleanEndDate = endDate.trim();
-    if (cleanEndDate && (!/^\d{4}-\d{2}-\d{2}$/.test(cleanEndDate) || Number.isNaN(Date.parse(`${cleanEndDate}T00:00:00Z`)) || new Date(`${cleanEndDate}T00:00:00Z`).toISOString().slice(0, 10) !== cleanEndDate)) { setNotice("أدخل تاريخًا صحيحًا بصيغة YYYY-MM-DD."); return; }
+    if (cleanEndDate && (!/^\d{4}-\d{2}-\d{2}$/.test(cleanEndDate) || Number.isNaN(Date.parse(`${cleanEndDate}T00:00:00Z`)) || new Date(`${cleanEndDate}T00:00:00Z`).toISOString().slice(0, 10) !== cleanEndDate)) { setNotice("أدخل تاريخًا صحيحًا بصيغة السنة-الشهر-اليوم."); return; }
     updateStore((current) => ({ ...current, quranPlan: { ...current.quranPlan, mode, target: numericTarget, sessionsPerDay: sessionCount, sessionTimes, surahName: surahName.trim(), passage: passage.trim(), targetEndDate: cleanEndDate || undefined } }));
     setTarget(`${numericTarget}`);
     setSessions(`${sessionCount}`);
@@ -94,7 +94,7 @@ export default function QuranScreen() {
         {mode === "surah" ? <><SulyInput label="اسم السورة أو مجموعة السور" value={surahName} onChangeText={setSurahName} placeholder="مثال: سورة الملك" /><SulyInput label="المقطع أو حدود القراءة" value={passage} onChangeText={setPassage} placeholder="مثال: من الآية ... إلى ..." /></> : null}
         <SulyInput label="عدد جلسات القراءة يوميًا" value={sessions} onChangeText={setSessions} keyboardType="number-pad" />
         <SulyInput label="مواعيد الجلسات (افصل بينها بفاصلة)" value={times} onChangeText={setTimes} placeholder="08:00، 18:00" />
-        <SulyInput label="موعد هدف الختم (اختياري، YYYY-MM-DD)" value={endDate} onChangeText={setEndDate} placeholder="2026-12-31" />
+        <SulyInput label="موعد هدف الختم (اختياري)" value={endDate} onChangeText={setEndDate} placeholder="2026-12-31" />
         <SulyButton title="حفظ الخطة" onPress={savePlan} />
         {notice ? <Text style={{ color: colors.gold, textAlign: "right" }}>{notice}</Text> : null}
       </SulyCard>
