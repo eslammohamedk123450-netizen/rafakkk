@@ -14,6 +14,7 @@ import { CHILDCARE_SECTIONS } from "../content/childcare-sections";
 import { HAJJ_SECTIONS } from "../content/hajj-sections";
 import { SCHOOL_SECTIONS } from "../content/school-sections";
 import { RAMADAN_SECTIONS } from "../content/ramadan-sections";
+import { SITUATIONS_SECTIONS } from "../content/situations-data";
 import { normalizeArabic } from "../library/normalize";
 
 export type SearchKind = "topic" | "hadith" | "story";
@@ -35,6 +36,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/marriage", sections: MARRIAGE_SECTIONS },
   { route: "/tongue", sections: TONGUE_SECTIONS },
   { route: "/school", sections: SCHOOL_SECTIONS },
+  { route: "/situations", sections: SITUATIONS_SECTIONS },
   { route: "/religions", sections: RELIGIONS_SECTIONS },
   { route: "/stories-real", sections: STORIES_REAL_SECTIONS },
   { route: "/cultures", sections: CULTURES_SECTIONS },
