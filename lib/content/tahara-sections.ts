@@ -11,8 +11,8 @@ export const TAHARA_SECTIONS: FamilySection[] = [
   },
   {
     id: "prayer-adhkar",
-    title: "أذكار الصلاة",
-    description: "أذكار القيام والركوع والسجود والتشهد من الأحاديث الصحيحة.",
+    title: "الصلاة: أذكارها وقضاؤها",
+    description: "أذكار القيام والركوع والسجود والتشهد، والصلاة الفائتة.",
     topics: PRAYER_TOPICS,
   },
 ];
