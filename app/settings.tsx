@@ -53,7 +53,7 @@ export default function SettingsScreen() {
     try {
       new Intl.DateTimeFormat("ar", { timeZone }).format(new Date());
     } catch {
-      setNotice("تحقق من معرّف المنطقة الزمنية، مثل Asia/Riyadh.");
+      setNotice("تحقق من اختيار المدينة أو المنطقة الزمنية.");
       return;
     }
     updateStore({ location: { name: cityName.trim(), latitude: lat, longitude: lon, timeZone, source: "manual" } });
@@ -129,7 +129,7 @@ export default function SettingsScreen() {
     const clockPattern = /^([01]\d|2[0-3]):[0-5]\d$/;
     const validTimes = [...new Set(enteredTimes.filter((item) => clockPattern.test(item)))].sort();
     if (validTimes.length !== enteredTimes.length) {
-      setNotice("اكتب الأوقات بصيغة HH:MM بنظام 24 ساعة، مثل 09:00.");
+      setNotice("اكتب الأوقات بنظام ٢٤ ساعة، مثل ٠٩:٠٠.");
       return;
     }
     if (validTimes.length > parsedLimit) {
@@ -137,7 +137,7 @@ export default function SettingsScreen() {
       return;
     }
     if (!clockPattern.test(quietStartDraft) || !clockPattern.test(quietEndDraft)) {
-      setNotice("أدخل بداية الهدوء ونهايته بصيغة HH:MM صحيحة.");
+      setNotice("أدخل بداية الهدوء ونهايته بوقت صحيح بنظام ٢٤ ساعة.");
       return;
     }
     updateStore((current) => ({ ...current, notificationPrefs: { ...current.notificationPrefs, dailyLimit: parsedLimit, messageTimes: validTimes, quietStart: quietStartDraft, quietEnd: quietEndDraft } }));
@@ -162,9 +162,9 @@ export default function SettingsScreen() {
         <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 7 }}>{CITIES.map((city) => <TinyTag key={city.name} title={city.name} selected={store.location?.name === city.name} onPress={() => chooseCity(city)} />)}</View>
         <SulyInput label="اسم المدينة أو الموقع" value={cityName} onChangeText={setCityName} placeholder="مدينتي" />
         <View style={{ flexDirection: "row", gap: 8 }}><View style={{ flex: 1 }}><SulyInput label="خط العرض" value={latitude} onChangeText={setLatitude} keyboardType="decimal-pad" placeholder="30.0444" /></View><View style={{ flex: 1 }}><SulyInput label="خط الطول" value={longitude} onChangeText={setLongitude} keyboardType="decimal-pad" placeholder="31.2357" /></View></View>
-        <SulyInput label="المنطقة الزمنية (IANA)" value={timeZone} onChangeText={setTimeZone} placeholder="Asia/Riyadh" />
+        
         <SulyButton title="حفظ الموقع يدويًا" onPress={saveLocation} />
-        <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>تتبع المنطقة الزمنية قواعد التوقيت الصيفي الخاصة بالمدينة. إذا كنت تستخدم إحداثيات يدوية في مدينة أخرى، أدخل معرّفها الزمني هنا.</Text>
+        <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>تُضبط المنطقة الزمنية تلقائيًا عند اختيار مدينة، أو تُستخدم المنطقة الزمنية المضبوطة على جهازك.</Text>
       </SulyCard>
 
       <SulyCard>
@@ -182,7 +182,7 @@ export default function SettingsScreen() {
 
       <SulyCard>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Pressable onPress={toggleMasterNotifications}><Text style={{ color: store.notificationPrefs.enabled ? colors.gold : colors.muted, fontWeight: "700" }}>{store.notificationPrefs.enabled ? "مفعّلة" : "متوقفة"}</Text></Pressable><Text style={{ color: colors.text, fontSize: 18, fontWeight: "700" }}>تنبيهات الصلاة</Text></View>
-        <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>تُجدول التنبيهات محليًا على الهاتف. قد يؤخر Android بعضها بسبب أذونات النظام أو توفير البطارية؛ لا نضمن توقيتًا دقيقًا دائمًا.</Text>
+        <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>تُجدول التنبيهات محليًا على الهاتف. قد يؤخر نظام أندرويد بعضها بسبب أذونات النظام أو توفير البطارية؛ لا نضمن توقيتًا دقيقًا دائمًا.</Text>
         {!store.location ? <Text style={{ color: colors.gold, textAlign: "right" }}>اختر موقعًا لتفعيل الجدولة.</Text> : null}
         {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => {
           const prefs = store.notificationPrefs.prayers[id];
@@ -198,7 +198,7 @@ export default function SettingsScreen() {
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Pressable onPress={toggleGentleMessages}><Text style={{ color: store.notificationPrefs.gentleMessages ? colors.gold : colors.muted, fontWeight: "700" }}>{store.notificationPrefs.gentleMessages ? "مفعّلة" : "متوقفة"}</Text></Pressable><Text style={{ color: colors.text, fontSize: 18, fontWeight: "700" }}>رسائل لطيفة</Text></View>
         <Text style={{ color: colors.muted, textAlign: "right" }}>رسائل عربية محلية من التطبيق، وليست أحاديث أو آيات. يمكنك اختيار تصنيفاتها والحد الأقصى وأوقات الهدوء.</Text>
         <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 7 }}>{MESSAGE_CATEGORIES.map((item) => <TinyTag key={item.id} title={item.label} selected={store.notificationPrefs.messageCategories[item.id]} onPress={() => toggleMessageCategory(item.id)} />)}</View>
-        <SulyInput label="أوقات الرسائل (HH:MM، افصل بفاصلة)" value={timesDraft} onChangeText={setTimesDraft} placeholder="09:00، 14:00، 19:00" />
+        <SulyInput label="أوقات الرسائل بنظام ٢٤ ساعة، افصل بينها بفاصلة" value={timesDraft} onChangeText={setTimesDraft} placeholder="09:00، 14:00، 19:00" />
         <SulyInput label="الحد الأقصى يوميًا (1–8)" value={dailyLimitDraft} onChangeText={setDailyLimitDraft} keyboardType="number-pad" />
         <View style={{ flexDirection: "row", gap: 8 }}><View style={{ flex: 1 }}><SulyInput label="بداية الهدوء" value={quietStartDraft} onChangeText={setQuietStartDraft} placeholder="22:00" /></View><View style={{ flex: 1 }}><SulyInput label="نهاية الهدوء" value={quietEndDraft} onChangeText={setQuietEndDraft} placeholder="07:00" /></View></View>
         <SulyButton title="حفظ تفضيلات الرسائل" onPress={saveMessageSettings} />
