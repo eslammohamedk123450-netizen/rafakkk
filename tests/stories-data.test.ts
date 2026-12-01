@@ -20,15 +20,16 @@ const surahNames: Record<string, number> = {
 
 describe("قصص الأنبياء والصحابة والأئمة", () => {
   it("يبدأ بقصة النبي محمد ﷺ ثم بقية القصص دون تكرار", () => {
-    expect(STORIES[0].id).toBe("prophet-muhammad");
-    expect(STORIES[0].title).toBe("سيرة النبي محمد ﷺ");
+    expect(STORIES[0].id).toBe("prophet-muhammad-ch01");
+    expect(STORIES[0].title).toContain("الفصل الأول");
+    expect(STORIES[0].group).toBe("sira");
     expect(new Set(STORIES.map((story) => story.id)).size).toBe(STORIES.length);
-    expect(STORIES.length).toBeGreaterThanOrEqual(9);
+    expect(STORIES.length).toBeGreaterThanOrEqual(36);
   });
 
   it("لكل قصة مجموعة معروفة من مجموعات الأيقونات", () => {
     const groupIds = STORY_GROUPS.map((group) => group.id);
-    expect(groupIds).toEqual(["prophets", "quran", "companions", "imams"]);
+    expect(groupIds).toEqual(["sira", "prophets", "quran", "companions", "imams"]);
     for (const group of STORY_GROUPS) {
       expect(group.title).not.toMatch(hasLatin);
       expect(group.icon.length).toBeGreaterThan(2);
@@ -36,7 +37,8 @@ describe("قصص الأنبياء والصحابة والأئمة", () => {
     for (const story of STORIES) {
       expect(groupIds).toContain(story.group);
     }
-    expect(STORIES.filter((story) => story.group === "prophets").length).toBeGreaterThanOrEqual(8);
+    expect(STORIES.filter((story) => story.group === "prophets").length).toBeGreaterThanOrEqual(7);
+    expect(STORIES.filter((story) => story.group === "sira").length).toBe(28);
   });
 
   it("لكل قصة مرجع عربي ودرس عربي دون روابط", () => {
@@ -44,7 +46,8 @@ describe("قصص الأنبياء والصحابة والأئمة", () => {
       expect(story.reference.trim()).not.toBe("");
       expect(story.reference).not.toMatch(hasLatin);
       expect(story.title).not.toMatch(hasLatin);
-      expect(story.lesson).not.toMatch(hasLatin);
+      if (story.lesson) expect(story.lesson).not.toMatch(hasLatin);
+      if (story.icon) expect(story.icon.length).toBeGreaterThan(2);
       expect("url" in story).toBe(false);
     }
   });
@@ -57,20 +60,21 @@ describe("قصص الأنبياء والصحابة والأئمة", () => {
         );
         expect("scene" in page).toBe(false);
       }
-      expect(Object.keys(story).sort()).toEqual(["group", "id", "lesson", "pages", "reference", "title"]);
+      const expectedKeys = ["group", "id", "pages", "reference", "title", ...(story.icon ? ["icon"] : []), ...(story.lesson ? ["lesson"] : [])].sort();
+      expect(Object.keys(story).sort()).toEqual(expectedKeys);
     }
   });
 
-  it("لكل قصة خمس صفحات على الأقل، وقصة النبي ﷺ كاملة بصفحاتها", () => {
+  it("لكل قصة خمس صفحات على الأقل، وكل فصل من السيرة قسم واحد على الأقل", () => {
     for (const story of STORIES) {
-      expect(story.pages.length).toBeGreaterThanOrEqual(5);
+      expect(story.pages.length).toBeGreaterThanOrEqual(story.group === "sira" ? 1 : 5);
       for (const page of story.pages) {
         expect(page.text.trim().length).toBeGreaterThan(20);
         expect(page.text).not.toMatch(hasLatin);
         if (page.title) expect(page.title).not.toMatch(hasLatin);
       }
     }
-    expect(STORIES[0].pages.length).toBeGreaterThanOrEqual(15);
+    expect(STORIES.filter((story) => story.group === "sira").reduce((total, story) => total + story.pages.length, 0)).toBeGreaterThanOrEqual(60);
   });
 
   it("يطابق نص كل آية بيانات المصحف حرفيًا", () => {

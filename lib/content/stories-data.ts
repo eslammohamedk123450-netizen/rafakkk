@@ -1,6 +1,6 @@
-import { PROPHET_STORY } from "./story-prophet";
+import { SIRA_CHAPTERS } from "./story-sira";
 
-export type StoryGroupId = "prophets" | "quran" | "companions" | "imams";
+export type StoryGroupId = "sira" | "prophets" | "quran" | "companions" | "imams";
 
 export type StoryGroup = {
   id: StoryGroupId;
@@ -24,11 +24,13 @@ export type QuranStory = {
   title: string;
   reference: string;
   group: StoryGroupId;
+  icon?: string;
   pages: StoryPage[];
-  lesson: string;
+  lesson?: string;
 };
 
 export const STORY_GROUPS: StoryGroup[] = [
+  { id: "sira", title: "السيرة النبوية", icon: "mosque" },
   { id: "prophets", title: "الأنبياء", icon: "star-crescent" },
   { id: "quran", title: "قصص قرآنية", icon: "book-open-variant" },
   { id: "companions", title: "الصحابة", icon: "account-group-outline" },
@@ -36,7 +38,7 @@ export const STORY_GROUPS: StoryGroup[] = [
 ];
 
 export const STORIES: QuranStory[] = [
-  PROPHET_STORY,
+  ...SIRA_CHAPTERS,
   {
     id: "yusuf",
     title: "يوسف عليه السلام",
