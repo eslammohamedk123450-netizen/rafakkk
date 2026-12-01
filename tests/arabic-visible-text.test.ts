@@ -18,7 +18,7 @@ function withoutJsxExpressions(source: string): string {
     if (depth > 0) {
       if (quote) {
         if (escaped) escaped = false;
-        else if (char === "\\\\") escaped = true;
+        else if (char === "\\") escaped = true;
         else if (char === quote) quote = null;
         continue;
       }
@@ -57,7 +57,7 @@ describe("Arabic-only user-facing text", () => {
 
   it("keeps the story screen's displayed story fields fully Arabic", () => {
     const stories = read("../app/islamic-stories.tsx");
-    const values = [...stories.matchAll(/\\b(?:title|reference|summary|lesson):\\s*"([^"]*)"/g)].map((match) => match[1]);
+    const values = [...stories.matchAll(/\b(?:title|reference|summary|lesson):\s*"([^"]*)"/g)].map((match) => match[1]);
     expect(values.length).toBeGreaterThan(0);
     for (const value of values) expect(value).not.toMatch(hasLatin);
   });
@@ -80,8 +80,8 @@ describe("Arabic-only user-facing text", () => {
       "../app/hijri-calendar.tsx",
       "../app/admin.web.tsx",
     ];
-    const propPattern = /\\b(?:title|subtitle|label|placeholder|accessibilityLabel|sourceLabel|credit)\\s*=\\s*"([^"]*)"/g;
-    const textPattern = />([^<>{}\\n]+)</g;
+    const propPattern = /\b(?:title|subtitle|label|placeholder|accessibilityLabel|sourceLabel|credit)\s*=\s*"([^"]*)"/g;
+    const textPattern = />([^<>{}\n]+)</g;
     for (const path of screens) {
       const source = read(path);
       const jsx = withoutJsxExpressions(source);
