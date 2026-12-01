@@ -77,7 +77,7 @@ describe("القصص القرآنية المصوّرة", () => {
           quotedCount += 1;
         }
       }
-      expect(quotedCount).toBeGreaterThan(0);
+      expect(quotedCount).toBe(story.id === "luqman" ? 8 : 16);
       expect(story.reference).toContain("سورة");
     }
   });
