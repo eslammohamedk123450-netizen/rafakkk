@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useLocalSearchParams } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Clipboard from "expo-clipboard";
@@ -145,18 +146,23 @@ export default function HadithScreen() {
   const [query, setQuery] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copyErrorId, setCopyErrorId] = useState<string | null>(null);
+  const { id: focusParam } = useLocalSearchParams<{ id?: string }>();
+  const focusId = focusParam ? String(focusParam) : null;
 
   const visibleHadiths = useMemo(() => {
     const base = activeCategory === FEATURED
       ? HADITHS.filter((hadith) => FEATURED_IDS.has(hadith.id))
       : filterHadithsByCategory(activeCategory);
     const words = normalizeArabic(query).split(" ").filter(Boolean);
-    if (words.length === 0) return base;
+    // قادم من البحث: يظهر الحديث المطلوب أولًا ثم بقية الأحاديث.
+    const focused = focusId ? HADITHS.find((hadith) => hadith.id === focusId) : undefined;
+    const ordered = focused && words.length === 0 ? [focused, ...base.filter((hadith) => hadith.id !== focused.id)] : base;
+    if (words.length === 0) return ordered;
     return base.filter((hadith) => {
       const searchable = normalizeArabic([hadith.text, hadith.narrator, hadith.category].join(" "));
       return words.every((word) => searchable.includes(word));
     });
-  }, [activeCategory, query]);
+  }, [activeCategory, query, focusId]);
 
   const toggleFavorite = (hadith: Hadith) => {
     const key = FAVORITE_PREFIX + hadith.id;

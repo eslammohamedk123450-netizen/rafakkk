@@ -37,7 +37,7 @@ export type SearchEntry = {
   title: string;
   snippet: string;
   route: string;
-  params?: { section: string; topic: string };
+  params?: Record<string, string>;
   haystack: string;
   titleKey: string;
 };
@@ -106,6 +106,7 @@ export function buildSearchEntries(): SearchEntry[] {
       title: hadith.category + " · " + formatHadithReference(hadith),
       snippet: firstSentences(hadith.text),
       route: "/hadith",
+      params: { id: hadith.id },
       haystack: normalizeArabic(hadith.text + " " + hadith.category + " " + hadith.narrator),
       titleKey: normalizeArabic(hadith.category),
     });
@@ -118,6 +119,7 @@ export function buildSearchEntries(): SearchEntry[] {
       title: story.title,
       snippet: firstSentences(body),
       route: "/islamic-stories",
+      params: { story: story.id },
       haystack: normalizeArabic(story.title + " " + body),
       titleKey: normalizeArabic(story.title),
     });
