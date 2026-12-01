@@ -55,6 +55,10 @@ const SECTION_ICONS: Record<string, IconName> = {
   "sci-aql": "atom",
   "sci-sharia": "book-open-page-variant",
   "sci-divide": "sitemap-outline",
+  "pd-mistakes": "alert-circle-outline",
+  "pd-travel": "bag-suitcase-outline",
+  "pd-group": "account-group-outline",
+  "pd-sunan": "star-circle-outline",
 };
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
