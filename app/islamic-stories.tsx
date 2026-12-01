@@ -87,12 +87,16 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
       <SulyCard>
         <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 12 }}>
           <View style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
-            <MaterialCommunityIcons name="book-open-page-variant" size={24} color={colors.gold} />
+            <MaterialCommunityIcons name={(story.icon ?? "book-open-page-variant") as IconName} size={24} color={colors.gold} />
           </View>
           <View style={{ flex: 1, alignItems: "flex-end", gap: 5 }}>
             <Text style={{ color: colors.text, fontSize: 18, fontWeight: "800", textAlign: "right", fontFamily: "Amiri-Bold" }}>{story.title}</Text>
             <Text style={{ color: colors.gold, fontSize: 12, textAlign: "right" }}>{story.reference}</Text>
-            <Text style={{ color: colors.muted, fontSize: 12 }}>{arabicNumber(story.pages.length)} صفحات</Text>
+            <Text style={{ color: colors.muted, fontSize: 12 }}>
+              {story.group === "sira"
+                ? arabicNumber(story.pages.length) + (story.pages.length === 1 ? " قسم" : " أقسام")
+                : arabicNumber(story.pages.length) + " صفحات"}
+            </Text>
           </View>
           <MaterialCommunityIcons name="chevron-left" size={25} color={colors.muted} />
         </View>
@@ -122,6 +126,13 @@ export default function IslamicStoriesScreen() {
     setPageIndex(0);
   };
 
+  const isSira = activeStory?.group === "sira";
+  const siraStories = STORIES.filter((story) => story.group === "sira");
+  const siraIndex = activeStory ? siraStories.findIndex((story) => story.id === activeStory.id) : -1;
+  const nextSiraChapter = isSira && siraIndex >= 0 && siraIndex < siraStories.length - 1 ? siraStories[siraIndex + 1] : null;
+  const prevSiraChapter = isSira && siraIndex > 0 ? siraStories[siraIndex - 1] : null;
+  const readerPages = isSira && activeStory ? activeStory.pages : activePage ? [activePage] : [];
+
   return (
     <AppScreen>
       {activeStory && activePage ? (
@@ -134,28 +145,35 @@ export default function IslamicStoriesScreen() {
           />
 
           <SulyCard style={{ padding: 14, gap: 12 }}>
-            {activePage.title ? (
-              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>
-                {activePage.title}
+            {readerPages.map((page, sectionIndex) => (
+              <View key={isSira ? sectionIndex : pageIndex} style={{ gap: 12 }}>
+                {sectionIndex > 0 ? <View style={{ borderTopWidth: 1, borderTopColor: colors.border }} /> : null}
+                {page.title ? (
+                  <Text style={{ color: colors.gold, fontSize: isSira ? 16 : 13, fontWeight: "900", textAlign: "right", lineHeight: 28, fontFamily: "Amiri-Bold" }}>
+                    {page.title}
+                  </Text>
+                ) : null}
+                <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: "right", fontFamily: "Amiri" }}>
+                  {page.text}
+                </Text>
+                {page.ayah ? (
+                  <View style={{ backgroundColor: colors.card, borderRadius: 16, padding: 12, gap: 8 }}>
+                    <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: "right", fontWeight: "700", fontFamily: "Amiri-Bold" }}>
+                      {page.ayah.text}
+                    </Text>
+                    <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right", fontWeight: "700" }}>
+                      {page.ayah.reference}
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
+            ))}
+            {!isSira ? (
+              <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center", fontWeight: "700" }}>
+                صفحة {arabicNumber(pageIndex + 1)} من {arabicNumber(activeStory.pages.length)}
               </Text>
             ) : null}
-            <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: "right", fontFamily: "Amiri" }}>
-              {activePage.text}
-            </Text>
-            {activePage.ayah ? (
-              <View style={{ backgroundColor: colors.card, borderRadius: 16, padding: 12, gap: 8 }}>
-                <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: "right", fontWeight: "700", fontFamily: "Amiri-Bold" }}>
-                  {activePage.ayah.text}
-                </Text>
-                <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right", fontWeight: "700" }}>
-                  {activePage.ayah.reference}
-                </Text>
-              </View>
-            ) : null}
-            <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center", fontWeight: "700" }}>
-              صفحة {arabicNumber(pageIndex + 1)} من {arabicNumber(activeStory.pages.length)}
-            </Text>
-            {isLastPage ? (
+            {(isSira || isLastPage) && activeStory.lesson ? (
               <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, gap: 6 }}>
                 <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الدرس المستفاد</Text>
                 <Text style={{ color: colors.text, fontSize: 16, lineHeight: 30, textAlign: "right", fontFamily: "Amiri" }}>{activeStory.lesson}</Text>
@@ -165,14 +183,26 @@ export default function IslamicStoriesScreen() {
 
           <View style={{ flexDirection: "row-reverse", gap: 10 }}>
             <StoryButton
-              title="التالي"
-              disabled={isLastPage}
-              onPress={() => setPageIndex((current) => Math.min(current + 1, activeStory.pages.length - 1))}
+              title={isSira ? "الفصل التالي" : "التالي"}
+              disabled={isSira ? !nextSiraChapter : isLastPage}
+              onPress={() => {
+                if (isSira) {
+                  if (nextSiraChapter) openStory(nextSiraChapter);
+                } else {
+                  setPageIndex((current) => Math.min(current + 1, activeStory.pages.length - 1));
+                }
+              }}
             />
             <StoryButton
-              title="السابق"
-              disabled={pageIndex === 0}
-              onPress={() => setPageIndex((current) => Math.max(0, current - 1))}
+              title={isSira ? "الفصل السابق" : "السابق"}
+              disabled={isSira ? !prevSiraChapter : pageIndex === 0}
+              onPress={() => {
+                if (isSira) {
+                  if (prevSiraChapter) openStory(prevSiraChapter);
+                } else {
+                  setPageIndex((current) => Math.max(0, current - 1));
+                }
+              }}
             />
           </View>
         </>
@@ -212,7 +242,7 @@ export default function IslamicStoriesScreen() {
             })}
           </View>
           <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 20, textAlign: "center" }}>
-            تُعرض القصص بمعانٍ موجزة من الآيات والسيرة، دون إضافة تفاصيل لا يدل عليها النص.
+            السيرة النبوية بنصها الكامل المنقول حرفيًا من كتب ابن كثير، وبقية القصص بمعانٍ موجزة من الآيات والسيرة، دون إضافة تفاصيل لا يدل عليها النص.
           </Text>
         </>
       )}
