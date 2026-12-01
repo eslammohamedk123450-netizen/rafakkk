@@ -156,7 +156,7 @@ export const RELIGIONS_LECTURES: FamilyTopic[] = [
         {
           title: "اليعقوبية",
           icon: "account-group",
-          art: "city",
+          art: "scroll",
           paragraphs: [
             "أصحاب يعقوب: قالوا بالأقانيم الثلاثة كما ذكرنا، إلا أنهم قالوا: انقلبت الكلمة لحما ودما، فصار الإله هو المسيح. وهو الظاهر بجسده، بل هو هو.",
           ],
