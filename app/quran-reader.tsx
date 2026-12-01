@@ -130,7 +130,7 @@ export default function QuranReaderScreen() {
         <Text
           style={{
             color: colors.text,
-            fontFamily: Platform.OS === "android" ? "serif" : undefined,
+            fontFamily: "Amiri",
             fontSize,
             lineHeight: Math.round(fontSize * 2.05),
             textAlign: "justify",

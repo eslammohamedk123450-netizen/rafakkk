@@ -126,7 +126,7 @@ export default function AdhkarScreen() {
               <Pressable onPress={() => toggleFavorite(entry.id)} accessibilityLabel={favorite ? "إزالة من المفضلة" : "إضافة إلى المفضلة"} style={{ padding: 5 }}><MaterialCommunityIcons name={favorite ? "heart" : "heart-outline"} size={22} color={favorite ? colors.gold : colors.muted} /></Pressable>
               <View style={{ flex: 1, alignItems: "flex-end", marginRight: 8 }}><Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: "right" }}>{entry.title}</Text>{entry.repetition ? <Text style={{ color: colors.gold, fontSize: 12, marginTop: 3 }}>{entry.repetition}</Text> : null}</View>
             </View>
-            <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: "right" }}>{entry.body}</Text>
+            <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 38, textAlign: "right", fontFamily: "Amiri" }}>{entry.body}</Text>
             <View style={{ padding: 11, borderRadius: 13, backgroundColor: colors.card, gap: 4 }}>
               <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceReference}</Text>
               {entry.authenticity && entry.authenticity !== "مخصص" ? <Text style={{ color: colors.accent, fontSize: 12, textAlign: "right" }}>الحكم المنقول: {entry.authenticity}</Text> : <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>نص مخصص؛ لم تتم مراجعته كمصدر ديني.</Text>}

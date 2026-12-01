@@ -83,8 +83,8 @@ export function ScreenHeading({
       <View style={{ flex: 1, minWidth: 0, flexDirection: "row-reverse", alignItems: "center", gap: 8 }}>
         {showBack || onBack ? <BackButton onPress={onBack} /> : null}
         <View style={{ flex: 1, minWidth: 0, alignItems: "flex-end" }}>
-          <Text style={{ color: colors.text, fontSize: 28, fontWeight: "800", textAlign: "right" }}>{title}</Text>
-          {subtitle ? <Text style={{ color: colors.muted, fontSize: 14, marginTop: 4, textAlign: "right" }}>{subtitle}</Text> : null}
+          <Text style={{ color: colors.text, fontSize: 30, fontWeight: "800", textAlign: "right", fontFamily: "Amiri-Bold" }}>{title}</Text>
+          {subtitle ? <Text style={{ color: colors.muted, fontSize: 15, marginTop: 4, textAlign: "right", lineHeight: 24, fontFamily: "Amiri" }}>{subtitle}</Text> : null}
         </View>
       </View>
       {action}
@@ -99,21 +99,21 @@ export function SulyCard({ children, style }: { children: ReactNode; style?: Vie
 
 export function SectionTitle({ children, trailing }: { children: string; trailing?: ReactNode }) {
   const { colors } = useSulyTheme();
-  return <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 4 }}><Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: "right" }}>{children}</Text>{trailing}</View>;
+  return <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 4 }}><Text style={{ color: colors.text, fontSize: 21, fontWeight: "700", textAlign: "right", fontFamily: "Amiri-Bold" }}>{children}</Text>{trailing}</View>;
 }
 
 export function SulyButton({ title, onPress, secondary = false, disabled = false }: { title: string; onPress: () => void; secondary?: boolean; disabled?: boolean }) {
   const { colors } = useSulyTheme();
   return (
     <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 48, borderRadius: 16, paddingHorizontal: 16, justifyContent: "center", alignItems: "center", backgroundColor: secondary ? colors.card : colors.gold, borderWidth: secondary ? 1 : 0, borderColor: colors.border, opacity: disabled ? 0.45 : pressed ? 0.78 : 1 })}>
-      <Text style={{ color: secondary ? colors.text : "#17392F", fontSize: 16, fontWeight: "700", textAlign: "center" }}>{title}</Text>
+      <Text style={{ color: secondary ? colors.text : "#17392F", fontSize: 16, fontWeight: "700", textAlign: "center", fontFamily: "Amiri-Bold" }}>{title}</Text>
     </Pressable>
   );
 }
 
 export function SulyInput({ label, value, onChangeText, placeholder, keyboardType = "default", ...props }: TextInputProps & { label: string; value: string; onChangeText: (value: string) => void }) {
   const { colors } = useSulyTheme();
-  return <View style={{ gap: 6 }}><Text style={{ color: colors.muted, fontSize: 13, textAlign: "right" }}>{label}</Text><TextInput {...props} value={value} onChangeText={onChangeText} placeholder={placeholder} keyboardType={keyboardType} placeholderTextColor={colors.muted} style={{ minHeight: 46, borderRadius: 13, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.field, color: colors.text, paddingHorizontal: 12, textAlign: "right", fontSize: 16 }} /></View>;
+  return <View style={{ gap: 6 }}><Text style={{ color: colors.muted, fontSize: 14, textAlign: "right", fontFamily: "Amiri" }}>{label}</Text><TextInput {...props} value={value} onChangeText={onChangeText} placeholder={placeholder} keyboardType={keyboardType} placeholderTextColor={colors.muted} style={{ minHeight: 46, borderRadius: 13, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.field, color: colors.text, paddingHorizontal: 12, textAlign: "right", fontSize: 16, fontFamily: "Amiri" }} /></View>;
 }
 
 export function ProgressBar({ value, max, color }: { value: number; max: number; color?: string }) {
@@ -124,5 +124,5 @@ export function ProgressBar({ value, max, color }: { value: number; max: number;
 
 export function TinyTag({ title, selected = false, onPress }: { title: string; selected?: boolean; onPress?: () => void }) {
   const { colors } = useSulyTheme();
-  return <Pressable onPress={onPress} style={{ borderRadius: 999, borderWidth: 1, borderColor: selected ? colors.gold : colors.border, backgroundColor: selected ? colors.card : "transparent", paddingVertical: 8, paddingHorizontal: 12 }}><Text style={{ color: selected ? colors.gold : colors.text, fontWeight: selected ? "700" : "500", textAlign: "center" }}>{title}</Text></Pressable>;
+  return <Pressable onPress={onPress} style={{ borderRadius: 999, borderWidth: 1, borderColor: selected ? colors.gold : colors.border, backgroundColor: selected ? colors.card : "transparent", paddingVertical: 8, paddingHorizontal: 12 }}><Text style={{ color: selected ? colors.gold : colors.text, fontWeight: selected ? "700" : "500", textAlign: "center", fontSize: 15, fontFamily: "Amiri" }}>{title}</Text></Pressable>;
 }

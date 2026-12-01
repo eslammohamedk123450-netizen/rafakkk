@@ -53,7 +53,7 @@ export default function LibraryBookScreen() {
               </View>
             ) : null}
             {item.title ? <Text style={{ color: colors.text, fontWeight: "800", textAlign: "right" }}>{item.title}</Text> : null}
-            <Text selectable style={{ color: colors.text, fontSize: 18, lineHeight: 34, textAlign: "right" }}>{item.text}</Text>
+            <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 38, textAlign: "right", fontFamily: "Amiri" }}>{item.text}</Text>
             {item.narrator ? <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>الراوي: {item.narrator}</Text> : null}
             <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: "right" }}>{item.reference}</Text>
             <Pressable
