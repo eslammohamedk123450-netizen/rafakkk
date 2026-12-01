@@ -41,6 +41,7 @@ const env = {
 // Expo serializes this browser-safe subset into native and web bundles. The server-only
 // MANUS_API_KEY and MANUS_JWT_SECRET must never enter this object.
 const publicRuntime = {
+  buildSha: process.env.GITHUB_SHA ?? "",
   oauthPortalUrl:
     process.env.MANUS_OAUTH_PORTAL_URL ??
     process.env.VITE_OAUTH_PORTAL_URL ??
