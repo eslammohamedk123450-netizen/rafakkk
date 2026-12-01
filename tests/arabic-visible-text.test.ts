@@ -1,0 +1,67 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { BUILTIN_CONTENT } from "../lib/content/seed";
+import { PRAYER_GUIDE_SECTIONS, PRAYER_GUIDE_SOURCES } from "../lib/content/prayer-guide";
+
+const hasLatin = /[A-Za-z]/;
+const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
+
+describe("Arabic-only user-facing text", () => {
+  it("keeps built-in source names and references fully Arabic", () => {
+    for (const entry of BUILTIN_CONTENT) {
+      expect(entry.sourceName, entry.id).not.toMatch(hasLatin);
+      expect(entry.sourceReference, entry.id).not.toMatch(hasLatin);
+    }
+  });
+
+  it("keeps prayer guide headings, content, and source labels fully Arabic", () => {
+    for (const section of PRAYER_GUIDE_SECTIONS) {
+      expect(section.title).not.toMatch(hasLatin);
+      if (section.intro) expect(section.intro).not.toMatch(hasLatin);
+      if (section.source) expect(section.source.label).not.toMatch(hasLatin);
+      for (const item of section.items) {
+        expect(item.title).not.toMatch(hasLatin);
+        expect(item.body).not.toMatch(hasLatin);
+        if (item.source) expect(item.source.label).not.toMatch(hasLatin);
+      }
+    }
+    for (const source of PRAYER_GUIDE_SOURCES) expect(source.label).not.toMatch(hasLatin);
+  });
+
+  it("keeps the story screen's displayed story fields fully Arabic", () => {
+    const stories = read("../app/islamic-stories.tsx");
+    const values = [...stories.matchAll(/\\b(?:title|reference|summary|lesson):\\s*"([^"]*)"/g)].map((match) => match[1]);
+    expect(values.length).toBeGreaterThan(0);
+    for (const value of values) expect(value).not.toMatch(hasLatin);
+  });
+
+  it("keeps static screen labels and visible text free of Latin letters", () => {
+    const screens = [
+      "../app/(tabs)/index.tsx",
+      "../app/(tabs)/explore.tsx",
+      "../app/(tabs)/prayer.tsx",
+      "../app/(tabs)/quran.tsx",
+      "../app/(tabs)/adhkar.tsx",
+      "../app/(tabs)/favorites.tsx",
+      "../app/(tabs)/achievements.tsx",
+      "../app/prayer-guide.tsx",
+      "../app/islamic-stories.tsx",
+      "../app/qibla.tsx",
+      "../app/quran-reader.tsx",
+      "../app/settings.tsx",
+      "../app/audio.tsx",
+      "../app/hijri-calendar.tsx",
+      "../app/admin.web.tsx",
+    ];
+    const propPattern = /\\b(?:title|subtitle|label|placeholder|accessibilityLabel|sourceLabel|credit)\\s*=\\s*"([^"]*)"/g;
+    const textPattern = />([^<>{}\\n]+)</g;
+    for (const path of screens) {
+      const source = read(path);
+      const visible = [
+        ...[...source.matchAll(propPattern)].map((match) => match[1]),
+        ...[...source.matchAll(textPattern)].map((match) => match[1].trim()).filter(Boolean),
+      ];
+      for (const value of visible) expect(value, path).not.toMatch(hasLatin);
+    }
+  });
+});
