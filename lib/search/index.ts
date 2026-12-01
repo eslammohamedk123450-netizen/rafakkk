@@ -21,6 +21,7 @@ import { ZAKAT_SECTIONS } from "../content/zakat-sections";
 import { MAWARITH_SECTIONS } from "../content/mawarith-sections";
 import { SCHOOL_SECTIONS } from "../content/school-sections";
 import { RAMADAN_SECTIONS } from "../content/ramadan-sections";
+import { CIV_SECTIONS } from "../content/civ-sections";
 import { SITUATIONS_SECTIONS } from "../content/situations-data";
 import { PRAYER_DETAIL_SECTIONS } from "../content/prayer-detail-sections";
 import { normalizeArabic } from "../library/normalize";
@@ -58,6 +59,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/childcare", sections: CHILDCARE_SECTIONS },
   { route: "/ruqya", sections: RUQYA_SECTIONS },
   { route: "/ramadan", sections: RAMADAN_SECTIONS },
+  { route: "/civilizations", sections: CIV_SECTIONS },
   { route: "/hajj", sections: HAJJ_SECTIONS },
   { route: "/afterlife", sections: AFTERLIFE_SECTIONS },
   { route: "/zakat", sections: ZAKAT_SECTIONS },
