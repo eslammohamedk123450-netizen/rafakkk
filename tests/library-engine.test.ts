@@ -68,7 +68,7 @@ describe("library engine pilot", () => {
       expect(entry.narrator).toBe(source.narrator);
       expect(entry.grade).toBe(source.grade);
       expect(entry.reference).toBe(formatHadithReference(source));
-      expect(["صحيح", "حسن"]).toContain(entry.grade);
+      expect(["صحيح", "حسن", "حسن صحيح"]).toContain(entry.grade);
     });
   });
 

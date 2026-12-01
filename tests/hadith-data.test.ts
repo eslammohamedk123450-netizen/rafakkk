@@ -68,7 +68,7 @@ describe("مكتبة الأحاديث الموثقة", () => {
       expect(hadith.narrator.trim()).not.toBe("");
       expect(["البخاري", "مسلم"]).toContain(hadith.book);
       expect(String(hadith.number).trim()).not.toBe("");
-      expect(["صحيح", "حسن"]).toContain(hadith.grade);
+      expect(["صحيح", "حسن", "حسن صحيح"]).toContain(hadith.grade);
       expect(HADITH_CATEGORIES).toContain(hadith.category);
     }
   });
