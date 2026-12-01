@@ -13,7 +13,8 @@ function letters(value: string): string {
     .replace(/[ً-ْ]/g, "").replace(/ٰ/g, "ا").replace(/ـ/g, "").replace(/ٱ/g, "ا")
     .replace(/[^ء-ي]/g, "").replace(/[ءأإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
 }
-const norm = (v: string) => v.split(/\s+/).map(letters).filter((w) => w.length > 0).join(" ");
+// المقارنة على سيل الحروف العربية وحدها، فلا تتأثر بالمسافات وعلامات الترقيم.
+const norm = (v: string) => v.split(/\s+/).map(letters).join("");
 
 describe("العلوم", () => {
   it("القسم مسجل وفيه كل المواضيع وكل موضوع درس مقسّم إلى فصول", () => {
