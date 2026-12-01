@@ -87,7 +87,7 @@ function HadithCard({
         </Pressable>
       </View>
 
-      <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 35, textAlign: "right" }}>
+      <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 38, textAlign: "right", fontFamily: "Amiri" }}>
         {hadith.text}
       </Text>
 

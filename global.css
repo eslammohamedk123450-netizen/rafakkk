@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Amiri: Arabic font with proper tashkeel rendering on the web build.
+   The font files are bundled and registered via expo-font in app/_layout.tsx. */
+html,
+body {
+  font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+}

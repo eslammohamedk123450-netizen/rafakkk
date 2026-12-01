@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "react-native-reanimated";
 import { Platform } from "react-native";
+import { useFonts } from "expo-font";
 import "@/lib/_core/nativewind-pressable";
 import { ThemeProvider } from "@/lib/theme-provider";
 import {
@@ -68,6 +69,12 @@ export default function RootLayout() {
   );
   const [trpcClient] = useState(() => createTRPCClient());
 
+  // Amiri: Arabic font with full tashkeel (diacritics) support, bundled locally
+  const [fontsLoaded, fontsError] = useFonts({
+    Amiri: require("../assets/fonts/Amiri-Regular.ttf"),
+    "Amiri-Bold": require("../assets/fonts/Amiri-Bold.ttf"),
+  });
+
   // Ensure minimum 8px padding for top and bottom on mobile
   const providerInitialMetrics = useMemo(() => {
     const metrics = initialWindowMetrics ?? { insets: initialInsets, frame: initialFrame };
@@ -80,6 +87,9 @@ export default function RootLayout() {
       },
     };
   }, [initialInsets, initialFrame]);
+
+  // Wait for the Amiri font unless loading failed (never block the UI on a font error)
+  if (!fontsLoaded && !fontsError) return null;
 
   const content = (
     <GestureHandlerRootView style={{ flex: 1 }}>

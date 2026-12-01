@@ -43,8 +43,8 @@ function SectionCard({ section, onPress }: { section: FamilySection; onPress: ()
             <MaterialCommunityIcons name={SECTION_ICONS[section.id]} size={25} color={colors.gold} />
           </View>
           <View style={{ flex: 1, alignItems: "flex-end", gap: 5 }}>
-            <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: "right" }}>{section.title}</Text>
-            <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right", lineHeight: 20 }}>{section.description}</Text>
+            <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: "right", fontFamily: "Amiri-Bold" }}>{section.title}</Text>
+            <Text style={{ color: colors.muted, fontSize: 14, textAlign: "right", lineHeight: 24, fontFamily: "Amiri" }}>{section.description}</Text>
           </View>
           <MaterialCommunityIcons name="chevron-left" size={24} color={colors.muted} />
         </View>
@@ -69,7 +69,7 @@ function TopicCard({ topic, onPress }: { topic: FamilyTopic; onPress: () => void
         <View style={{ width: 44, height: 44, borderRadius: 15, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
           <MaterialCommunityIcons name={topic.icon as IconName} size={23} color={colors.gold} />
         </View>
-        <Text style={{ color: colors.text, fontSize: 14, fontWeight: "900", textAlign: "right", lineHeight: 22 }}>{topic.title}</Text>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: "right", lineHeight: 26, fontFamily: "Amiri-Bold" }}>{topic.title}</Text>
         <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: "right" }}>
           {toArabicDigits(topic.items.length) + " نصوص"}
         </Text>
@@ -88,7 +88,7 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
         </View>
         <View style={{ flex: 1, height: 1, backgroundColor: colors.border }} />
       </View>
-      <Text style={{ color: colors.text, textAlign: "right", fontSize: 16, lineHeight: 32, fontWeight: "700" }}>{item.text}</Text>
+      <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{item.text}</Text>
       {item.type === "quran" ? (
         <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>{item.reference}</Text>
       ) : null}
@@ -127,7 +127,7 @@ export default function FamilyScreen() {
           <>
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الشرح</Text>
-              <Text style={{ color: colors.text, textAlign: "right", fontSize: 15, lineHeight: 30 }}>{activeTopic.lesson.text}</Text>
+              <Text style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.lesson.text}</Text>
             </View>
             <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: "right" }}>الأدلة</Text>
             {activeTopic.items.map((item, index) => (
@@ -160,12 +160,12 @@ export default function FamilyScreen() {
                   <View style={{ width: 29, height: 29, borderRadius: 10, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
                     <Text style={{ color: colors.gold, fontWeight: "900", fontSize: 13 }}>{["١","٢","٣","٤","٥","٦"][index]}</Text>
                   </View>
-                  <Text style={{ color: colors.text, flex: 1, textAlign: "right", fontSize: 16, fontWeight: "900" }}>{point.title}</Text>
+                  <Text style={{ color: colors.text, flex: 1, textAlign: "right", fontSize: 17, fontWeight: "900", fontFamily: "Amiri-Bold" }}>{point.title}</Text>
                 </View>
-                <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 25, fontSize: 14 }}>{point.paragraph}</Text>
+                <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 27, fontSize: 15, fontFamily: "Amiri" }}>{point.paragraph}</Text>
                 <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 7 }}>
                   <Text style={{ color: colors.gold, textAlign: "right", fontSize: 12, fontWeight: "900" }}>الدليل</Text>
-                  <Text style={{ color: colors.text, textAlign: "right", fontSize: 15, lineHeight: 29, fontWeight: "700" }}>{point.evidence.text}</Text>
+                  <Text style={{ color: colors.text, textAlign: "right", fontSize: 16, lineHeight: 32, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{point.evidence.text}</Text>
                   <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>{point.evidence.reference}</Text>
                 </View>
               </View>

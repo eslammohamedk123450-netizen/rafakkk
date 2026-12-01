@@ -66,7 +66,7 @@ function GroupCard({
         <View style={{ width: 44, height: 44, borderRadius: 15, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
           <MaterialCommunityIcons name={icon as IconName} size={23} color={colors.gold} />
         </View>
-        <Text style={{ color: colors.text, fontSize: 15, fontWeight: "900", textAlign: "right", lineHeight: 22 }}>{title}</Text>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: "right", lineHeight: 25, fontFamily: "Amiri-Bold" }}>{title}</Text>
         <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: "right" }}>
           {arabicNumber(count) + (count === 1 ? " قصة" : " قصص")}
         </Text>
@@ -90,7 +90,7 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
             <MaterialCommunityIcons name="book-open-page-variant" size={24} color={colors.gold} />
           </View>
           <View style={{ flex: 1, alignItems: "flex-end", gap: 5 }}>
-            <Text style={{ color: colors.text, fontSize: 17, fontWeight: "800", textAlign: "right" }}>{story.title}</Text>
+            <Text style={{ color: colors.text, fontSize: 18, fontWeight: "800", textAlign: "right", fontFamily: "Amiri-Bold" }}>{story.title}</Text>
             <Text style={{ color: colors.gold, fontSize: 12, textAlign: "right" }}>{story.reference}</Text>
             <Text style={{ color: colors.muted, fontSize: 12 }}>{arabicNumber(story.pages.length)} صفحات</Text>
           </View>
@@ -139,12 +139,12 @@ export default function IslamicStoriesScreen() {
                 {activePage.title}
               </Text>
             ) : null}
-            <Text style={{ color: colors.text, fontSize: 16, lineHeight: 31, textAlign: "right" }}>
+            <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: "right", fontFamily: "Amiri" }}>
               {activePage.text}
             </Text>
             {activePage.ayah ? (
               <View style={{ backgroundColor: colors.card, borderRadius: 16, padding: 12, gap: 8 }}>
-                <Text style={{ color: colors.text, fontSize: 16, lineHeight: 31, textAlign: "right", fontWeight: "700" }}>
+                <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: "right", fontWeight: "700", fontFamily: "Amiri-Bold" }}>
                   {activePage.ayah.text}
                 </Text>
                 <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right", fontWeight: "700" }}>
@@ -158,7 +158,7 @@ export default function IslamicStoriesScreen() {
             {isLastPage ? (
               <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, gap: 6 }}>
                 <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الدرس المستفاد</Text>
-                <Text style={{ color: colors.text, fontSize: 15, lineHeight: 26, textAlign: "right" }}>{activeStory.lesson}</Text>
+                <Text style={{ color: colors.text, fontSize: 16, lineHeight: 30, textAlign: "right", fontFamily: "Amiri" }}>{activeStory.lesson}</Text>
               </View>
             ) : null}
           </SulyCard>
