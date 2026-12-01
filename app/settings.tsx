@@ -29,9 +29,17 @@ const MESSAGE_CATEGORIES = [
   { id: "encouragement", label: "التشجيع" },
 ] as const;
 
+const COMPANY_SITE = "https://suly.cloud";
+const CONTACTS = [
+  { label: "الاستفسارات العامة", address: "info@suly.cloud" },
+  { label: "المبيعات", address: "sales@suly.cloud" },
+  { label: "الشكاوى والدعم", address: "support@suly.cloud" },
+];
+
 export default function SettingsScreen() {
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
+  const appVersion = String(Constants.expoConfig?.version ?? "");
   const buildSha = String(Constants.expoConfig?.extra?.buildSha ?? "").slice(0, 7);
   const [cityName, setCityName] = useState(store.location?.name ?? "");
   const [latitude, setLatitude] = useState(store.location ? `${store.location.latitude}` : "");
@@ -302,6 +310,19 @@ export default function SettingsScreen() {
         <SulyButton title="فتح إعدادات الهاتف" secondary onPress={() => Linking.openSettings()} />
       </SulyCard>
 
+      <SulyCard>
+        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: "right" }}>الدعم والتواصل</Text>
+        <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>تطبيق رفيق من تطوير شركة سولي تكنولوجي.</Text>
+        {CONTACTS.map((c) => (
+          <Pressable key={c.address} accessibilityRole="link" onPress={() => Linking.openURL("mailto:" + c.address)} style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 2 }}>
+            <Text style={{ color: colors.text, fontWeight: "700", textAlign: "right" }}>{c.label}</Text>
+            <Text style={{ color: colors.gold, textAlign: "right" }}>{c.address}</Text>
+          </Pressable>
+        ))}
+        <SulyButton title="زيارة موقع الشركة" secondary onPress={() => Linking.openURL(COMPANY_SITE)} />
+      </SulyCard>
+
+      <Text style={{ color: colors.muted, textAlign: "right", fontSize: 11 }}>رقم الإصدار: {appVersion}</Text>
       <Text style={{ color: colors.muted, textAlign: "right", fontSize: 11 }}>رقم النسخة: {buildSha || "غير متاح"}</Text>
     </AppScreen>
   );
