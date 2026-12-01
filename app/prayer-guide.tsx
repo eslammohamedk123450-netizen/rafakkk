@@ -1,4 +1,5 @@
 import { Text, View } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { PRAYER_GUIDE_SECTIONS, PRAYER_GUIDE_SOURCES, type GuideSource } from "@/lib/content/prayer-guide";
 
