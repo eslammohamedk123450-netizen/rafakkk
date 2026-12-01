@@ -119,7 +119,7 @@ export default function QiblaScreen() {
               {relativeBearing !== null ? (
                 <View style={{ position: "absolute", width: 4, height: 190, alignItems: "center", transform: [{ rotate: `${relativeBearing}deg` }] }}>
                   <View style={{ width: 4, height: 78, borderRadius: 3, backgroundColor: colors.gold }} />
-                  <MaterialCommunityIcons name="kaaba" size={29} color={colors.gold} style={{ marginTop: -3 }} />
+                  <MaterialCommunityIcons name="cube-outline" size={29} color={colors.gold} style={{ marginTop: -3 }} />
                 </View>
               ) : null}
               <View style={{ width: 55, height: 55, borderRadius: 28, backgroundColor: colors.surface, borderWidth: 2, borderColor: colors.gold, alignItems: "center", justifyContent: "center" }}>
