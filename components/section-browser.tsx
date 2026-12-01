@@ -20,6 +20,9 @@ const SECTION_ICONS: Record<string, IconName> = {
   tongue: "message-alert-outline",
   "prayer-adhkar": "hands-pray",
   mahr: "ring",
+  "choose-partner": "account-search-outline",
+  khitba: "message-text-outline",
+  contract: "file-sign",
 };
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
@@ -29,7 +32,8 @@ function toArabicDigits(value: number): string {
 }
 
 function sectionCountLabel(section: FamilySection): string {
-  return toArabicDigits(section.topics?.length ?? 0) + " موضوعات";
+  const count = section.topics?.length ?? 0;
+  return count === 1 ? "موضوع واحد" : toArabicDigits(count) + " موضوعات";
 }
 
 function SectionCard({ section, onPress }: { section: FamilySection; onPress: () => void }) {
