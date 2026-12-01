@@ -1,4 +1,3 @@
-import ClientOnly from "@/components/client-only";
 import { useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { AppScreen, ScreenHeading, SulyCard, TinyTag, useSulyTheme, ProgressBar, SulyInput, SulyButton } from "@/components/suly-ui";
@@ -47,7 +46,6 @@ export default function AchievementsScreen() {
   };
 
   return (
-    <ClientOnly>
     <AppScreen>
       <ScreenHeading title="إنجازاتي" subtitle="نظرة على ما اخترت تسجيله" />
       <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>{periods.map((item) => <TinyTag key={item.id} title={item.label} selected={period === item.id} onPress={() => setPeriod(item.id)} />)}</View>
@@ -83,6 +81,5 @@ export default function AchievementsScreen() {
         <SulyButton title={store.scoreEnabled ? "إيقاف المؤشر" : "تشغيل المؤشر"} secondary onPress={() => updateStore({ scoreEnabled: !store.scoreEnabled })} />
       </SulyCard>
     </AppScreen>
-    </ClientOnly>
   );
 }
