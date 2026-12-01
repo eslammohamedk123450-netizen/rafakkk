@@ -11,6 +11,9 @@ const categories = [
   { id: "evening", label: "المساء" },
   { id: "after_prayer", label: "بعد الصلاة" },
   { id: "sleep_wake", label: "النوم والاستيقاظ" },
+  { id: "home", label: "دخول وخروج المنزل" },
+  { id: "food", label: "الطعام والشراب" },
+  { id: "travel", label: "السفر" },
   { id: "istighfar", label: "الاستغفار" },
   { id: "salawat", label: "الصلاة على النبي ﷺ" },
   { id: "quran", label: "القرآن" },
@@ -59,6 +62,12 @@ export default function AdhkarScreen() {
   }, [records, store.customDhikr]);
   const visibleEntries = entries.filter((entry) => {
     if (category === "favorites") return store.favorites.includes(entry.id);
+    if (category === "home" || category === "food" || category === "travel") {
+      return entry.id.startsWith(`builtin-${category}-`);
+    }
+    if (category === "dua") {
+      return entry.category === "dua" && !/^(builtin-home-|builtin-food-|builtin-travel-)/.test(entry.id);
+    }
     return entry.category === category;
   });
   const todayCounts = store.dhikrCounts[today] ?? {};

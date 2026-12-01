@@ -15,6 +15,70 @@ describe("offline religious content seed", () => {
     }
   });
 
+  it("keeps the eight original built-in identifiers unchanged", () => {
+    const legacyIds = [
+      "builtin-morning-001", "builtin-evening-001", "builtin-after-prayer-001",
+      "builtin-sleep-wake-001", "builtin-istighfar-001", "builtin-salawat-001",
+      "builtin-dua-quran-001", "builtin-quran-001",
+    ];
+    for (const id of legacyIds) {
+      expect(BUILTIN_CONTENT.some((entry) => entry.id === id)).toBe(true);
+    }
+  });
+
+  it("exposes the added home, food, and travel sections with Arabic sourced text", () => {
+    for (const prefix of ["builtin-home-", "builtin-food-", "builtin-travel-"]) {
+      const entries = BUILTIN_CONTENT.filter((entry) => entry.id.startsWith(prefix));
+      expect(entries.length).toBeGreaterThan(0);
+      for (const entry of entries) {
+        expect(entry.title + entry.body + entry.sourceName + entry.sourceReference).not.toMatch(/[A-Za-z]/);
+        expect(entry.sourceReference).toMatch(/؛ (صحيح|حسن(?: غريب)?)$/);
+      }
+    }
+  });
+
+  it("keeps food and drink texts verbatim from the cited Hisn pages", () => {
+    expect(BUILTIN_CONTENT.find((entry) => entry.id === "builtin-food-001")?.body).toBe(
+      "إِذَا أَكَلَ أَحَدُكُمْ طَعَاماً فَلْيَقُلْ بِسْمِ اللَّهِ، فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
+    );
+    expect(BUILTIN_CONTENT.find((entry) => entry.id === "builtin-food-002")?.body).toBe(
+      "مَنْ أَطْعَمَهُ اللَّهُ الطَّعَامَ فَلْيَقُلْ: \"اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ\"،\nوَمَنْ سَقَاهُ اللَّهُ لَبَناً فَلْيَقُلْ \"اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ\"",
+    );
+  });
+
+  it("preserves the source instruction for returning-from-travel takbir", () => {
+    const returnTravel = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-travel-006");
+    const travel207 = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-travel-002");
+    expect(returnTravel?.repetition).toBe("يُكَبِّرُ عَلَى كُلِّ شَرَفٍ ثَلاَثَ تَكْبِيرَاتٍ ثُمَّ يَقُولُ");
+    expect(travel207?.body).toContain(
+      "وإذا رَجَعَ قَالَهُنَّ وَزَادَ فِيهِنَّ: \"آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ\".",
+    );
+  });
+
+  it("marks the home exit dhikr with its verified sahih grading", () => {
+    const leaving = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-home-001");
+    expect(leaving?.authenticity).toBe("صحيح");
+    expect(leaving?.sourceReference).toContain("صحيح الترمذي");
+    expect(leaving?.sourceReference).toMatch(/؛ صحيح$/);
+  });
+
+  it("keeps only the two sourced Hisn home-exit adhkar (16 and 17)", () => {
+    const leaving = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-home-002");
+    expect(leaving?.body).toBe("اللّهُـمَّ إِنِّـي أَعـوذُ بِكَ أَنْ أَضِـلَّ أَوْ أُضَـل ، أَوْ أَزِلَّ أَوْ أُزَل ، أَوْ أَظْلِـمَ أَوْ أَُظْلَـم ، أَوْ أَجْهَلَ أَوْ يُـجْهَلَ عَلَـيّ");
+    expect(leaving?.body).not.toContain("بسم الله");
+    const homeEntries = BUILTIN_CONTENT.filter((entry) => entry.id.startsWith("builtin-home-"));
+    expect(homeEntries).toHaveLength(2);
+    expect(homeEntries.map((entry) => entry.sourceUrl)).toEqual([
+      "https://sunnah.com/hisn:16",
+      "https://sunnah.com/hisn:17",
+    ]);
+    expect(BUILTIN_CONTENT.some((entry) =>
+      entry.title === "السلام عند دخول المنزل" ||
+      entry.sourceReference.includes("٢٦٩٨") ||
+      entry.sourceUrl === "https://dorar.net/h/UAoY7WAX"
+    )).toBe(false);
+  });
+
   it("keeps the Qur'an verse reference and source together", () => {
     const verse = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-quran-001");
     expect(verse?.sourceReference).toBe("سورة الرعد، الآية 28");

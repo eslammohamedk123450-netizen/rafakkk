@@ -27,13 +27,23 @@ const existingBuiltin: StoredContentRecord = {
 };
 
 const newBuiltin: ContentRecord = {
-  id: "builtin-new",
-  category: "evening",
+  id: "builtin-home-001",
+  category: "dua",
   title: "ذكر جديد",
-  body: "نص الذكر الجديد",
+  body: "النص الأصلي الجديد",
   sourceName: "مصدر جديد",
-  sourceReference: "مرجع جديد",
+  sourceReference: "مرجع جديد؛ صحيح",
   sourceUrl: "https://example.com/new",
+};
+
+const additionalBuiltin: ContentRecord = {
+  id: "builtin-food-001",
+  category: "dua",
+  title: "ذكر طعام جديد",
+  body: "نص دعاء الطعام",
+  sourceName: "مصدر الطعام",
+  sourceReference: "مرجع الطعام؛ حسن",
+  sourceUrl: "https://example.com/food",
 };
 
 describe("published content versions", () => {
@@ -64,33 +74,49 @@ describe("published content versions", () => {
       origin: "published",
     };
     const savedAppState = {
-      favorites: ["builtin-existing"],
+      favorites: ["builtin-existing", "builtin-home-001"],
       customDhikr: [{ id: "custom-1", title: "ذكري المخصص", body: "نصي", target: 33, category: "custom" }],
-      dhikrCounts: { "builtin-existing": { "2026-12-01": 12 } },
+      dhikrCounts: {
+        "builtin-existing": { "2026-12-01": 12 },
+        "builtin-home-001": { "2026-12-01": 4 },
+      },
       tasbeehCounts: { "custom-1": 7 },
       prayerLogs: { "2026-12-01": { fajr: "completed" } },
     };
-    const staleBuiltin = { ...newBuiltin, sourceName: "Hisn al-Muslim", sourceReference: "Hisn al-Muslim 89", origin: "builtin" as const };
+    const staleBuiltin = {
+      ...newBuiltin,
+      title: "عنوان عدّله المستخدم",
+      body: "نص حفظه المستخدم ولا يجوز استبداله",
+      repetition: "ثلاث مرات",
+      sourceName: "مصدر قديم",
+      sourceReference: "مرجع قديم",
+      origin: "builtin" as const,
+    };
     storage.set("suly-local-content", JSON.stringify([existingBuiltin, staleBuiltin, published]));
     storage.set("suly-local-state:app", JSON.stringify(savedAppState));
     storage.set("suly-content-version", "builtin-3");
 
-    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-4");
-    await installBuiltinContent([existingBuiltin, newBuiltin], BUILTIN_CONTENT_VERSION);
+    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-5");
+    await installBuiltinContent([existingBuiltin, newBuiltin, additionalBuiltin], BUILTIN_CONTENT_VERSION);
 
     const entries = await getContentEntries();
-    expect(entries).toHaveLength(3);
+    expect(entries).toHaveLength(4);
     expect(entries.find((entry) => entry.id === "builtin-existing")).toEqual(existingBuiltin);
-    expect(entries.find((entry) => entry.id === "builtin-new")).toEqual({
-      ...newBuiltin,
+    expect(entries.find((entry) => entry.id === "builtin-home-001")).toEqual({
+      ...staleBuiltin,
+      sourceName: newBuiltin.sourceName,
+      sourceReference: newBuiltin.sourceReference,
+    });
+    expect(entries.find((entry) => entry.id === "builtin-food-001")).toEqual({
+      ...additionalBuiltin,
       origin: "builtin",
     });
     expect(entries.find((entry) => entry.id === "published-entry")).toEqual(published);
-    expect(await getContentVersion()).toBe("builtin-4");
+    expect(await getContentVersion()).toBe("builtin-5");
     expect(JSON.parse(storage.get("suly-local-state:app")!)).toEqual(savedAppState);
 
-    await installBuiltinContent([existingBuiltin, newBuiltin], BUILTIN_CONTENT_VERSION);
-    expect(await getContentEntries()).toHaveLength(3);
+    await installBuiltinContent([existingBuiltin, newBuiltin, additionalBuiltin], BUILTIN_CONTENT_VERSION);
+    expect(await getContentEntries()).toHaveLength(4);
     expect(JSON.parse(storage.get("suly-local-state:app")!)).toEqual(savedAppState);
   });
 });
