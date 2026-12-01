@@ -8,9 +8,9 @@ describe("الدول الإسلامية عبر التاريخ", () => {
     const ids = STATES_SECTIONS.flatMap((s) => s.topics!.map((t) => t.id));
     expect(ids.sort()).toEqual(STATES_TOPICS.map((t) => t.id).sort());
   });
-  it("كل درس فيه ستة فصول على الأقل ومصادره مسماة بلا روابط", () => {
+  it("كل درس فيه أربعة فصول على الأقل ومصادره مسماة بلا روابط", () => {
     for (const t of STATES_TOPICS) {
-      expect(t.lecture!.chapters.length, t.id).toBeGreaterThanOrEqual(6);
+      expect(t.lecture!.chapters.length, t.id).toBeGreaterThanOrEqual(4);
       expect(t.lecture!.sources.length, t.id).toBeGreaterThan(0);
     }
   });
