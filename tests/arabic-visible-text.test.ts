@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BUILTIN_CONTENT } from "../lib/content/seed";
 import { PRAYER_GUIDE_SECTIONS, PRAYER_GUIDE_SOURCES } from "../lib/content/prayer-guide";
+import { STORIES } from "../lib/content/stories-data";
 
 const hasLatin = /[A-Za-z]/;
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
@@ -55,11 +56,14 @@ describe("Arabic-only user-facing text", () => {
     for (const source of PRAYER_GUIDE_SOURCES) expect(source.label).not.toMatch(hasLatin);
   });
 
-  it("keeps the story screen's displayed story fields fully Arabic", () => {
-    const stories = read("../app/islamic-stories.tsx");
-    const values = [...stories.matchAll(/\b(?:title|reference|summary|lesson):\s*"([^"]*)"/g)].map((match) => match[1]);
-    expect(values.length).toBeGreaterThan(0);
-    for (const value of values) expect(value).not.toMatch(hasLatin);
+  it("keeps every displayed Quran story field and page fully Arabic", () => {
+    expect(STORIES).toHaveLength(8);
+    for (const story of STORIES) {
+      for (const value of [story.title, story.reference, story.lesson]) {
+        expect(value).not.toMatch(hasLatin);
+      }
+      for (const page of story.pages) expect(page.text).not.toMatch(hasLatin);
+    }
   });
 
   it("keeps static screen labels and visible text free of Latin letters", () => {
