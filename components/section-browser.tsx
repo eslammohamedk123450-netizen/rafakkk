@@ -6,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import type { FamilySection } from "@/lib/content/family-data";
 import type { FamilyEvidence, FamilyLecture, FamilyStep, FamilyTopic } from "@/lib/content/family-parents-data";
 import { DISPUTED_HADITH_LABEL, isDisputedHadith } from "@/lib/content/hadith-disputed";
+import { arabicCount } from "@/lib/arabic-digits";
 import { TaharaArt } from "@/components/tahara-art";
 import { LectureArt } from "@/components/lecture-art";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
@@ -75,7 +76,7 @@ function toArabicDigits(value: number): string {
 
 function sectionCountLabel(section: FamilySection): string {
   const count = section.topics?.length ?? 0;
-  return count === 1 ? "موضوع واحد" : toArabicDigits(count) + " موضوعات";
+  return arabicCount(count, { one: "موضوع واحد", two: "موضوعان", few: "موضوعات", many: "موضوعًا" });
 }
 
 function SectionCard({ section, onPress }: { section: FamilySection; onPress: () => void }) {
@@ -116,7 +117,7 @@ function TopicCard({ topic, onPress }: { topic: FamilyTopic; onPress: () => void
         </View>
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: "right", lineHeight: 26, fontFamily: "Amiri-Bold" }}>{topic.title}</Text>
         <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: "right" }}>
-          {topic.lecture ? (topic.lecture.chapters.length === 1 ? "فصل واحد" : toArabicDigits(topic.lecture.chapters.length) + " فصول") : topic.items.length === 1 ? "نص واحد" : topic.items.length === 2 ? "نصّان" : toArabicDigits(topic.items.length) + " نصوص"}
+          {topic.lecture ? arabicCount(topic.lecture.chapters.length, { one: "فصل واحد", two: "فصلان", few: "فصول", many: "فصلًا" }) : arabicCount(topic.items.length, { one: "نص واحد", two: "نصّان", few: "نصوص", many: "نصًّا" })}
         </Text>
       </View>
     </Pressable>
