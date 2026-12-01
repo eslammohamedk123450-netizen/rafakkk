@@ -214,11 +214,11 @@ const CARTOON = {
   copper: "#E98535",
 };
 
-function CartoonSky() {
+function CartoonSky({ showSun = true }: { showSun?: boolean }) {
   const o = CARTOON.outline;
   return <G>
     <Rect x={0} y={0} width={320} height={190} fill={CARTOON.sky} />
-    <Circle cx={270} cy={37} r={22} fill={CARTOON.gold} stroke={o} strokeWidth={4} />
+    {showSun ? <Circle cx={270} cy={37} r={22} fill={CARTOON.gold} stroke={o} strokeWidth={4} /> : null}
     <Path d="M22 51 Q24 35 42 38 Q50 19 68 31 Q83 26 89 43 Q104 47 99 59 H31 Q18 59 22 51Z" fill={CARTOON.cloud} stroke={o} strokeWidth={4} strokeLinejoin="round" />
     <Path d="M177 37 Q180 23 194 26 Q205 9 220 23 Q238 20 241 37 Q255 42 247 52 H188 Q174 52 177 37Z" fill={CARTOON.cloud} stroke={o} strokeWidth={4} strokeLinejoin="round" />
   </G>;
