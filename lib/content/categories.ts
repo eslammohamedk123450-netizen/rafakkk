@@ -8,4 +8,7 @@ export const CONTENT_CATEGORIES = [
   { id: "quran", label: "القرآن الكريم" },
   { id: "dua", label: "أدعية مختارة" },
   { id: "encouragement", label: "رسائل التشجيع" },
+  { id: "wudu", label: "أذكار الوضوء" },
+  { id: "mosque", label: "أذكار المسجد" },
+  { id: "prayer", label: "أذكار الصلاة" },
 ] as const;

@@ -15,6 +15,9 @@ const categories = [
   { id: "salawat", label: "الصلاة على النبي ﷺ" },
   { id: "quran", label: "القرآن" },
   { id: "dua", label: "الأدعية" },
+  { id: "wudu", label: "أذكار الوضوء" },
+  { id: "mosque", label: "أذكار المسجد" },
+  { id: "prayer", label: "أذكار الصلاة" },
   { id: "favorites", label: "المفضلة" },
   { id: "custom", label: "مخصص" },
 ];
