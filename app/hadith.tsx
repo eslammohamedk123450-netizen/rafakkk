@@ -3,7 +3,8 @@ import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Clipboard from "expo-clipboard";
 import { IconChipGrid } from "@/components/icon-chip-grid";
-import { AppScreen, ScreenHeading, SulyCard, TinyTag, useSulyTheme } from "@/components/suly-ui";
+import { AppScreen, ScreenHeading, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
+import { normalizeArabic } from "@/lib/library/normalize";
 import { useAppStore } from "@/lib/app-store";
 import {
   HADITHS,
@@ -14,9 +15,11 @@ import {
   type HadithCategory,
 } from "@/lib/content/hadith-data";
 
+const FEATURED = "أحاديث مختارة";
 const FAVORITE_PREFIX = "حديث-";
 const FILTER_ICONS: Record<string, React.ComponentProps<typeof import("@expo/vector-icons").MaterialCommunityIcons>["name"]> = {
   "الكل": "view-grid-outline",
+  [FEATURED]: "star-outline",
   "الإخلاص والنية": "lightbulb-on-outline",
   "الأخلاق": "hand-heart-outline",
   "الرحمة والرفق": "heart-outline",
@@ -26,7 +29,9 @@ const FILTER_ICONS: Record<string, React.ComponentProps<typeof import("@expo/vec
   "الصدق والأمانة": "scale-balance",
 };
 
-const FILTERS: Array<HadithCategory | "الكل"> = ["الكل", ...HADITH_CATEGORIES];
+// أحاديث مختارة: أول حديث من كل تصنيف، اختيار ثابت لا يغيّر نص أي حديث.
+const FEATURED_IDS = new Set(HADITH_CATEGORIES.map((category) => HADITHS.find((hadith) => hadith.category === category)?.id));
+const FILTERS: Array<HadithCategory | "الكل" | typeof FEATURED> = ["الكل", FEATURED, ...HADITH_CATEGORIES];
 
 function HadithAction({
   title,
@@ -136,14 +141,22 @@ function HadithCard({
 export default function HadithScreen() {
   const { colors } = useSulyTheme();
   const { store, updateStore } = useAppStore();
-  const [activeCategory, setActiveCategory] = useState<HadithCategory | "الكل">("الكل");
+  const [activeCategory, setActiveCategory] = useState<HadithCategory | "الكل" | typeof FEATURED>("الكل");
+  const [query, setQuery] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copyErrorId, setCopyErrorId] = useState<string | null>(null);
 
-  const visibleHadiths = useMemo(
-    () => filterHadithsByCategory(activeCategory),
-    [activeCategory],
-  );
+  const visibleHadiths = useMemo(() => {
+    const base = activeCategory === FEATURED
+      ? HADITHS.filter((hadith) => FEATURED_IDS.has(hadith.id))
+      : filterHadithsByCategory(activeCategory);
+    const words = normalizeArabic(query).split(" ").filter(Boolean);
+    if (words.length === 0) return base;
+    return base.filter((hadith) => {
+      const searchable = normalizeArabic([hadith.text, hadith.narrator, hadith.category].join(" "));
+      return words.every((word) => searchable.includes(word));
+    });
+  }, [activeCategory, query]);
 
   const toggleFavorite = (hadith: Hadith) => {
     const key = FAVORITE_PREFIX + hadith.id;
@@ -169,12 +182,12 @@ export default function HadithScreen() {
 
   return (
     <AppScreen floatingBackOnPress={null}>
-      <ScreenHeading title="الأحاديث" subtitle="أحاديث موثقة من صحيحي البخاري ومسلم" showBack />
+      <ScreenHeading title="مكتبة الأحاديث" subtitle="أحاديث موثقة من صحيحي البخاري ومسلم" showBack />
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 8 }}>
           <MaterialCommunityIcons name="book-check-outline" size={21} color={colors.gold} />
           <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: "right", flex: 1 }}>
-            مكتبة الأحاديث الموثقة
+            كل الأحاديث في مكان واحد
           </Text>
         </View>
         <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 21, textAlign: "right" }}>
@@ -195,6 +208,13 @@ export default function HadithScreen() {
         }}
       />
 
+      <SulyInput label="بحث في الأحاديث" value={query} onChangeText={setQuery} placeholder="اكتب كلمة أو عبارة" />
+
+      {visibleHadiths.length === 0 ? (
+        <SulyCard>
+          <Text style={{ color: colors.muted, textAlign: "right" }}>لا توجد نتائج</Text>
+        </SulyCard>
+      ) : null}
       <View style={{ gap: 12 }}>
         {visibleHadiths.map((hadith) => {
           const favorite = store.favorites.includes(FAVORITE_PREFIX + hadith.id);
