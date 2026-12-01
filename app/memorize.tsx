@@ -11,6 +11,7 @@ import { HADITHS, formatHadithReference } from "@/lib/content/hadith-data";
 import { normalizeArabic } from "@/lib/library/normalize";
 import { QURAN_SURAHS } from "@/lib/quran";
 import { requestNotificationPermission } from "@/lib/notifications";
+import { formatHijriDate, gregorianToHijri, toArabicDigits } from "@/lib/hijri/umalqura";
 import {
   RECITERS, ayahAudioUrl, basmalaText, dhikrCandidate, hadithCandidates, quranCandidate, surahVerses, unitContent, type Candidate,
 } from "@/lib/memorize/content";
@@ -19,6 +20,13 @@ import {
   isDone, isValidClock, markDone, nextUnitIndex, progress, reminderTimes, removePlan, setChunk, setStepDays, unitDate,
   unitsOf, upsertPlan, type MemorizeKind, type Plan,
 } from "@/lib/memorize/plan";
+
+function dateLabel(key: string): string {
+  const h = gregorianToHijri(key);
+  const g = key.split("-");
+  const greg = `${toArabicDigits(Number(g[2]))}/${toArabicDigits(Number(g[1]))}/${toArabicDigits(g[0])} م`;
+  return h ? `${formatHijriDate(h)} (${greg})` : greg;
+}
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 const TABS: IconChip[] = [
@@ -116,7 +124,7 @@ function UnitGrid({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => voi
                       : u.kind === "review" ? <MaterialCommunityIcons name="refresh" size={24} color={colors.gold} />
                       : <Text style={{ color: current ? colors.gold : colors.text, fontWeight: "800", fontSize: 18 }}>{arabicDigits(u.index + 1)}</Text>}
                   </View>
-                  <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 10 }}>{u.kind === "review" ? "مراجعة" : "يوم"}</Text>
+                  <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 10 }}>{u.kind === "review" ? "مراجعة" : u.title}</Text>
                 </View>
               </Pressable>
             );
@@ -187,7 +195,7 @@ export default function MemorizeScreen() {
       <AppScreen>
         {header(unit.title, plan.title, () => go({ name: "plan", id: plan.id }))}
         <View style={{ gap: 12 }}>
-          <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>موعد هذه الوحدة: {unitDate(plan, unit.index)}</Text>
+          <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>موعد هذه الوحدة: {dateLabel(unitDate(plan, unit.index))}</Text>
           <SulyCard>
             {content?.basmala ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: 24, lineHeight: 44, fontFamily: "Amiri-Bold", marginBottom: 6 }}>{basmalaText()}</Text> : null}
             <Text style={{ color: colors.text, textAlign: "right", fontSize: 26, lineHeight: 50, fontFamily: "Amiri" }}>{content?.text ?? "تعذر عرض نص هذه الوحدة."}</Text>
