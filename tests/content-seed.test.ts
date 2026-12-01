@@ -37,6 +37,14 @@ describe("offline religious content seed", () => {
     }
   });
 
+  it("keeps home exit adhkar separate and preserves the source grading", () => {
+    const leaving = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-home-002");
+    expect(leaving?.body).toBe("اللّهُـمَّ إِنِّـي أَعـوذُ بِكَ أَنْ أَضِـلَّ أَوْ أُضَـل ، أَوْ أَزِلَّ أَوْ أُزَل ، أَوْ أَظْلِـمَ أَوْ أَُظْلَـم ، أَوْ أَجْهَلَ أَوْ يُـجْهَلَ عَلَـيّ");
+    expect(leaving?.body).not.toContain("بسم الله");
+    const entering = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-home-003");
+    expect(entering?.sourceReference).toContain("حسن غريب");
+  });
+
   it("keeps the Qur'an verse reference and source together", () => {
     const verse = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-quran-001");
     expect(verse?.sourceReference).toBe("سورة الرعد، الآية 28");
