@@ -61,7 +61,13 @@ function sourceWords(topicId: string): Set<string> {
 }
 
 describe("الدرس المبسط في قسم الأسرة", () => {
-  const topics = FAMILY_SECTIONS.flatMap((section) => section.topics ?? []);
+  const MIGRATED: { topics: Record<string, unknown> } = JSON.parse(
+  readFileSync(new URL("../data/source/family-plain-lessons.json", import.meta.url), "utf8")
+);
+// المواضيع المحوّلة للدرس الكبير لها حارسها الجديد في family-big-lessons.test.ts
+const topics = FAMILY_SECTIONS.flatMap((section) => section.topics ?? []).filter(
+  (topic) => !(topic.id in MIGRATED.topics)
+);
 
   it("كل موضوع له درس مبسط غير فارغ وبلا حروف لاتينية", () => {
     expect(topics.length).toBeGreaterThan(0);
