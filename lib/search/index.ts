@@ -17,6 +17,7 @@ import { RUQYA_SECTIONS } from "../content/ruqya-sections";
 import { PEOPLE_SECTIONS } from "../content/people-sections";
 import { AFTERLIFE_SECTIONS } from "../content/afterlife-sections";
 import { ZAKAT_SECTIONS } from "../content/zakat-sections";
+import { MAWARITH_SECTIONS } from "../content/mawarith-sections";
 import { SCHOOL_SECTIONS } from "../content/school-sections";
 import { RAMADAN_SECTIONS } from "../content/ramadan-sections";
 import { SITUATIONS_SECTIONS } from "../content/situations-data";
@@ -58,6 +59,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/hajj", sections: HAJJ_SECTIONS },
   { route: "/afterlife", sections: AFTERLIFE_SECTIONS },
   { route: "/zakat", sections: ZAKAT_SECTIONS },
+  { route: "/mawarith", sections: MAWARITH_SECTIONS },
 ];
 
 function firstSentences(text: string, limit = 150): string {
