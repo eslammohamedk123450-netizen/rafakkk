@@ -5,6 +5,7 @@ export const CONTENT_CATEGORIES = [
   { id: "sleep_wake", label: "أذكار النوم والاستيقاظ" },
   { id: "istighfar", label: "الاستغفار والتوبة" },
   { id: "salawat", label: "الصلاة على النبي ﷺ" },
+  { id: "tasbih", label: "التسبيح والتهليل" },
   { id: "quran", label: "القرآن الكريم" },
   { id: "dua", label: "أدعية مختارة" },
   { id: "encouragement", label: "رسائل التشجيع" },

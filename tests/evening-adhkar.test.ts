@@ -97,7 +97,7 @@ describe("evening adhkar source data", () => {
     const source = readFileSync(new URL("../lib/content/seed.ts", import.meta.url), "utf8");
     expect(sourceBlockHash(source, "const LEGACY_BUILTIN_CONTENT")).toBe("202e0501");
     expect(sourceBlockHash(source, "const MORNING_EVENING: HisnSource[] = [")).toBe("7e639590");
-    expect(BUILTIN_CONTENT.filter((item) => item.category === "morning")).toHaveLength(11);
+    expect(BUILTIN_CONTENT.filter((item) => item.category === "morning")).toHaveLength(18);
   });
 
   it("keeps evening URLs secure and all displayed evening text Arabic-only", () => {

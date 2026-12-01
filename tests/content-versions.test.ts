@@ -96,7 +96,7 @@ describe("published content versions", () => {
     storage.set("suly-local-state:app", JSON.stringify(savedAppState));
     storage.set("suly-content-version", "builtin-3");
 
-    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-5");
+    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-6");
     await installBuiltinContent([existingBuiltin, newBuiltin, additionalBuiltin], BUILTIN_CONTENT_VERSION);
 
     const entries = await getContentEntries();
@@ -112,7 +112,7 @@ describe("published content versions", () => {
       origin: "builtin",
     });
     expect(entries.find((entry) => entry.id === "published-entry")).toEqual(published);
-    expect(await getContentVersion()).toBe("builtin-5");
+    expect(await getContentVersion()).toBe("builtin-6");
     expect(JSON.parse(storage.get("suly-local-state:app")!)).toEqual(savedAppState);
 
     await installBuiltinContent([existingBuiltin, newBuiltin, additionalBuiltin], BUILTIN_CONTENT_VERSION);
