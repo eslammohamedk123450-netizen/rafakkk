@@ -48,7 +48,7 @@ export default function PrayerScreen() {
   const { colors } = useSulyTheme();
   const todayKey = localDateKey(new Date(), store.location?.timeZone);
   const [selectedDay, setSelectedDay] = useState(todayKey);
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(() => Date.now());
   const [soundPickerOpen, setSoundPickerOpen] = useState(false);
   const [playingSound, setPlayingSound] = useState<AdhanSoundId | null>(null);
   const [alertNotice, setAlertNotice] = useState("");
