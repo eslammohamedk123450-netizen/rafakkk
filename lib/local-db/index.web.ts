@@ -50,13 +50,20 @@ export async function getContentEntries(): Promise<StoredContentRecord[]> {
 
 export async function installBuiltinContent(entries: ContentRecord[], version: string) {
   const existing = await getContentEntries();
+  const incomingById = new Map(entries.map((entry) => [entry.id, entry]));
   const existingIds = new Set(existing.map((entry) => entry.id));
+  const refreshed = existing.map((stored) => {
+    const current = incomingById.get(stored.id);
+    if (!current || stored.origin === "published") return stored;
+    // Refresh built-in source metadata while preserving the user's saved text and state.
+    return { ...stored, sourceName: current.sourceName, sourceReference: current.sourceReference };
+  });
   const missing = entries.filter((entry) => !existingIds.has(entry.id));
-  if (missing.length > 0) {
+  if (missing.length > 0 || refreshed.some((entry, index) => entry !== existing[index])) {
     await AsyncStorage.setItem(
       WEB_CONTENT_KEY,
       JSON.stringify([
-        ...existing,
+        ...refreshed,
         ...missing.map((entry) => ({ ...entry, origin: "builtin" as const })),
       ]),
     );
