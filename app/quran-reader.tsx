@@ -1,4 +1,3 @@
-import ClientOnly from "@/components/client-only";
 import { useMemo, useState } from "react";
 import { Linking, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -99,7 +98,6 @@ export default function QuranReaderScreen() {
   };
 
   return (
-    <ClientOnly>
     <AppScreen>
       <ScreenHeading
         title="المصحف الشريف"
@@ -195,6 +193,5 @@ export default function QuranReaderScreen() {
         </View>
       </Modal>
     </AppScreen>
-    </ClientOnly>
   );
 }

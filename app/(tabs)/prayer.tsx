@@ -1,4 +1,3 @@
-import ClientOnly from "@/components/client-only";
 import { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -39,7 +38,6 @@ export default function PrayerScreen() {
   };
 
   return (
-    <ClientOnly>
     <AppScreen>
       <ScreenHeading title="الصلاة" subtitle="سجلّك اليومي، كما تختار أنت" action={<Pressable onPress={() => router.push("/settings")} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="cog-outline" size={22} color={colors.gold} /></Pressable>} />
       <SulyCard style={{ backgroundColor: colors.card }}>
@@ -80,6 +78,5 @@ export default function PrayerScreen() {
         })}
       </SulyCard>
     </AppScreen>
-    </ClientOnly>
   );
 }
