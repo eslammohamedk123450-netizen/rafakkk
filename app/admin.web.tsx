@@ -42,7 +42,7 @@ export default function AdminScreen() {
       if (!response.ok || typeof result.loginUrl !== "string") throw new Error("تعذر بدء تسجيل الدخول");
       window.location.assign(result.loginUrl);
     } catch {
-      setNotice("تعذر بدء تسجيل الدخول. تحقق من إعدادات إعدادات تسجيل الدخول.");
+      setNotice("تعذر بدء تسجيل الدخول. تحقق من إعدادات تسجيل الدخول.");
     }
   };
 

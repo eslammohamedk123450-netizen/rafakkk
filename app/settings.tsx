@@ -8,6 +8,7 @@ import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, use
 import { activatePrayerNotifications, useAppStore, type PrayerId } from "@/lib/app-store";
 import { CALCULATION_METHODS, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { requestNotificationPermission } from "@/lib/notifications";
+import { ad } from "@/lib/arabic-digits";
 
 const CITIES = [
   { name: "القاهرة", latitude: "30.0444", longitude: "31.2357", timeZone: "Africa/Cairo" },
@@ -59,7 +60,7 @@ export default function SettingsScreen() {
     const lat = Number(latitude);
     const lon = Number(longitude);
     if (!cityName.trim() || !Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lon) || lon < -180 || lon > 180) {
-      setNotice("أدخل اسمًا للموقع وخط عرض بين -90 و90 وخط طول بين -180 و180.");
+      setNotice("أدخل اسمًا للموقع وخط عرض بين -٩٠ و٩٠ وخط طول بين -١٨٠ و١٨٠.");
       return;
     }
     try {
@@ -260,7 +261,7 @@ export default function SettingsScreen() {
               return (
                 <View key={id} style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 8 }}>
                   <Text style={{ color: colors.text, fontWeight: "700", textAlign: "right" }}>{PRAYER_LABELS[id]}</Text>
-                  <TinyTag title={`تذكير بعد ${prefs.followupMinutes || 0} د`} selected={prefs.followupMinutes > 0} onPress={() => setPrayerPreference(id, "followupMinutes", prefs.followupMinutes ? 0 : 30)} />
+                  <TinyTag title={`تذكير بعد ${ad(prefs.followupMinutes || 0)} د`} selected={prefs.followupMinutes > 0} onPress={() => setPrayerPreference(id, "followupMinutes", prefs.followupMinutes ? 0 : 30)} />
                 </View>
               );
             })}

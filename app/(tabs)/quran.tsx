@@ -5,6 +5,7 @@ import { useRouter, type Href } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme, ProgressBar } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
+import { ad } from "@/lib/arabic-digits";
 
 const modes = [
   { id: "pages", label: "صفحات", unit: "صفحة" },
@@ -44,7 +45,7 @@ export default function QuranScreen() {
     const sessionCount = Math.max(1, Math.min(12, Number.parseInt(sessions, 10) || 1));
     const enteredTimes = times.split(/[،,]/).map((value) => value.trim()).filter(Boolean);
     const sessionTimes = enteredTimes.filter((value) => /^([01]\d|2[0-3]):[0-5]\d$/.test(value)).slice(0, 12);
-    if (sessionTimes.length !== enteredTimes.length) { setNotice("اكتب مواعيد الجلسات بصيغة 24 ساعة مثل 08:00."); return; }
+    if (sessionTimes.length !== enteredTimes.length) { setNotice("اكتب مواعيد الجلسات بصيغة ٢٤ ساعة مثل 08:00."); return; }
     if (sessionTimes.length > 0 && sessionTimes.length !== sessionCount) { setNotice("عدد المواعيد يجب أن يساوي عدد الجلسات، أو اترك خانة المواعيد فارغة."); return; }
     const cleanEndDate = endDate.trim();
     if (cleanEndDate && (!/^\d{4}-\d{2}-\d{2}$/.test(cleanEndDate) || Number.isNaN(Date.parse(`${cleanEndDate}T00:00:00Z`)) || new Date(`${cleanEndDate}T00:00:00Z`).toISOString().slice(0, 10) !== cleanEndDate)) { setNotice("أدخل تاريخًا صحيحًا بصيغة السنة-الشهر-اليوم."); return; }
@@ -69,7 +70,7 @@ export default function QuranScreen() {
       };
     });
   };
-  const goalCaption = store.quranPlan.mode === "surah" ? `${store.quranPlan.surahName || "المقطع المحدد"}${store.quranPlan.passage ? ` · ${store.quranPlan.passage}` : ""}` : `هدفك اليومي ${store.quranPlan.target} ${selectedMode.unit}`;
+  const goalCaption = store.quranPlan.mode === "surah" ? `${store.quranPlan.surahName || "المقطع المحدد"}${store.quranPlan.passage ? ` · ${store.quranPlan.passage}` : ""}` : `هدفك اليومي ${ad(store.quranPlan.target)} ${selectedMode.unit}`;
 
   return (
     <AppScreen>
@@ -89,11 +90,11 @@ export default function QuranScreen() {
       <SulyCard style={{ backgroundColor: colors.card, gap: 14 }}>
         <Text style={{ color: colors.muted, textAlign: "right" }}>ورد اليوم</Text>
         <Text style={{ color: colors.text, textAlign: "right", fontSize: 19, fontWeight: "700" }}>{goalCaption}</Text>
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Text style={{ color: colors.muted }}>متبقي {remaining} {selectedMode.unit}</Text><Text style={{ color: colors.text, fontSize: 27, fontWeight: "800" }}>{progress} / {store.quranPlan.target}</Text></View>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Text style={{ color: colors.muted }}>متبقي {ad(remaining)} {selectedMode.unit}</Text><Text style={{ color: colors.text, fontSize: 27, fontWeight: "800" }}>{ad(progress)} / {ad(store.quranPlan.target)}</Text></View>
         <ProgressBar value={progress} max={store.quranPlan.target} color={colors.gold} />
-        <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>الصفحات التي سجّلت قراءتها اليوم: {pagesReadToday}</Text>
-        {store.quranPlan.targetEndDate ? <Text style={{ color: colors.muted, textAlign: "right" }}>موعد هدف الختم: {store.quranPlan.targetEndDate}{endDateDays !== null ? endDateDays >= 0 ? ` · متبقٍ ${endDateDays} يومًا` : " · تجاوز الموعد المحدد" : ""}</Text> : null}
-        {store.quranPlan.mode === "pages" ? <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>يُحدّث تقدم الصفحات تلقائيًا عند تسجيل قراءة الصفحة في المصحف.</Text> : <View style={{ flexDirection: "row", gap: 10 }}><SulyButton title={`أتممت ${store.quranPlan.mode === "minutes" ? "10 دقائق" : "وحدة واحدة"}`} onPress={() => addProgress(store.quranPlan.mode === "minutes" ? 10 : 1)} /><View style={{ width: 92 }}><SulyButton title="تراجع" secondary onPress={() => addProgress(store.quranPlan.mode === "minutes" ? -10 : -1)} /></View></View>}
+        <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>الصفحات التي سجّلت قراءتها اليوم: {ad(pagesReadToday)}</Text>
+        {store.quranPlan.targetEndDate ? <Text style={{ color: colors.muted, textAlign: "right" }}>موعد هدف الختم: {store.quranPlan.targetEndDate}{endDateDays !== null ? endDateDays >= 0 ? ` · متبقٍ ${ad(endDateDays)} يومًا` : " · تجاوز الموعد المحدد" : ""}</Text> : null}
+        {store.quranPlan.mode === "pages" ? <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>يُحدّث تقدم الصفحات تلقائيًا عند تسجيل قراءة الصفحة في المصحف.</Text> : <View style={{ flexDirection: "row", gap: 10 }}><SulyButton title={`أتممت ${store.quranPlan.mode === "minutes" ? "١٠ دقائق" : "وحدة واحدة"}`} onPress={() => addProgress(store.quranPlan.mode === "minutes" ? 10 : 1)} /><View style={{ width: 92 }}><SulyButton title="تراجع" secondary onPress={() => addProgress(store.quranPlan.mode === "minutes" ? -10 : -1)} /></View></View>}
         <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>التقدم محفوظ على هذا الجهاز، ويمكن تعديله في أي وقت.</Text>
       </SulyCard>
 

@@ -5,11 +5,12 @@ import { localDateKey, useAppStore } from "@/lib/app-store";
 import { shiftDateKey } from "@/lib/prayer/dates";
 import { calculateAchievementSummary } from "@/lib/achievement-metrics";
 import { getQuranProgressHistory } from "@/lib/quran/progress";
+import { ad } from "@/lib/arabic-digits";
 
 const periods = [
   { id: "day", label: "اليوم", days: 1 },
-  { id: "week", label: "آخر 7 أيام", days: 7 },
-  { id: "month", label: "آخر 30 يومًا", days: 30 },
+  { id: "week", label: "آخر ٧ أيام", days: 7 },
+  { id: "month", label: "آخر ٣٠ يومًا", days: 30 },
 ] as const;
 
 export default function AchievementsScreen() {
@@ -62,21 +63,21 @@ export default function AchievementsScreen() {
       <SulyCard>
         <Text style={{ color: colors.text, textAlign: "right", fontWeight: "700", fontSize: 18 }}>نسب الأهداف</Text>
         <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>نحسب الصلاة من الخانات التي سجلت حالتها فقط، والورد من أيام القراءة المسجلة. ويُحسب الذكر والتسبيح على الأيام التي يوجد لها سجل عند تحديد هدف اختياري. اليوم أو الخانة غير المسجلة لا تُعامل على أنها إخفاق.</Text>
-        <View style={{ gap: 7 }}><Text style={{ color: colors.text, textAlign: "right" }}>الصلاة المسجلة {summary.prayerRate === null ? "— لا توجد سجلات" : `${summary.prayerRate}%`}</Text>{summary.prayerRate !== null ? <ProgressBar value={summary.prayerRate} max={100} /> : null}</View>
-        <View style={{ gap: 7 }}><Text style={{ color: colors.text, textAlign: "right" }}>الورد القرآني {summary.quranRate === null ? "— لا يوجد تقدم مسجل" : `${summary.quranRate}%`}</Text>{summary.quranRate !== null ? <ProgressBar value={summary.quranRate} max={100} color={colors.gold} /> : null}</View>
-        <View style={{ gap: 7 }}><Text style={{ color: colors.text, textAlign: "right" }}>الأذكار {summary.dhikrRate === null ? "— حدّد هدفًا اختياريًا" : `${summary.dhikrRate}%`}</Text>{summary.dhikrRate !== null ? <ProgressBar value={summary.dhikrRate} max={100} color={colors.gold} /> : null}</View>
-        <View style={{ gap: 7 }}><Text style={{ color: colors.text, textAlign: "right" }}>التسبيح {summary.tasbeehRate === null ? "— حدّد هدفًا اختياريًا" : `${summary.tasbeehRate}%`}</Text>{summary.tasbeehRate !== null ? <ProgressBar value={summary.tasbeehRate} max={100} color={colors.gold} /> : null}</View>
+        <View style={{ gap: 7 }}><Text style={{ color: colors.text, textAlign: "right" }}>الصلاة المسجلة {summary.prayerRate === null ? "— لا توجد سجلات" : `${ad(summary.prayerRate)}%`}</Text>{summary.prayerRate !== null ? <ProgressBar value={summary.prayerRate} max={100} /> : null}</View>
+        <View style={{ gap: 7 }}><Text style={{ color: colors.text, textAlign: "right" }}>الورد القرآني {summary.quranRate === null ? "— لا يوجد تقدم مسجل" : `${ad(summary.quranRate)}%`}</Text>{summary.quranRate !== null ? <ProgressBar value={summary.quranRate} max={100} color={colors.gold} /> : null}</View>
+        <View style={{ gap: 7 }}><Text style={{ color: colors.text, textAlign: "right" }}>الأذكار {summary.dhikrRate === null ? "— حدّد هدفًا اختياريًا" : `${ad(summary.dhikrRate)}%`}</Text>{summary.dhikrRate !== null ? <ProgressBar value={summary.dhikrRate} max={100} color={colors.gold} /> : null}</View>
+        <View style={{ gap: 7 }}><Text style={{ color: colors.text, textAlign: "right" }}>التسبيح {summary.tasbeehRate === null ? "— حدّد هدفًا اختياريًا" : `${ad(summary.tasbeehRate)}%`}</Text>{summary.tasbeehRate !== null ? <ProgressBar value={summary.tasbeehRate} max={100} color={colors.gold} /> : null}</View>
       </SulyCard>
 
       <SulyCard>
         <Text style={{ color: colors.text, fontWeight: "700", textAlign: "right", fontSize: 17 }}>أهدافك الاختيارية</Text>
-        <SulyInput label="هدف الأذكار اليومي (اتركه فارغًا لإلغائه)" value={dhikrGoalDraft} onChangeText={setDhikrGoalDraft} keyboardType="number-pad" placeholder="مثال: 30" />
-        <SulyInput label="هدف التسبيح اليومي (اتركه فارغًا لإلغائه)" value={tasbeehGoalDraft} onChangeText={setTasbeehGoalDraft} keyboardType="number-pad" placeholder="مثال: 33" />
+        <SulyInput label="هدف الأذكار اليومي (اتركه فارغًا لإلغائه)" value={dhikrGoalDraft} onChangeText={setDhikrGoalDraft} keyboardType="number-pad" placeholder="مثال: ٣٠" />
+        <SulyInput label="هدف التسبيح اليومي (اتركه فارغًا لإلغائه)" value={tasbeehGoalDraft} onChangeText={setTasbeehGoalDraft} keyboardType="number-pad" placeholder="مثال: ٣٣" />
         <SulyButton title="حفظ الأهداف" onPress={saveGoals} />
       </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Text style={{ color: colors.gold, fontSize: 22, fontWeight: "800" }}>{store.scoreEnabled && summary.score !== null ? `${summary.score} / 10` : "—"}</Text><Text style={{ color: colors.text, fontWeight: "700", textAlign: "right" }}>مؤشر شخصي اختياري</Text></View>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Text style={{ color: colors.gold, fontSize: 22, fontWeight: "800" }}>{store.scoreEnabled && summary.score !== null ? `${ad(summary.score)} / ${ad(10)}` : "—"}</Text><Text style={{ color: colors.text, fontWeight: "700", textAlign: "right" }}>مؤشر شخصي اختياري</Text></View>
         <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>هذا متوسط تقريبي لنسب الأهداف المسجلة فقط، وليس تقييمًا دينيًا ولا حكمًا على قبول العبادة.</Text>
         <SulyButton title={store.scoreEnabled ? "إيقاف المؤشر" : "تشغيل المؤشر"} secondary onPress={() => updateStore({ scoreEnabled: !store.scoreEnabled })} />
       </SulyCard>

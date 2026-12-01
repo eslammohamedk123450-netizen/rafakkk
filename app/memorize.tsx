@@ -392,7 +392,7 @@ export default function MemorizeScreen() {
                 <SulyButton title="أضف الموعد" secondary disabled={!isValidClock(clock) || state.reminders.times.includes(clock) || state.reminders.times.length >= MAX_REMINDER_TIMES} onPress={() => { setMem((s) => ({ ...s, reminders: { ...s.reminders, times: [...s.reminders.times, clock].sort() } })); setClock(""); }} />
               </View>
             ) : null}
-            <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, marginTop: 10 }}>التذكير على أندرويد وiOS فقط. وعلى الويب لا تصل الإشعارات.</Text>
+            <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, marginTop: 10 }}>التذكير على أندرويد وآيفون فقط. وعلى الويب لا تصل الإشعارات.</Text>
           </SulyCard>
         ) : null}
       </View>

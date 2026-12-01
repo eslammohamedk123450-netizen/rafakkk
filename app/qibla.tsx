@@ -5,6 +5,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { useAppStore } from "@/lib/app-store";
+import { ad } from "@/lib/arabic-digits";
 
 const KAABA_LAT = 21.422487;
 const KAABA_LON = 39.826206;
@@ -77,7 +78,7 @@ export default function QiblaScreen() {
               ? "المستشعر يعمل — الاتجاه مصحح بالنسبة للشمال الحقيقي"
               : "المستشعر يعمل — القراءة بالنسبة للشمال المغناطيسي وقد تحتاج معايرة");
           } else {
-            setSensorMessage("لم تصل قراءة من مستشعر الاتجاه. حرّك الهاتف بشكل رقم 8 لمعايرة البوصلة.");
+            setSensorMessage("لم تصل قراءة من مستشعر الاتجاه. حرّك الهاتف بشكل رقم ٨ لمعايرة البوصلة.");
           }
         });
       } catch (error) {
@@ -126,14 +127,14 @@ export default function QiblaScreen() {
                 <MaterialCommunityIcons name="navigation-variant" size={25} color={colors.text} />
               </View>
             </View>
-            <Text style={{ color: colors.text, fontSize: 32, fontWeight: "900" }}>{Math.round(bearing)}°</Text>
+            <Text style={{ color: colors.text, fontSize: 32, fontWeight: "900" }}>{ad(Math.round(bearing))}°</Text>
             <Text style={{ color: colors.gold, fontWeight: "800" }}>زاوية القبلة من الشمال الحقيقي</Text>
             <Text style={{ color: colors.text, fontWeight: "800", textAlign: "center" }}>{deviceHeading === null ? "في انتظار قراءة مستشعر الهاتف..." : turnDirection}</Text>
             <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center", lineHeight: 20 }}>{sensorMessage}</Text>
             {deviceHeading !== null ? (
               <View style={{ flexDirection: "row", justifyContent: "center", gap: 18 }}>
-                <Text style={{ color: colors.muted, fontSize: 12 }}>اتجاه الهاتف: {Math.round(deviceHeading)}°</Text>
-                <Text style={{ color: colors.muted, fontSize: 12 }}>اتجاه القبلة: {Math.round(bearing)}°</Text>
+                <Text style={{ color: colors.muted, fontSize: 12 }}>اتجاه الهاتف: {ad(Math.round(deviceHeading))}°</Text>
+                <Text style={{ color: colors.muted, fontSize: 12 }}>اتجاه القبلة: {ad(Math.round(bearing))}°</Text>
               </View>
             ) : null}
             {headingSource === "magnetic" ? <Text style={{ color: colors.muted, fontSize: 11, textAlign: "center" }}>قد يوجد فرق بسيط بين الشمال المغناطيسي والحقيقي حسب موقعك.</Text> : null}
