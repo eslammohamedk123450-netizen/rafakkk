@@ -6,6 +6,7 @@ import { TAHARA_SECTIONS } from "../content/tahara-sections";
 import { TONGUE_SECTIONS } from "../content/tongue-sections";
 import { SCIENCE_SECTIONS } from "../content/science-sections";
 import { CULTURES_SECTIONS } from "../content/cultures-sections";
+import { STATES_SECTIONS } from "../content/states-sections";
 import { HOME_ETHICS_SECTIONS } from "../content/home-ethics-sections";
 import { RELIGIONS_SECTIONS } from "../content/religions-sections";
 import { STORIES_REAL_SECTIONS } from "../content/stories-real-sections";
@@ -50,6 +51,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/religions", sections: RELIGIONS_SECTIONS },
   { route: "/stories-real", sections: STORIES_REAL_SECTIONS },
   { route: "/cultures", sections: CULTURES_SECTIONS },
+  { route: "/states", sections: STATES_SECTIONS },
   { route: "/science", sections: SCIENCE_SECTIONS },
   { route: "/home-ethics", sections: HOME_ETHICS_SECTIONS },
   { route: "/prayer-detail", sections: PRAYER_DETAIL_SECTIONS },
