@@ -84,7 +84,7 @@ export default function HijriCalendarScreen() {
     if (!month) return [];
     const weekday = new Date(month.startEpochDay * DAY_MS).getUTCDay();
     const firstColumn = (weekday + 1) % 7;
-    const cells: Array<number | null> = [
+    const cells: (number | null)[] = [
       ...Array.from({ length: firstColumn }, () => null),
       ...Array.from({ length: month.days }, (_, index) => index + 1),
     ];

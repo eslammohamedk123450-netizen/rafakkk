@@ -31,7 +31,7 @@ const FILTER_ICONS: Record<string, React.ComponentProps<typeof import("@expo/vec
 
 // أحاديث مختارة: أول حديث من كل تصنيف، اختيار ثابت لا يغيّر نص أي حديث.
 const FEATURED_IDS = new Set(HADITH_CATEGORIES.map((category) => HADITHS.find((hadith) => hadith.category === category)?.id));
-const FILTERS: Array<HadithCategory | "الكل" | typeof FEATURED> = ["الكل", FEATURED, ...HADITH_CATEGORIES];
+const FILTERS: (HadithCategory | "الكل" | typeof FEATURED)[] = ["الكل", FEATURED, ...HADITH_CATEGORIES];
 
 function HadithAction({
   title,

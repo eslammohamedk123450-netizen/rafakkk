@@ -38,13 +38,13 @@ export type AppStore = {
   dhikrCounts: Record<string, Record<string, number>>;
   tasbeehCounts: Record<string, number>;
   favorites: string[];
-  customDhikr: Array<{
+  customDhikr: {
     id: string;
     title: string;
     body: string;
     target: number;
     category: string;
-  }>;
+  }[];
   dhikrGoal: number | null;
   tasbeehGoal: number | null;
   notificationPrefsVersion: number;

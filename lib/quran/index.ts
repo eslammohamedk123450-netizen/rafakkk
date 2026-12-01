@@ -14,13 +14,13 @@ type QuranPayload = {
     attribution: string;
     notice: string;
   };
-  surahs: Array<{
+  surahs: {
     id: number;
     name: string;
     englishName: string;
     verseCount: number;
     startPage: number;
-  }>;
+  }[];
   pages: RawVerse[][];
 };
 
