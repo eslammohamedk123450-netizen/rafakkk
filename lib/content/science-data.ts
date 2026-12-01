@@ -1,6 +1,7 @@
 // موضوعات قسم العلوم. الآيات من بيانات المصحف داخل التطبيق، والأحاديث من نسخ الكتب الستة المؤرشفة، والدرس الأساسي مقتطف حرفي من المصدر المسمّى في كل موضوع.
 import { getQuranVerse } from "../quran";
 import type { FamilyEvidence, FamilyTopic } from "./family-parents-data";
+import { SCIENCE_CHAPTERS } from "./science-chapters";
 
 function ayah(surah: number, number: number, reference: string): FamilyEvidence {
   const source = getQuranVerse(surah, number);
@@ -12,7 +13,7 @@ function hadith(text: string, reference: string, grade: string, gradeBy: string)
   return { type: "hadith", text, reference, grade, gradeBy };
 }
 
-export const SCIENCE_TOPICS: FamilyTopic[] = [
+const BASE_TOPICS: FamilyTopic[] = [
   {
     id: "human-science",
     title: "العلم طبيعي للإنسان",
@@ -155,4 +156,59 @@ export const SCIENCE_TOPICS: FamilyTopic[] = [
       ayah(72, 28, "سورة الجن، الآية ٢٨"),
     ],
   },
+  {
+    id: "faraid",
+    title: "علم الفرائض",
+    icon: "chart-pie",
+    plainLesson: { text: "" },
+    lesson: { text: "", reference: "" },
+    items: [],
+  },
+  {
+    id: "usul",
+    title: "أصول الفقه والجدل",
+    icon: "book-open-variant",
+    plainLesson: { text: "" },
+    lesson: { text: "", reference: "" },
+    items: [],
+  },
+  {
+    id: "aql-history",
+    title: "العلوم العقلية عند الأمم وانتقالها إلى المسلمين",
+    icon: "earth",
+    plainLesson: { text: "" },
+    lesson: { text: "", reference: "" },
+    items: [],
+  },
 ];
+
+// كل موضوع يُعرض درسًا طويلًا مقسّمًا إلى فصول بأيقونات ورسمات. نص الفصول مقتطفات حرفية متصلة من الفصل المسمّى من المقدمة، والمصدر في أسفل الدرس لا داخل المتن.
+const ART: Record<string, string> = {
+  "human-science": "lamp", "two-kinds": "scales", "quran-sciences": "book", "hadith-sciences": "scroll",
+  fiqh: "scales", faraid: "coins", usul: "book", kalam: "lamp", "aql-history": "map", logic: "pen",
+  natural: "wheat", medicine: "lamp", agriculture: "wheat", astronomy: "map", geometry: "pen", arithmetic: "coins",
+};
+const CHAPTER_NAMES: Record<number, string> = {
+  1: "الأول", 2: "الثاني", 3: "الثالث", 4: "الرابع", 5: "الخامس", 6: "السادس", 7: "السابع", 8: "الثامن", 9: "التاسع", 10: "العاشر",
+  19: "التاسع عشر", 20: "العشرون", 21: "الحادي والعشرون", 22: "الثاني والعشرون", 23: "الثالث والعشرون",
+  24: "الرابع والعشرون", 25: "الخامس والعشرون", 26: "السادس والعشرون",
+};
+
+export const SCIENCE_TOPICS: FamilyTopic[] = BASE_TOPICS.map((topic) => {
+  const chapters = SCIENCE_CHAPTERS[topic.id];
+  if (!chapters) throw new Error("لا فصول لموضوع العلوم: " + topic.id);
+  const refs = [...new Set(chapters.flatMap((c) => c.chapterRefs))].sort((a, b) => a - b);
+  const sources = ["مقدمة ابن خلدون، الباب السادس، " + (refs.length === 1 ? "الفصل " + CHAPTER_NAMES[refs[0]] : "الفصول " + refs.map((r) => CHAPTER_NAMES[r]).join(" و"))];
+  const intro = "درس في " + topic.title + "، مقسّم إلى " + chapters.length + " فصول.";
+  return {
+    ...topic,
+    plainLesson: { text: intro },
+    lesson: { text: intro, reference: sources[0] },
+    items: [],
+    lecture: {
+      intro,
+      chapters: chapters.map((c) => ({ title: c.title, icon: c.icon, art: ART[topic.id], paragraphs: c.paragraphs })),
+      sources,
+    },
+  };
+});
