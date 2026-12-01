@@ -72,7 +72,7 @@ export default function QuranScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading title="الورد القرآني" subtitle="خطة تناسب وقتك، وخطوة في كل مرة" action={<Pressable onPress={() => router.push("/settings")}><Text style={{ color: colors.gold, fontWeight: "700" }}>الإعدادات</Text></Pressable>} />
+      <ScreenHeading title="الورد القرآني" subtitle="خطة تناسب وقتك، وخطوة في كل مرة" showBack action={<Pressable onPress={() => router.push("/settings")}><Text style={{ color: colors.gold, fontWeight: "700" }}>الإعدادات</Text></Pressable>} />
       <SulyButton title="القراء والتلاوات · إذاعة القرآن" secondary onPress={() => router.push("/audio")} />
       <SulyCard style={{ backgroundColor: colors.card, gap: 14 }}>
         <Text style={{ color: colors.muted, textAlign: "right" }}>ورد اليوم</Text>

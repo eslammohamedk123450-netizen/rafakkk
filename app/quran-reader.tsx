@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
-import { useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, useSulyTheme } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import {
@@ -21,7 +20,6 @@ function clampPage(value: number) {
 }
 
 export default function QuranReaderScreen() {
-  const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
   const page = clampPage(store.quranReader.lastPage || 1);
@@ -96,7 +94,7 @@ export default function QuranReaderScreen() {
       <ScreenHeading
         title="المصحف الشريف"
         subtitle="قراءة محلية محفوظة على هذا الجهاز"
-        action={<Pressable onPress={() => router.back()} style={{ padding: 8 }}><Text style={{ color: colors.gold, fontWeight: "700" }}>الورد</Text></Pressable>}
+        showBack
       />
 
       <SulyCard>

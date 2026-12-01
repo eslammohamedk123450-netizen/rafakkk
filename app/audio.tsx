@@ -196,10 +196,15 @@ export default function AudioScreen() {
     return `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
   };
   const rotationStyle = rotation.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] });
+  const returnToReciters = () => {
+    setSelectedReciter(null);
+    setSelectedMoshaf(null);
+    setSelectedSurah(1);
+  };
 
   return (
     <AppScreen>
-      <ScreenHeading title="التلاوات والإذاعة" subtitle="استمع إلى القرآن الكريم" action={<Pressable onPress={() => selectedReciter && section === "reciters" ? setSelectedReciter(null) : router.back()} style={{ padding: 8 }}><Text style={{ color: colors.gold }}>رجوع</Text></Pressable>} />
+      <ScreenHeading title="التلاوات والإذاعة" subtitle="استمع إلى القرآن الكريم" showBack onBack={selectedReciter && section === "reciters" ? returnToReciters : undefined} />
       <View style={{ flexDirection: "row-reverse", gap: 7 }}>
         <View style={{ flex: 1 }}><SulyButton title="القراء" secondary={section !== "reciters"} onPress={() => { setSection("reciters"); setSelectedReciter(null); }} /></View>
         <View style={{ flex: 1 }}><SulyButton title="الإذاعة" secondary={section !== "radio"} onPress={() => setSection("radio")} /></View>
@@ -263,7 +268,6 @@ export default function AudioScreen() {
             <View style={{ flex: 1, alignItems: "flex-end" }}>
               <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: "right" }}>{reciter.name}</Text>
               <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right", marginTop: 5 }}>{availableSurahs.length} سورة متاحة في المصحف المحدد</Text>
-              <Pressable onPress={() => setSelectedReciter(null)} style={{ paddingVertical: 8 }}><Text style={{ color: colors.gold }}>← العودة لكل القراء</Text></Pressable>
             </View>
           </View>
           {getReciterPhoto(reciter.name) ? <Text style={{ color: colors.muted, fontSize: 9, textAlign: "center", marginTop: 8 }}>{getReciterPhoto(reciter.name)?.credit}</Text> : null}

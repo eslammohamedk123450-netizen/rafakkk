@@ -96,7 +96,7 @@ export default function QiblaScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading title="اتجاه القبلة" subtitle="بوصلة حية تستجيب لاتجاه الهاتف" />
+      <ScreenHeading title="اتجاه القبلة" subtitle="بوصلة حية تستجيب لاتجاه الهاتف" showBack />
       {bearing === null ? (
         <SulyCard>
           <MaterialCommunityIcons name="map-marker-alert-outline" size={34} color={colors.gold} />

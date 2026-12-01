@@ -2,8 +2,6 @@ import { useState } from "react";
 import Constants from "expo-constants";
 import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import * as Location from "expo-location";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { useAppStore, type PrayerId } from "@/lib/app-store";
 import { CALCULATION_METHODS, PRAYER_LABELS } from "@/lib/prayer/calculations";
@@ -31,7 +29,6 @@ const MESSAGE_CATEGORIES = [
 ] as const;
 
 export default function SettingsScreen() {
-  const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
   const buildSha = String(Constants.expoConfig?.extra?.buildSha ?? "").slice(0, 7);
@@ -153,7 +150,7 @@ export default function SettingsScreen() {
 
   return (
     <AppScreen noBottomSpace>
-      <ScreenHeading title="الإعدادات" subtitle="تحكم في بياناتك ومواقيتك وتنبيهاتك" action={<Pressable onPress={() => router.back()} style={{ padding: 8 }}><MaterialCommunityIcons name="arrow-left" size={23} color={colors.gold} /></Pressable>} />
+      <ScreenHeading title="الإعدادات" subtitle="تحكم في بياناتك ومواقيتك وتنبيهاتك" showBack />
       <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>رقم النسخة: {buildSha || "غير متاح"}</Text>
       {notice ? <View style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12 }}><Text style={{ color: colors.text, textAlign: "right", lineHeight: 21 }}>{notice}</Text></View> : null}
 

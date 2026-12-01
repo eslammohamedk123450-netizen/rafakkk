@@ -18,7 +18,7 @@ export default function PrayerGuideScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading title="شرح الصلاة" subtitle="دليل مرتب للطهارة والصلاة والأذكار والخلاف الفقهي" />
+      <ScreenHeading title="شرح الصلاة" subtitle="دليل مرتب للطهارة والصلاة والأذكار والخلاف الفقهي" showBack />
 
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 8 }}>
