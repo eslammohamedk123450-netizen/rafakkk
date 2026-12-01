@@ -147,7 +147,7 @@ function buildTopics(): FamilyTopic[] {
     const last = chunk[chunk.length - 1].name;
     topics.push({
       id: "asma-" + (index + 1),
-      title: "من " + first + " إلى " + last,
+      title: "من " + first + " حتى " + last.replace("الخالق", "الْخَالِق"),
       icon: "star-crescent",
       plainLesson: { text: [...chunk.map((entry) => "«" + entry.name + "»: " + entry.excerpts.join(" ")), GUIDANCE].join("\n\n") },
       lesson: { text: "الأسماء في هذا الجزء: " + chunk.map((entry) => entry.name).join("، ") + ".", reference: ASMA_SOURCE_REFERENCE },
