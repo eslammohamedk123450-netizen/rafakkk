@@ -5,7 +5,7 @@ import { getQuranVerse } from "../lib/quran";
 
 const hasLatin = /[A-Za-z]/;
 const scenesSource = readFileSync(new URL("../lib/stories/scenes.tsx", import.meta.url), "utf8");
-const sceneIds = [...scenesSource.matchAll(/"(?:yusuf|cave|musa|maryam|nooh|yunus|ibrahim|sulayman)-\d{2}"/g)]
+const sceneIds = [...scenesSource.matchAll(/"(?:yusuf|cave|musa|maryam|nooh|yunus|ibrahim|sulayman|luqman|dhulqarnayn)-\d{2}"/g)]
   .map((match) => match[0].slice(1, -1));
 
 describe("القصص القرآنية المصوّرة", () => {
