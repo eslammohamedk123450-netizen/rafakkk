@@ -19,6 +19,21 @@ export type FamilyStep = {
   art: string;
 };
 
+// فصل من درس تاريخي طويل. الأيقونة من MaterialCommunityIcons، والرسمة (اختيارية) من components/lecture-art.tsx.
+export type LectureChapter = {
+  title: string;
+  icon: string;
+  art?: string;
+  paragraphs: string[];
+};
+
+// درس تاريخي طويل مقسّم إلى فصول. المصادر تُكتب في أسفل الدرس بخط صغير، لا داخل نصه.
+export type FamilyLecture = {
+  intro?: string;
+  chapters: LectureChapter[];
+  sources: string[];
+};
+
 export type FamilyTopic = {
   id: string;
   title: string;
@@ -33,6 +48,8 @@ export type FamilyTopic = {
   };
   items: FamilyEvidence[];
   steps?: FamilyStep[];
+  // إن وُجد يُعرض الدرس فصولًا بدل الدرس المبسط والأدلة.
+  lecture?: FamilyLecture;
 };
 
 function ayah(surah: number, number: number, reference: string): FamilyEvidence {

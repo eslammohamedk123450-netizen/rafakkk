@@ -73,7 +73,7 @@ export function buildSearchEntries(): SearchEntry[] {
   for (const screen of SCREENS) {
     for (const section of screen.sections) {
       for (const topic of section.topics ?? []) {
-        const body = [topic.plainLesson.text, topic.lesson.text, ...topic.items.map((item) => item.text)].join(" ");
+        const body = [topic.plainLesson.text, topic.lesson.text, ...topic.items.map((item) => item.text), ...(topic.lecture ? [topic.lecture.intro ?? "", ...topic.lecture.chapters.flatMap((c) => [c.title, ...c.paragraphs])] : [])].join(" ");
         entries.push({
           id: "topic:" + section.id + ":" + topic.id,
           kind: "topic",

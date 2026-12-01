@@ -4,9 +4,10 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { FamilySection } from "@/lib/content/family-data";
-import type { FamilyEvidence, FamilyStep, FamilyTopic } from "@/lib/content/family-parents-data";
+import type { FamilyEvidence, FamilyLecture, FamilyStep, FamilyTopic } from "@/lib/content/family-parents-data";
 import { DISPUTED_HADITH_LABEL, isDisputedHadith } from "@/lib/content/hadith-disputed";
 import { TaharaArt } from "@/components/tahara-art";
+import { LectureArt } from "@/components/lecture-art";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
@@ -114,7 +115,7 @@ function TopicCard({ topic, onPress }: { topic: FamilyTopic; onPress: () => void
         </View>
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: "right", lineHeight: 26, fontFamily: "Amiri-Bold" }}>{topic.title}</Text>
         <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: "right" }}>
-          {topic.items.length === 1 ? "نص واحد" : topic.items.length === 2 ? "نصّان" : toArabicDigits(topic.items.length) + " نصوص"}
+          {topic.lecture ? (topic.lecture.chapters.length === 1 ? "فصل واحد" : toArabicDigits(topic.lecture.chapters.length) + " فصول") : topic.items.length === 1 ? "نص واحد" : topic.items.length === 2 ? "نصّان" : toArabicDigits(topic.items.length) + " نصوص"}
         </Text>
       </View>
     </Pressable>
@@ -137,6 +138,50 @@ function StepCard({ step, index }: { step: FamilyStep; index: number }) {
       <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{step.text}</Text>
       <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>{step.reference}</Text>
     </View>
+  );
+}
+
+const CHAPTER_ORDINALS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر"];
+
+function LectureView({ lecture }: { lecture: FamilyLecture }) {
+  const { colors } = useSulyTheme();
+  return (
+    <>
+      {lecture.intro ? (
+        <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16 }}>
+          <Text style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{lecture.intro}</Text>
+        </View>
+      ) : null}
+      {lecture.chapters.map((chapter, index) => (
+        <View key={index} style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 12 }}>
+          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 12 }}>
+            <View style={{ width: 46, height: 46, borderRadius: 16, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
+              <MaterialCommunityIcons name={chapter.icon as IconName} size={24} color={colors.gold} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: "right" }}>{"الفصل " + (CHAPTER_ORDINALS[index] ?? toArabicDigits(index + 1))}</Text>
+              <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: "right", lineHeight: 30, fontFamily: "Amiri-Bold" }}>{chapter.title}</Text>
+            </View>
+          </View>
+          {chapter.art ? (
+            <View style={{ alignItems: "center", backgroundColor: colors.card, borderRadius: 16, paddingVertical: 8 }}>
+              <LectureArt kind={chapter.art} stroke={colors.text} accent={colors.gold} />
+            </View>
+          ) : null}
+          {chapter.paragraphs.map((paragraph, i) => (
+            <Text key={i} style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
+          ))}
+        </View>
+      ))}
+      {lecture.sources.length > 0 ? (
+        <View style={{ paddingHorizontal: 6, gap: 2 }}>
+          <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "800", textAlign: "right" }}>المصادر</Text>
+          {lecture.sources.map((source, i) => (
+            <Text key={i} style={{ color: colors.muted, fontSize: 11, lineHeight: 18, textAlign: "right" }}>{source}</Text>
+          ))}
+        </View>
+      ) : null}
+    </>
   );
 }
 
@@ -204,11 +249,13 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
       >
         <ScreenHeading
           title={activeTopic?.title ?? (soleSection ? title : activeSection?.title) ?? title}
-          subtitle={activeTopic ? "آيات وأحاديث في هذا الموضوع" : (soleSection ? subtitle : activeSection?.description) ?? subtitle}
+          subtitle={activeTopic ? (activeTopic.lecture ? "درس تاريخي مقسّم إلى فصول" : "آيات وأحاديث في هذا الموضوع") : (soleSection ? subtitle : activeSection?.description) ?? subtitle}
           showBack
           onBack={canGoBack ? goBack : undefined}
         />
-        {activeTopic ? (
+        {activeTopic?.lecture ? (
+          <LectureView lecture={activeTopic.lecture} />
+        ) : activeTopic ? (
           <>
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الدرس</Text>
