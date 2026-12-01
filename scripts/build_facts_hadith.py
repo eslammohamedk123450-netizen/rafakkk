@@ -81,6 +81,7 @@ SPECS = [
  ("relieve-hardship", "akhlaq", "muslim", 6853, "ما جزاء من يسر على معسر؟", "يسر الله عليه", "والآخرة"),
 ]
 
+std = {b: {h["hadithnumber"]: int(float(h.get("arabicnumber") or h["hadithnumber"])) for h in json.load(open(f"{DIR}/ara-{b}.json"))["hadiths"]} for b in BOOKS}
 data = {b: {h["hadithnumber"]: h["text"] for h in json.load(open(f"{DIR}/ara-{b}.json"))["hadiths"]} for b in BOOKS}
 facts, seen = [], set()
 for fid, cat, book, num, q, a, b in SPECS:
@@ -88,8 +89,9 @@ for fid, cat, book, num, q, a, b in SPECS:
     text = data[book][num]
     ans = span(text, a, b)
     facts.append({"id": fid, "category": cat, "question": q, "answer": ans, "book": book, "number": num,
-                  "reference": f"{BOOKS[book]}، حديث {ar(num)}", "fullText": text})
-out = {"note": "إجابات معلومات سريعة: كل إجابة مقتطف حرفي من نص الحديث الكامل المحفوظ هنا. لا يُعرض fullText داخل التطبيق. المصدر fawazahmed0/hadith-api (Unlicense)، ترقيم الكتاب كما في ذلك المشروع.", "facts": facts}
+                  "standardNumber": std[book][num] if book == "muslim" else num,
+                  "reference": f"{BOOKS[book]}، حديث {ar(std[book][num] if book == 'muslim' else num)}", "fullText": text})
+out = {"note": "إجابات معلومات سريعة: كل إجابة مقتطف حرفي من نص الحديث الكامل المحفوظ هنا. لا يُعرض fullText داخل التطبيق. المصدر fawazahmed0/hadith-api (Unlicense)، رقم مسلم المعروض هو الرقم المعياري (الجزء الصحيح من arabicnumber)، وحقل number الرقم الداخلي للمشروع.", "facts": facts}
 json.dump(out, open("data/source/facts-hadith.json", "w"), ensure_ascii=False, indent=1)
 for f in facts: print(f["id"], "|", f["answer"])
 
