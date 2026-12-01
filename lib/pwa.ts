@@ -23,6 +23,7 @@ function addTag(tag: string, attrs: Record<string, string>) {
 export function startPwa(): void {
   if (Platform.OS !== "web" || typeof window === "undefined" || started) return;
   started = true;
+  document.documentElement.lang = "ar";
   if (!document.querySelector('link[rel="manifest"]')) {
     addTag("link", { rel: "manifest", href: PWA_BASE + "manifest.webmanifest" });
     addTag("meta", { name: "theme-color", content: "#213D33" });
