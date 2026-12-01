@@ -4,7 +4,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
-import { calculatePrayerTimes, formatPrayerTime, PRAYER_LABELS } from "@/lib/prayer/calculations";
+import { calculatePrayerTimes, formatPrayerTime, PRAYER_LABELS, CALCULATION_METHODS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 
 const NAFILAH = [
