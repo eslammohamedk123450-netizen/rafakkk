@@ -5,6 +5,7 @@ import { STORIES } from "../content/stories-data";
 import { TAHARA_SECTIONS } from "../content/tahara-sections";
 import { TONGUE_SECTIONS } from "../content/tongue-sections";
 import { SCIENCE_SECTIONS } from "../content/science-sections";
+import { CULTURES_SECTIONS } from "../content/cultures-sections";
 import { normalizeArabic } from "../library/normalize";
 
 export type SearchKind = "topic" | "hadith" | "story";
@@ -25,6 +26,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/tahara", sections: TAHARA_SECTIONS },
   { route: "/marriage", sections: MARRIAGE_SECTIONS },
   { route: "/tongue", sections: TONGUE_SECTIONS },
+  { route: "/cultures", sections: CULTURES_SECTIONS },
   { route: "/science", sections: SCIENCE_SECTIONS },
 ];
 
