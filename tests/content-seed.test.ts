@@ -49,6 +49,9 @@ describe("offline religious content seed", () => {
   it("preserves the source instruction for returning-from-travel takbir", () => {
     const returnTravel = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-travel-006");
     expect(returnTravel?.repetition).toBe("يُكَبِّرُ عَلَى كُلِّ شَرَفٍ ثَلاَثَ تَكْبِيرَاتٍ ثُمَّ يَقُولُ");
+    expect(returnTravel?.body).toContain(
+      "وإذا رَجَعَ قَالَهُنَّ وَزَادَ فِيهِنَّ: \"آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ\".",
+    );
   });
 
   it("marks the home exit dhikr with its verified sahih grading", () => {
@@ -58,12 +61,21 @@ describe("offline religious content seed", () => {
     expect(leaving?.sourceReference).toMatch(/؛ صحيح$/);
   });
 
-  it("keeps home exit adhkar separate and preserves the source grading", () => {
+  it("keeps only the two sourced Hisn home-exit adhkar (16 and 17)", () => {
     const leaving = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-home-002");
     expect(leaving?.body).toBe("اللّهُـمَّ إِنِّـي أَعـوذُ بِكَ أَنْ أَضِـلَّ أَوْ أُضَـل ، أَوْ أَزِلَّ أَوْ أُزَل ، أَوْ أَظْلِـمَ أَوْ أَُظْلَـم ، أَوْ أَجْهَلَ أَوْ يُـجْهَلَ عَلَـيّ");
     expect(leaving?.body).not.toContain("بسم الله");
-    const entering = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-home-003");
-    expect(entering?.sourceReference).toContain("حسن غريب");
+    const homeEntries = BUILTIN_CONTENT.filter((entry) => entry.id.startsWith("builtin-home-"));
+    expect(homeEntries).toHaveLength(2);
+    expect(homeEntries.map((entry) => entry.sourceUrl)).toEqual([
+      "https://sunnah.com/hisn:16",
+      "https://sunnah.com/hisn:17",
+    ]);
+    expect(BUILTIN_CONTENT.some((entry) =>
+      entry.title === "السلام عند دخول المنزل" ||
+      entry.sourceReference.includes("٢٦٩٨") ||
+      entry.sourceUrl === "https://dorar.net/h/UAoY7WAX"
+    )).toBe(false);
   });
 
   it("keeps the Qur'an verse reference and source together", () => {
