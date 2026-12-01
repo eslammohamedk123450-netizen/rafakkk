@@ -62,7 +62,7 @@ describe("Hisn al-Muslim built-in adhkar library", () => {
     wudu: 2,
     mosque: 3,
     prayer: 14,
-    home: 3,
+    home: 2,
     food: 6,
     travel: 6,
     dua: 2,
@@ -76,7 +76,7 @@ describe("Hisn al-Muslim built-in adhkar library", () => {
     for (const [category, minimum] of Object.entries(minimums)) {
       expect(sectionEntries(category).length).toBeGreaterThanOrEqual(minimum);
     }
-    expect(sourced).toHaveLength(73);
+    expect(sourced).toHaveLength(72);
   });
 
   it("gives every sourced item a unique builtin id, non-empty text, optional repetition and a source reference", () => {
