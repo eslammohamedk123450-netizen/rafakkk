@@ -38,6 +38,7 @@ const items: ExploreItem[] = [
   { title: "دليل الزكاة", subtitle: "على من تجب والزروع والمصارف، مع حاسبة بسيطة وروابط لدروس الزكاة في المدرسة", icon: "hand-heart-outline", route: "/zakat" },
   { title: "شرح المواريث", subtitle: "آيات المواريث وموانع الإرث وما يخرج من التركة والخلاف بين العلماء", icon: "scale-balance", route: "/mawarith" },
   { title: "المدرسة الدينية", subtitle: "العبادات والقلب والمعاملات والصحة والجنائز والعلم من القرآن والسنة", icon: "school", route: "/school" },
+  { title: "الدول والحضارات", subtitle: "محاضرات تاريخية في فصول: اليونان وغيرها", icon: "bank", route: "/civilizations" },
   { title: "رمضان والصيام والأعياد", subtitle: "الصيام والتراويح وليلة القدر وزكاة الفطر والعيد والأضحية", icon: "weather-night", route: "/ramadan" },
   { title: "الصلاة تفصيليًا", subtitle: "السهو والسفر والمرض والجمعة والجماعة والسنن من فتاوى دار الإفتاء", icon: "mosque-outline", route: "/prayer-detail" },
   { title: "الجنائز والآخرة وأحوال القلب", subtitle: "الغسل والصلاة والدفن والتعزية والقبر والميزان والتوبة والتوكل والشكر", icon: "grave-stone", route: "/afterlife" },
