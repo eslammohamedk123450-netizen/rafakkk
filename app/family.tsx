@@ -125,6 +125,11 @@ export default function FamilyScreen() {
         />
         {activeTopic ? (
           <>
+            <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
+              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الشرح</Text>
+              <Text style={{ color: colors.text, textAlign: "right", fontSize: 15, lineHeight: 30 }}>{activeTopic.lesson.text}</Text>
+            </View>
+            <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: "right" }}>الأدلة</Text>
             {activeTopic.items.map((item, index) => (
               <EvidenceCard key={activeTopic.id + "-" + index} item={item} index={index} />
             ))}

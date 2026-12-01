@@ -15,6 +15,10 @@ type SourceItem = {
   fullText: string;
 };
 
+const LESSONS_SOURCE: { lessons: Record<string, { ayah: string; reference: string; fullText: string }> } = JSON.parse(
+  readFileSync(new URL("../data/source/family-lessons.json", import.meta.url), "utf8")
+);
+
 const HADITH_SOURCE: { items: Record<string, SourceItem> } = JSON.parse(
   readFileSync(new URL("../data/source/family-parents-hadith.json", import.meta.url), "utf8")
 );
@@ -104,6 +108,18 @@ describe("محتوى قسم الأسرة", () => {
     }
   });
 
+  it("لكل موضوع درس منقول حرفيًا من التفسير المحفوظ في ملف المصدر", () => {
+    for (const topic of PARENT_TOPICS) {
+      const source = LESSONS_SOURCE.lessons[topic.id];
+      expect(source, topic.id).toBeDefined();
+      expect(topic.lesson.text.length).toBeGreaterThan(100);
+      expect(topic.lesson.text).not.toMatch(hasLatin);
+      expect(topic.lesson.text).toBe(source.fullText);
+      expect(topic.lesson.reference).not.toMatch(hasLatin);
+      expect(source.fullText.length).toBe(topic.lesson.text.length);
+    }
+  });
+
   it("لا يعرض أي حديث بلا درجة صحيحة أو حسنة موثقة", () => {
     for (const item of PARENT_TOPICS.flatMap((topic) => topic.items)) {
       if (item.type !== "hadith") continue;
@@ -146,6 +162,8 @@ describe("محتوى قسم الأسرة", () => {
     const screen = readFileSync(new URL("../app/family.tsx", import.meta.url), "utf8");
     expect(screen).toContain('item.type === "quran" ?');
     expect(screen).not.toMatch(/item\.grade|item\.gradeBy|sunnah\.com|quran\.com/);
+    expect(screen).not.toContain("lesson.reference");
+    expect(screen).toContain("lesson.text");
     expect(screen).toContain("toArabicDigits");
   });
 });
