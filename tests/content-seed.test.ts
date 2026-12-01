@@ -37,6 +37,13 @@ describe("offline religious content seed", () => {
     }
   });
 
+  it("marks the home exit dhikr with its verified sahih grading", () => {
+    const leaving = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-home-001");
+    expect(leaving?.authenticity).toBe("صحيح");
+    expect(leaving?.sourceReference).toContain("صحيح الترمذي");
+    expect(leaving?.sourceReference).toMatch(/؛ صحيح$/);
+  });
+
   it("keeps home exit adhkar separate and preserves the source grading", () => {
     const leaving = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-home-002");
     expect(leaving?.body).toBe("اللّهُـمَّ إِنِّـي أَعـوذُ بِكَ أَنْ أَضِـلَّ أَوْ أُضَـل ، أَوْ أَزِلَّ أَوْ أُزَل ، أَوْ أَظْلِـمَ أَوْ أَُظْلَـم ، أَوْ أَجْهَلَ أَوْ يُـجْهَلَ عَلَـيّ");
