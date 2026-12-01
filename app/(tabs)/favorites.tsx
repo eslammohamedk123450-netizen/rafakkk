@@ -62,7 +62,7 @@ export default function FavoritesScreen() {
             </View>
           </View>
           <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: "right" }}>{entry.body}</Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceName} · {entry.sourceReference}</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceReference}</Text>
           <SulyButton title="إزالة من المفضلة" secondary onPress={() => removeFavorite(entry.id)} />
         </SulyCard>
       ))}
