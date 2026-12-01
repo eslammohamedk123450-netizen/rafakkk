@@ -50,7 +50,7 @@ export default function AdminScreen() {
   const submitDraft = () => {
     if (!form.title.trim() || !form.body.trim()) { setNotice("أدخل عنوان المادة ونصها أولًا."); return; }
     if (form.category !== "encouragement" && (!form.sourceName.trim() || !form.sourceReference.trim() || !/^https?:\/\//i.test(form.sourceUrl))) {
-      setNotice("أضف اسم المصدر والمرجع ورابط http(s) قبل حفظ مادة دينية للمراجعة.");
+      setNotice("أضف اسم المصدر والمرجع ورابطًا إلكترونيًا صحيحًا قبل حفظ مادة دينية للمراجعة.");
       return;
     }
     saveDraft.mutate(form);
@@ -94,7 +94,7 @@ export default function AdminScreen() {
         {form.category !== "encouragement" ? <>
           <SulyInput label="اسم المصدر" value={form.sourceName} onChangeText={(value) => setField("sourceName", value)} placeholder="اسم الكتاب أو الجهة" />
           <SulyInput label="المرجع أو رقم الحديث/الآية" value={form.sourceReference} onChangeText={(value) => setField("sourceReference", value)} placeholder="رقم الحديث أو السورة والآية" />
-          <SulyInput label="رابط المصدر" value={form.sourceUrl} onChangeText={(value) => setField("sourceUrl", value)} placeholder="https://…" autoCapitalize="none" keyboardType="url" />
+          <SulyInput label="رابط المصدر" value={form.sourceUrl} onChangeText={(value) => setField("sourceUrl", value)} placeholder="الصق رابط المصدر هنا" autoCapitalize="none" keyboardType="url" />
           <SulyInput label="درجة الصحة أو ملاحظة التوثيق" value={form.authenticity} onChangeText={(value) => setField("authenticity", value)} placeholder="مثل: صحيح — بعد المراجعة" />
         </> : <Text style={{ color: colors.muted, textAlign: "right" }}>رسالة التشجيع ليست آية أو حديثًا. لا تنسب لها مصدرًا دينيًا.</Text>}
         <View style={{ flexDirection: "row", gap: 9 }}><SulyButton title="حفظ كمسودة" onPress={submitDraft} disabled={isBusy} /><SulyButton title="مسح الحقول" secondary onPress={() => setForm(EMPTY_FORM)} /></View>
