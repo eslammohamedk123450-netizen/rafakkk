@@ -8,6 +8,7 @@ import { SCIENCE_SECTIONS } from "../content/science-sections";
 import { CULTURES_SECTIONS } from "../content/cultures-sections";
 import { HOME_ETHICS_SECTIONS } from "../content/home-ethics-sections";
 import { RELIGIONS_SECTIONS } from "../content/religions-sections";
+import { EXCUSES_SECTIONS } from "../content/excuses-sections";
 import { normalizeArabic } from "../library/normalize";
 
 export type SearchKind = "topic" | "hadith" | "story";
@@ -32,6 +33,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/cultures", sections: CULTURES_SECTIONS },
   { route: "/science", sections: SCIENCE_SECTIONS },
   { route: "/home-ethics", sections: HOME_ETHICS_SECTIONS },
+  { route: "/excuses", sections: EXCUSES_SECTIONS },
 ];
 
 function firstSentences(text: string, limit = 150): string {
