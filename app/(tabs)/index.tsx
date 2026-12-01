@@ -35,6 +35,10 @@ export default function HomeScreen() {
   const nextPrayerToday = prayerTimes ? getNextPrayer(prayerTimes, now) : null;
   const tomorrowTimes = store.location ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(shiftDateKey(today, 1)), store.calculationMethod, store.asrSchool) : null;
   const nextPrayer = nextPrayerToday ?? (tomorrowTimes ? { id: "fajr" as const, name: PRAYER_LABELS.fajr, time: tomorrowTimes.fajr } : null);
+  const nextPrayerLabel = nextPrayer && !nextPrayerToday && nextPrayer.id === "fajr" ? "فجر بكرة" : nextPrayer?.name;
+  const remainingMinutes = nextPrayer ? Math.max(0, Math.floor((nextPrayer.time.getTime() - now.getTime()) / 60_000)) : null;
+  const remainingTimeLabel = remainingMinutes === null ? null : remainingMinutes >= 60 ? `${Math.floor(remainingMinutes / 60)} ساعة و ${remainingMinutes % 60} دقيقة` : `${remainingMinutes} دقيقة`;
+  const nextPrayerIcon = nextPrayer?.id === "maghrib" ? "weather-sunset" : nextPrayer?.id === "dhuhr" || nextPrayer?.id === "asr" ? "white-balance-sunny" : "weather-night";
   const pageTitle = new Intl.DateTimeFormat("ar", {
     weekday: "long", day: "numeric", month: "long", timeZone: store.location?.timeZone,
   }).format(now);
@@ -67,8 +71,8 @@ export default function HomeScreen() {
           <>
             <View style={{ backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.gold + "66", padding: 16, alignItems: "center", gap: 4 }}>
               <Text style={{ color: colors.muted, fontSize: 13 }}>الصلاة القادمة</Text>
-              <MaterialCommunityIcons name={nextPrayer?.id === "maghrib" ? "weather-sunset" : nextPrayer?.id === "dhuhr" || nextPrayer?.id === "asr" ? "white-balance-sunny" : "weather-night"} size={28} color={colors.gold} />
-              <Text style={{ color: colors.text, fontSize: 26, fontWeight: "900" }}>{nextPrayer?.id === "fajr" && nextPrayer.time.getTime() > now.getTime() && !nextPrayerToday ? "فجر بكرة" : nextPrayer?.name}</Text>
+              <MaterialCommunityIcons name={nextPrayerIcon} size={28} color={colors.gold} />
+              <Text style={{ color: colors.text, fontSize: 26, fontWeight: "900" }}>{nextPrayerLabel}</Text>
               <Text style={{ color: colors.text, fontSize: 32, fontWeight: "900" }}>{nextPrayer ? formatPrayerTime(nextPrayer.time, store.location?.timeZone) : "--:--"}</Text>
               <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "700" }}>{nextPrayer ? `متبقي ${(() => { const ms = Math.max(0, nextPrayer.time.getTime() - now.getTime()); const hours = Math.floor(ms / 3_600_000); const minutes = Math.floor((ms % 3_600_000) / 60_000); return hours ? `${hours} ساعة و ${minutes} دقيقة` : `${minutes} دقيقة`; })()}` : "حدد موقعك لعرض الصلاة القادمة"}</Text>
               <Text style={{ color: colors.muted, fontSize: 11 }}>{store.location?.name}</Text>
