@@ -1,7 +1,4 @@
-import {
-  HADITHS,
-  formatHadithReference,
-} from "@/lib/content/hadith-data";
+import { HADITHS, formatHadithReference } from "../../content/hadith-data";
 import type { BookPack } from "../types";
 
 export const pilotHadithPack: BookPack = {
