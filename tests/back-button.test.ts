@@ -13,15 +13,15 @@ const secondaryScreens = [
   "../app/settings.tsx",
   "../app/audio.tsx",
   "../app/quran-reader.tsx",
-  "../app/(tabs)/achievements.tsx",
-  "../app/(tabs)/quran.tsx",
   "../app/hadith.tsx",
+  "../app/(tabs)/favorites.tsx",
+  "../app/(tabs)/achievements.tsx",
 ];
 
 const primaryTabs = [
   "../app/(tabs)/index.tsx",
+  "../app/(tabs)/quran.tsx",
   "../app/(tabs)/adhkar.tsx",
-  "../app/(tabs)/favorites.tsx",
   "../app/(tabs)/prayer.tsx",
   "../app/(tabs)/explore.tsx",
 ];

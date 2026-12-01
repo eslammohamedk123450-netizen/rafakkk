@@ -7,15 +7,14 @@ import { useSulyTheme } from "@/components/suly-ui";
 type NavItem = { route: string; label: string; icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"] };
 type NavigationBarProps = { state: any; navigation: any };
 
-// Rendered left-to-right so the requested right-to-left order is:
-// الرئيسية، الأذكار، المفضلة، الصلاة، استكشاف.
+// First item is rendered at the right edge of the right-to-left tab bar.
 const navItems: NavItem[] = [
-  { route: "explore", label: "استكشاف", icon: "compass-outline" },
-  { route: "prayer", label: "الصلاة", icon: "clock-time-four-outline" },
-  { route: "favorites", label: "المفضلة", icon: "heart-outline" },
-  { route: "adhkar", label: "الأذكار", icon: "hands-pray" },
   { route: "index", label: "الرئيسية", icon: "home-outline" },
-];
+  { route: "quran", label: "القرآن", icon: "book-open-page-variant" },
+  { route: "adhkar", label: "الأذكار", icon: "hands-pray" },
+  { route: "prayer", label: "الصلاة", icon: "clock-time-four-outline" },
+  { route: "explore", label: "المزيد", icon: "dots-horizontal" },
+];];
 
 function NavigationBar({ state, navigation }: NavigationBarProps) {
   const insets = useSafeAreaInsets();
@@ -23,7 +22,7 @@ function NavigationBar({ state, navigation }: NavigationBarProps) {
 
   return (
     <View style={{ backgroundColor: "#050605", paddingHorizontal: 7, paddingTop: 7, paddingBottom: Math.max(insets.bottom, 6), borderTopLeftRadius: 22, borderTopRightRadius: 22 }}>
-      <View style={{ flexDirection: "row", direction: "ltr", gap: 3 }}>
+      <View style={{ flexDirection: "row-reverse", direction: "ltr", gap: 3 }}>
         {navItems.map((item) => {
           const route = state.routes.find((entry: { name: string; key: string; params?: unknown }) => entry.name === item.route);
           const selected = state.routes[state.index]?.name === item.route;
@@ -70,11 +69,11 @@ export default function TabLayout() {
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.background } }}
     >
       <Tabs.Screen name="index" options={{ title: "الرئيسية" }} />
+      <Tabs.Screen name="quran" options={{ title: "القرآن" }} />
       <Tabs.Screen name="adhkar" options={{ title: "الأذكار" }} />
-      <Tabs.Screen name="favorites" options={{ title: "المفضلة" }} />
       <Tabs.Screen name="prayer" options={{ title: "الصلاة" }} />
-      <Tabs.Screen name="explore" options={{ title: "استكشاف" }} />
-      <Tabs.Screen name="quran" options={{ href: null }} />
+      <Tabs.Screen name="explore" options={{ title: "المزيد" }} />
+      <Tabs.Screen name="favorites" options={{ href: null }} />
       <Tabs.Screen name="achievements" options={{ href: null }} />
     </Tabs>
   );

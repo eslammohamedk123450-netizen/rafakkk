@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { useFocusEffect } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme, ProgressBar } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
@@ -25,6 +25,7 @@ const categories = [
 type DisplayEntry = StoredContentRecord & { custom?: boolean };
 
 export default function AdhkarScreen() {
+  const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
   const today = localDateKey(new Date(), store.location?.timeZone);
@@ -79,7 +80,20 @@ export default function AdhkarScreen() {
   };
   return (
     <AppScreen>
-      <ScreenHeading title="الأذكار" subtitle={`${totalCount} مرة مما سجلته اليوم`} action={<Pressable onPress={() => setShowComposer(true)} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }} accessibilityLabel="إضافة ذكر مخصص"><MaterialCommunityIcons name="plus" size={24} color={colors.gold} /></Pressable>} />
+      <ScreenHeading
+        title="الأذكار"
+        subtitle={`${totalCount} مرة مما سجلته اليوم`}
+        action={
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <Pressable onPress={() => router.push("/(tabs)/favorites")} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }} accessibilityRole="button" accessibilityLabel="المفضلة">
+              <MaterialCommunityIcons name="heart-outline" size={23} color={colors.gold} />
+            </Pressable>
+            <Pressable onPress={() => setShowComposer(true)} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }} accessibilityLabel="إضافة ذكر مخصص">
+              <MaterialCommunityIcons name="plus" size={24} color={colors.gold} />
+            </Pressable>
+          </View>
+        }
+      />
       <SulyCard style={{ backgroundColor: colors.card }}>
         <Text style={{ color: colors.text, fontWeight: "700", textAlign: "right", fontSize: 17 }}>عداد التسبيح</Text>
         <Text style={{ color: colors.gold, fontSize: 34, fontWeight: "800", textAlign: "center" }}>{store.tasbeehCounts[today] ?? 0}</Text>
