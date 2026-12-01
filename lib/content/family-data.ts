@@ -1,4 +1,5 @@
 import { getQuranVerse } from "../quran";
+import { PARENT_TOPICS, type FamilyTopic } from "./family-parents-data";
 
 export type FamilyEvidence = {
   type: "quran";
@@ -17,7 +18,8 @@ export type FamilySection = {
   id: string;
   title: string;
   description: string;
-  points: FamilyPoint[];
+  points?: FamilyPoint[];
+  topics?: FamilyTopic[];
 };
 
 function verse(surah: number, ayah: number, reference: string): FamilyEvidence {
@@ -120,32 +122,7 @@ export const FAMILY_SECTIONS: FamilySection[] = [
   {
     id: "parents",
     title: "بر الوالدين",
-    description: "تذكير بالإحسان إلى الوالدين والرفق بهما والدعاء لهما.",
-    points: [
-      {
-        id: "parents-kindness",
-        title: "الإحسان في القول والعمل",
-        paragraph: "اجعل حديثك مع والديك لطيفًا، واستمع إليهما باهتمام، وقدّم ما تستطيع من العون. ويظهر البر في المعاملة اليومية وفي حفظ كرامتهما.",
-        evidence: verse(17, 23, "سورة الإسراء، الآية ٢٣"),
-      },
-      {
-        id: "parents-prayer",
-        title: "الدعاء لهما بالرحمة",
-        paragraph: "لا تنس والديك من دعائك، واسأل الله أن يرحمهما كما اعتنيا بك صغيرًا. والدعاء باب خير يبقى حاضرًا في حياة الإنسان.",
-        evidence: verse(17, 24, "سورة الإسراء، الآية ٢٤"),
-      },
-      {
-        id: "parents-gratitude",
-        title: "تذكّر الفضل",
-        paragraph: "تذكّر ما بذله الوالدان من رعاية وتعب، واشكر الله على نعمة وجودهما. والامتنان يدفع إلى حسن الصحبة والرفق بهما.",
-        evidence: verse(31, 14, "سورة لقمان، الآية ١٤"),
-      },
-      {
-        id: "parents-gentleness",
-        title: "الرفق عند الاختلاف",
-        paragraph: "حتى لو اختلفت مع والديك في أمر كبير، يبقى الإحسان إليهما في الصحبة والمعاملة بالمعروف، دون أن تطيعهما فيما يخالف أمر الله.",
-        evidence: verse(31, 15, "سورة لقمان، الآية ١٥"),
-      },
-    ],
+    description: "مكانة الوالدين، والإحسان إليهما، وصلة الرحم، والتحذير من العقوق.",
+    topics: PARENT_TOPICS,
   },
 ];
