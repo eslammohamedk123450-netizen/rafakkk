@@ -3,8 +3,9 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { PRAYER_GUIDE_SECTIONS, PRAYER_GUIDE_SOURCES, type GuideSource } from "@/lib/content/prayer-guide";
 
-function SourceText({ source }: { source: GuideSource }) {
+function SourceText({ source }: { source?: GuideSource }) {
   const { colors } = useSulyTheme();
+  if (!source) return null;
   return (
     <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "600" }}>
       {source.label}
