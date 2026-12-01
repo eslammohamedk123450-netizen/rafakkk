@@ -37,6 +37,15 @@ describe("offline religious content seed", () => {
     }
   });
 
+  it("keeps food and drink texts verbatim from the cited Hisn pages", () => {
+    expect(BUILTIN_CONTENT.find((entry) => entry.id === "builtin-food-001")?.body).toBe(
+      "إِذَا أَكَلَ أَحَدُكُمْ طَعَاماً فَلْيَقُلْ بِسْمِ اللَّهِ، فَإِنْ نَسِيَ فِي أَوَّلِهِ فَلْيَقُلْ بسمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
+    );
+    expect(BUILTIN_CONTENT.find((entry) => entry.id === "builtin-food-002")?.body).toBe(
+      "مَنْ أَطْعَمَهُ اللَّهُ الطَّعَامَ فَلْيَقُلْ: \"اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَأَطْعِمْنَا خَيْراً مِنْهُ\"،\nوَمَنْ سَقَاهُ اللَّهُ لَبَناً فَلْيَقُلْ \"اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ\"",
+    );
+  });
+
   it("preserves the source instruction for returning-from-travel takbir", () => {
     const returnTravel = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-travel-006");
     expect(returnTravel?.repetition).toBe("يُكَبِّرُ عَلَى كُلِّ شَرَفٍ ثَلاَثَ تَكْبِيرَاتٍ ثُمَّ يَقُولُ");
