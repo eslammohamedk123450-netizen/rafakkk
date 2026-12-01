@@ -8,6 +8,7 @@ import {
   QURAN_PAGE_COUNT,
   QURAN_SURAHS,
 } from "@/lib/quran";
+import { getAyahTafsir, TAFSIR_SOURCE_LABEL } from "@/lib/quran/tafsir";
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
@@ -27,6 +28,7 @@ export default function QuranReaderScreen() {
   const [surahPickerVisible, setSurahPickerVisible] = useState(false);
   const [fontSize, setFontSize] = useState(27);
   const [notice, setNotice] = useState("");
+  const [selectedAyah, setSelectedAyah] = useState<{ surah: number; ayah: number } | null>(null);
   const today = localDateKey(new Date(), store.location?.timeZone);
   const verses = useMemo(() => getQuranPage(page), [page]);
   const currentSurah = QURAN_SURAHS.find((surah) => surah.id === verses[0]?.surah);
@@ -36,6 +38,7 @@ export default function QuranReaderScreen() {
 
   const goToPage = (target: number) => {
     const nextPage = clampPage(target);
+    setSelectedAyah(null);
     setPageDraft(null);
     setNotice("");
     updateStore((current) => ({
@@ -127,6 +130,9 @@ export default function QuranReaderScreen() {
           <Text style={{ color: colors.text, fontWeight: "700", fontSize: 18 }}>{currentSurah?.name ?? ""}</Text>
           <Text style={{ color: colors.muted, fontSize: 13 }}>صفحة {arabicNumber(page)}</Text>
         </View>
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 13, marginBottom: 12 }}>
+          اضغط على أي آية ليظهر تفسيرها.
+        </Text>
         <Text
           style={{
             color: colors.text,
@@ -138,7 +144,11 @@ export default function QuranReaderScreen() {
           }}
         >
           {verses.map((verse) => (
-            <Text key={`${verse.surah}:${verse.ayah}`}>
+            <Text
+              key={`${verse.surah}:${verse.ayah}`}
+              onPress={() => setSelectedAyah(selectedAyah?.surah === verse.surah && selectedAyah.ayah === verse.ayah ? null : { surah: verse.surah, ayah: verse.ayah })}
+              style={selectedAyah?.surah === verse.surah && selectedAyah.ayah === verse.ayah ? { backgroundColor: colors.border } : undefined}
+            >
               {verse.text}{" "}
               <Text style={{ color: colors.gold, fontSize: Math.round(fontSize * 0.72) }}>
                 ﴿{arabicNumber(verse.ayah)}﴾
@@ -146,6 +156,20 @@ export default function QuranReaderScreen() {
             </Text>
           ))}
         </Text>
+        {selectedAyah ? (
+          <View style={{ marginTop: 16, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.border, gap: 8 }}>
+            <Text style={{ color: colors.gold, fontWeight: "700", textAlign: "right" }}>
+              تفسير الآية {arabicNumber(selectedAyah.ayah)} من سورة {QURAN_SURAHS.find((surah) => surah.id === selectedAyah.surah)?.name ?? ""}
+            </Text>
+            <Text style={{ color: colors.text, textAlign: "right", writingDirection: "rtl", fontSize: 17, lineHeight: 30 }}>
+              {getAyahTafsir(selectedAyah.surah, selectedAyah.ayah) ?? "لا يتوفر تفسير لهذه الآية."}
+            </Text>
+            <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>المصدر: {TAFSIR_SOURCE_LABEL}</Text>
+            <Pressable onPress={() => setSelectedAyah(null)} accessibilityRole="button" style={{ alignSelf: "flex-start", padding: 6 }}>
+              <Text style={{ color: colors.gold, fontWeight: "700" }}>إغلاق</Text>
+            </Pressable>
+          </View>
+        ) : null}
         {verses.length === 0 ? <Text style={{ color: colors.muted, textAlign: "center" }}>تعذر تحميل هذه الصفحة من البيانات المحلية.</Text> : null}
         <View style={{ flexDirection: "row-reverse", justifyContent: "center", alignItems: "center", gap: 12, marginTop: 18 }}>
           <Pressable onPress={() => setFontSize((size) => Math.max(20, size - 2))} accessibilityRole="button" style={{ padding: 8 }}><Text style={{ color: colors.gold, fontWeight: "700" }}>أصغر</Text></Pressable>
