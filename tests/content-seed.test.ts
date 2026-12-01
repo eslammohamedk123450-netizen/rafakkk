@@ -48,8 +48,9 @@ describe("offline religious content seed", () => {
 
   it("preserves the source instruction for returning-from-travel takbir", () => {
     const returnTravel = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-travel-006");
+    const travel207 = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-travel-002");
     expect(returnTravel?.repetition).toBe("يُكَبِّرُ عَلَى كُلِّ شَرَفٍ ثَلاَثَ تَكْبِيرَاتٍ ثُمَّ يَقُولُ");
-    expect(returnTravel?.body).toContain(
+    expect(travel207?.body).toContain(
       "وإذا رَجَعَ قَالَهُنَّ وَزَادَ فِيهِنَّ: \"آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ\".",
     );
   });
