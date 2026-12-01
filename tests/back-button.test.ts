@@ -15,6 +15,7 @@ const secondaryScreens = [
   "../app/quran-reader.tsx",
   "../app/(tabs)/achievements.tsx",
   "../app/(tabs)/quran.tsx",
+  "../app/hadith.tsx",
 ];
 
 const primaryTabs = [
