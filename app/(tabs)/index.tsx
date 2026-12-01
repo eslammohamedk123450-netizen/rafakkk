@@ -1,3 +1,4 @@
+import ClientOnly from "@/components/client-only";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -51,6 +52,7 @@ export default function HomeScreen() {
   };
 
   return (
+    <ClientOnly>
     <AppScreen>
       <ScreenHeading
         title="يوم جديد، فرصة جديدة"
@@ -143,5 +145,6 @@ export default function HomeScreen() {
         <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>اختر هدفًا واحدًا يناسب وقتك، وتذكّر أن التطبيق يسجل ما تختار إدخاله فقط.</Text>
       </SulyCard>
     </AppScreen>
+    </ClientOnly>
   );
 }
