@@ -54,7 +54,7 @@ export default function QiblaScreen() {
 
     const startCompass = async () => {
       if (Platform.OS === "web") {
-        setSensorMessage("البوصلة الحية غير مدعومة في نسخة الويب. افتح التطبيق على هاتف Android أو iPhone لاستخدام مستشعر الاتجاه.");
+        setSensorMessage("البوصلة الحية غير مدعومة في نسخة الويب. افتح التطبيق على هاتف يعمل بنظام أندرويد أو آيفون لاستخدام مستشعر الاتجاه.");
         return;
       }
       try {
@@ -147,7 +147,7 @@ export default function QiblaScreen() {
       )}
       {Platform.OS === "web" ? (
         <SulyCard>
-          <Text style={{ color: colors.muted, textAlign: "center", lineHeight: 21 }}>مستشعر اتجاه الهاتف غير متاح في متصفح GitHub Pages. استخدم نسخة الهاتف المثبتة للوصول إلى البوصلة الفعلية.</Text>
+          <Text style={{ color: colors.muted, textAlign: "center", lineHeight: 21 }}>مستشعر اتجاه الهاتف غير متاح في نسخة المتصفح. استخدم نسخة الهاتف المثبتة للوصول إلى البوصلة الفعلية.</Text>
         </SulyCard>
       ) : null}
       {!permissionReady && Platform.OS !== "web" && bearing !== null ? (
