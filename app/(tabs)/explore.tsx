@@ -37,6 +37,7 @@ const items: ExploreItem[] = [
   { title: "المدرسة الدينية", subtitle: "العبادات والقلب والمعاملات والصحة والجنائز والعلم من القرآن والسنة", icon: "school", route: "/school" },
   { title: "رمضان والصيام والأعياد", subtitle: "الصيام والتراويح وليلة القدر وزكاة الفطر والعيد والأضحية", icon: "weather-night", route: "/ramadan" },
   { title: "الصلاة تفصيليًا", subtitle: "السهو والسفر والمرض والجمعة والجماعة والسنن من فتاوى دار الإفتاء", icon: "mosque-outline", route: "/prayer-detail" },
+  { title: "الجنائز والآخرة وأحوال القلب", subtitle: "الغسل والصلاة والدفن والتعزية والقبر والميزان والتوبة والتوكل والشكر", icon: "grave-stone", route: "/afterlife" },
   { title: "أدوات الصلاة", subtitle: "المواقيت والقبلة والتقويم في مكان واحد", icon: "clock-time-four-outline", route: "/(tabs)/prayer" },
   { title: "المساجد القريبة", subtitle: "افتح البحث عن المساجد حول موقعك", icon: "mosque", action: "mosques" },
   { title: "المفضلة", subtitle: "الأذكار والأحاديث التي احتفظت بها", icon: "heart-outline", route: "/(tabs)/favorites" },
