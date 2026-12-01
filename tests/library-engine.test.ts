@@ -20,7 +20,7 @@ function withoutJsxExpressions(source: string): string {
     if (depth > 0) {
       if (quote) {
         if (escaped) escaped = false;
-        else if (char === "\\\\") escaped = true;
+        else if (char === "\\") escaped = true;
         else if (char === quote) quote = null;
         continue;
       }
@@ -91,8 +91,8 @@ describe("library engine pilot", () => {
 
   it("keeps library screens free of visible Latin text and HTTP links", () => {
     const screens = ["../app/library/index.tsx", "../app/library/[bookId].tsx"];
-    const propPattern = /\\b(?:title|subtitle|label|placeholder|accessibilityLabel|sourceLabel|credit)\\s*=\\s*"([^"]*)"/g;
-    const textPattern = />([^<>{}\\n]+)</g;
+    const propPattern = /\b(?:title|subtitle|label|placeholder|accessibilityLabel|sourceLabel|credit)\s*=\s*"([^"]*)"/g;
+    const textPattern = />([^<>{}\n]+)</g;
     for (const path of screens) {
       const source = read(path);
       const jsx = withoutJsxExpressions(source);
@@ -101,7 +101,7 @@ describe("library engine pilot", () => {
         ...[...jsx.matchAll(textPattern)].map((match) => match[1].trim()).filter(Boolean),
       ];
       for (const value of visible) expect(value, path).not.toMatch(hasLatin);
-      expect(source, path).not.toMatch(/https?:\\/\\//i);
+      expect(source, path).not.toMatch(/https?:\/\//i);
     }
   });
 });
