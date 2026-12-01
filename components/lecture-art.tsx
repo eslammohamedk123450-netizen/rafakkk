@@ -161,6 +161,99 @@ export function LectureArt({ kind, stroke, accent, width = 220 }: { kind: string
         </G>
       );
       break;
+    case "rivers":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinecap="round">
+          <Path d="M 8 26 C 40 16 58 46 80 56 C 102 66 124 40 152 30" />
+          <Path d="M 8 92 C 40 98 58 70 80 56 C 102 42 124 74 152 84" />
+          <Circle cx={80} cy={56} r={11} stroke={accent} /><Circle cx={80} cy={56} r={3} stroke={accent} />
+          <Path d="M 30 12 L 30 4 M 124 106 L 124 98" />
+        </G>
+      );
+      break;
+    case "round-city":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round">
+          <Circle cx={80} cy={55} r={44} /><Circle cx={80} cy={55} r={31} />
+          <Path d="M 70 55 C 70 42 90 42 90 55 Z" stroke={accent} />
+          <Path d="M 74 11 L 86 11 M 74 99 L 86 99 M 36 49 L 36 61 M 124 49 L 124 61" stroke={accent} />
+          <Path d="M 80 24 L 80 42 M 80 68 L 80 86 M 49 55 L 67 55 M 93 55 L 111 55" />
+        </G>
+      );
+      break;
+    case "tent":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 22 94 L 80 34 L 138 94 Z" />
+          <Path d="M 66 94 L 80 62 L 94 94" stroke={accent} />
+          <Path d="M 80 34 L 80 18 L 96 24 L 80 28" stroke={accent} />
+          <Path d="M 10 94 L 150 94 M 28 94 L 20 102 M 132 94 L 140 102" />
+        </G>
+      );
+      break;
+    case "astrolabe":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinecap="round">
+          <Circle cx={80} cy={62} r={38} /><Circle cx={80} cy={62} r={27} />
+          <Circle cx={80} cy={14} r={7} />
+          <Path d="M 80 21 L 80 24 M 80 62 L 80 35 M 80 62 L 53 62 M 80 62 L 107 62 M 80 62 L 80 89" />
+          <Path d="M 54 86 L 106 38" stroke={accent} /><Circle cx={80} cy={62} r={4} stroke={accent} />
+        </G>
+      );
+      break;
+    case "shelf":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round">
+          <Path d="M 16 50 L 144 50 M 16 96 L 144 96" />
+          <Rect x={24} y={20} width={10} height={30} /><Rect x={38} y={26} width={10} height={24} />
+          <Rect x={52} y={16} width={12} height={34} stroke={accent} /><Path d="M 74 50 L 84 24 L 92 28 L 84 50" />
+          <Rect x={104} y={22} width={10} height={28} /><Rect x={118} y={28} width={10} height={22} />
+          <Rect x={24} y={64} width={12} height={32} /><Rect x={40} y={58} width={10} height={38} stroke={accent} />
+          <Rect x={54} y={68} width={10} height={28} /><Path d="M 80 96 L 90 76 L 124 76 L 132 96" />
+        </G>
+      );
+      break;
+    case "banner":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 44 100 L 44 14" />
+          <Path d="M 44 20 L 128 20 L 112 40 L 128 60 L 44 60" />
+          <Circle cx={78} cy={40} r={10} stroke={accent} /><Path d="M 82 34 C 74 36 74 46 82 48" stroke={accent} />
+          <Path d="M 28 100 L 62 100" />
+        </G>
+      );
+      break;
+    case "school":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round">
+          <Path d="M 14 36 L 146 36 L 146 96 L 14 96 Z" />
+          <Path d="M 24 96 L 24 66 C 24 50 52 50 52 66 L 52 96 M 108 96 L 108 66 C 108 50 136 50 136 66 L 136 96" />
+          <Path d="M 62 96 L 62 56 C 62 38 98 38 98 56 L 98 96" stroke={accent} />
+          <Path d="M 80 38 L 80 24" stroke={accent} /><Circle cx={80} cy={20} r={3.5} stroke={accent} />
+        </G>
+      );
+      break;
+    case "siege":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 96 100 L 96 40 L 106 40 L 106 48 L 116 48 L 116 40 L 126 40 L 126 48 L 136 48 L 136 40 L 146 40 L 146 100" />
+          <Path d="M 76 100 L 90 30 M 88 100 L 102 30 M 78 88 L 90 88 M 81 70 L 94 70 M 84 52 L 97 52" stroke={accent} />
+          <Path d="M 14 100 L 56 100 M 24 100 L 34 76 L 46 100 M 34 76 L 52 56" />
+          <Circle cx={56} cy={52} r={5} stroke={accent} />
+        </G>
+      );
+      break;
+    case "ruins":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 12 96 L 148 96" />
+          <Path d="M 30 96 L 30 40 L 38 34 L 44 42 L 50 36 L 50 96" />
+          <Path d="M 92 96 L 92 60 L 100 54 L 106 62 L 112 56 L 112 96" />
+          <Path d="M 60 96 L 66 88 L 74 96 M 118 96 L 126 90 L 136 96" stroke={accent} />
+          <Path d="M 70 30 C 78 24 86 24 90 30 C 84 28 78 30 70 30" stroke={accent} />
+        </G>
+      );
+      break;
   }
   return (
     <Svg width={width} height={height} viewBox="0 0 160 110">
