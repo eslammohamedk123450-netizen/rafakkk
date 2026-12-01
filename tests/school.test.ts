@@ -1,3 +1,4 @@
+import { MONEY_TOPICS } from "../lib/content/money-data";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SCHOOL_TOPICS } from "../lib/content/school-data";
@@ -31,7 +32,7 @@ describe("المدرسة الدينية", () => {
   it("القسم مسجل وفيه كل المواضيع المتوقعة وكل موضوع له درس ودليل", () => {
     const all = SCHOOL_SECTIONS.flatMap((s) => s.topics ?? []);
     expect(SCHOOL_SECTIONS.length).toBe(8);
-    expect(all.length).toBe(8);
+    expect(all.length).toBe(SCHOOL_TOPICS.length + MONEY_TOPICS.length);
     expect(new Set(all.map((t) => t.id)).size).toBe(all.length);
     for (const topic of all) expect(topic.items.length, topic.id).toBeGreaterThan(0);
   });
