@@ -7,7 +7,7 @@ import {
 } from "../lib/content/hadith-data";
 
 const hasLatin = /[A-Za-z]/;
-const hasLink = /(?:https?:\\/\\/|www\\.)/i;
+const hasLink = /(?:https?:[/][/]|www[.])/i;
 
 describe("مكتبة الأحاديث الموثقة", () => {
   it("تحتوي على أربعين حديثًا على الأقل", () => {
