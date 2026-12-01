@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import { AppState } from "react-native";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SectionTitle, SulyButton, SulyCard, useSulyTheme, ProgressBar } from "@/components/suly-ui";
 import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
-import { calculatePrayerTimes, formatPrayerTime, getNextPrayer, PRAYER_LABELS } from "@/lib/prayer/calculations";
+import { calculatePrayerTimes, formatPrayerCountdown, formatPrayerTime, getNextPrayer, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
 import { formatHijriDate, gregorianToHijri } from "@/lib/hijri/umalqura";
@@ -32,15 +33,22 @@ export default function HomeScreen() {
     : null;
   const [now, setNow] = useState(new Date());
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(timer);
+    const refreshNow = () => setNow(new Date());
+    const timer = setInterval(refreshNow, 1000);
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") refreshNow();
+    });
+    refreshNow();
+    return () => {
+      clearInterval(timer);
+      subscription.remove();
+    };
   }, []);
   const nextPrayerToday = prayerTimes ? getNextPrayer(prayerTimes, now) : null;
   const tomorrowTimes = store.location ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(shiftDateKey(today, 1)), store.calculationMethod, store.asrSchool) : null;
   const nextPrayer = nextPrayerToday ?? (tomorrowTimes ? { id: "fajr" as const, name: PRAYER_LABELS.fajr, time: tomorrowTimes.fajr } : null);
   const nextPrayerLabel = nextPrayer && !nextPrayerToday && nextPrayer.id === "fajr" ? "فجر بكرة" : nextPrayer?.name;
-  const remainingMinutes = nextPrayer ? Math.max(0, Math.floor((nextPrayer.time.getTime() - now.getTime()) / 60_000)) : null;
-  const remainingTimeLabel = remainingMinutes === null ? null : remainingMinutes >= 60 ? `${Math.floor(remainingMinutes / 60)} ساعة و ${remainingMinutes % 60} دقيقة` : `${remainingMinutes} دقيقة`;
+  const remainingTimeLabel = nextPrayer ? formatPrayerCountdown(nextPrayer.time, now) : null;
   const nextPrayerIcon = nextPrayer?.id === "maghrib" ? "weather-sunset" : nextPrayer?.id === "dhuhr" || nextPrayer?.id === "asr" ? "white-balance-sunny" : "weather-night";
   const pageTitle = new Intl.DateTimeFormat("ar", {
     weekday: "long", day: "numeric", month: "long", timeZone: store.location?.timeZone,
@@ -64,7 +72,6 @@ export default function HomeScreen() {
       <SulyCard style={{ backgroundColor: colors.card, borderColor: colors.card, paddingVertical: 18 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
           <View style={{ alignItems: "flex-end", flex: 1 }}>
-            <Text style={{ color: colors.muted, fontSize: 14 }}>السلام عليكم</Text>
             <Text style={{ color: colors.text, fontSize: 21, fontWeight: "700", marginTop: 4, textAlign: "right" }}>رفيقك نحو الالتزام</Text>
             <Text style={{ color: colors.muted, fontSize: 12, marginTop: 3 }}>{pageTitle}</Text>
             <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "700", marginTop: 3 }}>{hijriTodayLabel}</Text>
@@ -78,7 +85,7 @@ export default function HomeScreen() {
               <MaterialCommunityIcons name={nextPrayerIcon} size={28} color={colors.gold} />
               <Text style={{ color: colors.text, fontSize: 26, fontWeight: "900" }}>{nextPrayerLabel}</Text>
               <Text style={{ color: colors.text, fontSize: 32, fontWeight: "900" }}>{nextPrayer ? formatPrayerTime(nextPrayer.time, store.location?.timeZone) : "--:--"}</Text>
-              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "700" }}>{remainingTimeLabel ? `متبقي ${remainingTimeLabel}` : "حدد موقعك لعرض الصلاة القادمة"}</Text>
+              <Text style={{ color: colors.gold, fontSize: 15, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{remainingTimeLabel ? `متبقي ${remainingTimeLabel}` : "جارٍ تحديث الصلاة القادمة"}</Text>
               <Text style={{ color: colors.muted, fontSize: 11 }}>{store.location?.name}</Text>
             </View>
             <View style={{ flexDirection: "row-reverse", gap: 5 }}>
