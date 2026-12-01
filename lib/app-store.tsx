@@ -198,8 +198,14 @@ export function isLegacyPrayerNotificationsUnchanged(preferences: AppStore["noti
 }
 
 export function activatePrayerNotifications(current: AppStore): AppStore {
+  const prayerPrefs = current.notificationPrefs.prayers;
+  const allPrayersDisabled = Object.values(prayerPrefs).every((item) => !item.enabled);
+  const hasNewGlobalSettings = current.notificationPrefs.beforeMinutes !== undefined
+    || current.notificationPrefs.adhanMode !== undefined;
   const shouldApplyNewDefaults = current.notificationPrefsVersion < 2
-    && isLegacyPrayerNotificationsUnchanged(current.notificationPrefs);
+    && !current.notificationPrefs.enabled
+    && allPrayersDisabled
+    && (isLegacyPrayerNotificationsUnchanged(current.notificationPrefs) || hasNewGlobalSettings);
   if (!shouldApplyNewDefaults) {
     return {
       ...current,
@@ -207,10 +213,19 @@ export function activatePrayerNotifications(current: AppStore): AppStore {
       notificationPrefs: { ...current.notificationPrefs, enabled: true },
     };
   }
+  const allBeforeValuesAreDefault = Object.values(prayerPrefs).every((item) => item.beforeMinutes === 0);
+  const allSilentValuesAreDefault = Object.values(prayerPrefs).every((item) => !item.silent);
+  const beforeMinutes = current.notificationPrefs.beforeMinutes ?? (allBeforeValuesAreDefault ? 10 : undefined);
+  const adhanMode = current.notificationPrefs.adhanMode ?? (allSilentValuesAreDefault ? "adhan" : undefined);
   const prayers = Object.fromEntries(
-    (Object.keys(current.notificationPrefs.prayers) as PrayerId[]).map((id) => [
+    (Object.keys(prayerPrefs) as PrayerId[]).map((id) => [
       id,
-      { ...current.notificationPrefs.prayers[id], enabled: true, atTime: true, beforeMinutes: 10, silent: false },
+      {
+        ...prayerPrefs[id],
+        enabled: true,
+        beforeMinutes: beforeMinutes ?? prayerPrefs[id].beforeMinutes,
+        silent: adhanMode ? adhanMode === "silent" : prayerPrefs[id].silent,
+      },
     ]),
   ) as AppStore["notificationPrefs"]["prayers"];
   return {
@@ -219,8 +234,8 @@ export function activatePrayerNotifications(current: AppStore): AppStore {
     notificationPrefs: {
       ...current.notificationPrefs,
       enabled: true,
-      beforeMinutes: 10,
-      adhanMode: "adhan",
+      beforeMinutes,
+      adhanMode,
       adhanSound: current.notificationPrefs.adhanSound ?? "adhan_1",
       prayers,
     },
