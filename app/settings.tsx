@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Constants from "expo-constants";
 import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import * as Location from "expo-location";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -33,6 +34,7 @@ export default function SettingsScreen() {
   const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
+  const buildSha = String(Constants.expoConfig?.extra?.buildSha ?? "").slice(0, 7);
   const [cityName, setCityName] = useState(store.location?.name ?? "");
   const [latitude, setLatitude] = useState(store.location ? `${store.location.latitude}` : "");
   const [longitude, setLongitude] = useState(store.location ? `${store.location.longitude}` : "");
@@ -152,6 +154,7 @@ export default function SettingsScreen() {
   return (
     <AppScreen noBottomSpace>
       <ScreenHeading title="الإعدادات" subtitle="تحكم في بياناتك ومواقيتك وتنبيهاتك" action={<Pressable onPress={() => router.back()} style={{ padding: 8 }}><MaterialCommunityIcons name="arrow-left" size={23} color={colors.gold} /></Pressable>} />
+      <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>رقم النسخة: {buildSha || "غير متاح"}</Text>
       {notice ? <View style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12 }}><Text style={{ color: colors.text, textAlign: "right", lineHeight: 21 }}>{notice}</Text></View> : null}
 
       <SulyCard>
