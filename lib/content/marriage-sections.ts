@@ -19,8 +19,8 @@ export const MARRIAGE_SECTIONS: FamilySection[] = [
   {
     id: "contract",
     title: "كتب الكتاب والزفاف",
-    description: "حدود الطرفين بعد العقد وقبل الزفاف.",
-    topics: pick(["contract-limits"]),
+    description: "حدود الطرفين بعد العقد وقبل الزفاف، ووليمة العرس.",
+    topics: pick(["contract-limits", "walima"]),
   },
   {
     id: "mahr",
