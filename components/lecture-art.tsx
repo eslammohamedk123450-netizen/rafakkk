@@ -20,10 +20,13 @@ export function LectureArt({ kind, stroke, accent, width = 220 }: { kind: string
     case "city":
       body = (
         <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round">
-          <Rect x={16} y={60} width={26} height={36} /><Rect x={46} y={46} width={30} height={50} /><Rect x={80} y={66} width={24} height={30} /><Rect x={108} y={52} width={34} height={44} />
-          <Path d="M 12 96 L 148 96" />
-          <Path d="M 52 46 C 52 30 70 30 70 46" stroke={accent} />
-          <Path d="M 120 52 C 120 38 130 38 130 52" stroke={accent} />
+          <Path d="M 10 96 L 150 96" />
+          <Path d="M 14 96 L 14 66 L 40 66 L 40 96" />
+          <Path d="M 44 96 L 44 60 C 44 34 92 34 92 60 L 92 96" stroke={accent} />
+          <Path d="M 68 36 L 68 24" stroke={accent} /><Circle cx={68} cy={20} r={3.5} stroke={accent} />
+          <Path d="M 98 96 L 98 40 L 108 40 L 108 96" /><Path d="M 96 40 L 103 22 L 110 40" />
+          <Path d="M 116 96 L 116 70 L 146 70 L 146 96" />
+          <Path d="M 56 96 L 56 80 C 56 70 80 70 80 80 L 80 96" />
         </G>
       );
       break;
