@@ -75,7 +75,7 @@ export default function PrayerScreen() {
     const tomorrow = calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(shiftDateKey(todayKey, 1)), store.calculationMethod, store.asrSchool);
     return { id: "fajr" as PrayerId, time: tomorrow.fajr };
   }, [store.location, store.calculationMethod, store.asrSchool, todayTimes, todayKey, now]);
-  const dateLabel = new Intl.DateTimeFormat("ar", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(dateFromKey(selectedDay));
+  const dateLabel = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(dateFromKey(selectedDay));
 
   const togglePrayer = (id: PrayerId) => {
     const next = { ...log };
