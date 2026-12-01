@@ -23,6 +23,9 @@ const SECTION_ICONS: Record<string, IconName> = {
   "choose-partner": "account-search-outline",
   khitba: "message-text-outline",
   contract: "file-sign",
+  "sci-aql": "atom",
+  "sci-sharia": "book-open-page-variant",
+  "sci-divide": "sitemap-outline",
 };
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";

@@ -22,6 +22,7 @@ const items: ExploreItem[] = [
   { title: "الخطوبة والزواج", subtitle: "المهر والقائمة ورضا البنت والولي", icon: "ring", route: "/marriage" },
   { title: "احفظ وتعلّم", subtitle: "خطة حفظ أحاديث وأذكار وآيات بمراجعة وتذكير", icon: "brain", route: "/memorize" },
   { title: "حفظ اللسان", subtitle: "الصدق والكذب والغيبة والنميمة والإصلاح بين الناس", icon: "message-alert-outline", route: "/tongue" },
+  { title: "العلوم", subtitle: "أقسام العلوم الشرعية والعقلية والكونية من مقدمة ابن خلدون", icon: "atom", route: "/science" },
   { title: "أدوات الصلاة", subtitle: "المواقيت والقبلة والتقويم في مكان واحد", icon: "clock-time-four-outline", route: "/(tabs)/prayer" },
   { title: "المساجد القريبة", subtitle: "افتح البحث عن المساجد حول موقعك", icon: "mosque", action: "mosques" },
   { title: "المفضلة", subtitle: "الأذكار والأحاديث التي احتفظت بها", icon: "heart-outline", route: "/(tabs)/favorites" },
