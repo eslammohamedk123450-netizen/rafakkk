@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { STORIES } from "../lib/content/stories-data";
+import { SIRA_CHAPTERS } from "../lib/content/story-sira";
+
+const ALL_STORIES = [...STORIES, ...SIRA_CHAPTERS];
 
 type ArchivedLesson = { text: string; application: string };
 const ARCHIVE: { stories: Record<string, { lessons: ArchivedLesson[] }> } = JSON.parse(
@@ -47,7 +50,7 @@ describe("الدروس المستفادة من القصص", () => {
 
   it("الدروس المعروضة في التطبيق هي دروس الأرشيف بالضبط", () => {
     for (const storyId of migrated) {
-      const story = STORIES.find((s) => s.id === storyId);
+      const story = ALL_STORIES.find((s) => s.id === storyId);
       expect(story, storyId).toBeDefined();
       expect(story!.lessons, storyId).toEqual(ARCHIVE.stories[storyId].lessons);
     }
@@ -66,7 +69,7 @@ describe("الدروس المستفادة من القصص", () => {
 
   it("كل درس مرتبط بنص قصته بمرساة حرفية واحدة على الأقل", () => {
     for (const storyId of migrated) {
-      const story = STORIES.find((s) => s.id === storyId)!;
+      const story = ALL_STORIES.find((s) => s.id === storyId)!;
       const storyAnchors = anchors(story.pages.map((p) => p.text).join(" "));
       for (const lesson of ARCHIVE.stories[storyId].lessons) {
         const hits = [...anchors(lesson.text)].filter((a) => storyAnchors.has(a));
@@ -77,7 +80,7 @@ describe("الدروس المستفادة من القصص", () => {
 
   it("أي جملة فيها تنسبة دينية صريحة تحمل مرساة حرفية من نص القصة في نفس الجملة", () => {
     for (const storyId of migrated) {
-      const story = STORIES.find((s) => s.id === storyId)!;
+      const story = ALL_STORIES.find((s) => s.id === storyId)!;
       const storyAnchors = anchors(story.pages.map((p) => p.text).join(" "));
       for (const lesson of ARCHIVE.stories[storyId].lessons) {
         for (const sentence of sentences(lesson.text)) {
