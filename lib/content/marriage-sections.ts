@@ -25,7 +25,7 @@ export const MARRIAGE_SECTIONS: FamilySection[] = [
   {
     id: "mahr",
     title: "المهر",
-    description: "من يحدده ولمن هو، وأشكاله، وقائمة العفش، ورضا البنت والولي.",
-    topics: pick(["mahr-basics", "mahr-forms", "qaima", "girl-guardian"]),
+    description: "من يحدده ولمن هو، وأشكاله، وبدائل الشبكة، والتيسير فيه، وقائمة العفش، ورضا البنت والولي.",
+    topics: pick(["mahr-basics", "mahr-forms", "shabka-alternatives", "mahr-ease", "qaima", "girl-guardian"]),
   },
 ];
