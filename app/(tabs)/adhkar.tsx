@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { Alert, Linking, Modal, Pressable, Text, View } from "react-native";
+import { Modal, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useFocusEffect } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme, ProgressBar } from "@/components/suly-ui";
@@ -77,16 +77,6 @@ export default function AdhkarScreen() {
     setCustomBody("");
     setShowComposer(false);
   };
-  const openSource = (value: string) => {
-    try {
-      const url = new URL(value);
-      if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error("Unsupported protocol");
-      void Linking.openURL(url.toString()).catch(() => Alert.alert("تنبيه", "تعذر فتح رابط المصدر على هذا الجهاز."));
-    } catch {
-      Alert.alert("تنبيه", "رابط المصدر غير صالح.");
-    }
-  };
-
   return (
     <AppScreen>
       <ScreenHeading title="الأذكار" subtitle={`${totalCount} مرة مما سجلته اليوم`} action={<Pressable onPress={() => setShowComposer(true)} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }} accessibilityLabel="إضافة ذكر مخصص"><MaterialCommunityIcons name="plus" size={24} color={colors.gold} /></Pressable>} />
@@ -115,9 +105,8 @@ export default function AdhkarScreen() {
             </View>
             <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: "right" }}>{entry.body}</Text>
             <View style={{ padding: 11, borderRadius: 13, backgroundColor: colors.card, gap: 4 }}>
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceName} · {entry.sourceReference}</Text>
+              <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceReference}</Text>
               {entry.authenticity && entry.authenticity !== "مخصص" ? <Text style={{ color: colors.accent, fontSize: 12, textAlign: "right" }}>الحكم المنقول: {entry.authenticity}</Text> : <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>نص مخصص؛ لم تتم مراجعته كمصدر ديني.</Text>}
-              {entry.sourceUrl ? <Pressable onPress={() => openSource(entry.sourceUrl)}><Text style={{ color: colors.accent, fontSize: 12, textAlign: "right", textDecorationLine: "underline" }}>فتح المصدر</Text></Pressable> : null}
             </View>
             <SulyButton title={`سجّل الذكر · ${count} اليوم`} secondary onPress={() => addCount(entry.id)} />
           </SulyCard>
