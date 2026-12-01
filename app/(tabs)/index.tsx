@@ -74,7 +74,7 @@ export default function HomeScreen() {
               <MaterialCommunityIcons name={nextPrayerIcon} size={28} color={colors.gold} />
               <Text style={{ color: colors.text, fontSize: 26, fontWeight: "900" }}>{nextPrayerLabel}</Text>
               <Text style={{ color: colors.text, fontSize: 32, fontWeight: "900" }}>{nextPrayer ? formatPrayerTime(nextPrayer.time, store.location?.timeZone) : "--:--"}</Text>
-              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "700" }}>{nextPrayer ? `متبقي ${(() => { const ms = Math.max(0, nextPrayer.time.getTime() - now.getTime()); const hours = Math.floor(ms / 3_600_000); const minutes = Math.floor((ms % 3_600_000) / 60_000); return hours ? `${hours} ساعة و ${minutes} دقيقة` : `${minutes} دقيقة`; })()}` : "حدد موقعك لعرض الصلاة القادمة"}</Text>
+              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "700" }}>{remainingTimeLabel ? `متبقي ${remainingTimeLabel}` : "حدد موقعك لعرض الصلاة القادمة"}</Text>
               <Text style={{ color: colors.muted, fontSize: 11 }}>{store.location?.name}</Text>
             </View>
             <View style={{ flexDirection: "row-reverse", gap: 5 }}>
