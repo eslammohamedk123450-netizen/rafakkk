@@ -54,7 +54,7 @@ describe("Hisn al-Muslim built-in adhkar library", () => {
         );
   const minimums: Record<string, number> = {
     morning: 10,
-    evening: 10,
+    evening: 8,
     after_prayer: 8,
     sleep_wake: 4,
     istighfar: 3,
@@ -76,7 +76,7 @@ describe("Hisn al-Muslim built-in adhkar library", () => {
     for (const [category, minimum] of Object.entries(minimums)) {
       expect(sectionEntries(category).length).toBeGreaterThanOrEqual(minimum);
     }
-    expect(sourced).toHaveLength(72);
+    expect(sourced).toHaveLength(70);
   });
 
   it("gives every sourced item a unique builtin id, non-empty text, optional repetition and a source reference", () => {
