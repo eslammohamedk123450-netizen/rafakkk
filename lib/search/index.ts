@@ -8,6 +8,7 @@ import { SCIENCE_SECTIONS } from "../content/science-sections";
 import { CULTURES_SECTIONS } from "../content/cultures-sections";
 import { HOME_ETHICS_SECTIONS } from "../content/home-ethics-sections";
 import { RELIGIONS_SECTIONS } from "../content/religions-sections";
+import { STORIES_REAL_SECTIONS } from "../content/stories-real-sections";
 import { EXCUSES_SECTIONS } from "../content/excuses-sections";
 import { SCHOOL_SECTIONS } from "../content/school-sections";
 import { normalizeArabic } from "../library/normalize";
@@ -32,6 +33,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/tongue", sections: TONGUE_SECTIONS },
   { route: "/school", sections: SCHOOL_SECTIONS },
   { route: "/religions", sections: RELIGIONS_SECTIONS },
+  { route: "/stories-real", sections: STORIES_REAL_SECTIONS },
   { route: "/cultures", sections: CULTURES_SECTIONS },
   { route: "/science", sections: SCIENCE_SECTIONS },
   { route: "/home-ethics", sections: HOME_ETHICS_SECTIONS },
