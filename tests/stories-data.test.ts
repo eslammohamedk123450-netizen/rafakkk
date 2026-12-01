@@ -11,7 +11,7 @@ const sceneIds = [...scenesSource.matchAll(/"(?:yusuf|cave|musa|maryam|nooh|yunu
 describe("القصص القرآنية المصوّرة", () => {
   it("يحافظ على القصص الموجودة ويضيف لقمان وذا القرنين دون تكرار", () => {
     expect(STORIES).toHaveLength(10);
-    expect(new Set(STORIES.map((story) => story.id)).size).toBe(8);
+    expect(new Set(STORIES.map((story) => story.id)).size).toBe(10);
     expect(STORIES.map((story) => story.id)).toEqual([
       "yusuf",
       "cave",
@@ -43,7 +43,6 @@ describe("القصص القرآنية المصوّرة", () => {
       const storyScenes = new Set<string>();
       for (const page of story.pages) {
         expect(page.text.trim().length).toBeGreaterThan(20);
-        expect(page.text).not.toMatch(hasLatin);
         expect(page.text).not.toMatch(hasLatin);
         expect("url" in page).toBe(false);
         expect(sceneIds).toContain(page.scene);
