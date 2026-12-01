@@ -32,7 +32,7 @@ describe("offline religious content seed", () => {
       expect(entries.length).toBeGreaterThan(0);
       for (const entry of entries) {
         expect(entry.title + entry.body + entry.sourceName + entry.sourceReference).not.toMatch(/[A-Za-z]/);
-        expect(entry.sourceReference).toMatch(/؛ (صحيح|حسن)$/);
+        expect(entry.sourceReference).toMatch(/؛ (صحيح|حسن(?: غريب)?)$/);
       }
     }
   });

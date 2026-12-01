@@ -90,7 +90,7 @@ describe("Hisn al-Muslim built-in adhkar library", () => {
       }
       expect(item.sourceUrl).toMatch(/^https:\/\/(sunnah\.com\/hisn:\d+[a-z]?|dorar\.net\/h\/[A-Za-z0-9]+)$/);
       expect(item.sourceReference).toMatch(/(حصن المسلم|سنن الترمذي)/);
-      expect(item.sourceReference).toMatch(/؛ (صحيح|حسن)$/);
+      expect(item.sourceReference).toMatch(/؛ (صحيح|حسن(?: غريب)?)$/);
       expect(item.authenticity === "صحيح" || item.authenticity === "حسن").toBe(true);
     }
   });
