@@ -51,10 +51,9 @@ describe("Hisn al-Muslim built-in adhkar library", () => {
     sleep_wake: 4,
     istighfar: 3,
     salawat: 2,
-    dua: 5,
     wudu: 2,
     mosque: 3,
-    prayer: 9,
+    prayer: 14,
   };
 
   it("ships the next built-in content version", () => {
