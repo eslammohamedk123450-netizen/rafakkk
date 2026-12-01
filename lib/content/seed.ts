@@ -1,6 +1,6 @@
 import type { ContentRecord } from "@/lib/local-db";
 
-export const BUILTIN_CONTENT_VERSION = "builtin-2";
+export const BUILTIN_CONTENT_VERSION = "builtin-3";
 
 const LEGACY_BUILTIN_CONTENT: ContentRecord[] = [
   {
@@ -178,6 +178,6 @@ const sourceGroups: Record<string, HisnSource[]> = {
   prayer: PRAYER,
 };
 const HISN_BUILTIN_CONTENT: ContentRecord[] = Object.entries(sourceGroups).flatMap(([category, items]) =>
-  items.map((item, index) => hisnEntry(category, index + 1, item)),
+  items.map((item, index) => hisnEntry(category, index + (["morning", "evening", "after_prayer", "sleep_wake", "istighfar", "salawat", "dua"].includes(category) ? 2 : 1), item)),
 );
 export const BUILTIN_CONTENT: ContentRecord[] = [...LEGACY_BUILTIN_CONTENT, ...HISN_BUILTIN_CONTENT];
