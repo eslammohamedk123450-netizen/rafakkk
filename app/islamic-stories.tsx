@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
-import { STORIES, type QuranStory } from "@/lib/content/stories-data";
-import { StoryScene } from "@/lib/stories/scenes";
-import type { StorySceneId } from "@/lib/stories/scenes";
+import { STORIES, STORY_GROUPS, type QuranStory, type StoryGroupId } from "@/lib/content/stories-data";
+
+type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
@@ -43,13 +43,39 @@ function StoryButton({
   );
 }
 
-function StoryListCard({
-  story,
-  onOpen,
+function GroupCard({
+  title,
+  icon,
+  count,
+  onPress,
 }: {
-  story: QuranStory;
-  onOpen: () => void;
+  title: string;
+  icon: string;
+  count: number;
+  onPress: () => void;
 }) {
+  const { colors } = useSulyTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={"افتح " + title}
+      onPress={onPress}
+      style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1, flex: 1 })}
+    >
+      <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 14, gap: 9, minHeight: 126 }}>
+        <View style={{ width: 44, height: 44, borderRadius: 15, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
+          <MaterialCommunityIcons name={icon as IconName} size={23} color={colors.gold} />
+        </View>
+        <Text style={{ color: colors.text, fontSize: 15, fontWeight: "900", textAlign: "right", lineHeight: 22 }}>{title}</Text>
+        <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: "right" }}>
+          {arabicNumber(count) + (count === 1 ? " قصة" : " قصص")}
+        </Text>
+      </View>
+    </Pressable>
+  );
+}
+
+function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => void }) {
   const { colors } = useSulyTheme();
   return (
     <Pressable
@@ -77,11 +103,14 @@ function StoryListCard({
 
 export default function IslamicStoriesScreen() {
   const { colors } = useSulyTheme();
+  const [activeGroupId, setActiveGroupId] = useState<StoryGroupId | null>(null);
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
   const activeStory = STORIES.find((story) => story.id === activeStoryId) ?? null;
   const activePage = activeStory?.pages[pageIndex] ?? null;
   const isLastPage = !!activeStory && pageIndex === activeStory.pages.length - 1;
+  const groups = STORY_GROUPS.filter((group) => STORIES.some((story) => story.group === group.id));
+  const groupStories = activeGroupId ? STORIES.filter((story) => story.group === activeGroupId) : [];
 
   const openStory = (story: QuranStory) => {
     setActiveStoryId(story.id);
@@ -104,16 +133,30 @@ export default function IslamicStoriesScreen() {
             onBack={closeStory}
           />
 
-          <SulyCard style={{ padding: 10, gap: 12 }}>
-            <StoryScene scene={activePage.scene as StorySceneId} />
-            <Text style={{ color: colors.text, fontSize: 16, lineHeight: 29, textAlign: "right", paddingHorizontal: 7, paddingVertical: 7 }}>
+          <SulyCard style={{ padding: 14, gap: 12 }}>
+            {activePage.title ? (
+              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>
+                {activePage.title}
+              </Text>
+            ) : null}
+            <Text style={{ color: colors.text, fontSize: 16, lineHeight: 31, textAlign: "right" }}>
               {activePage.text}
             </Text>
+            {activePage.ayah ? (
+              <View style={{ backgroundColor: colors.card, borderRadius: 16, padding: 12, gap: 8 }}>
+                <Text style={{ color: colors.text, fontSize: 16, lineHeight: 31, textAlign: "right", fontWeight: "700" }}>
+                  {activePage.ayah.text}
+                </Text>
+                <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right", fontWeight: "700" }}>
+                  {activePage.ayah.reference}
+                </Text>
+              </View>
+            ) : null}
             <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center", fontWeight: "700" }}>
               صفحة {arabicNumber(pageIndex + 1)} من {arabicNumber(activeStory.pages.length)}
             </Text>
             {isLastPage ? (
-              <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingHorizontal: 8, paddingTop: 12, gap: 6 }}>
+              <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, gap: 6 }}>
                 <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الدرس المستفاد</Text>
                 <Text style={{ color: colors.text, fontSize: 15, lineHeight: 26, textAlign: "right" }}>{activeStory.lesson}</Text>
               </View>
@@ -133,14 +176,43 @@ export default function IslamicStoriesScreen() {
             />
           </View>
         </>
-      ) : (
+      ) : activeGroupId ? (
         <>
-          <ScreenHeading title="القصص القرآنية" subtitle="حكايات مصوّرة من آيات القرآن الكريم" showBack />
-          {STORIES.map((story) => (
+          <ScreenHeading
+            title={STORY_GROUPS.find((group) => group.id === activeGroupId)?.title ?? "القصص"}
+            subtitle="اختر قصة لتقرأها كاملة"
+            showBack
+            onBack={() => setActiveGroupId(null)}
+          />
+          {groupStories.map((story) => (
             <StoryListCard key={story.id} story={story} onOpen={() => openStory(story)} />
           ))}
+        </>
+      ) : (
+        <>
+          <ScreenHeading title="القصص الإسلامية" subtitle="قصص الأنبياء والصحابة والأئمة، بلا صور" showBack />
+          <View style={{ gap: 12 }}>
+            {[0, 1, 2].map((row) => {
+              const slice = groups.slice(row * 2, row * 2 + 2);
+              if (slice.length === 0) return null;
+              return (
+                <View key={row} style={{ flexDirection: "row-reverse", gap: 12 }}>
+                  {slice.map((group) => (
+                    <GroupCard
+                      key={group.id}
+                      title={group.title}
+                      icon={group.icon}
+                      count={STORIES.filter((story) => story.group === group.id).length}
+                      onPress={() => setActiveGroupId(group.id)}
+                    />
+                  ))}
+                  {slice.length === 1 ? <View style={{ flex: 1 }} /> : null}
+                </View>
+              );
+            })}
+          </View>
           <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 20, textAlign: "center" }}>
-            تُعرض القصص بمعانٍ موجزة من الآيات، دون إضافة تفاصيل لا يدل عليها القرآن.
+            تُعرض القصص بمعانٍ موجزة من الآيات والسيرة، دون إضافة تفاصيل لا يدل عليها النص.
           </Text>
         </>
       )}

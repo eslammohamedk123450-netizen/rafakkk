@@ -1,26 +1,40 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { STORIES } from "../lib/content/stories-data";
+import { STORIES, STORY_GROUPS } from "../lib/content/stories-data";
+import { getQuranVerse } from "../lib/quran";
 
 const hasLatin = /[A-Za-z]/;
-const scenesSource = readFileSync(new URL("../lib/stories/scenes.tsx", import.meta.url), "utf8");
-const sceneIds = [...scenesSource.matchAll(/"(?:yusuf|cave|musa|maryam|nooh|yunus|ibrahim|sulayman)-\d{2}"/g)]
-  .map((match) => match[0].slice(1, -1));
+const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const surahNames: Record<string, number> = {
+  "آل عمران": 3,
+  "التوبة": 9,
+  "الحجر": 15,
+  "الإسراء": 17,
+  "الأحزاب": 33,
+  "الفتح": 48,
+  "القلم": 68,
+  "المدثر": 74,
+  "العلق": 96,
+};
 
-describe("القصص القرآنية المصوّرة", () => {
-  it("يحتوي على القصص الثماني المطلوبة دون تكرار", () => {
-    expect(STORIES).toHaveLength(8);
-    expect(new Set(STORIES.map((story) => story.id)).size).toBe(8);
-    expect(STORIES.map((story) => story.id)).toEqual([
-      "yusuf",
-      "cave",
-      "musa-khidr",
-      "maryam",
-      "nooh",
-      "yunus",
-      "ibrahim",
-      "sulayman",
-    ]);
+describe("قصص الأنبياء والصحابة والأئمة", () => {
+  it("يبدأ بقصة النبي محمد ﷺ ثم بقية القصص دون تكرار", () => {
+    expect(STORIES[0].id).toBe("prophet-muhammad");
+    expect(STORIES[0].title).toBe("النبي محمد ﷺ");
+    expect(new Set(STORIES.map((story) => story.id)).size).toBe(STORIES.length);
+    expect(STORIES.length).toBeGreaterThanOrEqual(9);
+  });
+
+  it("لكل قصة مجموعة معروفة من مجموعات الأيقونات", () => {
+    const groupIds = STORY_GROUPS.map((group) => group.id);
+    expect(groupIds).toEqual(["prophets", "quran", "companions", "imams"]);
+    for (const group of STORY_GROUPS) {
+      expect(group.title).not.toMatch(hasLatin);
+      expect(group.icon.length).toBeGreaterThan(2);
+    }
+    for (const story of STORIES) {
+      expect(groupIds).toContain(story.group);
+    }
+    expect(STORIES.filter((story) => story.group === "prophets").length).toBeGreaterThanOrEqual(8);
   });
 
   it("لكل قصة مرجع عربي ودرس عربي دون روابط", () => {
@@ -33,29 +47,54 @@ describe("القصص القرآنية المصوّرة", () => {
     }
   });
 
-  it("لكل قصة خمس صفحات على الأقل، وكل صفحة لها نص عربي ومشهد مستقل", () => {
-    const usedScenes = new Set<string>();
+  it("كل قصة بلا صور: لا حقل مشهد في أي صفحة", () => {
+    for (const story of STORIES) {
+      for (const page of story.pages) {
+        expect(Object.keys(page).sort()).toEqual(
+          Object.keys(page).sort().filter((key) => ["title", "text", "ayah"].includes(key))
+        );
+        expect("scene" in page).toBe(false);
+      }
+      expect(Object.keys(story).sort()).toEqual(["group", "id", "lesson", "pages", "reference", "title"]);
+    }
+  });
+
+  it("لكل قصة خمس صفحات على الأقل، وقصة النبي ﷺ كاملة بصفحاتها", () => {
     for (const story of STORIES) {
       expect(story.pages.length).toBeGreaterThanOrEqual(5);
       for (const page of story.pages) {
         expect(page.text.trim().length).toBeGreaterThan(20);
         expect(page.text).not.toMatch(hasLatin);
-        expect("url" in page).toBe(false);
-        expect(sceneIds).toContain(page.scene);
-        expect(usedScenes.has(page.scene)).toBe(false);
-        usedScenes.add(page.scene);
+        if (page.title) expect(page.title).not.toMatch(hasLatin);
       }
     }
-    expect(usedScenes.size).toBe(47);
-    expect(new Set(sceneIds).size).toBe(47);
+    expect(STORIES[0].pages.length).toBeGreaterThanOrEqual(15);
   });
 
-  it("لا يحتوي هيكل بيانات القصص على حقول روابط", () => {
+  it("يطابق نص كل آية بيانات المصحف حرفيًا", () => {
+    let count = 0;
     for (const story of STORIES) {
       for (const page of story.pages) {
-        expect(Object.keys(page).sort()).toEqual(["scene", "text"]);
+        if (!page.ayah) continue;
+        count += 1;
+        const match = /سورة (.+?) · الآي(?:ة|ات) ([٠-٩]+)(?:–([٠-٩]+))?/.exec(page.ayah.reference);
+        expect(match, page.ayah.reference).not.toBeNull();
+        const surah = surahNames[match![1]];
+        expect(surah, page.ayah.reference).toBeDefined();
+        const from = Number(match![2].replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit))));
+        const to = match![3]
+          ? Number(match![3].replace(/[٠-٩]/g, (digit) => String(ARABIC_DIGITS.indexOf(digit))))
+          : from;
+        const expected = [];
+        for (let ayah = from; ayah <= to; ayah += 1) {
+          const verse = getQuranVerse(surah, ayah);
+          expect(verse, page.ayah.reference).toBeTruthy();
+          expected.push(verse!.text);
+        }
+        expect(page.ayah.text).toBe(expected.join(" "));
+        expect(page.ayah.reference).not.toMatch(hasLatin);
       }
-      expect(Object.keys(story).sort()).toEqual(["id", "lesson", "pages", "reference", "title"]);
     }
+    expect(count).toBeGreaterThanOrEqual(10);
   });
 });
