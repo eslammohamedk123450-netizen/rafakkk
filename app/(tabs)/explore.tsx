@@ -20,6 +20,7 @@ const items: ExploreItem[] = [
   { title: "الطهارة والصلاة", subtitle: "الوضوء والغسل والتيمم خطوة بخطوة برسومات", icon: "water-outline", route: "/tahara" },
   { title: "الأسرة والمجتمع", subtitle: "حسن العشرة وتربية الأبناء وبر الوالدين والتعامل مع الناس", icon: "account-group-outline", route: "/family" },
   { title: "الخطوبة والزواج", subtitle: "المهر والقائمة ورضا البنت والولي", icon: "ring", route: "/marriage" },
+  { title: "حفظ اللسان", subtitle: "الصدق والكذب والغيبة والنميمة والإصلاح بين الناس", icon: "message-alert-outline", route: "/tongue" },
   { title: "أدوات الصلاة", subtitle: "المواقيت والقبلة والتقويم في مكان واحد", icon: "clock-time-four-outline", route: "/(tabs)/prayer" },
   { title: "المساجد القريبة", subtitle: "افتح البحث عن المساجد حول موقعك", icon: "mosque", action: "mosques" },
   { title: "المفضلة", subtitle: "الأذكار والأحاديث التي احتفظت بها", icon: "heart-outline", route: "/(tabs)/favorites" },
