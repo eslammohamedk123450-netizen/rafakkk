@@ -1,4 +1,3 @@
-import ClientOnly from "@/components/client-only";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useRouter, type Href } from "expo-router";
@@ -72,7 +71,6 @@ export default function QuranScreen() {
   const goalCaption = store.quranPlan.mode === "surah" ? `${store.quranPlan.surahName || "المقطع المحدد"}${store.quranPlan.passage ? ` · ${store.quranPlan.passage}` : ""}` : `هدفك اليومي ${store.quranPlan.target} ${selectedMode.unit}`;
 
   return (
-    <ClientOnly>
     <AppScreen>
       <ScreenHeading title="الورد القرآني" subtitle="خطة تناسب وقتك، وخطوة في كل مرة" action={<Pressable onPress={() => router.push("/settings")}><Text style={{ color: colors.gold, fontWeight: "700" }}>الإعدادات</Text></Pressable>} />
       <SulyButton title="القراء والتلاوات · إذاعة القرآن" secondary onPress={() => router.push("/audio")} />
@@ -107,6 +105,5 @@ export default function QuranScreen() {
         {store.quranPlan.sessionTimes.length ? <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>{store.quranPlan.sessionTimes.map((time, index) => <View key={`${time}-${index}`} style={{ paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, backgroundColor: colors.surface }}><Text style={{ color: colors.text }}>{time}</Text></View>)}</View> : <Text style={{ color: colors.muted, textAlign: "right" }}>لم تُحدد مواعيد للجلسات.</Text>}
       </SulyCard>
     </AppScreen>
-    </ClientOnly>
   );
 }
