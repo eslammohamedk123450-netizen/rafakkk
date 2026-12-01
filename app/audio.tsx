@@ -20,27 +20,27 @@ const OFFICIAL_RADIO_STATIONS: RadioStation[] = [
 ];
 const SURAH_NAMES = QURAN_SURAHS.map((surah) => surah.name);
 const RECITER_PHOTOS: Array<{ match: string[]; uri: string; credit: string }> = [
-  { match: ["الحصري", "الحصرى", "Husary", "Hussary"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Hussary.jpg?width=480", credit: "Wikimedia Commons • Public domain" },
-  { match: ["المنشاوي", "المنشاوى", "Minshawi", "Minshawy"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Elminshwey.jpg?width=480", credit: "Wikimedia Commons • Public domain" },
-  { match: ["عبد الباسط", "عبدالباسط", "Abdul Basit", "Abdel Basit"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_%283%29_%28cropped%29.jpg?width=480", credit: "Wikimedia Commons • Public domain" },
+  { match: ["الحصري", "الحصرى", "Husary", "Hussary"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Hussary.jpg?width=480", credit: "ويكيميديا كومنز • الملكية العامة" },
+  { match: ["المنشاوي", "المنشاوى", "Minshawi", "Minshawy"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Elminshwey.jpg?width=480", credit: "ويكيميديا كومنز • الملكية العامة" },
+  { match: ["عبد الباسط", "عبدالباسط", "Abdul Basit", "Abdel Basit"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_%283%29_%28cropped%29.jpg?width=480", credit: "ويكيميديا كومنز • الملكية العامة" },
   { match: ["السديس", "Sudais"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdul-Rahman_Al-Sudais_%28Cropped%2C_2011%29.jpg?width=480", credit: "الصورة: Prime Minister’s Office • ترخيص GODL-India" },
-  { match: ["ماهر المعيقلي", "المعيقلي", "Mueaqly", "Muaiqly"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Maher_Al_Mueaqly.png?width=480", credit: "Wikimedia Commons • CC BY-SA 3.0" },
-  { match: ["العفاسي", "Alafasy", "Afasy"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg?width=480", credit: "Wikimedia Commons" },
-  { match: ["المطرود", "Matrood", "Matroud"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdullah_Al_Matroud.jpg?width=480", credit: "Wikimedia Commons • CC BY-SA 4.0" },
-  { match: ["الجهني", "الجُهني", "Juhany"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdullah_Al_Juhany_%28Cropped%29.png?width=480", credit: "Wikimedia Commons • CC BY-SA 4.0" },
-  { match: ["الكلباني", "Kalbani"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Kalbani.jpg?width=480", credit: "Wikimedia Commons • CC BY-SA 3.0" },
-  { match: ["العجمي", "Al-Ajmi", "Ajmi"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahmad_bin_Ali_Al-Ajmi.png?width=480", credit: "Wikimedia Commons • CC BY-SA 3.0" },
-  { match: ["الحذيفي", "Hudhaify", "Huthaify"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Huthaify.jpg?width=480", credit: "Wikimedia Commons • CC BY-SA 4.0" },
-  { match: ["علي جابر", "Ali Jaber"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B9%D9%84%D9%8A_%D8%AC%D8%A7%D8%A8%D8%B1.png?width=480", credit: "Wikimedia Commons • CC0" },
-  { match: ["بندر بليلة", "Bandar Baleela"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Bandar_Baleela.jpg?width=480", credit: "Wikimedia Commons • CC BY-SA 3.0" },
-  { match: ["محمد جبريل", "Muhammad Jibreel", "Jebril"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Qari_Muhammad_Jebril%2C_Ramadan_2019.png?width=480", credit: "Wikimedia Commons • CC BY 3.0" },
-  { match: ["ناصر القطامي", "Nasser Al Qatami", "Al-Qatami"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%B5%D9%88%D8%B1%D8%A9_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A.jpg?width=480", credit: "Wikimedia Commons • CC BY-SA 4.0" },
-  { match: ["رعد الكردي", "Raad Al-Kurdi", "Raad Mohammad"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Raad_Mohammad_Al_Kurdi.png?width=480", credit: "Wikimedia Commons • CC BY-SA 4.0" },
-  { match: ["سعد الغامدي", "Saad Al-Ghamdi", "Saad al Ghamdi"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Saad_al_Ghamdi.jpg?width=480", credit: "Wikimedia Commons • CC BY-SA 4.0" },
-  { match: ["سعود الشريم", "Saud Ash-Shuraim", "Saud Shuraim"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Saud_Shuraim_doing_the_Khutbah.png?width=480", credit: "Wikimedia Commons • CC BY-SA 4.0" },
-  { match: ["مصطفى إسماعيل", "مصطفى اسماعيل", "Mustafa Ismail", "Mostafa Ismaeel"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Mostafa_Ismaeel.jpg?width=480", credit: "Wikimedia Commons • Public domain" },
-  { match: ["صالح البدير", "Salah Al-Budair"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Salah_Ibn_Mohammed_Al_Budair.jpg?width=480", credit: "Wikimedia Commons • CC BY-SA 4.0" },
-  { match: ["ياسر الدوسري", "Yasser Al-Dossari", "Yasser Al-Dosari"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Yasser_Al-Dosari_%28cropped%29.jpg?width=480", credit: "Wikimedia Commons • CC BY-SA 4.0" },
+  { match: ["ماهر المعيقلي", "المعيقلي", "Mueaqly", "Muaiqly"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Maher_Al_Mueaqly.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٣.٠)" },
+  { match: ["العفاسي", "Alafasy", "Afasy"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg?width=480", credit: "ويكيميديا كومنز" },
+  { match: ["المطرود", "Matrood", "Matroud"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdullah_Al_Matroud.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
+  { match: ["الجهني", "الجُهني", "Juhany"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdullah_Al_Juhany_%28Cropped%29.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
+  { match: ["الكلباني", "Kalbani"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Kalbani.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٣.٠)" },
+  { match: ["العجمي", "Al-Ajmi", "Ajmi"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahmad_bin_Ali_Al-Ajmi.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٣.٠)" },
+  { match: ["الحذيفي", "Hudhaify", "Huthaify"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Huthaify.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
+  { match: ["علي جابر", "Ali Jaber"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B9%D9%84%D9%8A_%D8%AC%D8%A7%D8%A8%D8%B1.png?width=480", credit: "ويكيميديا كومنز • ملكية عامة دون قيود" },
+  { match: ["بندر بليلة", "Bandar Baleela"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Bandar_Baleela.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٣.٠)" },
+  { match: ["محمد جبريل", "Muhammad Jibreel", "Jebril"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Qari_Muhammad_Jebril%2C_Ramadan_2019.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة ٣.٠)" },
+  { match: ["ناصر القطامي", "Nasser Al Qatami", "Al-Qatami"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%B5%D9%88%D8%B1%D8%A9_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
+  { match: ["رعد الكردي", "Raad Al-Kurdi", "Raad Mohammad"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Raad_Mohammad_Al_Kurdi.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
+  { match: ["سعد الغامدي", "Saad Al-Ghamdi", "Saad al Ghamdi"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Saad_al_Ghamdi.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
+  { match: ["سعود الشريم", "Saud Ash-Shuraim", "Saud Shuraim"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Saud_Shuraim_doing_the_Khutbah.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
+  { match: ["مصطفى إسماعيل", "مصطفى اسماعيل", "Mustafa Ismail", "Mostafa Ismaeel"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Mostafa_Ismaeel.jpg?width=480", credit: "ويكيميديا كومنز • الملكية العامة" },
+  { match: ["صالح البدير", "Salah Al-Budair"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Salah_Ibn_Mohammed_Al_Budair.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
+  { match: ["ياسر الدوسري", "Yasser Al-Dossari", "Yasser Al-Dosari"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Yasser_Al-Dosari_%28cropped%29.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
 ];
 
 function getReciterPhoto(name: string) {
@@ -212,7 +212,7 @@ export default function AudioScreen() {
           <View style={{ width: 224, height: 224, alignItems: "center", justifyContent: "center" }}>
             <Animated.View style={{ width: 208, height: 208, borderRadius: 104, backgroundColor: "#101114", borderWidth: 7, borderColor: "#292A2E", alignItems: "center", justifyContent: "center", transform: [{ rotate: rotationStyle }] }}>
               {[180, 156, 132, 108, 84].map((size) => <View key={size} style={{ position: "absolute", width: size, height: size, borderRadius: size / 2, borderWidth: 1, borderColor: "#414247" }} />)}
-              <View style={{ width: 78, height: 78, borderRadius: 39, backgroundColor: colors.gold, borderWidth: 5, borderColor: "#E8D18A", alignItems: "center", justifyContent: "center" }}><Text style={{ color: "#151515", fontSize: 25, fontWeight: "900" }}>ر</Text><Text style={{ color: "#272014", fontSize: 8, fontWeight: "800" }}>SULY AUDIO</Text></View>
+              <View style={{ width: 78, height: 78, borderRadius: 39, backgroundColor: colors.gold, borderWidth: 5, borderColor: "#E8D18A", alignItems: "center", justifyContent: "center" }}><Text style={{ color: "#151515", fontSize: 25, fontWeight: "900" }}>ر</Text><Text style={{ color: "#272014", fontSize: 8, fontWeight: "800" }}>رفيقك الصوتي</Text></View>
             </Animated.View>
             <View style={{ position: "absolute", right: 0, top: 2, width: 82, height: 10, borderRadius: 6, backgroundColor: "#B7B7B7", transform: [{ rotate: "43deg" }], borderWidth: 1, borderColor: "#555" }}><View style={{ position: "absolute", right: -3, top: -4, width: 17, height: 17, borderRadius: 9, backgroundColor: "#D4AF37" }} /></View>
           </View>
@@ -333,7 +333,7 @@ export default function AudioScreen() {
         })}
         <Text style={{ color: colors.muted, fontSize: 10, textAlign: "center", lineHeight: 17 }}>قد تتوقف روابط البث مؤقتًا إذا غيّر مزود الإذاعة عنوان البث. نعرض الإذاعات الوطنية فقط في هذا القسم، وتظل إذاعات القراء المنفردة خارج هذه القائمة.</Text>
       </> : null}
-      <Text style={{ color: colors.muted, fontSize: 11, textAlign: "center" }}>مصادر التلاوات: MP3Quran.net • صور القراء المتاحة من Wikimedia Commons. الملفات المحفوظة تبقى داخل التطبيق حتى تحذفها.</Text>
+      <Text style={{ color: colors.muted, fontSize: 11, textAlign: "center" }}>مصادر التلاوات: موقع القرآن الكريم للتلاوات • صور القراء المتاحة من ويكيميديا كومنز. الملفات المحفوظة تبقى داخل التطبيق حتى تحذفها.</Text>
     </AppScreen>
   );
 }
