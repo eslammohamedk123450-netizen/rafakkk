@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
-import { PRAYER_GUIDE_SECTIONS, PRAYER_GUIDE_SOURCES, type GuideSource } from "@/lib/content/prayer-guide";
+import { PRAYER_GUIDE_SECTIONS, type GuideSource } from "@/lib/content/prayer-guide";
 
 function SourceText({ source }: { source?: GuideSource }) {
   const { colors } = useSulyTheme();
@@ -59,18 +59,6 @@ export default function PrayerGuideScreen() {
           </SulyCard>
         </View>
       ))}
-
-      <View style={{ gap: 10 }}>
-        <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: "right" }}>٧. المصادر والمراجع</Text>
-        <SulyCard>
-          <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>
-            تتضمن هذه القائمة أسماء المراجع التي استند إليها الدليل، دون روابط خارجية.
-          </Text>
-          {PRAYER_GUIDE_SOURCES.map((source) => (
-            <SourceText key={source.url} source={source} />
-          ))}
-        </SulyCard>
-      </View>
     </AppScreen>
   );
 }
