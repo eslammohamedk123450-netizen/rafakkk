@@ -36,7 +36,7 @@ function getMonthOccasions(month: number, daysInMonth: number): Occasion[] {
     case 9:
       return [
         { day: 1, title: "أول رمضان" },
-        { day: 21, endDay: daysInMonth, title: "العشر الأواخر من رمضان" },
+        { day: 21, endDay: daysInMonth, title: "ليلة القدر في العشر الأواخر" },
       ];
     case 10:
       return [{ day: 1, title: "عيد الفطر" }];
