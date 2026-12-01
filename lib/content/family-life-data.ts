@@ -26,6 +26,9 @@ function ayahExcerpt(surah: number, number: number, excerpt: string, reference: 
 export const SPOUSES_TOPICS: FamilyTopic[] = [
   {
     id: "spouses-kindness",
+    plainLesson: {
+      text: "من آياته أن خلق لكم من جنسكم أزواجا لتسكنوا إليها، وجعل بينهم وبينهن مودة وهي المحبة، ورحمة وهي الرأفة، فالرجل يمسك المرأة إما لمحبته لها أو لرحمة بها. إن في ذلك لآيات لقوم يتفكرون.",
+    },
     title: "المودة والرحمة",
     icon: "heart-outline",
     lesson: {
@@ -36,6 +39,9 @@ export const SPOUSES_TOPICS: FamilyTopic[] = [
   },
   {
     id: "spouses-good-company",
+    plainLesson: {
+      text: "وعاشروهن بالمعروف: طيبوا أقوالكم لهن، وحسنوا أفعالكم وهيئاتكم بحسب قدرتكم، كما تحب ذلك منها فافعل أنت بها مثله. وإن كرهتموهن فعسى أن يكون صبركم مع إمساككم لهن فيه خير كثير لكم في الدنيا والآخرة.",
+    },
     title: "المعروف في التعامل",
     icon: "handshake-outline",
     lesson: {
@@ -46,6 +52,9 @@ export const SPOUSES_TOPICS: FamilyTopic[] = [
   },
   {
     id: "spouses-closeness",
+    plainLesson: {
+      text: "هن لباس لكم وأنتم لباس لهن: هن سكن لكم وأنتم سكن لهن، فالرجل والمرأة كل منهما يخالط الآخر ويماسه ويضاجعه.",
+    },
     title: "اللباس بين الزوجين",
     icon: "home-heart",
     lesson: {
@@ -56,6 +65,9 @@ export const SPOUSES_TOPICS: FamilyTopic[] = [
   },
   {
     id: "spouses-family-prayer",
+    plainLesson: {
+      text: "يسألون الله أن يخرج من أصلابهم وذرياتهم من يطيعه ويعبده وحده، فتقر به أعينهم في الدنيا والآخرة؛ فما شيء أقر لعين المسلم من أن يرى ولدا أو أخا أو حميما مطيعا لله. ويقولون: واجعلنا للمتقين إماما، أي أئمة يقتدى بنا في الخير.",
+    },
     title: "الدعاء للأسرة",
     icon: "account-heart-outline",
     lesson: {
@@ -69,6 +81,9 @@ export const SPOUSES_TOPICS: FamilyTopic[] = [
 export const CHILDREN_TOPICS: FamilyTopic[] = [
   {
     id: "children-guidance",
+    plainLesson: {
+      text: "قوا أنفسكم وأهليكم نارا: أدبوهم وعلموهم، وتأمرهم بطاعة الله وتنهاهم عن معصية الله، وتقوم عليهم بأمر الله وتساعدهم عليه. ومروا الصبي بالصلاة إذا بلغ سبع سنين، ليكون ذلك تمرينا له على العبادة.",
+    },
     title: "العناية بأهل البيت",
     icon: "shield-home-outline",
     lesson: {
@@ -79,6 +94,9 @@ export const CHILDREN_TOPICS: FamilyTopic[] = [
   },
   {
     id: "children-faith",
+    plainLesson: {
+      text: "من وصية لقمان لولده، وهو أشفق الناس عليه وأحبهم إليه: أن يعبد الله وحده ولا يشرك به شيئا، محذرا له أن الشرك لظلم عظيم.",
+    },
     title: "غرس الإيمان",
     icon: "sprout-outline",
     lesson: {
@@ -89,6 +107,9 @@ export const CHILDREN_TOPICS: FamilyTopic[] = [
   },
   {
     id: "children-prayer",
+    plainLesson: {
+      text: "يا بني أقم الصلاة بحدودها وفروضها وأوقاتها، وأمر بالمعروف وانه عن المنكر بحسب طاقتك وجهدك، واصبر على ما أصابك؛ فإن الصبر على أذى الناس من عزم الأمور.",
+    },
     title: "التشجيع على الصلاة",
     icon: "mosque",
     lesson: {
@@ -99,6 +120,9 @@ export const CHILDREN_TOPICS: FamilyTopic[] = [
   },
   {
     id: "children-humility",
+    plainLesson: {
+      text: "واقصد في مشيك: امش مشيا مقتصدا، ليس بالبطيء المتثبط ولا بالسريع المفرط، بل عدلا وسطا. واغضض من صوتك: لا تبالغ في الكلام ولا ترفع صوتك فيما لا فائدة فيه، فإن أنكر الأصوات لصوت الحمير.",
+    },
     title: "التواضع وحسن الصوت",
     icon: "feather",
     lesson: {
