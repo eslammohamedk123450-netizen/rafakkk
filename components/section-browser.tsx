@@ -24,6 +24,8 @@ const SECTION_ICONS: Record<string, IconName> = {
   "choose-partner": "account-search-outline",
   khitba: "message-text-outline",
   contract: "file-sign",
+  "rel-nations": "earth",
+  "rel-quran": "book-open-variant",
   "cul-compare": "swap-horizontal",
   "cul-scholars": "account-group-outline",
   "cul-centers": "city-variant-outline",
