@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Linking, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
@@ -56,16 +56,6 @@ export default function AdminScreen() {
     saveDraft.mutate(form);
   };
 
-  const openSource = (value: string) => {
-    try {
-      const url = new URL(value);
-      if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error("Unsupported protocol");
-      void Linking.openURL(url.toString()).catch(() => setNotice("تعذر فتح رابط المصدر على هذا الجهاز."));
-    } catch {
-      setNotice("رابط المصدر غير صالح؛ استخدم رابط HTTP أو HTTPS.");
-    }
-  };
-
   if (userQuery.isLoading) {
     return <AppScreen noBottomSpace><ScreenHeading title="لوحة الإدارة" subtitle="التحقق من جلسة المشرف" /><SulyCard><Text style={{ color: colors.muted, textAlign: "right" }}>جارٍ التحقق من تسجيل الدخول…</Text></SulyCard></AppScreen>;
   }
@@ -117,7 +107,6 @@ export default function AdminScreen() {
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><TinyTag title={entry.isArchived ? "مطلوب إخفاؤه عند النشر" : entry.reviewStatus === "reviewed" ? "مراجع" : "بانتظار المراجعة"} selected={entry.reviewStatus === "reviewed"} /><Text style={{ flex: 1, color: colors.text, fontWeight: "700", textAlign: "right", marginRight: 8 }}>{entry.title}</Text></View>
           <Text numberOfLines={4} style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>{entry.body}</Text>
           <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceName || "رسالة تشجيع"} {entry.sourceReference ? `· ${entry.sourceReference}` : ""}</Text>
-          {entry.sourceUrl ? <Pressable onPress={() => openSource(entry.sourceUrl)}><Text style={{ color: colors.accent, textAlign: "right", textDecorationLine: "underline" }}>مراجعة المصدر في المتصفح</Text></Pressable> : null}
           <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>
             <Pressable onPress={() => setForm({ id: entry.id, category: entry.category as CategoryId, title: entry.title, body: entry.body, repetition: entry.repetition ?? "", sourceName: entry.sourceName, sourceReference: entry.sourceReference, sourceUrl: entry.sourceUrl, authenticity: entry.authenticity ?? "" })}><Text style={{ color: colors.gold, padding: 8 }}>تعديل</Text></Pressable>
             {!entry.isArchived && entry.reviewStatus !== "reviewed" ? <Pressable onPress={() => review.mutate({ id: entry.id })}><Text style={{ color: colors.accent, padding: 8 }}>اعتماد بعد المراجعة</Text></Pressable> : null}
