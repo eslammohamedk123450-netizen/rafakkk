@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { initializeLocalDatabase, installBuiltinContent, readLocalState, writeLocalState } from "@/lib/local-db";
-import { BUILTIN_CONTENT } from "@/lib/content/seed";
+import { BUILTIN_CONTENT, BUILTIN_CONTENT_VERSION } from "@/lib/content/seed";
 import type { QuranPlanMode } from "@/lib/quran/progress";
 
 export type ThemeChoice = "system" | "light" | "dark";
@@ -115,7 +115,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     initializeLocalDatabase()
-      .then(() => installBuiltinContent(BUILTIN_CONTENT))
+      .then(() => installBuiltinContent(BUILTIN_CONTENT, BUILTIN_CONTENT_VERSION))
       .then(() => readLocalState<AppStore>("app", defaultStore))
       .then((saved) => {
         if (!active) return;
