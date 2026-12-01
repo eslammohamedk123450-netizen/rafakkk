@@ -32,7 +32,7 @@ export default function LibraryBookScreen() {
   }
 
   return (
-    <AppScreen noBottomSpace>
+    <AppScreen noBottomSpace floatingBackOnPress={null}>
       <ScreenHeading title={pack.title} subtitle={pack.author} showBack />
       <SulyInput label="بحث في الكتاب" value={query} onChangeText={setQuery} placeholder="اكتب كلمة أو عبارة" />
       <FlatList

@@ -95,7 +95,7 @@ export default function QiblaScreen() {
   }, []);
 
   return (
-    <AppScreen>
+    <AppScreen floatingBackOnPress={null}>
       <ScreenHeading title="اتجاه القبلة" subtitle="بوصلة حية تستجيب لاتجاه الهاتف" showBack />
       {bearing === null ? (
         <SulyCard>

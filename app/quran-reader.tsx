@@ -90,7 +90,7 @@ export default function QuranReaderScreen() {
   };
 
   return (
-    <AppScreen>
+    <AppScreen floatingBackOnPress={null}>
       <ScreenHeading
         title="المصحف الشريف"
         subtitle="قراءة محلية محفوظة على هذا الجهاز"

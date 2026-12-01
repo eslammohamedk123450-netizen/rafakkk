@@ -1,8 +1,8 @@
-import { useColorScheme, View, Text, Pressable, ScrollView, TextInput, type ViewStyle, type TextInputProps } from "react-native";
+import { useColorScheme, View, Text, Pressable, ScrollView, TextInput, type ViewStyle, type TextInputProps, type NativeSyntheticEvent, type NativeScrollEvent } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAppStore } from "@/lib/app-store";
 
 export function useSulyTheme() {
@@ -15,13 +15,68 @@ export function useSulyTheme() {
   return { dark, colors };
 }
 
-export function AppScreen({ children, noBottomSpace = false }: { children: ReactNode; noBottomSpace?: boolean }) {
+// زر رجوع عائم: يظهر بعد النزول في الصفحة، يختفي بعد ثوانٍ من توقف التمرير، ويعود مع أي تمرير جديد.
+export function useFloatingBack() {
+  const [visible, setVisible] = useState(false);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (hideTimer.current) clearTimeout(hideTimer.current);
+    },
+    []
+  );
+  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const y = event.nativeEvent.contentOffset.y;
+    if (hideTimer.current) {
+      clearTimeout(hideTimer.current);
+      hideTimer.current = null;
+    }
+    if (y > 140) {
+      setVisible(true);
+      hideTimer.current = setTimeout(() => setVisible(false), 2500);
+    } else {
+      setVisible(false);
+    }
+  };
+  return { visible, onScroll };
+}
+
+export function FloatingBackButton({ visible, onPress }: { visible: boolean; onPress?: () => void }) {
+  if (!visible) return null;
+  return (
+    <View
+      style={{
+        position: "absolute",
+        bottom: 30,
+        left: 18,
+        zIndex: 40,
+        elevation: 8,
+        shadowColor: "#000",
+        shadowOpacity: 0.25,
+        shadowRadius: 8,
+        shadowOffset: { width: 0, height: 4 },
+      }}
+    >
+      <BackButton onPress={onPress} />
+    </View>
+  );
+}
+
+export function AppScreen({ children, noBottomSpace = false, floatingBackOnPress }: { children: ReactNode; noBottomSpace?: boolean; floatingBackOnPress?: (() => void) | null }) {
   const { colors } = useSulyTheme();
+  const floating = useFloatingBack();
+  const withFloatingBack = floatingBackOnPress !== undefined;
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 8, paddingBottom: noBottomSpace ? 24 : 96, gap: 14 }}>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        onScroll={withFloatingBack ? floating.onScroll : undefined}
+        scrollEventThrottle={withFloatingBack ? 16 : undefined}
+        contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 8, paddingBottom: noBottomSpace ? 24 : 96, gap: 14 }}
+      >
         {children}
       </ScrollView>
+      {withFloatingBack ? <FloatingBackButton visible={floating.visible} onPress={floatingBackOnPress ?? undefined} /> : null}
     </SafeAreaView>
   );
 }

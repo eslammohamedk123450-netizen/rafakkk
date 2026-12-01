@@ -43,7 +43,7 @@ export default function FavoritesScreen() {
   }));
 
   return (
-    <AppScreen>
+    <AppScreen floatingBackOnPress={null}>
       <ScreenHeading title="المفضلة" subtitle="الأذكار والأحاديث التي اخترت الاحتفاظ بها" showBack />
       {entries.length === 0 && hadithEntries.length === 0 ? (
         <SulyCard>
