@@ -32,6 +32,28 @@ function verse(surah: number, ayah: number, reference: string): FamilyEvidence {
   };
 }
 
+
+function verseExcerpt(
+  surah: number,
+  ayah: number,
+  excerpt: string,
+  reference: string
+): FamilyEvidence {
+  const source = getQuranVerse(surah, ayah);
+  if (!source) {
+    throw new Error("آية غير موجودة في بيانات المصحف");
+  }
+  const start = source.text.indexOf(excerpt);
+  if (start === -1) {
+    throw new Error("المقطع المطلوب غير موجود حرفيًا في بيانات المصحف");
+  }
+  return {
+    type: "quran",
+    text: source.text.slice(start, start + excerpt.length),
+    reference,
+  };
+}
+
 export const FAMILY_SECTIONS: FamilySection[] = [
   {
     id: "spouses",
@@ -52,9 +74,9 @@ export const FAMILY_SECTIONS: FamilySection[] = [
       },
       {
         id: "spouses-closeness",
-        title: "القرب والستر المتبادل",
+        title: "اللباس بين الزوجين",
         paragraph: "تصوّر الآية العلاقة الزوجية بصورة اللباس؛ بما فيها من قرب وستر وسكن. وهذا يذكّر الطرفين بأن العلاقة شراكة متبادلة، وليست مسؤولية طرف واحد.",
-        evidence: verse(2, 187, "سورة البقرة، الآية ١٨٧"),
+        evidence: verseExcerpt(2, 187, "هُنَّ لِبَاسٌ لَّكُمْ وَأَنتُمْ لِبَاسٌ لَّهُنَّ", "سورة البقرة، الآية ١٨٧"),
       },
       {
         id: "spouses-family-prayer",
@@ -84,7 +106,7 @@ export const FAMILY_SECTIONS: FamilySection[] = [
       {
         id: "children-prayer",
         title: "التشجيع على الصلاة",
-        paragraph: "ساعد الأبناء على تعلّم الصلاة والمحافظة عليها بالتدرج والتشجيع. وذكّرهم أن الطريق إلى العادات الطيبة يحتاج إلى صبر واستمرار.",
+        paragraph: "ساعد الأبناء على تعلّم الصلاة والمحافظة عليها بالتشجيع. وذكّرهم أن الطريق إلى العادات الطيبة يحتاج إلى صبر واستمرار.",
         evidence: verse(31, 17, "سورة لقمان، الآية ١٧"),
       },
       {
@@ -121,7 +143,7 @@ export const FAMILY_SECTIONS: FamilySection[] = [
       {
         id: "parents-gentleness",
         title: "الرفق عند الاختلاف",
-        paragraph: "قد يختلف الأبناء مع والديهم في بعض الآراء، لكن الاختلاف لا يلغي حسن الصحبة. احرص على الأدب والرفق، واختر كلماتك بعناية.",
+        paragraph: "حتى عند الاختلاف الشديد يبقى الإحسان إلى الوالدين في الصحبة والمعاملة",
         evidence: verse(31, 15, "سورة لقمان، الآية ١٥"),
       },
     ],
