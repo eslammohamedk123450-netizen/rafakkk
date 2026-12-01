@@ -30,6 +30,8 @@ const MESSAGE_CATEGORIES = [
 ] as const;
 
 const COMPANY_SITE = "https://suly.cloud";
+const TERMS_URL = "https://suly.cloud/rafeeq/terms.html";
+const PRIVACY_URL = "https://suly.cloud/rafeeq/privacy.html";
 const CONTACTS = [
   { label: "الاستفسارات العامة", address: "info@suly.cloud" },
   { label: "المبيعات", address: "sales@suly.cloud" },
@@ -320,6 +322,8 @@ export default function SettingsScreen() {
           </Pressable>
         ))}
         <SulyButton title="زيارة موقع الشركة" secondary onPress={() => Linking.openURL(COMPANY_SITE)} />
+        <SulyButton title="الشروط والأحكام" secondary onPress={() => Linking.openURL(TERMS_URL)} />
+        <SulyButton title="سياسة الخصوصية" secondary onPress={() => Linking.openURL(PRIVACY_URL)} />
       </SulyCard>
 
       <Text style={{ color: colors.muted, textAlign: "right", fontSize: 11 }}>رقم الإصدار: {appVersion}</Text>
