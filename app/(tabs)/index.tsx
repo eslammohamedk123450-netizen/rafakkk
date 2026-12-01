@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { AppScreen, ScreenHeading, SulyButton, SulyCard, useSulyTheme, ProgressBar } from "@/components/suly-ui";
+import { AppScreen, ScreenHeading, SectionTitle, SulyButton, SulyCard, useSulyTheme, ProgressBar } from "@/components/suly-ui";
 import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
 import { calculatePrayerTimes, formatPrayerTime, getNextPrayer, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
@@ -81,6 +81,14 @@ export default function HomeScreen() {
               <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "700" }}>{remainingTimeLabel ? `متبقي ${remainingTimeLabel}` : "حدد موقعك لعرض الصلاة القادمة"}</Text>
               <Text style={{ color: colors.muted, fontSize: 11 }}>{store.location?.name}</Text>
             </View>
+            <View style={{ flexDirection: "row-reverse", gap: 5 }}>
+              {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => (
+                <View key={id} style={{ flex: 1, minWidth: 0, backgroundColor: colors.surface, borderRadius: 12, paddingVertical: 9, paddingHorizontal: 2, alignItems: "center", gap: 4 }}>
+                  <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 10 }}>{PRAYER_LABELS[id]}</Text>
+                  <Text numberOfLines={1} style={{ color: colors.text, fontSize: 11, fontWeight: "700" }}>{formatPrayerTime(prayerTimes[id], store.location?.timeZone)}</Text>
+                </View>
+              ))}
+            </View>
           </>
         ) : (
           <View style={{ gap: 10, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 13, marginTop: 6 }}>
@@ -99,6 +107,22 @@ export default function HomeScreen() {
         <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15 }}>{completedPrayers} من 5 مسجلة</Text>
         <MaterialCommunityIcons name="chevron-left" size={22} color={colors.gold} />
       </Pressable>
+
+      <SectionTitle>التسجيل السريع للصلوات</SectionTitle>
+      <SulyCard style={{ padding: 12 }}>
+        <View style={{ flexDirection: "row-reverse", gap: 6 }}>
+          {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => {
+            const done = todayLog[id] === "completed";
+            return (
+              <Pressable key={id} onPress={() => togglePrayer(id)} accessibilityRole="button" accessibilityLabel={`${PRAYER_LABELS[id]} ${done ? "مسجلة" : "غير مسجلة"}`} style={{ flex: 1, minHeight: 66, borderRadius: 14, backgroundColor: done ? colors.gold : colors.card, alignItems: "center", justifyContent: "center", gap: 4 }}>
+                <MaterialCommunityIcons name={done ? "check-circle" : "circle-outline"} size={18} color={done ? "#17392F" : colors.muted} />
+                <Text style={{ color: done ? "#17392F" : colors.text, fontSize: 11, fontWeight: "600" }}>{PRAYER_LABELS[id]}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>غير المسجلة هنا لا تعني بالضرورة أنك لم تصلِّ؛ عدّل السجل متى احتجت.</Text>
+      </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><MaterialCommunityIcons name="book-open-page-variant-outline" size={22} color={colors.gold} /><Text style={{ color: colors.text, fontWeight: "700" }}>الورد اليومي</Text></View>
@@ -119,6 +143,11 @@ export default function HomeScreen() {
           <SulyButton title="افتح الأذكار" secondary onPress={() => router.push("/(tabs)/adhkar")} />
         </View>
         <MaterialCommunityIcons name="hand-heart-outline" size={25} color={colors.gold} />
+      </SulyCard>
+
+      <SulyCard style={{ backgroundColor: colors.card }}>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: "right" }}>خطوة صغيرة اليوم تكفي</Text>
+        <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>اختر هدفًا واحدًا يناسب وقتك، وتذكّر أن التطبيق يسجل ما تختار إدخاله فقط.</Text>
       </SulyCard>
     </AppScreen>
   );
