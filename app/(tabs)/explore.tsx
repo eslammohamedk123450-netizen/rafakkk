@@ -14,8 +14,7 @@ type ExploreItem = {
 };
 
 const items: ExploreItem[] = [
-  { title: "الأحاديث", subtitle: "أحاديث موثقة حسب الموضوع", icon: "format-quote-close", route: "/hadith" },
-  { title: "المكتبة", subtitle: "كتب الأحاديث والبحث فيها", icon: "book-open-page-variant", route: "/library" },
+  { title: "مكتبة الأحاديث", subtitle: "أحاديث موثقة حسب الموضوع مع البحث", icon: "book-open-page-variant", route: "/hadith" },
   { title: "القصص الإسلامية", subtitle: "قصص قرآنية مختصرة مع مراجع الآيات", icon: "book-heart-outline", route: "/islamic-stories" },
   { title: "الطهارة والصلاة", subtitle: "الوضوء والغسل والتيمم خطوة بخطوة برسومات", icon: "water-outline", route: "/tahara" },
   { title: "الأسرة والمجتمع", subtitle: "حسن العشرة وتربية الأبناء وبر الوالدين والتعامل مع الناس", icon: "account-group-outline", route: "/family" },
