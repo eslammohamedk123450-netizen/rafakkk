@@ -287,7 +287,7 @@ function LuqmanParentsArt() {
     "M35 69 C30 57 39 46 52 45 C59 33 77 30 88 39 C101 36 111 47 107 60 C116 72 107 85 94 87 C82 96 66 90 57 93 C43 88 35 80 35 69Z",
     "M65 56 C59 44 68 32 82 31 C91 22 107 25 112 36 C126 33 136 44 132 56 C141 67 131 79 119 81 C108 90 94 83 86 86 C73 79 66 68 65 56Z",
     "M105 61 C98 49 107 37 121 36 C131 26 147 29 153 40 C166 37 176 48 172 61 C180 72 170 85 157 87 C146 96 132 89 123 92 C111 85 104 74 105 61Z",
-    "M132 78 C126 67 134 55 147 54 C156 45 171 48 176 59 C188 57 197 67 193 79 C201 89 190 101 178 102 C168 110 154 103 146 105 C135 98 130 88 132 78Z",
+    "M120 78 C114 67 122 55 135 54 C144 45 159 48 164 59 C176 57 185 67 181 79 C189 89 178 101 166 102 C156 110 142 103 134 105 C123 98 118 88 120 78Z",
     "M68 91 C63 80 72 69 85 68 C94 59 109 62 114 73 C126 71 136 81 132 93 C139 103 129 114 117 115 C107 123 93 116 85 118 C73 111 67 102 68 91Z",
   ] as const;
   const leaves = [
@@ -319,13 +319,13 @@ function LuqmanParentsArt() {
   return (
     <G>
       <Rect x={0} y={0} width={320} height={190} fill="#8FD3F4" stroke={outline} strokeWidth={3} />
+      <Path d="M0 143 C42 126 88 132 127 143 C173 158 217 147 252 134 C282 124 303 128 320 135 L320 190 L0 190Z" fill="#8ACB75" stroke={outline} strokeWidth={2} strokeLinejoin="round" />
+      <Path d="M0 151 C49 137 96 140 132 151 C179 164 222 150 258 141 C286 134 306 137 320 143 L320 190 L0 190Z" fill="#4FB35E" stroke={outline} strokeWidth={3} strokeLinejoin="round" />
+
       <Circle cx={30} cy={30} r={14} fill="#FFD43B" stroke={outline} strokeWidth={3} />
       <G transform="translate(192 0)">
         <Path d="M22 43 C17 42 16 37 19 32 C21 27 26 25 32 26 C35 18 43 16 50 20 C56 17 63 21 64 27 C71 26 76 31 74 37 C73 41 69 43 63 43Z" fill="#EAF8FF" stroke={outline} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
       </G>
-
-      <Path d="M0 143 C42 126 88 132 127 143 C173 158 217 147 252 134 C282 124 303 128 320 135 L320 190 L0 190Z" fill="#8ACB75" stroke={outline} strokeWidth={2} strokeLinejoin="round" />
-      <Path d="M0 151 C49 137 96 140 132 151 C179 164 222 150 258 141 C286 134 306 137 320 143 L320 190 L0 190Z" fill="#4FB35E" stroke={outline} strokeWidth={3} strokeLinejoin="round" />
 
       <Ellipse cx={99} cy={161} rx={57} ry={7} fill="#2F8A4A" stroke={outline} strokeWidth={2} />
       <Ellipse cx={239} cy={162} rx={22} ry={5} fill="#2F8A4A" stroke={outline} strokeWidth={2} />
