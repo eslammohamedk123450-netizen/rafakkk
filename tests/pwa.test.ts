@@ -23,6 +23,24 @@ describe("تثبيت التطبيق على الويب", () => {
     expect(sw).toContain("caches.match(BASE)");
     expect(sw).toContain('req.mode === "navigate"');
   });
+  it("خدمة العمل تحفظ ملف الوصف والأيقونات مسبقًا لتعمل بلا إنترنت", () => {
+    const sw = rd("public/sw.js");
+    expect(sw).toContain("manifest.webmanifest");
+    expect(sw).toContain("icons/icon-192.png");
+    expect(sw).toContain("icons/icon-512.png");
+    expect(sw).toContain("icons/apple-touch-icon.png");
+    expect(sw).toContain("favicon.ico");
+  });
+  it("وسوم تثبيت آيفون تجعل الإضافة إلى الشاشة الرئيسية تعمل كتطبيق مستقل", () => {
+    const src = rd("lib/pwa.ts");
+    expect(src).toContain('name: "mobile-web-app-capable", content: "yes"');
+    expect(src).toContain('name: "apple-mobile-web-app-capable", content: "yes"');
+    expect(src).toContain('name: "apple-mobile-web-app-title", content: "رفيق"');
+    expect(src).toContain("apple-mobile-web-app-status-bar-style");
+  });
+  it("ملف الوصف يثبّت الاتجاه الطولي مثل التطبيق", () => {
+    expect(manifest.orientation).toBe("portrait");
+  });
   it("زر التثبيت بنص عربي بلا إنجليزي", () => {
     const src = rd("components/pwa-install-button.tsx");
     const texts = [...src.matchAll(/"([^"]*[ء-ي][^"]*)"/g)].map((m) => m[1]).join(" ");

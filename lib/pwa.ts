@@ -26,6 +26,10 @@ export function startPwa(): void {
   if (!document.querySelector('link[rel="manifest"]')) {
     addTag("link", { rel: "manifest", href: PWA_BASE + "manifest.webmanifest" });
     addTag("meta", { name: "theme-color", content: "#213D33" });
+    addTag("meta", { name: "mobile-web-app-capable", content: "yes" });
+    addTag("meta", { name: "apple-mobile-web-app-capable", content: "yes" });
+    addTag("meta", { name: "apple-mobile-web-app-status-bar-style", content: "default" });
+    addTag("meta", { name: "apple-mobile-web-app-title", content: "رفيق" });
     addTag("link", { rel: "apple-touch-icon", href: PWA_BASE + "icons/apple-touch-icon.png" });
     addTag("link", { rel: "icon", href: PWA_BASE + "favicon.ico", sizes: "any" });
     addTag("link", { rel: "icon", type: "image/png", sizes: "48x48", href: PWA_BASE + "icons/favicon-48.png" });
