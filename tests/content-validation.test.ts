@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { validateContentPack } from "../lib/content/validation";
-import { BUILTIN_CONTENT, BUILTIN_CONTENT_VERSION } from "../lib/content/seed";
+import { BUILTIN_CONTENT, BUILTIN_CONTENT_VERSION, HISN_SOURCE_NAME } from "../lib/content/seed";
 
 const entry = {
   id: "remote-entry-1",
@@ -42,7 +42,7 @@ describe("validateContentPack", () => {
 });
 
 describe("Hisn al-Muslim built-in adhkar library", () => {
-  const sourceName = "حصن المسلم، سعيد بن علي بن وهف القحطاني (نقلًا عن sunnah.com)";
+  const sourceName = HISN_SOURCE_NAME;
   const sourced = BUILTIN_CONTENT.filter((item) => item.sourceName === sourceName);
   const minimums: Record<string, number> = {
     morning: 10,
@@ -57,7 +57,7 @@ describe("Hisn al-Muslim built-in adhkar library", () => {
   };
 
   it("ships the next built-in content version", () => {
-    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-3");
+    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-4");
   });
 
   it("meets every requested category minimum", () => {
@@ -75,7 +75,7 @@ describe("Hisn al-Muslim built-in adhkar library", () => {
       expect(item.body.trim().length).toBeGreaterThan(0);
       expect(item.repetition?.trim().length).toBeGreaterThan(0);
       expect(item.sourceUrl).toMatch(/^https:\/\/sunnah\.com\/hisn:\d+[a-z]?$/);
-      expect(item.sourceReference).toContain("Hisn al-Muslim");
+      expect(item.sourceReference).toContain("حصن المسلم");
       expect(item.authenticity === "صحيح" || item.authenticity === "حسن").toBe(true);
     }
   });
