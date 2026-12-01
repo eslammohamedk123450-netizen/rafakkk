@@ -119,3 +119,13 @@ describe("روابط دروس الزكاة في المدرسة", () => {
     }
   });
 });
+
+describe("الدرس المبسط بلا نسبة للجهة داخل النص", () => {
+  it("لا يقول: دار الإفتاء/الدار تقول، والمصدر في أسفل النص فقط", () => {
+    for (const topic of ZAKAT_TOPICS) {
+      const body = topic.plainLesson.text.replace(/إرشاد عام:.*$/s, "");
+      expect(body, topic.id).not.toMatch(/دار الإفتاء|الدار|الأوقاف|بتقول|تقول/);
+      expect(topic.lesson.reference).toContain("دار الإفتاء المصرية");
+    }
+  });
+});

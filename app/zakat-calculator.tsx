@@ -44,7 +44,7 @@ export default function ZakatCalculatorScreen() {
           <SulyInput label="قيمة الذهب والفضة المدخرة للادخار (لا المستعملة للزينة)" value={gold} onChangeText={setGold} placeholder="٠" keyboardType="decimal-pad" />
           <SulyInput label="قيمة عروض التجارة بسعر السوق" value={trade} onChangeText={setTrade} placeholder="٠" keyboardType="decimal-pad" />
           <SulyInput label="ديون حالّة عليك" value={debts} onChangeText={setDebts} placeholder="٠" keyboardType="decimal-pad" />
-          <Text style={{ color: colors.muted, fontSize: 14, textAlign: "right", fontFamily: "Amiri" }}>هل تخصم الديون الحالّة من المال؟ المسألة فيها اختلاف بين فتاوى دار الإفتاء مذكور بأسمائها في المدرسة الدينية.</Text>
+          <Text style={{ color: colors.muted, fontSize: 14, textAlign: "right", fontFamily: "Amiri" }}>هل تخصم الديون الحالّة من المال؟ المسألة فيها اختلاف مذكور بأسماء أصحابه في المدرسة الدينية.</Text>
           <View style={{ flexDirection: "row-reverse", gap: 10 }}>
             <TinyTag title="لا أخصمها" selected={!deductDebts} onPress={() => setDeductDebts(false)} />
             <TinyTag title="أخصمها" selected={deductDebts} onPress={() => setDeductDebts(true)} />
@@ -82,7 +82,7 @@ export default function ZakatCalculatorScreen() {
         <SulyCard>
           <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>تنبيه</Text>
           <Text style={{ color: colors.text, textAlign: "right", fontSize: 15, lineHeight: 29, fontFamily: "Amiri" }}>
-            هذه الحاسبة تقدير بسيط على فتاوى دار الإفتاء المصرية: النصاب ٨٥ جرامًا من الذهب عيار ٢١، والمقدار ٢٫٥٪، بشرط أن يكون المال فاضلًا عن الحاجات الأصلية وأن يمر عليه عام هجري. ولا تشمل زكاة الزروع والثمار. وفي الحالات الفردية، كالديون والشركات والذهب المشترك، اسأل عالمًا أو دار الإفتاء المصرية.
+            هذه الحاسبة تقدير بسيط: النصاب ٨٥ جرامًا من الذهب عيار ٢١، والمقدار ٢٫٥٪، بشرط أن يكون المال فاضلًا عن الحاجات الأصلية وأن يمر عليه عام هجري. ولا تشمل زكاة الزروع والثمار. وفي الحالات الفردية، كالديون والشركات والذهب المشترك، اسأل عالمًا أو دار الإفتاء المصرية.
           </Text>
         </SulyCard>
       </ScrollView>

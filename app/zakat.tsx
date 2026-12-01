@@ -6,7 +6,7 @@ export default function ZakatScreen() {
     <SectionBrowser
       sections={ZAKAT_SECTIONS}
       title="دليل الزكاة"
-      subtitle="على من تجب، والنصاب والمقدار، من فتاوى دار الإفتاء المصرية والآيات والأحاديث."
+      subtitle="على من تجب الزكاة وشروطها وزكاة الزروع ومصارفها، مع الآيات والأحاديث."
       footer="إرشادات عامة للتعلم، وفي الحالات الخاصة اسأل عالمًا أو دار الإفتاء المصرية"
       topActions={[
         { label: "حاسبة الزكاة", hint: "قدّر زكاة مالك بخطوات بسيطة", route: "/zakat-calculator" },
