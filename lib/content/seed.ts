@@ -1,6 +1,7 @@
 import type { ContentRecord } from "@/lib/local-db";
+import { ADHKAR_EXTRA_CONTENT } from "./adhkar-extra";
 
-export const BUILTIN_CONTENT_VERSION = "builtin-5";
+export const BUILTIN_CONTENT_VERSION = "builtin-6";
 
 const LEGACY_BUILTIN_CONTENT: ContentRecord[] = [
   {
@@ -229,4 +230,4 @@ const HISN_BUILTIN_CONTENT: ContentRecord[] = Object.entries(sourceGroups).flatM
     return hisnEntry(contentCategory, item.idSequence ?? index + sequenceOffset, item, section);
   }),
 );
-export const BUILTIN_CONTENT: ContentRecord[] = [...LEGACY_BUILTIN_CONTENT, ...HISN_BUILTIN_CONTENT];
+export const BUILTIN_CONTENT: ContentRecord[] = [...LEGACY_BUILTIN_CONTENT, ...HISN_BUILTIN_CONTENT, ...ADHKAR_EXTRA_CONTENT];

@@ -43,7 +43,7 @@ export const appRouter = router({
     saveDraft: adminProcedure
       .input(z.object({
         id: z.string().max(64).optional(),
-        category: z.enum(["morning", "evening", "after_prayer", "sleep_wake", "istighfar", "salawat", "quran", "dua", "encouragement", "wudu", "mosque", "prayer"]),
+        category: z.enum(["morning", "evening", "after_prayer", "sleep_wake", "istighfar", "salawat", "tasbih", "quran", "dua", "encouragement", "wudu", "mosque", "prayer"]),
         title: z.string().min(1).max(256),
         body: z.string().min(1).max(12000),
         repetition: z.string().max(128).optional().default(""),
