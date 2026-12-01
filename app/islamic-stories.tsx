@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
+import { arabicCount } from "@/lib/arabic-digits";
 import { STORIES, STORY_GROUPS, type QuranStory, type StoryGroupId } from "@/lib/content/stories-data";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
@@ -68,7 +69,7 @@ function GroupCard({
         </View>
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: "right", lineHeight: 25, fontFamily: "Amiri-Bold" }}>{title}</Text>
         <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: "right" }}>
-          {arabicNumber(count) + (count === 1 ? " قصة" : " قصص")}
+          {arabicCount(count, { one: "قصة واحدة", two: "قصتان", few: "قصص", many: "قصة" })}
         </Text>
       </View>
     </Pressable>
@@ -94,8 +95,8 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
             <Text style={{ color: colors.gold, fontSize: 12, textAlign: "right" }}>{story.reference}</Text>
             <Text style={{ color: colors.muted, fontSize: 12 }}>
               {story.group === "sira"
-                ? arabicNumber(story.pages.length) + (story.pages.length === 1 ? " قسم" : " أقسام")
-                : arabicNumber(story.pages.length) + " صفحات"}
+                ? arabicCount(story.pages.length, { one: "قسم واحد", two: "قسمان", few: "أقسام", many: "قسمًا" })
+                : arabicCount(story.pages.length, { one: "صفحة واحدة", two: "صفحتان", few: "صفحات", many: "صفحة" })}
             </Text>
           </View>
           <MaterialCommunityIcons name="chevron-left" size={25} color={colors.muted} />
