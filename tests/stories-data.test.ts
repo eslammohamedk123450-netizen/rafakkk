@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { STORIES } from "../lib/content/stories-data";
+import { STORY_SCENE_IDS } from "../lib/stories/scenes";
 import { getQuranVerse } from "../lib/quran";
 
 const hasLatin = /[A-Za-z]/;
@@ -51,8 +52,20 @@ describe("القصص القرآنية المصوّرة", () => {
         usedScenes.add(page.scene);
       }
     }
-    expect(usedScenes.size).toBe(47);
-    expect(new Set(sceneIds).size).toBe(47);
+    expect(usedScenes.size).toBe(57);
+    expect(new Set(sceneIds).size).toBe(57);
+    for (const storyId of ["luqman", "dhu-al-qarnayn"]) {
+      const story = STORIES.find((item) => item.id === storyId)!;
+      const family = storyId === "luqman" ? "luqman-" : "dhulqarnayn-";
+      expect(story.pages).toHaveLength(5);
+      expect(new Set(story.pages.map((page) => page.scene)).size).toBe(5);
+      for (const page of story.pages) {
+        expect(STORY_SCENE_IDS).toContain(page.scene);
+        expect(page.scene.startsWith(family)).toBe(true);
+        expect(page.scene.startsWith("sulayman-")).toBe(false);
+        expect(page.scene.startsWith("cave-")).toBe(false);
+      }
+    }
   });
 
 
