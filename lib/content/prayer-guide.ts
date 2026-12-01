@@ -1,6 +1,6 @@
 export type GuideSource = { label: string; url: string };
-export type GuideItem = { title: string; body: string; source: GuideSource };
-export type GuideSection = { id: string; title: string; intro?: string; source: GuideSource; items: GuideItem[] };
+export type GuideItem = { title: string; body: string; source?: GuideSource };
+export type GuideSection = { id: string; title: string; intro?: string; source?: GuideSource; items: GuideItem[] };
 
 const darWudu = { label: "دار الإفتاء المصرية: كيفية الوضوء", url: "https://www.dar-alifta.org/en/article/details/249/how-to-perform-wudhu-ablution" };
 const darPrayer = { label: "دار الإفتاء المصرية: كيفية الصلاة", url: "https://www.dar-alifta.org/en/article/details/250/how-to-perform-prayer-salah" };
