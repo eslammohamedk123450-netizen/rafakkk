@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -162,8 +162,9 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
   );
 }
 
-export function SectionBrowser({ sections, title, subtitle, footer }: { sections: FamilySection[]; title: string; subtitle: string; footer?: string }) {
+export function SectionBrowser({ sections, title, subtitle, footer, topActions }: { sections: FamilySection[]; title: string; subtitle: string; footer?: string; topActions?: { label: string; hint: string; route: string; icon?: IconName }[] }) {
   const { colors } = useSulyTheme();
+  const router = useRouter();
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
   const params = useLocalSearchParams<{ section?: string; topic?: string }>();
@@ -237,6 +238,23 @@ export function SectionBrowser({ sections, title, subtitle, footer }: { sections
           </>
         ) : activeSection?.topics ? (
           <View style={{ gap: 12 }}>
+            {(topActions ?? []).map((action) => (
+              <Pressable
+                key={action.route}
+                accessibilityRole="button"
+                accessibilityLabel={action.label}
+                onPress={() => router.push(action.route as never)}
+                style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1, backgroundColor: colors.card, borderColor: colors.gold, borderWidth: 1, borderRadius: 20, padding: 14 })}
+              >
+                <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 10 }}>
+                  <MaterialCommunityIcons name={action.icon ?? "calculator-variant-outline"} size={26} color={colors.gold} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: "right", fontFamily: "Amiri-Bold" }}>{action.label}</Text>
+                    <Text style={{ color: colors.muted, fontSize: 12.5, textAlign: "right", fontFamily: "Amiri" }}>{action.hint}</Text>
+                  </View>
+                </View>
+              </Pressable>
+            ))}
             {Array.from({ length: Math.ceil(activeSection.topics!.length / 2) }, (_, row) => row).map((row) => {
               const slice = activeSection.topics!.slice(row * 2, row * 2 + 2);
               if (slice.length === 0) return null;
