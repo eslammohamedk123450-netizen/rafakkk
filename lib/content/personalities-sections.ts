@@ -1,0 +1,11 @@
+import type { FamilySection } from "./family-data";
+import { RASHIDUN_TOPICS } from "./personalities-data";
+
+export const PERSONALITIES_SECTIONS: FamilySection[] = [
+  {
+    id: "rashidun",
+    title: "الخلفاء الراشدون",
+    description: "سير أبي بكر وعمر وعثمان وعلي رضي الله عنهم: الخلافة والفتوح وجمع القرآن وبناء الدولة، دروس مقسمة إلى فصول من كتب التاريخ والسير.",
+    topics: RASHIDUN_TOPICS,
+  },
+];

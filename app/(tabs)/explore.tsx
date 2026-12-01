@@ -39,6 +39,7 @@ const items: ExploreItem[] = [
   { title: "التعامل مع الناس وحل المشكلات", subtitle: "الديون والحسد والخصام وسوء الظن والأمانة والعهد من فتاوى دار الإفتاء", icon: "account-multiple-outline", route: "/people" },
   { title: "دليل الزكاة", subtitle: "على من تجب والزروع والمصارف، مع حاسبة بسيطة وروابط لدروس الزكاة في المدرسة", icon: "hand-heart-outline", route: "/zakat" },
   { title: "شرح المواريث", subtitle: "آيات المواريث وموانع الإرث وما يخرج من التركة والخلاف بين العلماء", icon: "scale-balance", route: "/mawarith" },
+  { title: "سير الأعلام والشخصيات", subtitle: "دروس مقسمة إلى فصول في سير الخلفاء الراشدين وكبار الصحابة والأئمة", icon: "account-star-outline", route: "/personalities" },
   { title: "المدرسة الدينية", subtitle: "العبادات والقلب والمعاملات والصحة والجنائز والعلم من القرآن والسنة", icon: "school", route: "/school" },
   { title: "الدول والحضارات", subtitle: "محاضرات تاريخية في فصول: اليونان وغيرها", icon: "bank", route: "/civilizations" },
   { title: "رمضان والصيام والأعياد", subtitle: "الصيام والتراويح وليلة القدر وزكاة الفطر والعيد والأضحية", icon: "weather-night", route: "/ramadan" },
