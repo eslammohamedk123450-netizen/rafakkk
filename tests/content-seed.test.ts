@@ -37,6 +37,11 @@ describe("offline religious content seed", () => {
     }
   });
 
+  it("preserves the source instruction for returning-from-travel takbir", () => {
+    const returnTravel = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-travel-006");
+    expect(returnTravel?.repetition).toBe("يُكَبِّرُ عَلَى كُلِّ شَرَفٍ ثَلاَثَ تَكْبِيرَاتٍ ثُمَّ يَقُولُ");
+  });
+
   it("marks the home exit dhikr with its verified sahih grading", () => {
     const leaving = BUILTIN_CONTENT.find((entry) => entry.id === "builtin-home-001");
     expect(leaving?.authenticity).toBe("صحيح");
