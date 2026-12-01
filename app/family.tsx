@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { FAMILY_SECTIONS, type FamilySection } from "@/lib/content/family-data";
-import { useSulyTheme } from "@/components/suly-ui";
+import { ScreenHeading, useSulyTheme } from "@/components/suly-ui";
 
 const SECTION_ICONS: Record<string, React.ComponentProps<typeof MaterialCommunityIcons>["name"]> = {
   spouses: "handshake-outline",
@@ -50,23 +50,14 @@ export default function FamilyScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 10, paddingBottom: 18, gap: 14 }}
       >
+        <ScreenHeading
+          title={activeSection?.title ?? "الأسرة"}
+          subtitle={activeSection?.description ?? "إرشادات من القرآن الكريم لبناء المودة والرحمة وحسن المعاملة."}
+          showBack
+          onBack={activeSection ? () => setActiveSectionId(null) : undefined}
+        />
         {activeSection ? (
           <>
-            <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 10 }}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="العودة إلى أقسام الأسرة"
-                onPress={() => setActiveSectionId(null)}
-                style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}
-              >
-                <MaterialCommunityIcons name="arrow-right" size={22} color={colors.gold} />
-              </Pressable>
-              <View style={{ flex: 1, alignItems: "flex-end" }}>
-                <Text style={{ color: colors.text, fontSize: 23, fontWeight: "900", textAlign: "right" }}>{activeSection.title}</Text>
-                <Text style={{ color: colors.muted, fontSize: 12, marginTop: 4, textAlign: "right", lineHeight: 20 }}>{activeSection.description}</Text>
-              </View>
-            </View>
-
             {activeSection.points.map((point, index) => (
               <View
                 key={point.id}
@@ -89,10 +80,6 @@ export default function FamilyScreen() {
           </>
         ) : (
           <>
-            <View style={{ alignItems: "flex-end", gap: 5, paddingVertical: 5 }}>
-              <Text style={{ color: colors.text, fontSize: 28, fontWeight: "900", textAlign: "right" }}>الأسرة</Text>
-              <Text style={{ color: colors.muted, fontSize: 14, textAlign: "right", lineHeight: 22 }}>إرشادات من القرآن الكريم لبناء المودة والرحمة وحسن المعاملة.</Text>
-            </View>
             {FAMILY_SECTIONS.map((section) => (
               <SectionCard key={section.id} section={section} onPress={() => setActiveSectionId(section.id)} />
             ))}

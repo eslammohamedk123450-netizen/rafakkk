@@ -1,4 +1,6 @@
 import { useColorScheme, View, Text, Pressable, ScrollView, TextInput, type ViewStyle, type TextInputProps } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useRouter, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { ReactNode } from "react";
 import { useAppStore } from "@/lib/app-store";
@@ -24,13 +26,66 @@ export function AppScreen({ children, noBottomSpace = false }: { children: React
   );
 }
 
-export function ScreenHeading({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
+export function BackButton({ onPress }: { onPress?: () => void }) {
+  const router = useRouter();
+  const { colors } = useSulyTheme();
+
+  const handlePress = () => {
+    if (onPress) {
+      onPress();
+      return;
+    }
+    if (router.canGoBack()) {
+      router.back();
+      return;
+    }
+    router.replace("/(tabs)/explore" as Href);
+  };
+
+  return (
+    <Pressable
+      onPress={handlePress}
+      accessibilityRole="button"
+      accessibilityLabel="رجوع"
+      style={({ pressed }) => ({
+        width: 44,
+        height: 44,
+        borderRadius: 14,
+        backgroundColor: colors.card,
+        borderWidth: 1,
+        borderColor: colors.border,
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: pressed ? 0.72 : 1,
+      })}
+    >
+      <MaterialCommunityIcons name="arrow-right" size={22} color={colors.gold} />
+    </Pressable>
+  );
+}
+
+export function ScreenHeading({
+  title,
+  subtitle,
+  action,
+  showBack = false,
+  onBack,
+}: {
+  title: string;
+  subtitle?: string;
+  action?: ReactNode;
+  showBack?: boolean;
+  onBack?: () => void;
+}) {
   const { colors } = useSulyTheme();
   return (
-    <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingTop: 4, paddingBottom: 8 }}>
-      <View style={{ flex: 1, alignItems: "flex-end" }}>
-        <Text style={{ color: colors.text, fontSize: 28, fontWeight: "800", textAlign: "right" }}>{title}</Text>
-        {subtitle ? <Text style={{ color: colors.muted, fontSize: 14, marginTop: 4, textAlign: "right" }}>{subtitle}</Text> : null}
+    <View style={{ flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center", paddingTop: 4, paddingBottom: 8, gap: 10 }}>
+      <View style={{ flex: 1, minWidth: 0, flexDirection: "row-reverse", alignItems: "center", gap: 8 }}>
+        {showBack || onBack ? <BackButton onPress={onBack} /> : null}
+        <View style={{ flex: 1, minWidth: 0, alignItems: "flex-end" }}>
+          <Text style={{ color: colors.text, fontSize: 28, fontWeight: "800", textAlign: "right" }}>{title}</Text>
+          {subtitle ? <Text style={{ color: colors.muted, fontSize: 14, marginTop: 4, textAlign: "right" }}>{subtitle}</Text> : null}
+        </View>
       </View>
       {action}
     </View>

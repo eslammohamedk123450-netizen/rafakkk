@@ -100,7 +100,7 @@ export default function HijriCalendarScreen() {
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 8, paddingBottom: 20, gap: 14 }}>
-        <ScreenHeading title="التقويم الهجري" subtitle="تقويم أم القرى" />
+        <ScreenHeading title="التقويم الهجري" subtitle="تقويم أم القرى" showBack />
 
         {month ? (
           <>

@@ -47,7 +47,7 @@ export default function AchievementsScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading title="إنجازاتي" subtitle="نظرة على ما اخترت تسجيله" />
+      <ScreenHeading title="إنجازاتي" subtitle="نظرة على ما اخترت تسجيله" showBack />
       <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>{periods.map((item) => <TinyTag key={item.id} title={item.label} selected={period === item.id} onPress={() => setPeriod(item.id)} />)}</View>
       <SulyCard style={{ backgroundColor: colors.card }}>
         <Text style={{ color: colors.muted, textAlign: "right" }}>{range.label}</Text>

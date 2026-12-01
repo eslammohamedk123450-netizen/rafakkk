@@ -97,20 +97,12 @@ export default function IslamicStoriesScreen() {
     <AppScreen>
       {activeStory && activePage ? (
         <>
-          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 10 }}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="العودة إلى قائمة القصص"
-              onPress={closeStory}
-              style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}
-            >
-              <MaterialCommunityIcons name="arrow-right" size={22} color={colors.gold} />
-            </Pressable>
-            <View style={{ flex: 1, alignItems: "flex-end" }}>
-              <Text style={{ color: colors.text, fontSize: 22, fontWeight: "900", textAlign: "right" }}>{activeStory.title}</Text>
-              <Text style={{ color: colors.gold, fontSize: 12, marginTop: 3, textAlign: "right" }}>{activeStory.reference}</Text>
-            </View>
-          </View>
+          <ScreenHeading
+            title={activeStory.title}
+            subtitle={activeStory.reference}
+            showBack
+            onBack={closeStory}
+          />
 
           <SulyCard style={{ padding: 10, gap: 12 }}>
             <StoryScene scene={activePage.scene as StorySceneId} />
@@ -143,7 +135,7 @@ export default function IslamicStoriesScreen() {
         </>
       ) : (
         <>
-          <ScreenHeading title="القصص القرآنية" subtitle="حكايات مصوّرة من آيات القرآن الكريم" />
+          <ScreenHeading title="القصص القرآنية" subtitle="حكايات مصوّرة من آيات القرآن الكريم" showBack />
           {STORIES.map((story) => (
             <StoryListCard key={story.id} story={story} onOpen={() => openStory(story)} />
           ))}
