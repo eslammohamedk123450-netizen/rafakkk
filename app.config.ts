@@ -56,7 +56,8 @@ const config: ExpoConfig = {
       }
   },
   android: {
-    versionCode: 4,
+    // في CI: 1000 + رقم تشغيل سير البناء (يزيد مع كل بناء) حتى يقبل أندرويد التحديث فوق النسخة السابقة.
+    versionCode: Math.max(1004, Number(process.env.GITHUB_RUN_NUMBER ?? 0) + 1000),
     adaptiveIcon: {
       backgroundColor: "#213D33",
       foregroundImage: "./assets/images/android-icon-foreground.png",
