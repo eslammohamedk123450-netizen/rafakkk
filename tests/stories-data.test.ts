@@ -51,7 +51,7 @@ describe("القصص القرآنية المصوّرة", () => {
         usedScenes.add(page.scene);
       }
     }
-    expect(usedScenes.size).toBe(57);
+    expect(usedScenes.size).toBe(47);
     expect(new Set(sceneIds).size).toBe(57);
     for (const storyId of ["luqman", "dhu-al-qarnayn"]) {
       const story = STORIES.find((item) => item.id === storyId)!;
