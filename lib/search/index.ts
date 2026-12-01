@@ -9,6 +9,7 @@ import { CULTURES_SECTIONS } from "../content/cultures-sections";
 import { HOME_ETHICS_SECTIONS } from "../content/home-ethics-sections";
 import { RELIGIONS_SECTIONS } from "../content/religions-sections";
 import { EXCUSES_SECTIONS } from "../content/excuses-sections";
+import { CHILDCARE_SECTIONS } from "../content/childcare-sections";
 import { SCHOOL_SECTIONS } from "../content/school-sections";
 import { normalizeArabic } from "../library/normalize";
 
@@ -36,6 +37,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/science", sections: SCIENCE_SECTIONS },
   { route: "/home-ethics", sections: HOME_ETHICS_SECTIONS },
   { route: "/excuses", sections: EXCUSES_SECTIONS },
+  { route: "/childcare", sections: CHILDCARE_SECTIONS },
 ];
 
 function firstSentences(text: string, limit = 150): string {
