@@ -132,7 +132,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
         const merged: AppStore = {
           ...defaultStore,
           ...saved,
-          memorize: { ...DEFAULT_MEMORIZE_STATE, ...saved.memorize, reminders: { ...DEFAULT_MEMORIZE_STATE.reminders, ...saved.memorize?.reminders } },
+          memorize: { plans: Array.isArray(saved.memorize?.plans) ? saved.memorize.plans : [], reminders: { ...DEFAULT_MEMORIZE_STATE.reminders, ...saved.memorize?.reminders } },
           notificationPrefsVersion: saved.notificationPrefsVersion ?? 0,
           notificationPrefs: {
             ...defaultStore.notificationPrefs,

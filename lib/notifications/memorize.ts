@@ -22,15 +22,15 @@ export async function rescheduleMemorizeNotifications(store: AppStore) {
   const jobs: Promise<string>[] = [];
   for (let offset = 0; offset < 8; offset++) {
     const key = addDays(today, offset);
-    const count = dueCountOn(memorize, key, today);
+    const count = dueCountOn(memorize.plans, key, today);
     if (count === 0) continue;
     for (const clock of times) {
       const at = localDateTimeToUtc(key, clock, timeZone, now);
       if (!at || at.getTime() <= now) continue;
       jobs.push(Notifications.scheduleNotificationAsync({
         content: {
-          title: "وقت المراجعة",
-          body: count === 1 ? "عندك مادة واحدة للمراجعة في خطة الحفظ." : `عندك ${count.toLocaleString("ar-EG")} مواد للمراجعة في خطة الحفظ.`,
+          title: "وقت الحفظ",
+          body: count === 1 ? "عندك وحدة واحدة في خطط الحفظ اليوم." : `عندك ${count.toLocaleString("ar-EG")} وحدات في خطط الحفظ.`,
           data: { kind: "suly-memorize" },
         },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, ...(Platform.OS === "android" ? { channelId: "suly-prayer" } : {}) },
