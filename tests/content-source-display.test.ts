@@ -10,6 +10,7 @@ describe("content source presentation", () => {
       "../app/(tabs)/favorites.tsx",
       "../app/prayer-guide.tsx",
       "../app/quran-reader.tsx",
+      "../app/admin.web.tsx",
     ].map(readScreen);
 
     for (const screen of screens) {
