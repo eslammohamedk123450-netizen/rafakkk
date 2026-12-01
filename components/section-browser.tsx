@@ -17,6 +17,8 @@ const SECTION_ICONS: Record<string, IconName> = {
   tahara: "water-outline",
   prayerpos: "human-handsup",
   tongue: "message-alert-outline",
+  "prayer-adhkar": "hands-pray",
+  mahr: "ring",
 };
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
