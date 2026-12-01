@@ -1,10 +1,12 @@
-// معلومات دينية سريعة. كل معلومة مشتقة آليًا من بيانات التطبيق نفسها (المصحف المحلي وسجلات حصن المسلم)، وليس فيها نص كتبناه من عندنا.
+// معلومات دينية سريعة. معلومات المصحف والأذكار مشتقة آليًا من بيانات التطبيق، وإجابات الأحاديث مقتطفات حرفية من نص حديث كامل في data/source/facts-hadith.json (البخاري ومسلم).
 // الاختبارات تعيد الحساب من المصدر وتقارن. لا يُضاف هنا نص ديني غير مأخوذ حرفيًا من مصدر مسمّى.
 import { QURAN_SURAHS, QURAN_PAGE_COUNT, QURAN_SURAH_COUNT } from "../quran";
+import type { MaterialCommunityIcons } from "@expo/vector-icons";
 import { BUILTIN_CONTENT } from "./seed";
+import { HADITH_FACTS } from "./facts-hadith.generated";
 
-export type FactCategoryId = "quran-verses" | "quran-pages" | "quran-totals" | "adhkar-counts";
-export type FactIcon = "format-list-numbered" | "book-open-page-variant-outline" | "counter" | "hands-pray";
+export type FactCategoryId = "quran-verses" | "quran-pages" | "quran-totals" | "adhkar-counts" | "arkan" | "salah" | "sawm" | "zakat" | "akhlaq";
+export type FactIcon = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
 export type FactCategory = { id: FactCategoryId; title: string; icon: FactIcon; sourceNote: string };
 export type Fact = { id: string; category: FactCategoryId; question: string; answer: string; source: string };
@@ -14,6 +16,11 @@ export const FACT_CATEGORIES: FactCategory[] = [
   { id: "quran-pages", title: "صفحات السور", icon: "book-open-page-variant-outline", sourceNote: "مصحف المدينة، ترقيم الصفحات في بيانات مشروع تنزيل داخل التطبيق" },
   { id: "quran-totals", title: "أرقام المصحف", icon: "counter", sourceNote: "مصحف المدينة، بيانات مشروع تنزيل داخل التطبيق" },
   { id: "adhkar-counts", title: "عدد مرات الأذكار", icon: "hands-pray", sourceNote: "حصن المسلم، سعيد بن علي بن وهف القحطاني" },
+  { id: "arkan", title: "الأركان والإيمان", icon: "star-crescent", sourceNote: "صحيح البخاري وصحيح مسلم" },
+  { id: "salah", title: "الصلاة والطهارة", icon: "mosque", sourceNote: "صحيح البخاري وصحيح مسلم" },
+  { id: "sawm", title: "الصيام ورمضان", icon: "moon-waning-crescent", sourceNote: "صحيح البخاري وصحيح مسلم" },
+  { id: "zakat", title: "الزكاة والصدقة والحج", icon: "hand-coin-outline", sourceNote: "صحيح البخاري وصحيح مسلم" },
+  { id: "akhlaq", title: "الأخلاق والمعاملة", icon: "hand-heart-outline", sourceNote: "صحيح البخاري وصحيح مسلم" },
 ];
 
 const DIGITS = "٠١٢٣٤٥٦٧٨٩";
@@ -67,7 +74,11 @@ function adhkarFacts(): Fact[] {
   return out;
 }
 
-export const FACTS: Fact[] = [...quranFacts(), ...adhkarFacts()];
+function hadithFacts(): Fact[] {
+  return HADITH_FACTS.map((f) => ({ id: `hadith-${f.id}`, category: f.category, question: f.question, answer: f.answer, source: f.reference }));
+}
+
+export const FACTS: Fact[] = [...hadithFacts(), ...quranFacts(), ...adhkarFacts()];
 
 export function factsIn(category: FactCategoryId | "all"): Fact[] {
   return category === "all" ? FACTS : FACTS.filter((fact) => fact.category === category);
