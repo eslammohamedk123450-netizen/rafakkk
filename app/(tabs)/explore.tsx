@@ -21,6 +21,7 @@ const items: ExploreItem[] = [
   { title: "الخطوبة والزواج", subtitle: "المهر والقائمة ورضا البنت والولي", icon: "ring", route: "/marriage" },
   { title: "معلومات سريعة", subtitle: "أرقام وحقائق من المصحف والأذكار مع اختبار قصير", icon: "lightbulb-on-outline", route: "/facts" },
   { title: "احفظ وتعلّم", subtitle: "خطة حفظ أحاديث وأذكار وآيات بمراجعة وتذكير", icon: "brain", route: "/memorize" },
+  { title: "أذكار ودعاء المواقف", subtitle: "أذكار وأدعية لمواقف اليوم من حصن المسلم والأحاديث الصحيحة", icon: "hands-pray", route: "/situations" },
   { title: "حفظ اللسان", subtitle: "الصدق والكذب والغيبة والنميمة والإصلاح بين الناس", icon: "message-alert-outline", route: "/tongue" },
   { title: "العلوم", subtitle: "أقسام العلوم الشرعية والعقلية والكونية من مقدمة ابن خلدون", icon: "atom", route: "/science" },
   { title: "الثقافات والحضارات", subtitle: "مراكز العلم وعلماء الأمم ومقارنات بين الثقافات", icon: "earth", route: "/cultures" },

@@ -19,6 +19,13 @@ const SECTION_ICONS: Record<string, IconName> = {
   tahara: "water-outline",
   prayerpos: "human-handsup",
   tongue: "message-alert-outline",
+  "s-home": "toilet",
+  "s-sleep": "sleep",
+  "s-hardship": "emoticon-sad-outline",
+  "s-sick": "stethoscope",
+  "s-weather": "weather-windy",
+  "s-people": "account-group-outline",
+  "s-decision": "compass-outline",
   "prayer-adhkar": "hands-pray",
   mahr: "ring",
   "choose-partner": "account-search-outline",
@@ -205,7 +212,7 @@ export function SectionBrowser({ sections, title, subtitle, footer }: { sections
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الشرح</Text>
               <Text style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.lesson.text}</Text>
               <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>
-                {(activeTopic.lesson.reference.startsWith("دار الإفتاء") || activeTopic.lesson.reference.startsWith("تفسير") ? "" : "تفسير ابن كثير · ") + activeTopic.lesson.reference}
+                {(/^(دار الإفتاء|تفسير|حصن المسلم)/.test(activeTopic.lesson.reference) ? "" : "تفسير ابن كثير · ") + activeTopic.lesson.reference}
               </Text>
             </View>
           </>
