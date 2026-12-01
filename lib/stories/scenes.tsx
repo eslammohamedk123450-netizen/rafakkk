@@ -77,7 +77,27 @@ function Palm({ x, y, trunk, leaf }: { x: number; y: number; trunk: string; leaf
 
 function YusufArt({ page, c }: { page: number; c: SceneColors }) {
   if (page === 1) {
-    return <G><Stars color={c.gold} /><Circle cx={158} cy={86} r={28} fill={c.gold} opacity={0.24} /><Circle cx={158} cy={86} r={49} stroke={c.accent} strokeWidth={1.5} fill="none" opacity={0.6} /><Circle cx={158} cy={86} r={4} fill={c.gold} /><Path d="M120 86 Q158 47 196 86 Q158 125 120 86Z" fill="none" stroke={c.gold} strokeWidth={2} /><Path d="M253 100 A22 22 0 1 0 275 122 A17 17 0 1 1 253 100Z" fill={c.gold} /></G>;
+    const stars = [
+      [35, 35], [78, 58], [119, 28], [204, 31], [249, 54], [286, 29],
+      [48, 91], [91, 111], [225, 104], [274, 133], [137, 145],
+    ];
+    return (
+      <G>
+        <Circle cx={158} cy={62} r={25} fill={c.gold} />
+        <Path d="M250 82 A22 22 0 1 0 272 104 A17 17 0 1 1 250 82Z" fill={c.gold} />
+        {stars.map(([x, y], index) => (
+          <Polygon
+            key={index}
+            points={Array.from({ length: 10 }, (_, point) => {
+              const angle = -Math.PI / 2 + (point * Math.PI) / 5;
+              const radius = point % 2 === 0 ? 5 : 2.2;
+              return `${x + Math.cos(angle) * radius},${y + Math.sin(angle) * radius}`;
+            }).join(" ")}
+            fill={c.gold}
+          />
+        ))}
+      </G>
+    );
   }
   if (page === 2) {
     return <G><Hills fill={c.card} accent={c.accent} /><Ellipse cx={162} cy={144} rx={63} ry={17} fill={c.border} /><Ellipse cx={162} cy={139} rx={49} ry={12} fill={c.background} stroke={c.gold} strokeWidth={5} /><Path d="M121 139 L139 185 M203 139 L185 185" stroke={c.muted} strokeWidth={7} /><Path d="M162 151 Q151 165 162 179" stroke={c.accent} strokeWidth={3} fill="none" /></G>;
