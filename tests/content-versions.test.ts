@@ -70,9 +70,10 @@ describe("published content versions", () => {
       tasbeehCounts: { "custom-1": 7 },
       prayerLogs: { "2026-12-01": { fajr: "completed" } },
     };
-    storage.set("suly-local-content", JSON.stringify([existingBuiltin, published]));
+    const staleBuiltin = { ...newBuiltin, sourceName: "Hisn al-Muslim", sourceReference: "Hisn al-Muslim 89", origin: "builtin" as const };
+    storage.set("suly-local-content", JSON.stringify([existingBuiltin, staleBuiltin, published]));
     storage.set("suly-local-state:app", JSON.stringify(savedAppState));
-    storage.set("suly-content-version", "builtin-1");
+    storage.set("suly-content-version", "builtin-3");
 
     expect(BUILTIN_CONTENT_VERSION).toBe("builtin-4");
     await installBuiltinContent([existingBuiltin, newBuiltin], BUILTIN_CONTENT_VERSION);
