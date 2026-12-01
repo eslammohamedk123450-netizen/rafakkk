@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FAMILY_SECTIONS } from "../lib/content/family-data";
 import { PARENT_TOPICS } from "../lib/content/family-parents-data";
+import { CHILDREN_TOPICS, SPOUSES_TOPICS } from "../lib/content/family-life-data";
 import { getQuranVerse } from "../lib/quran";
 
 const hasLatin = /[A-Za-z]/;
@@ -15,7 +16,7 @@ type SourceItem = {
   fullText: string;
 };
 
-const LESSONS_SOURCE: { lessons: Record<string, { ayah: string; reference: string; fullText: string }> } = JSON.parse(
+const LESSONS_SOURCE: { lessons: Record<string, { ayah: string; reference: string; fullText: string; text?: string }> } = JSON.parse(
   readFileSync(new URL("../data/source/family-lessons.json", import.meta.url), "utf8")
 );
 
@@ -46,13 +47,44 @@ describe("محتوى قسم الأسرة", () => {
     ]);
   });
 
-  it("يحتفظ قسمَا الزوجين والأبناء بأربع إلى ست نقاط لكل قسم", () => {
-    const textSections = FAMILY_SECTIONS.filter((section) => !section.topics);
-    expect(textSections).toHaveLength(2);
-    for (const section of textSections) {
-      const points = section.points ?? [];
-      expect(points.length).toBeGreaterThanOrEqual(4);
-      expect(points.length).toBeLessThanOrEqual(6);
+  it("يقسم قسمَا الزوجين والأبناء إلى أربعة موضوعات لكل قسم", () => {
+    const spouses = FAMILY_SECTIONS.find((section) => section.id === "spouses");
+    const children = FAMILY_SECTIONS.find((section) => section.id === "children");
+    expect(spouses?.topics).toBe(SPOUSES_TOPICS);
+    expect(children?.topics).toBe(CHILDREN_TOPICS);
+    expect(SPOUSES_TOPICS).toHaveLength(4);
+    expect(CHILDREN_TOPICS).toHaveLength(4);
+    const ids = [...SPOUSES_TOPICS, ...CHILDREN_TOPICS].map((topic) => topic.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const topic of [...SPOUSES_TOPICS, ...CHILDREN_TOPICS]) {
+      expect(topic.title).not.toMatch(hasLatin);
+      expect(topic.icon.length).toBeGreaterThan(2);
+      expect(topic.items.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("لكل موضوع من الزوجين والأبناء درس منقول حرفيًا من التفسير المحفوظ في ملف المصدر", () => {
+    for (const topic of [...SPOUSES_TOPICS, ...CHILDREN_TOPICS]) {
+      const source = LESSONS_SOURCE.lessons[topic.id];
+      expect(source, topic.id).toBeDefined();
+      expect(source.text, topic.id).toBeDefined();
+      expect(topic.lesson.text).toBe(source.text);
+      expect(topic.lesson.text.length).toBeGreaterThan(250);
+      expect(topic.lesson.text).not.toMatch(hasLatin);
+      expect(topic.lesson.reference).not.toMatch(hasLatin);
+      // النص المعروض مقطع حرفي متصل من نص التفسير الكامل المحفوظ
+      expect(lettersOnly(source.fullText).includes(lettersOnly(source.text!)), topic.id).toBe(true);
+    }
+  });
+
+  it("تبقى أدلة الزوجين والأبناء آيات قرآنية بمراجع عربية", () => {
+    for (const topic of [...SPOUSES_TOPICS, ...CHILDREN_TOPICS]) {
+      for (const item of topic.items) {
+        expect(item.type).toBe("quran");
+        expect(item.text.length).toBeGreaterThan(20);
+        expect(item.text).not.toMatch(hasLatin);
+        expect(item.reference).not.toMatch(hasLatin);
+      }
     }
   });
 
@@ -141,13 +173,6 @@ describe("محتوى قسم الأسرة", () => {
     for (const section of FAMILY_SECTIONS) {
       for (const text of [section.title, section.description]) expect(text).not.toMatch(hasLatin);
       expect("url" in section).toBe(false);
-      for (const point of section.points ?? []) {
-        for (const text of [point.title, point.paragraph, point.evidence.reference, point.evidence.text]) {
-          expect(text).not.toMatch(hasLatin);
-        }
-        expect("url" in point).toBe(false);
-        expect("url" in point.evidence).toBe(false);
-      }
     }
     for (const topic of PARENT_TOPICS) {
       for (const item of topic.items) {
