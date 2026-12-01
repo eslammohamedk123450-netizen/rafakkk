@@ -5,6 +5,6 @@ const byId = (ids: string[]) => ids.map((id) => SCIENCE_TOPICS.find((topic) => t
 
 export const SCIENCE_SECTIONS: FamilySection[] = [
   { id: "sci-divide", title: "تقسيم العلوم", description: "ما العلم، وكيف قسّم العلماء العلوم إلى نقلية وعقلية.", topics: byId(["human-science", "two-kinds"]) },
-  { id: "sci-sharia", title: "العلوم الشرعية", description: "علوم القرآن والحديث والفقه والكلام، كما عرّفها ابن خلدون.", topics: byId(["quran-sciences", "hadith-sciences", "fiqh", "kalam"]) },
-  { id: "sci-aql", title: "العلوم العقلية والكونية", description: "المنطق والطبيعيات والطب والفلاحة والفلك والهندسة والحساب.", topics: byId(["logic", "natural", "medicine", "agriculture", "astronomy", "geometry", "arithmetic"]) },
+  { id: "sci-sharia", title: "العلوم الشرعية", description: "علوم القرآن والحديث والفقه والفرائض وأصول الفقه والكلام.", topics: byId(["quran-sciences", "hadith-sciences", "fiqh", "faraid", "usul", "kalam"]) },
+  { id: "sci-aql", title: "العلوم العقلية والكونية", description: "المنطق والطبيعيات والطب والفلاحة والفلك والهندسة والحساب.", topics: byId(["aql-history", "logic", "natural", "medicine", "agriculture", "astronomy", "geometry", "arithmetic"]) },
 ];
