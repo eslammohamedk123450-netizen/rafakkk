@@ -120,7 +120,7 @@ def build_pages(quran: dict[str, str], tafsir: dict[str, str]) -> list[dict[str,
 
 def update_story_data(pages: list[dict[str, str]]) -> None:
     source = STORIES_PATH.read_text(encoding="utf-8")
-    literal = json.dumps(pages, ensure_ascii=False, indent=2)
+    literal = json.dumps(pages, ensure_ascii=False, indent=2)[1:-1].strip()
     generated = BEGIN_MARKER + "\n" + literal + "\n" + END_MARKER
     marker_pattern = re.compile(re.escape(BEGIN_MARKER) + r"[\s\S]*?" + re.escape(END_MARKER))
     if not marker_pattern.search(source):
