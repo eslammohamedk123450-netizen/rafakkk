@@ -76,6 +76,11 @@ export function NotificationReconciler() {
         store.notificationPrefs.prayers,
         days,
         store.prayerLogs,
+        {
+          beforeMinutes: store.notificationPrefs.beforeMinutes,
+          adhanMode: store.notificationPrefs.adhanMode,
+          adhanSound: store.notificationPrefs.adhanSound,
+        },
       );
       await rescheduleMotivationNotifications(store);
     });
