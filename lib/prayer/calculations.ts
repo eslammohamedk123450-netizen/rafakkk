@@ -65,6 +65,15 @@ export function formatPrayerTime(date: Date, timeZone?: string) {
   }
 }
 
+export function formatPrayerCountdown(target: Date, now = new Date()) {
+  const remainingSeconds = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
+  const hours = Math.floor(remainingSeconds / 3600);
+  const minutes = Math.floor((remainingSeconds % 3600) / 60);
+  const seconds = remainingSeconds % 60;
+  const digits = new Intl.NumberFormat("ar-EG", { minimumIntegerDigits: 2, useGrouping: false });
+  return [hours, minutes, seconds].map((value) => digits.format(value)).join(":");
+}
+
 export function getNextPrayer(times: DailyPrayerTimes, now = new Date()) {
   const ordered = (Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => ({
     id,
