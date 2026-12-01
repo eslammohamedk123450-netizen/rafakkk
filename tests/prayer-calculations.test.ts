@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculatePrayerTimes, formatPrayerTime, getNextPrayer } from "../lib/prayer/calculations";
+import { calculatePrayerTimes, formatPrayerCountdown, formatPrayerTime, getNextPrayer } from "../lib/prayer/calculations";
 
 describe("local prayer-time calculations", () => {
   const date = new Date(Date.UTC(2026, 9, 22, 12));
@@ -24,4 +24,12 @@ describe("local prayer-time calculations", () => {
     expect(getNextPrayer(times, new Date(times.isha.getTime() + 60_000))).toBeNull();
     expect(formatPrayerTime(times.dhuhr, "Africa/Cairo")).toMatch(/\d/);
   });
+  it("formats the remaining prayer time as live hours, minutes, and seconds", () => {
+    const now = new Date("2026-12-01T10:00:00.000Z");
+    const target = new Date(now.getTime() + (2 * 3600 + 3 * 60 + 4) * 1000);
+    expect(formatPrayerCountdown(target, now)).toBe("٠٢:٠٣:٠٤");
+    expect(formatPrayerCountdown(target, new Date(now.getTime() + 1000))).toBe("٠٢:٠٣:٠٣");
+    expect(formatPrayerCountdown(now, now)).toBe("٠٠:٠٠:٠٠");
+  });
+
 });
