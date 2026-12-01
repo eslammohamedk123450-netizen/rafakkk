@@ -1,11 +1,31 @@
 import type { FamilySection } from "./family-data";
 import { MARRIAGE_TOPICS } from "./marriage-data";
 
+const pick = (ids: string[]) => MARRIAGE_TOPICS.filter((topic) => ids.includes(topic.id));
+
 export const MARRIAGE_SECTIONS: FamilySection[] = [
+  {
+    id: "choose-partner",
+    title: "اختيار شريك الحياة",
+    description: "معيار الدين والخلق، والاستخارة، والنظر إلى المخطوبة.",
+    topics: pick(["partner-criteria", "istikhara", "nazar"]),
+  },
+  {
+    id: "khitba",
+    title: "الخطوبة وقراءة الفاتحة",
+    description: "حدود الخاطب والمخطوبة، والثقة بين الخطيبين، وقراءة الفاتحة.",
+    topics: pick(["khitba-limits", "khitba-trust", "fatiha"]),
+  },
+  {
+    id: "contract",
+    title: "كتب الكتاب والزفاف",
+    description: "حدود الطرفين بعد العقد وقبل الزفاف.",
+    topics: pick(["contract-limits"]),
+  },
   {
     id: "mahr",
     title: "المهر",
     description: "من يحدده ولمن هو، وأشكاله، وقائمة العفش، ورضا البنت والولي.",
-    topics: MARRIAGE_TOPICS,
+    topics: pick(["mahr-basics", "mahr-forms", "qaima", "girl-guardian"]),
   },
 ];
