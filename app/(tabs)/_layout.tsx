@@ -14,7 +14,7 @@ const navItems: NavItem[] = [
   { route: "adhkar", label: "الأذكار", icon: "hands-pray" },
   { route: "prayer", label: "الصلاة", icon: "clock-time-four-outline" },
   { route: "explore", label: "المزيد", icon: "dots-horizontal" },
-];];
+];
 
 function NavigationBar({ state, navigation }: NavigationBarProps) {
   const insets = useSafeAreaInsets();

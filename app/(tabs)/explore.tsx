@@ -22,7 +22,6 @@ const items: ExploreItem[] = [
   { title: "إنجازاتي", subtitle: "راجع تقدمك وسجلاتك", icon: "chart-box-outline", route: "/(tabs)/achievements" },
   { title: "الإعدادات", subtitle: "إدارة الموقع والمواقيت والتنبيهات", icon: "cog-outline", route: "/settings" },
 ];
-];
 
 export default function ExploreScreen() {
   const router = useRouter();

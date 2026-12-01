@@ -82,8 +82,6 @@ export default function HomeScreen() {
               <Text style={{ color: colors.muted, fontSize: 11 }}>{store.location?.name}</Text>
             </View>
           </>
-        ) : (            </View>
-          </>
         ) : (
           <View style={{ gap: 10, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 13, marginTop: 6 }}>
             <Text style={{ color: colors.muted, textAlign: "right" }}>حدّد مدينتك لعرض المواقيت المحسوبة على جهازك.</Text>
@@ -121,7 +119,7 @@ export default function HomeScreen() {
           <SulyButton title="افتح الأذكار" secondary onPress={() => router.push("/(tabs)/adhkar")} />
         </View>
         <MaterialCommunityIcons name="hand-heart-outline" size={25} color={colors.gold} />
-      </SulyCard></SulyCard>
+      </SulyCard>
     </AppScreen>
   );
 }
