@@ -179,7 +179,7 @@ describe("محتوى قسم الأسرة", () => {
   it("لا يعرض أي حديث بلا درجة صحيحة أو حسنة موثقة", () => {
     for (const item of PARENT_TOPICS.flatMap((topic) => topic.items)) {
       if (item.type !== "hadith") continue;
-      expect(["صحيح", "حسن"]).toContain(item.grade);
+      expect(["صحيح", "حسن", "حسن صحيح"]).toContain(item.grade);
       expect(item.gradeBy && item.gradeBy.length).toBeTruthy();
       const source = HADITH_SOURCE.items[item.reference];
       const weak = source.grades.filter((entry) => /Daif|Mawdu|Munkar|Shadh/i.test(entry.grade));

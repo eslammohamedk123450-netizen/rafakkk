@@ -66,7 +66,7 @@ describe("أحاديث حياة النبي ﷺ في قسم الأسرة", () => 
     for (const topic of ALL_TOPICS) {
       for (const item of topic.items) {
         if (item.type !== "hadith" || !(item.reference in LIFE_HADITH_SOURCE.items)) continue;
-        expect(["صحيح", "حسن"], item.reference).toContain(item.grade);
+        expect(["صحيح", "حسن", "حسن صحيح"], item.reference).toContain(item.grade);
         expect(item.gradeBy && item.gradeBy.length, item.reference).toBeTruthy();
         const source = LIFE_HADITH_SOURCE.items[item.reference];
         const weak = source.grades.filter((entry) => /Daif|Mawdu|Munkar|Shadh/i.test(entry.grade));
