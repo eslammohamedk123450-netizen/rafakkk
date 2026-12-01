@@ -3,6 +3,7 @@ import { AppState } from "react-native";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
+import { LiveClock } from "@/components/live-clock";
 import { WebAppNotice } from "@/components/web-app-notice";
 import { AppScreen, ScreenHeading, SectionTitle, SulyButton, SulyCard, useSulyTheme, ProgressBar } from "@/components/suly-ui";
 import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
@@ -80,6 +81,7 @@ export default function HomeScreen() {
           </View>
           <MaterialCommunityIcons name="weather-night" size={30} color={colors.gold} />
         </View>
+        <LiveClock timeZone={store.location?.timeZone} placeName={store.location?.name} />
         {prayerTimes ? (
           <>
             <View style={{ backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.gold + "66", padding: 16, alignItems: "center", gap: 4 }}>
