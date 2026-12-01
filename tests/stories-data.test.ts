@@ -5,7 +5,9 @@ import { getQuranVerse } from "../lib/quran";
 const hasLatin = /[A-Za-z]/;
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 const surahNames: Record<string, number> = {
+  "البقرة": 2,
   "آل عمران": 3,
+  "المائدة": 5,
   "التوبة": 9,
   "الحجر": 15,
   "الإسراء": 17,
@@ -19,7 +21,7 @@ const surahNames: Record<string, number> = {
 describe("قصص الأنبياء والصحابة والأئمة", () => {
   it("يبدأ بقصة النبي محمد ﷺ ثم بقية القصص دون تكرار", () => {
     expect(STORIES[0].id).toBe("prophet-muhammad");
-    expect(STORIES[0].title).toBe("النبي محمد ﷺ");
+    expect(STORIES[0].title).toBe("سيرة النبي محمد ﷺ");
     expect(new Set(STORIES.map((story) => story.id)).size).toBe(STORIES.length);
     expect(STORIES.length).toBeGreaterThanOrEqual(9);
   });
