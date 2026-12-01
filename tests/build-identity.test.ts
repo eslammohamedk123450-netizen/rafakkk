@@ -98,6 +98,7 @@ describe("هوية بناء رفيق", () => {
     // حتى يقبل أندرويد التحديث فوق النسخة السابقة.
     expect(appConfig.version).toBe("1.0.3");
     expect(appConfig.android?.versionCode).toBeGreaterThanOrEqual(1004);
-    expect(appConfig.experiments?.baseUrl).toBe("/rafakkk");
+    // الموقع على النطاق rafeeq.suly.cloud من الجذر، فلا مسار فرعي
+    expect(appConfig.experiments?.baseUrl).toBeUndefined();
   });
 });
