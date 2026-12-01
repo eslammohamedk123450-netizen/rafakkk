@@ -17,7 +17,7 @@ export default function PrayerGuideScreen() {
   const { colors } = useSulyTheme();
 
   return (
-    <AppScreen>
+    <AppScreen floatingBackOnPress={null}>
       <ScreenHeading title="شرح الصلاة" subtitle="دليل مرتب للطهارة والصلاة والأذكار والخلاف الفقهي" showBack />
 
       <SulyCard style={{ backgroundColor: colors.card }}>

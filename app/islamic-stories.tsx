@@ -134,7 +134,7 @@ export default function IslamicStoriesScreen() {
   const readerPages = isSira && activeStory ? activeStory.pages : activePage ? [activePage] : [];
 
   return (
-    <AppScreen>
+    <AppScreen floatingBackOnPress={activeStory ? closeStory : activeGroupId ? () => setActiveGroupId(null) : null}>
       {activeStory && activePage ? (
         <>
           <ScreenHeading

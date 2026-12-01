@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
+import { FloatingBackButton, ScreenHeading, SulyCard, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import {
   formatHijriDate,
@@ -57,6 +57,7 @@ function gregorianShortDate(dateKey: string): string {
 
 export default function HijriCalendarScreen() {
   const { store } = useAppStore();
+  const floating = useFloatingBack();
   const { colors } = useSulyTheme();
   const [now, setNow] = useState(() => new Date());
   const [selectedMonth, setSelectedMonth] = useState<{ year: number; month: number } | null>(null);
@@ -99,7 +100,7 @@ export default function HijriCalendarScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 8, paddingBottom: 20, gap: 14 }}>
+      <ScrollView onScroll={floating.onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 8, paddingBottom: 20, gap: 14 }}>
         <ScreenHeading title="التقويم الهجري" subtitle="تقويم أم القرى" showBack />
 
         {month ? (
@@ -244,6 +245,7 @@ export default function HijriCalendarScreen() {
           </Text>
         ) : null}
       </ScrollView>
+      <FloatingBackButton visible={floating.visible} />
 
       <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.background }}>
         <Text style={{ color: colors.muted, fontSize: 11, textAlign: "center", lineHeight: 18 }}>

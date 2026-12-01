@@ -4,7 +4,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { FAMILY_SECTIONS, type FamilySection } from "@/lib/content/family-data";
 import type { FamilyEvidence, FamilyTopic } from "@/lib/content/family-parents-data";
-import { ScreenHeading, useSulyTheme } from "@/components/suly-ui";
+import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -97,6 +97,8 @@ export default function FamilyScreen() {
   const activeSection = FAMILY_SECTIONS.find((section) => section.id === activeSectionId) ?? null;
   const activeTopic = activeSection?.topics?.find((topic) => topic.id === activeTopicId) ?? null;
 
+  const floating = useFloatingBack();
+
   const goBack = () => {
     if (activeTopic) {
       setActiveTopicId(null);
@@ -109,6 +111,8 @@ export default function FamilyScreen() {
     <SafeAreaView edges={["top", "left", "right", "bottom"]} style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView
         keyboardShouldPersistTaps="handled"
+        onScroll={floating.onScroll}
+        scrollEventThrottle={16}
         contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 10, paddingBottom: 18, gap: 14 }}
       >
         <ScreenHeading
@@ -166,6 +170,7 @@ export default function FamilyScreen() {
           إرشادات عامة للتذكير، وفي المسائل الخاصة يُرجع إلى أهل العلم والاختصاص
         </Text>
       </View>
+          <FloatingBackButton visible={floating.visible} onPress={activeSection ? goBack : undefined} />
     </SafeAreaView>
   );
 }

@@ -156,7 +156,7 @@ export default function HadithScreen() {
   };
 
   return (
-    <AppScreen>
+    <AppScreen floatingBackOnPress={null}>
       <ScreenHeading title="الأحاديث" subtitle="أحاديث موثقة من صحيحي البخاري ومسلم" showBack />
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 8 }}>

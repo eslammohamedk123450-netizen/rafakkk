@@ -203,7 +203,7 @@ export default function AudioScreen() {
   };
 
   return (
-    <AppScreen>
+    <AppScreen floatingBackOnPress={selectedReciter && section === "reciters" ? returnToReciters : null}>
       <ScreenHeading title="التلاوات والإذاعة" subtitle="استمع إلى القرآن الكريم" showBack onBack={selectedReciter && section === "reciters" ? returnToReciters : undefined} />
       <View style={{ flexDirection: "row-reverse", gap: 7 }}>
         <View style={{ flex: 1 }}><SulyButton title="القراء" secondary={section !== "reciters"} onPress={() => { setSection("reciters"); setSelectedReciter(null); }} /></View>

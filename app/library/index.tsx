@@ -14,7 +14,7 @@ export default function LibraryIndexScreen() {
   const packs = listPacks();
 
   return (
-    <AppScreen>
+    <AppScreen floatingBackOnPress={null}>
       <ScreenHeading title="المكتبة" subtitle="كتب الأحاديث والبحث فيها" showBack />
       <View style={{ gap: 12 }}>
         {packs.map((pack) => (

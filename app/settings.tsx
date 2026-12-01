@@ -191,7 +191,7 @@ export default function SettingsScreen() {
   };
 
   return (
-    <AppScreen noBottomSpace>
+    <AppScreen noBottomSpace floatingBackOnPress={null}>
       <ScreenHeading title="الإعدادات" subtitle="تحكم في بياناتك ومواقيتك وتنبيهاتك" showBack />
       {notice ? <View style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12 }}><Text style={{ color: colors.text, textAlign: "right", lineHeight: 21 }}>{notice}</Text></View> : null}
 
