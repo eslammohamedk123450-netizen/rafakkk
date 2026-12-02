@@ -25,6 +25,7 @@ import { ZAKAT_SECTIONS } from "../content/zakat-sections";
 import { MAWARITH_SECTIONS } from "../content/mawarith-sections";
 import { PROBLEMS_SECTIONS } from "../content/problems-sections";
 import { PERSONALITIES_SECTIONS } from "../content/personalities-sections";
+import { SEERAH_SECTIONS } from "../content/seerah-sections";
 import { SCHOOL_SECTIONS } from "../content/school-sections";
 import { ADAB_SECTIONS } from "../content/adab-sections";
 import { RAMADAN_SECTIONS } from "../content/ramadan-sections";
@@ -82,6 +83,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/mawarith", sections: MAWARITH_SECTIONS },
   { route: "/problems", sections: PROBLEMS_SECTIONS },
   { route: "/personalities", sections: PERSONALITIES_SECTIONS },
+  { route: "/seerah", sections: SEERAH_SECTIONS },
 ];
 
 function firstSentences(text: string, limit = 150): string {
