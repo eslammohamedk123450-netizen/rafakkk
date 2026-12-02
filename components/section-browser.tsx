@@ -9,6 +9,7 @@ import { DISPUTED_HADITH_LABEL, isDisputedHadith } from "@/lib/content/hadith-di
 import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
 import { AdabArt } from "@/components/adab-art";
+import { KidsArt } from "@/components/kids-art";
 import { TaharaArt } from "@/components/tahara-art";
 import { LectureArt } from "@/components/lecture-art";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
@@ -268,7 +269,11 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
           <>
             {activeTopic.art ? (
               <View style={{ alignItems: "center", backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, paddingVertical: 10 }}>
-                <AdabArt kind={activeTopic.art} stroke={colors.text} accent={colors.gold} />
+                {activeSection?.id === "kids-adab" ? (
+                  <KidsArt kind={activeTopic.art} stroke={colors.text} accent={colors.gold} />
+                ) : (
+                  <AdabArt kind={activeTopic.art} stroke={colors.text} accent={colors.gold} />
+                )}
               </View>
             ) : null}
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
