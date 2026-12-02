@@ -33,11 +33,11 @@ export const TAHARA_PALETTE = {
 
 const P = TAHARA_PALETTE;
 
-function drop(x: number, y: number, s = 1, fill = P.water): SceneEl {
+export function drop(x: number, y: number, s = 1, fill = P.water): SceneEl {
   return { t: "path", d: `M ${x} ${y - 8 * s} C ${x + 6 * s} ${y} ${x + 6 * s} ${y + 6 * s} ${x} ${y + 6 * s} C ${x - 6 * s} ${y + 6 * s} ${x - 6 * s} ${y} ${x} ${y - 8 * s} Z`, fill, opacity: 0.9 };
 }
 
-function arrow(x1: number, y1: number, x2: number, y2: number, color = P.gold, sw = 2.5): SceneEl[] {
+export function arrow(x1: number, y1: number, x2: number, y2: number, color = P.gold, sw = 2.5): SceneEl[] {
   const a = Math.atan2(y2 - y1, x2 - x1);
   const h = 6;
   const p1x = x2 - h * Math.cos(a - 0.5), p1y = y2 - h * Math.sin(a - 0.5);
@@ -49,14 +49,14 @@ function arrow(x1: number, y1: number, x2: number, y2: number, color = P.gold, s
 }
 
 // شارة عدد المرات
-function badge(x: number, y: number, value: string): SceneEl[] {
+export function badge(x: number, y: number, value: string): SceneEl[] {
   return [
     { t: "circle", cx: x, cy: y, r: 9, fill: P.gold, stroke: "#8A6410", sw: 1 },
     { t: "text", x, y: y + 4, size: 11, value, fill: "#FFFFFF", anchor: "middle" },
   ];
 }
 
-function panel(): SceneEl[] {
+export function panel(): SceneEl[] {
   return [
     { t: "grad", id: "bg", x1: 0, y1: 0, x2: 0, y2: 1, stops: [[0, P.bgTop], [1, P.bgBottom]] },
     { t: "rect", x: 2, y: 2, w: 156, h: 106, rx: 14, fill: "url(#bg)", stroke: P.bgBorder, sw: 1.5 },
@@ -317,6 +317,74 @@ const WASH: SceneEl[] = [
   drop(52, 50, 0.8), drop(108, 50, 0.8), drop(48, 76, 0.7), drop(112, 76, 0.7),
 ];
 
+
+// التيمم: ضرب الأرض بالكفين
+const EARTH: SceneEl[] = [
+  { t: "path", d: "M 14 92 C 42 66 68 62 80 68 C 100 62 128 70 146 92 Z", fill: "#D9C08A", stroke: "#B09459", sw: 2, join: "round" },
+  // كفان مبسوطتان تضغطان على الصعيد
+  { t: "rect", x: 47, y: 14, w: 17, h: 28, rx: 7, rot: -8, fill: "url(#skinG)", stroke: P.skinLine, sw: 1.8 },
+  { t: "ellipse", cx: 54, cy: 52, rx: 10, ry: 12, fill: "url(#skinG)", stroke: P.skinLine, sw: 1.8 },
+  { t: "ellipse", cx: 46, cy: 66, rx: 3, ry: 7.5, rot: 12, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 52, cy: 69, rx: 3, ry: 7.5, rot: 2, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 58, cy: 69, rx: 3, ry: 7.5, rot: -4, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 64, cy: 66, rx: 3, ry: 7, rot: -12, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "rect", x: 96, y: 14, w: 17, h: 28, rx: 7, rot: 8, fill: "url(#skinG)", stroke: P.skinLine, sw: 1.8 },
+  { t: "ellipse", cx: 106, cy: 52, rx: 10, ry: 12, fill: "url(#skinG)", stroke: P.skinLine, sw: 1.8 },
+  { t: "ellipse", cx: 96, cy: 66, rx: 3, ry: 7, rot: 12, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 102, cy: 69, rx: 3, ry: 7.5, rot: 4, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 108, cy: 69, rx: 3, ry: 7.5, rot: -2, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 114, cy: 66, rx: 3, ry: 7.5, rot: -12, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  // غبار يتصاعد
+  { t: "circle", cx: 36, cy: 64, r: 2.6, fill: "#B09459", opacity: 0.7 },
+  { t: "circle", cx: 74, cy: 70, r: 2, fill: "#B09459", opacity: 0.7 },
+  { t: "circle", cx: 88, cy: 68, r: 2, fill: "#B09459", opacity: 0.7 },
+  { t: "circle", cx: 126, cy: 64, r: 2.6, fill: "#B09459", opacity: 0.7 },
+  { t: "circle", cx: 30, cy: 56, r: 1.4, fill: "#B09459", opacity: 0.6 },
+  { t: "circle", cx: 132, cy: 56, r: 1.4, fill: "#B09459", opacity: 0.6 },
+  // سهما الضرب للأسفل
+  ...arrow(34, 34, 42, 48), ...arrow(126, 34, 118, 48),
+  ...badge(143, 15, "١"),
+];
+
+// التيمم: النفخ في الكفين
+const BLOW: SceneEl[] = [
+  // كفان مرفوعتان مجسمتان
+  { t: "ellipse", cx: 64, cy: 68, rx: 11, ry: 13, rot: 15, fill: "url(#skinG)", stroke: P.skinLine, sw: 1.8 },
+  { t: "ellipse", cx: 56, cy: 47, rx: 3.2, ry: 8, rot: 18, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 63, cy: 43, rx: 3.2, ry: 8.5, rot: 6, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 70, cy: 45, rx: 3.2, ry: 8, rot: -6, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 51, cy: 68, rx: 3, ry: 6, rot: 60, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 96, cy: 68, rx: 11, ry: 13, rot: -15, fill: "url(#skinG)", stroke: P.skinLine, sw: 1.8 },
+  { t: "ellipse", cx: 90, cy: 45, rx: 3.2, ry: 8, rot: 6, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 97, cy: 43, rx: 3.2, ry: 8.5, rot: -6, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 104, cy: 47, rx: 3.2, ry: 8, rot: -18, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  { t: "ellipse", cx: 109, cy: 68, rx: 3, ry: 6, rot: -60, fill: P.skin, stroke: P.skinLine, sw: 1.2 },
+  // النفخ إلى داخل الكفين
+  { t: "path", d: "M 70 14 C 73 22 69 28 72 36", stroke: "#8FA9BC", sw: 2.4, fill: "none", cap: "round" },
+  { t: "path", d: "M 72 36 L 66 32 M 72 36 L 67 38", stroke: "#8FA9BC", sw: 2.4, fill: "none", cap: "round" },
+  { t: "path", d: "M 80 12 C 80 20 80 26 80 34", stroke: "#8FA9BC", sw: 2.4, fill: "none", cap: "round" },
+  { t: "path", d: "M 80 34 L 75 29 M 80 34 L 85 29", stroke: "#8FA9BC", sw: 2.4, fill: "none", cap: "round" },
+  { t: "path", d: "M 90 14 C 87 22 91 28 88 36", stroke: "#8FA9BC", sw: 2.4, fill: "none", cap: "round" },
+  { t: "path", d: "M 88 36 L 93 38 M 88 36 L 94 32", stroke: "#8FA9BC", sw: 2.4, fill: "none", cap: "round" },
+  // غبار متطاير من الكفين
+  { t: "circle", cx: 58, cy: 56, r: 2, fill: "#B09459", opacity: 0.8 },
+  { t: "circle", cx: 74, cy: 54, r: 1.5, fill: "#B09459", opacity: 0.8 },
+  { t: "circle", cx: 86, cy: 54, r: 1.5, fill: "#B09459", opacity: 0.8 },
+  { t: "circle", cx: 102, cy: 56, r: 2, fill: "#B09459", opacity: 0.8 },
+  ...badge(143, 15, "١"),
+];
+
+// الوضع الافتراضي: سجادة عليها محراب وهلال
+const PRAY: SceneEl[] = [
+  { t: "rect", x: 52, y: 26, w: 56, h: 72, rx: 8, fill: "#C9B27C", stroke: "#A68B56", sw: 2 },
+  { t: "rect", x: 58, y: 32, w: 44, h: 60, rx: 5, fill: "none", stroke: P.gold, sw: 1.5 },
+  { t: "path", d: "M 66 92 L 66 56 C 66 42 94 42 94 56 L 94 92", stroke: P.gold, sw: 2.5, fill: "none", join: "round" },
+  { t: "circle", cx: 80, cy: 62, r: 3, fill: P.gold },
+  { t: "circle", cx: 80, cy: 16, r: 7, fill: P.gold },
+  { t: "circle", cx: 83, cy: 14, r: 5.8, fill: "#FDF9EE" },
+  { t: "line", x1: 40, y1: 100, x2: 120, y2: 100, stroke: P.ground, sw: 2, cap: "round" },
+];
+
 export const TAHARA_SCENES: Record<string, SceneEl[]> = {
   hands: [...panel(), ...HANDS],
   rinse: [...panel(), ...RINSE],
@@ -329,8 +397,11 @@ export const TAHARA_SCENES: Record<string, SceneEl[]> = {
   pour: [...panel(), ...POUR],
   sides: [...panel(), ...SIDES],
   wash: [...panel(), ...WASH],
+  earth: [...panel(), ...EARTH],
+  blow: [...panel(), ...BLOW],
+  pray: [...panel(), ...PRAY],
 };
 
 export type TaharaArtKind =
   | "hands" | "rinse" | "face" | "arms" | "head" | "ears" | "feet"
-  | "pour" | "wash" | "earth" | "pray" | "intention" | "sides";
+  | "pour" | "wash" | "earth" | "blow" | "pray" | "intention" | "sides";

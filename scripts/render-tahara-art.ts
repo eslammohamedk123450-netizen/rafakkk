@@ -2,7 +2,8 @@
 // تشغيل: pnpm exec tsx scripts/render-tahara-art.ts [kind ...]
 import { readFileSync, writeFileSync } from "node:fs";
 import * as mod from "../lib/tahara-art-scenes";
-const TAHARA_SCENES = (mod as any).TAHARA_SCENES ?? (mod as any).default?.TAHARA_SCENES;
+import * as smod from "../lib/salah-art-scenes";
+const TAHARA_SCENES = { ...(mod as any).TAHARA_SCENES, ...(smod as any).SALAH_SCENES };
 
 const font = readFileSync(new URL("../assets/fonts/Amiri-Bold.ttf", import.meta.url)).toString("base64");
 
