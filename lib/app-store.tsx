@@ -5,6 +5,10 @@ import type { QuranPlanMode } from "@/lib/quran/progress";
 import { DEFAULT_MEMORIZE_STATE, type MemorizeState } from "@/lib/memorize/plan";
 import { DEFAULT_FASTING_STATE, sanitizeFasting, type FastingState } from "@/lib/fasting/plan";
 import { DEFAULT_QADA_STATE, sanitizeQada, type QadaState } from "@/lib/qada/plan";
+import { DEFAULT_PATHS_STATE, sanitizePaths, type PathsState } from "./paths/progress";
+import { LEARNING_PATHS } from "./paths/data";
+
+const PATH_LENGTHS_BY_ID: Record<string, number> = Object.fromEntries(LEARNING_PATHS.map((p) => [p.id, p.steps.length]));
 
 export type ThemeChoice = "system" | "light" | "dark";
 export type PrayerId = "fajr" | "dhuhr" | "asr" | "maghrib" | "isha";
@@ -67,6 +71,7 @@ export type AppStore = {
   memorize: MemorizeState;
   fasting: FastingState;
   qada: QadaState;
+  paths: PathsState;
 }
 
 const defaultStore: AppStore = {
@@ -115,6 +120,7 @@ const defaultStore: AppStore = {
   memorize: DEFAULT_MEMORIZE_STATE,
   fasting: DEFAULT_FASTING_STATE,
   qada: DEFAULT_QADA_STATE,
+  paths: DEFAULT_PATHS_STATE,
 };
 
 const StoreContext = createContext<{
@@ -143,6 +149,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
           memorize: { plans: Array.isArray(saved.memorize?.plans) ? saved.memorize.plans : [], reminders: { ...DEFAULT_MEMORIZE_STATE.reminders, ...saved.memorize?.reminders } },
           fasting: sanitizeFasting(saved.fasting),
           qada: sanitizeQada(saved.qada),
+          paths: sanitizePaths(saved.paths, PATH_LENGTHS_BY_ID),
           notificationPrefsVersion: saved.notificationPrefsVersion ?? 0,
           notificationPrefs: {
             ...defaultStore.notificationPrefs,

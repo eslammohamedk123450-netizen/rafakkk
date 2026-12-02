@@ -44,6 +44,7 @@ const groups: ExploreGroup[] = [
     subtitle: "الصلاة والطهارة والصيام والزكاة والحج والرقية",
     icon: "hands-pray",
     items: [
+      { title: "المسارات التعليمية", subtitle: "خطط من ٧ و١٤ و٣٠ يومًا: المسلم الجديد، الصلاة من الصفر، الحياة الأسرية، وعادات القرآن للأطفال", icon: "map-marker-path", route: "/paths" },
       { title: "المسلم الجديد: أول خطوات في الإسلام", subtitle: "معنى الشهادتين وأول وضوء وأول صلاة وأول رمضان والتعامل مع الأهل، دروس كاملة مرتبة", icon: "star-crescent", route: "/new-muslim" },
       { title: "الطهارة والصلاة", subtitle: "الوضوء والغسل والتيمم خطوة بخطوة برسومات", icon: "water-outline", route: "/tahara" },
       { title: "الصلاة تفصيليًا", subtitle: "السهو والسفر والمرض والجمعة والجماعة والسنن من فتاوى دار الإفتاء", icon: "mosque-outline", route: "/prayer-detail" },
