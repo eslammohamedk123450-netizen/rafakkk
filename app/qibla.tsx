@@ -54,6 +54,7 @@ export default function QiblaScreen() {
   useEffect(() => {
     let active = true;
     let subscription: Location.LocationSubscription | null = null;
+    let lastHeading = -999;
 
     const startCompass = async () => {
       if (Platform.OS === "web") {
@@ -69,12 +70,17 @@ export default function QiblaScreen() {
           return;
         }
         setPermissionReady(true);
-        subscription = await Location.watchHeadingAsync((data) => {
+        const created = await Location.watchHeadingAsync((data) => {
           if (!active) return;
           const hasTrueHeading = Number.isFinite(data.trueHeading) && data.trueHeading >= 0;
           const heading = hasTrueHeading ? data.trueHeading : data.magHeading;
           if (Number.isFinite(heading)) {
-            setDeviceHeading(normalizeDegrees(heading));
+            // قراءات البوصلة تصل بسرعة؛ نتجاهل تغيّرًا أقل من درجة واحدة حتى لا تُعاد رسم الشاشة بلا فائدة.
+            const next = normalizeDegrees(heading);
+            const diff = Math.abs(next - lastHeading);
+            if (Math.min(diff, 360 - diff) < 1) return;
+            lastHeading = next;
+            setDeviceHeading(next);
             setHeadingSource(hasTrueHeading ? "true" : "magnetic");
             setSensorMessage(hasTrueHeading
               ? "المستشعر يعمل — الاتجاه مصحح بالنسبة للشمال الحقيقي"
@@ -83,6 +89,9 @@ export default function QiblaScreen() {
             setSensorMessage("لم تصل قراءة من مستشعر الاتجاه. حرّك الهاتف بشكل رقم ٨ لمعايرة البوصلة.");
           }
         });
+        // إن غادر المستخدم الشاشة أثناء انتظار الاشتراك فلا نتركه يعمل في الخلفية.
+        if (active) subscription = created;
+        else created.remove();
       } catch (error) {
         if (!active) return;
         setSensorMessage("تعذر تشغيل مستشعر البوصلة على هذا الجهاز. تأكد من تفعيل خدمات الموقع ومعايرة البوصلة.");

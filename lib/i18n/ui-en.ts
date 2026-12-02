@@ -225,7 +225,7 @@ export const uiEn: Record<UiKey, string> = {
   "perm.notifications.why": "This is how the adhan and the before-prayer reminder reach you.",
   "perm.notifications.action": "Allow notifications",
   "perm.exact.title": "Exact alarms",
-  "perm.exact.why": "Makes the adhan sound on the minute, not late. Open the page, allow Rafeeq Suly, then tick \"I set it\".",
+  "perm.exact.why": "Without it the adhan can be a few minutes late while the phone is idle. Tap the button, pick \"Rafeeq Suly\" from the app list, turn on \"Allow setting alarms and reminders\", then tick \"I set it\". The app cannot read this permission, so the tick is yours.",
   "perm.battery.title": "Battery",
   "perm.battery.why": "Some phones stop app alerts to save battery. Pick Rafeeq Suly, then Unrestricted. The effect on battery is tiny because the app does not run in the background.",
   "perm.manualNote": "Android does not let apps read the exact alarm and battery settings, so those two ticks rely on your confirmation.",
