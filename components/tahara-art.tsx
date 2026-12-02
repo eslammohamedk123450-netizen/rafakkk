@@ -1,3 +1,4 @@
+import { Image } from "react-native";
 import Svg, { Circle, Defs, Ellipse, Line, LinearGradient, Path, Rect, Stop, Text as SvgText } from "react-native-svg";
 import { TAHARA_SCENES, type SceneEl } from "@/lib/tahara-art-scenes";
 
@@ -42,9 +43,22 @@ export function SceneSvg({ scene, width = 220, label = "رسم توضيحي" }: 
   );
 }
 
+// صور فوتوغرافية معتمدة (بلا وجوه). باقي الأنواع تبقى رسومًا حتى تُعتمد صورها.
+const PHOTOS: Record<string, number> = {
+  face: require("@/assets/art/tahara/face.webp"),
+  head: require("@/assets/art/tahara/head.webp"),
+  wash: require("@/assets/art/tahara/wash.webp"),
+  earth: require("@/assets/art/tahara/earth.webp"),
+};
+
 export function TaharaArt({ kind, stroke, accent, width = 220 }: { kind: string; stroke: string; accent: string; width?: number }) {
   void stroke;
   void accent;
+  const photo = PHOTOS[kind];
+  if (photo) {
+    const size = Math.max(width, 280);
+    return <Image source={photo} resizeMode="cover" accessibilityLabel="صورة توضيحية لخطوة من خطوات الطهارة" style={{ width: size, height: size, maxWidth: "100%", borderRadius: 14 }} />;
+  }
   const scene = TAHARA_SCENES[kind] ?? TAHARA_SCENES.pray;
   return <SceneSvg scene={scene} width={width} label="رسم توضيحي لخطوة من خطوات الطهارة" />;
 }
