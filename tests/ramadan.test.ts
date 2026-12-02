@@ -62,13 +62,15 @@ const SOURCE_KEY: Record<string, string[]> = {
   "dukhan": ["dar-21802"],
   "bakhakh": ["dar-18348"],
   "madmada": ["dar-18354"],
+  "baqaya": ["dar-21748"],
+  "balal": ["dar-20170"],
 };
 
 describe("رمضان والصيام والأعياد", () => {
   it("القسم مسجل وفيه اثنان وثلاثون موضوعًا في خمسة مجالات", () => {
     expect(RAMADAN_SECTIONS.length).toBe(5);
-    expect(RAMADAN_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(35);
-    expect(RAMADAN_TOPICS.map((t) => t.id)).toEqual(["niyyah", "mufattirat", "sick-traveler", "qada-fidya", "intentional", "suhoor", "taraweeh", "qiyam-khatm", "qadr", "itikaf", "zakat-fitr", "eid-prayer", "takbeer", "eid-adab", "udhiya-hukm", "udhiya-shurut", "shawwal", "arafah", "traveler", "traveler-start", "ashura", "white-days", "nafl-qada", "siwak-fursha", "huqan", "tabarrud", "hayd", "hamil-murdi", "qay-balgham", "qatra-ayn", "jumua-sawm", "hijama-dam", "dukhan", "bakhakh", "madmada"]);
+    expect(RAMADAN_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(37);
+    expect(RAMADAN_TOPICS.map((t) => t.id)).toEqual(["niyyah", "mufattirat", "sick-traveler", "qada-fidya", "intentional", "suhoor", "taraweeh", "qiyam-khatm", "qadr", "itikaf", "zakat-fitr", "eid-prayer", "takbeer", "eid-adab", "udhiya-hukm", "udhiya-shurut", "shawwal", "arafah", "traveler", "traveler-start", "ashura", "white-days", "nafl-qada", "siwak-fursha", "huqan", "tabarrud", "hayd", "hamil-murdi", "qay-balgham", "qatra-ayn", "jumua-sawm", "hijama-dam", "dukhan", "bakhakh", "madmada", "baqaya", "balal"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
