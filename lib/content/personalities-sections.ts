@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -13,5 +13,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "الأئمة الأربعة",
     description: "سير الأئمة الأربعة: أبي حنيفة ومالك والشافعي وأحمد رحمهم الله، نشأتهم وطلبهم العلم ومصنفاتهم وما ابتلوا به، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: IMAMS_TOPICS,
+  },
+  {
+    id: "mothers",
+    title: "أمهات المؤمنين وبيت النبوة",
+    description: "سير خديجة وعائشة وأم سلمة أمهات المؤمنين وفاطمة الزهراء وأسماء ذات النطاقين رضي الله عنهن: الإيمان الأول والهجرة والعلم والصبر، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: MOTHERS_TOPICS,
   },
 ];

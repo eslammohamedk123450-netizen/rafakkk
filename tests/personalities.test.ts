@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PERSONALITIES_SECTIONS } from "../lib/content/personalities-sections";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS } from "../lib/content/personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS } from "../lib/content/personalities-data";
 
 // حارس قسم سير الأعلام: كل نص بين « » داخل الدروس موجود حرفيًا إما في بيانات المصحف
 // داخل التطبيق أو في النسخ المؤرشفة من صحيحي البخاري ومسلم (data/source/personalities-hadith.json).
@@ -33,9 +33,15 @@ describe("سير الأعلام والشخصيات", () => {
     for (const t of IMAMS_TOPICS) expect(t.lecture, t.id).toBeDefined();
   });
 
+  it("قسم أمهات المؤمنين وبيت النبوة مسجل وفيه موضوعاته الخمسة", () => {
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("mothers");
+    expect(MOTHERS_TOPICS.map((t) => t.id)).toEqual(["khadija", "aisha", "fatima", "asma", "umm-salama"]);
+    for (const t of MOTHERS_TOPICS) expect(t.lecture, t.id).toBeDefined();
+  });
+
   it("كل اقتباس بين « » موجود حرفيًا في المصحف أو في نسخ البخاري ومسلم المؤرشفة", () => {
     let quotes = 0;
-    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS]) {
+    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS]) {
       const texts = [t.lecture!.intro ?? "", ...t.lecture!.chapters.flatMap((c) => [c.title, ...c.paragraphs])];
       for (const text of texts) {
         for (const m of text.matchAll(QUOTE)) {
@@ -50,7 +56,7 @@ describe("سير الأعلام والشخصيات", () => {
   });
 
   it("المصادر المذكورة من البخاري ومسلم لها نسخة مؤرشفة", () => {
-    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS]) {
+    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS]) {
       for (const s of t.lecture!.sources) {
         if (s.startsWith("صحيح البخاري") || s.startsWith("صحيح مسلم")) {
           expect(HADITH.items[s], `${t.id}: ${s}`).toBeDefined();
