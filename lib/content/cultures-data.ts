@@ -2,6 +2,7 @@
 import { getQuranVerse } from "../quran";
 import type { FamilyEvidence, FamilyTopic } from "./family-parents-data";
 import { MAMLUK_TOPIC } from "./cultures-mamluk";
+import { DAMASCUS_TOPIC } from "./cultures-damascus";
 import { BAGHDAD_TOPIC, CORDOBA_TOPIC, QAYRAWAN_TOPIC } from "./cultures-centers";
 
 function ayah(surah: number, number: number, reference: string): FamilyEvidence {
@@ -19,6 +20,7 @@ export const CULTURES_TOPICS: FamilyTopic[] = [
   CORDOBA_TOPIC,
   QAYRAWAN_TOPIC,
   MAMLUK_TOPIC,
+  DAMASCUS_TOPIC,
   {
     id: "persians-romans",
     title: "الفرس والروم: أكثر من عني بالعلوم قبل الإسلام",
