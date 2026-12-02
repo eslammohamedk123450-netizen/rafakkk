@@ -1,4 +1,5 @@
-import json,re,h,build,narr
+import json,re,h,build,narr,narr2
+narr.N.update(narr2.N2)
 from build import rows,ar,number,FULL,AR,COMM
 narr.N[('ibnmajah',2043)]=('أبو ذر الغفاري','ذر'); narr.N[('bukhari',5985)]=('أبو هريرة','هريره'); narr.N[('tirmidhi',1919)]=('أنس بن مالك','انس')
 STARTS={('muslim',108):'يا رسول الله ارايت',('muslim',159):'قل لي في الاسلام',('bukhari',6116):'اوصني',('muslim',2329):'يا رسول الله ذهب اهل الدثور',('tirmidhi',2616):'يا رسول الله اخبرني بعمل',('muslim',6516):'سالت رسول الله',('abudawud',4607):'فوعظنا موعظه',('tirmidhi',2516):'كنت خلف رسول الله'}
@@ -35,6 +36,7 @@ core=subprocess.run(['git','show','origin/main:lib/content/hadith-data.ts'],capt
 CORE_IDS=set(re.findall(r'"id": "([^"]+)"',core))
 items={}; out=[]
 for r in rows:
+    if (r['b'],r['x']['hadithnumber']) in {('bukhari',884),('abudawud',3534)}: continue
     b=r['b']; x=r['x']; k=(b,x['hadithnumber'])
     num=number(b,x)
     if f"{AR[b]}-{num}" in CORE_IDS:
@@ -49,6 +51,7 @@ for r in rows:
         continue
     assert f"{AR[b]}-{num}" not in CORE_IDS,(b,num)
     items[key]=dict(book=b,hadithnumber=x['hadithnumber'],grades=x.get('grades',[]),fullText=x['text'])
+    if k in narr2.N2 and h.norm(narr.N[k][1]) not in h.norm(x["text"]): print("NARRFAIL",k,narr.N[k])
     out.append(dict(id=f"{AR[b]}-{num}",text=matn2(x,STARTS.get(k)),narrator=narr.N[k][0],book=AR[b],number=num,category=r['cat'],nawawi=r['nawawi'],source=key))
 json.dump({"note":"نصوص أحاديث مكتبة الأحاديث (الأربعون النووية وأحاديث الموضوعات) كاملة من fawazahmed0/hadith-api (Unlicense): ara-bukhari وara-muslim وara-abudawud وara-tirmidhi وara-nasai وara-ibnmajah. رقم مسلم المعروض هو الرقم المعياري. لا يُعرض fullText داخل التطبيق: المتن المعروض مقتطف حرفي منه.","items":items},open('../../data/source/hadith-library-hadith.json','w'),ensure_ascii=False,indent=1)
 json.dump(out,open('/tmp/hadith-library.json','w'),ensure_ascii=False)
