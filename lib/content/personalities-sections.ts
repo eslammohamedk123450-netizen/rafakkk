@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS, SHAM_TOPICS, MISR_TOPICS, MADINA_TOPICS, SHUHADA_TOPICS, AALBAYT_TOPICS, NAHW_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS, SHAM_TOPICS, MISR_TOPICS, MADINA_TOPICS, SHUHADA_TOPICS, AALBAYT_TOPICS, NAHW_TOPICS, MALIKIYYA_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -199,5 +199,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "أئمة النحو واللغة",
     description: "سير سيبويه والكسائي والفراء والأصمعي وابن الأعرابي وأبي عبيدة معمر بن المثنى رحمهم الله: أئمة النحو واللغة والقراءة، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
     topics: NAHW_TOPICS,
+  },
+  {
+    id: "malikiyya",
+    title: "فقهاء المغرب وأصحاب مالك",
+    description: "سير عبد الله بن وهب وعبد الرحمن بن القاسم وأشهب وأسد بن الفرات وعبد الله بن نافع الصائغ وابن الماجشون رحمهم الله: أصحاب الإمام مالك ونوابغ فقهاء مصر والمغرب والمدينة، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: MALIKIYYA_TOPICS,
   },
 ];
