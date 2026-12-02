@@ -19,3 +19,10 @@ describe("اتساق الرجوع بين الشاشات", () => {
     expect(src("../components/section-browser.tsx")).toContain("router.replace(action.route");
   });
 });
+
+describe("رجوع صفحات القصة", () => {
+  it("الرجوع من صفحة متأخرة يعود صفحة واحدة قبل إغلاق القصة", () => {
+    const s = src("../app/islamic-stories.tsx");
+    expect(s).toContain('activeStory.group !== "sira" && pageIndex > 0');
+  });
+});

@@ -153,6 +153,11 @@ export default function IslamicStoriesScreen() {
   };
 
   const closeStory = () => {
+    // قصة ذات صفحات (غير السيرة): الرجوع يعود صفحة واحدة قبل مغادرة القصة.
+    if (activeStory && activeStory.group !== "sira" && pageIndex > 0) {
+      setPageIndex((current) => Math.max(0, current - 1));
+      return;
+    }
     if (openedFromLink.current && router.canGoBack()) {
       openedFromLink.current = false;
       router.back();
