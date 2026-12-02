@@ -39,13 +39,14 @@ const SOURCE_KEY: Record<string, string[]> = {
   istiqama: ["art-6792"],
   sakina: ["art-5215"],
   taah: ["art-5399"],
+  "hubb-nabi": ["art-4130"],
 };
 
 describe("أخلاق القلوب", () => {
   it("القسم مسجل وفيه موضوعاته بمعرفاتها", () => {
     expect(HEART_SECTIONS.length).toBe(1);
     expect(HEART_SECTIONS[0].topics).toBe(HEART_TOPICS);
-    expect(HEART_TOPICS.map((t) => t.id)).toEqual(["khawf", "rajaa", "rida", "sabr", "yaqin", "ubudiyya", "istiqama", "sakina", "taah"]);
+    expect(HEART_TOPICS.map((t) => t.id)).toEqual(["khawf", "rajaa", "rida", "sabr", "yaqin", "ubudiyya", "istiqama", "sakina", "taah", "hubb-nabi"]);
     expect(new Set(HEART_TOPICS.map((t) => t.id)).size).toBe(HEART_TOPICS.length);
   });
 
