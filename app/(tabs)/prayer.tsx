@@ -147,6 +147,14 @@ export default function PrayerScreen() {
     }));
   };
 
+  const loudAdhan = store.notificationPrefs.adhanLoud !== false;
+  const toggleLoudAdhan = () => {
+    updateStore((current) => ({
+      ...current,
+      notificationPrefs: { ...current.notificationPrefs, adhanLoud: current.notificationPrefs.adhanLoud === false },
+    }));
+  };
+
   const previewAdhanSound = (id: AdhanSoundId) => {
     const item = ADHAN_SOUNDS.find((sound) => sound.id === id);
     if (!item) return;
@@ -214,6 +222,13 @@ export default function PrayerScreen() {
             </View>
           );
         }) : null}
+        <Pressable onPress={toggleLoudAdhan} accessibilityRole="switch" accessibilityState={{ checked: loudAdhan }} style={{ minHeight: 54, borderTopWidth: 1, borderTopColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+          <MaterialCommunityIcons name={loudAdhan ? "toggle-switch" : "toggle-switch-off-outline"} size={34} color={loudAdhan ? colors.gold : colors.muted} />
+          <View style={{ flex: 1 }}>
+            <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>{t("adhanLoud.title")}</Text>
+            <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 18, textAlign: startAlign() }}>{t("adhanLoud.hint")}</Text>
+          </View>
+        </Pressable>
       </SulyCard>
 
       {alertNotice ? <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: 21 }}>{alertNotice}</Text> : null}

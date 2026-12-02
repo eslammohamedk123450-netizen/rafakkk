@@ -87,6 +87,7 @@ export function NotificationReconciler() {
           beforeMinutes: store.notificationPrefs.beforeMinutes,
           adhanMode: store.notificationPrefs.adhanMode,
           adhanSound: store.notificationPrefs.adhanSound,
+          adhanLoud: store.notificationPrefs.adhanLoud,
         },
       );
       await rescheduleMotivationNotifications(store);

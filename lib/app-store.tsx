@@ -66,6 +66,7 @@ export type AppStore = {
     beforeMinutes?: number;
     adhanMode?: "adhan" | "silent";
     adhanSound?: AdhanSoundId;
+    adhanLoud?: boolean;
     prayers: Record<PrayerId, { enabled: boolean; atTime: boolean; beforeMinutes: number; followupMinutes: number; silent: boolean }>;
     gentleMessages: boolean;
     messageCategories: Record<"prayer" | "repentance" | "istighfar" | "quran" | "dhikr" | "encouragement", boolean>;
