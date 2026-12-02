@@ -50,6 +50,7 @@ import { SCIENTISTS_SECTIONS } from "../content/scientists-sections";
 import { FIGURES_SECTIONS } from "../content/figures-sections";
 import { SITUATIONS_SECTIONS } from "../content/situations-data";
 import { PRAYER_DETAIL_SECTIONS } from "../content/prayer-detail-sections";
+import { PRAYER_GUIDE_SECTIONS } from "../content/prayer-guide";
 import { normalizeArabic } from "../library/normalize";
 
 export type SearchKind = "topic" | "hadith" | "story";
@@ -146,6 +147,21 @@ export function buildSearchEntries(): SearchEntry[] {
         });
       }
     }
+  }
+  for (const section of PRAYER_GUIDE_SECTIONS) {
+    section.items.forEach((item, index) => {
+      entries.push({
+        id: "topic:prayer-guide:" + section.id + ":" + (index + 1),
+        kind: "topic",
+        title: item.title,
+        snippet: firstSentences(item.body),
+        route: "/prayer-guide",
+        params: { section: section.id, topic: String(index + 1) },
+        haystack: normalizeArabic(item.title + " " + section.title + " " + (section.intro ?? "") + " " + item.body),
+        titleKey: normalizeArabic(item.title + " " + section.title),
+        ownTitleKey: normalizeArabic(item.title),
+      });
+    });
   }
   for (const hadith of HADITHS) {
     entries.push({
