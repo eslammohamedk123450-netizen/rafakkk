@@ -151,13 +151,16 @@ const SOURCE_KEY: Record<string, string[]> = {
   "umra-baad-hajj": ["dar-20833"],
   "tamattu-niyaba": ["dar-14339"],
   "istitaa": ["dar-19630"],
-  "ziyarat-madina": ["dar-17257"]
+  "ziyarat-madina": ["dar-17257"],
+  "mawaqit": ["dar-23944"],
+  "hikam-hajj": ["dar-20554"],
+  "adab-hajj": ["dar-17243"]
 };
 
 describe("الحج والعمرة والمناسك", () => {
   it("القسم مسجل وفيه كل المواضيع", () => {
-    expect(HAJJ_SECTIONS.reduce((n, s) => n + (s.topics?.length ?? 0), 0)).toBe(52);
-    expect(HAJJ_TOPICS.map((t) => t.id)).toEqual(["types", "tarwiya", "arafa-day", "muzdalifa-steps", "nahr-day", "tashreeq", "umra-hukm", "umra-sunan", "ihram-clothes", "talbiya", "mahzurat", "tawaf", "tawaf-wajibat", "sai", "crowd", "wuquf", "mabit", "tawkil", "missed-ramy", "hady-time", "hady-eat", "tahallul", "wada", "fidya-time", "nasi", "cover-head", "multi-kaffara", "niqab", "hayd-tawaf", "shak", "safar", "hair", "niyaba", "loan", "ramy-sabaa", "ghusl-ihram", "fadl-makka", "rakataa-tawaf", "miqat-madina", "qudum-arafa", "tawaf-adwar", "mal-ghayr", "hajjatan", "hajj-umra-maytan", "umra-awqat", "umra-arkan", "mutamatti-bayn", "takrar-umra", "umra-baad-hajj", "tamattu-niyaba", "istitaa", "ziyarat-madina"]);
+    expect(HAJJ_SECTIONS.reduce((n, s) => n + (s.topics?.length ?? 0), 0)).toBe(55);
+    expect(HAJJ_TOPICS.map((t) => t.id)).toEqual(["types", "tarwiya", "arafa-day", "muzdalifa-steps", "nahr-day", "tashreeq", "umra-hukm", "umra-sunan", "ihram-clothes", "talbiya", "mahzurat", "tawaf", "tawaf-wajibat", "sai", "crowd", "wuquf", "mabit", "tawkil", "missed-ramy", "hady-time", "hady-eat", "tahallul", "wada", "fidya-time", "nasi", "cover-head", "multi-kaffara", "niqab", "hayd-tawaf", "shak", "safar", "hair", "niyaba", "loan", "ramy-sabaa", "ghusl-ihram", "fadl-makka", "rakataa-tawaf", "miqat-madina", "qudum-arafa", "tawaf-adwar", "mal-ghayr", "hajjatan", "hajj-umra-maytan", "umra-awqat", "umra-arkan", "mutamatti-bayn", "takrar-umra", "umra-baad-hajj", "tamattu-niyaba", "istitaa", "ziyarat-madina", "mawaqit", "hikam-hajj", "adab-hajj"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
