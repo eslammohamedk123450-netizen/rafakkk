@@ -6,6 +6,7 @@ import { KIDSMONEY_TOPICS } from "./kidsmoney-data";
 import { WORK_TOPICS } from "./work-data";
 import { ELDERS_TOPICS } from "./elders-data";
 import { KIDS_TOPICS } from "./kids-data";
+import { WOMEN_TOPICS } from "./women-data";
 import { PARENT_TOPICS, type FamilyTopic } from "./family-parents-data";
 
 export type FamilySection = {
@@ -69,5 +70,11 @@ export const FAMILY_SECTIONS: FamilySection[] = [
     title: "الصلاة والخلق وأنا صغير",
     description: "دروس سهلة للصغار: الصلاة والوضوء والأذكار، والصدق وبر الوالدين، وحسن الخلق مع الأصدقاء، والنظافة والرحمة بالحيوان والشكر.",
     topics: KIDS_TOPICS,
+  },
+  {
+    id: "women-fiqh",
+    title: "أحكام تخص المرأة",
+    description: "أساسيات أحكام الحيض وقضاء الصوم، والحجاب، والنفاس ومدته وأحكامه.",
+    topics: WOMEN_TOPICS,
   },
 ];
