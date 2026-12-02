@@ -61,6 +61,7 @@ describe("Arabic-only user-facing text", () => {
     expect(STORIES).toHaveLength(160);
     expect(STORIES).toHaveLength(153);
     expect(STORIES).toHaveLength(149);
+    expect(STORIES).toHaveLength(157);
     for (const story of STORIES) {
       for (const value of [
         story.title,
