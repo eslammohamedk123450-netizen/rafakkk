@@ -13,7 +13,7 @@ export const AKHIRA_SECTIONS: FamilySection[] = [
   {
     id: "akhira-najat-sec",
     title: "الحوض والصراط والشفاعة والجنة",
-    description: "حوض النبي صلى الله عليه وسلم والصراط والشفاعة والجنة والنار والخلود، كل درس في فصول واضحة.",
-    topics: byId(["akhira-hawd", "akhira-sirat", "akhira-shafaa", "akhira-jannah-nar"]),
+    description: "حوض النبي صلى الله عليه وسلم والصراط والشفاعة والجنة والنار والخلود ورؤية المؤمنين ربهم، كل درس في فصول واضحة.",
+    topics: byId(["akhira-hawd", "akhira-sirat", "akhira-shafaa", "akhira-jannah-nar", "akhira-ruya"]),
   },
 ];
