@@ -284,7 +284,7 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الشرح</Text>
               <Text style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.lesson.text}</Text>
               <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>
-                {(/^(دار الإفتاء|تفسير|حصن المسلم)/.test(activeTopic.lesson.reference) ? "" : "تفسير ابن كثير · ") + activeTopic.lesson.reference}
+                {activeTopic.lesson.reference}
               </Text>
             </View>
           </>
