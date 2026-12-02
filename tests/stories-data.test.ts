@@ -5,6 +5,8 @@ import { getQuranVerse } from "../lib/quran";
 const hasLatin = /[A-Za-z]/;
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 const surahNames: Record<string, number> = {
+  "سبإ": 34,
+  "النمل": 27,
   "البقرة": 2,
   "آل عمران": 3,
   "المائدة": 5,
