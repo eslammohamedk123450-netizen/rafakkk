@@ -16,7 +16,7 @@ describe("القواعد الفقهية والأصول الميسرة", () => {
   it("القسم مسجل وموضوعاته مرتبة", () => {
     expect(QAWAID_SECTIONS[0].id).toBe("qawaid");
     expect(QAWAID_SECTIONS[0].topics?.length).toBe(QAWAID_TOPICS.length);
-    expect(QAWAID_TOPICS.map((t) => t.id)).toEqual(["umur-maqasidiha", "yaqin-shakk", "mashaqqa-taysir", "la-darar"]);
+    expect(QAWAID_TOPICS.map((t) => t.id)).toEqual(["umur-maqasidiha", "yaqin-shakk", "mashaqqa-taysir", "la-darar", "ada-muhakkama", "dar-mafasid"]);
   });
 
   it("كل موضوع درس كامل لا تقل فصوله عن ثلاثة، ومصادره في الأسفل، ولا إسناد ولا روابط ولا لاتيني", () => {
