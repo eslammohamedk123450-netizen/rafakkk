@@ -1,15 +1,16 @@
 import { SectionBrowser } from "@/components/section-browser";
 import { ADAB_SECTIONS } from "@/lib/content/adab-sections";
+import { pick } from "@/lib/i18n/localize";
 
 export default function AdabScreen() {
   return (
     <SectionBrowser
       sections={ADAB_SECTIONS}
-      title="الآداب"
-      subtitle="آداب الطعام والشراب والنوم والسلام والبيت والمسجد والسفر وعيادة المريض، من القرآن وصحيحي البخاري ومسلم."
-      footer="إرشادات عامة للتعلم، وفي الحالات الخاصة اسأل عالمًا أو دار الإفتاء"
+      title={pick("الآداب", "Etiquette")}
+      subtitle={pick("آداب الطعام والشراب والنوم والسلام والبيت والمسجد والسفر وعيادة المريض، من القرآن وصحيحي البخاري ومسلم.", "Etiquette of food and drink, sleep, greeting, the home, the mosque, travel and visiting the sick, from the Quran and the two Sahihs of al-Bukhari and Muslim.")}
+      footer={pick("إرشادات عامة للتعلم، وفي الحالات الخاصة اسأل عالمًا أو دار الإفتاء", "General guidance for learning. For individual cases, ask a scholar or Dar al-Ifta.")}
       topActions={[
-        { label: "حق الجار", hint: "حقوق الجار وتحريم الاعتداء عليه في قسم التعامل مع الناس", route: "/people?section=people&topic=jar", icon: "home-city-outline" },
+        { label: pick("حق الجار", "The Neighbor's Right"), hint: pick("حقوق الجار وتحريم الاعتداء عليه في قسم التعامل مع الناس", "The neighbor's rights and the prohibition of harming him, in the Dealing with People section"), route: "/people?section=people&topic=jar", icon: "home-city-outline" },
       ]}
     />
   );

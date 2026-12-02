@@ -7,6 +7,7 @@ import { AppScreen, ScreenHeading, SulyCard, SulyInput, useSulyTheme, contentCol
 import { getPack } from "@/lib/library/registry";
 import { searchEntries } from "@/lib/library/search";
 import { startAlign } from "@/lib/i18n";
+import { pick } from "@/lib/i18n/localize";
 
 export default function LibraryBookScreen() {
   const { bookId } = useLocalSearchParams<{ bookId: string }>();
@@ -20,9 +21,9 @@ export default function LibraryBookScreen() {
   if (!pack) {
     return (
       <AppScreen>
-        <ScreenHeading title="المكتبة" showBack />
+        <ScreenHeading title={pick("المكتبة", "Library")} showBack />
         <SulyCard>
-          <Text style={{ color: colors.text, fontSize: 16, textAlign: startAlign() }}>الكتاب غير موجود</Text>
+          <Text style={{ color: colors.text, fontSize: 16, textAlign: startAlign() }}>{pick("الكتاب غير موجود", "Book not found")}</Text>
         </SulyCard>
       </AppScreen>
     );
@@ -31,7 +32,7 @@ export default function LibraryBookScreen() {
   return (
     <AppScreen noBottomSpace floatingBackOnPress={null}>
       <ScreenHeading title={pack.title} subtitle={pack.author} showBack />
-      <SulyInput label="بحث في الكتاب" value={query} onChangeText={setQuery} placeholder="اكتب كلمة أو عبارة" />
+      <SulyInput label={pick("بحث في الكتاب", "Search the book")} value={query} onChangeText={setQuery} placeholder={pick("اكتب كلمة أو عبارة", "Type a word or phrase")} />
       <FlatList
         data={entries}
         keyExtractor={(entry) => entry.id}
@@ -39,7 +40,7 @@ export default function LibraryBookScreen() {
         contentContainerStyle={{ ...contentColumn, gap: 12, paddingBottom: 24 }}
         ListEmptyComponent={
           <SulyCard>
-            <Text style={{ color: colors.muted, textAlign: startAlign() }}>لا توجد نتائج</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign() }}>{pick("لا توجد نتائج", "No results")}</Text>
           </SulyCard>
         }
         renderItem={({ item }) => (
@@ -55,13 +56,13 @@ export default function LibraryBookScreen() {
             <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{item.reference}</Text>
             <Pressable
               onPress={async () => {
-                const copied = await Clipboard.setStringAsync([item.text, item.narrator ? "الراوي: " + item.narrator : "", item.reference].filter(Boolean).join("\n"));
+                const copied = await Clipboard.setStringAsync([item.text, item.narrator ? pick("الراوي: ", "Narrator: ") + item.narrator : "", item.reference].filter(Boolean).join("\n"));
                 setCopiedId(copied ? item.id : null);
               }}
               accessibilityRole="button"
               style={{ alignSelf: "flex-start", borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingVertical: 9, paddingHorizontal: 14 }}
             >
-              <Text style={{ color: colors.text, fontWeight: "700" }}>{copiedId === item.id ? "تم النسخ" : "نسخ"}</Text>
+              <Text style={{ color: colors.text, fontWeight: "700" }}>{copiedId === item.id ? pick("تم النسخ", "Copied") : pick("نسخ", "Copy")}</Text>
             </Pressable>
             <HadithSharhButton reference={item.reference} />
           </SulyCard>
