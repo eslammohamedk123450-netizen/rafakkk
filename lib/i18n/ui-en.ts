@@ -115,4 +115,12 @@ export const uiEn: Record<UiKey, string> = {
   "tadabbur.all": "All reflections",
   "explore.tadabbur.title": "Daily Reflection",
   "explore.tadabbur.subtitle": "A daily verse with its meaning from Al-Tafsir al-Muyassar, a reflection question, and a small action",
+  "daily.title": "Today's lesson",
+  "daily.time": "2 min",
+  "daily.open": "Read the lesson",
+  "daily.done": "Today's lesson read",
+  "daily.streak": "Streak: {n} days",
+  "daily.streak.none": "Start your streak today",
+  "daily.from": "From {section}",
+  "daily.a11y": "Today's lesson: {title}, from {section}",
 };

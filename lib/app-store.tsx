@@ -43,6 +43,7 @@ export type AppStore = {
   };
   dhikrCounts: Record<string, Record<string, number>>;
   tasbeehCounts: Record<string, number>;
+  dailyLesson: { lastDate: string | null; streak: number; best: number };
   favorites: string[];
   customDhikr: {
     id: string;
@@ -95,6 +96,7 @@ const defaultStore: AppStore = {
   quranReader: { lastPage: 1, bookmarkPage: null, pagesReadByDate: {} },
   dhikrCounts: {},
   tasbeehCounts: {},
+  dailyLesson: { lastDate: null, streak: 0, best: 0 },
   favorites: [],
   customDhikr: [],
   dhikrGoal: null,

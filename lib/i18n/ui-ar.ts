@@ -114,5 +114,13 @@ export const uiAr = {
   "tadabbur.all": "كل التدبرات",
   "explore.tadabbur.title": "تدبر اليوم",
   "explore.tadabbur.subtitle": "آية يومية مع معناها من التفسير الميسر وسؤال للتدبر وعمل صغير",
+  "daily.title": "درس اليوم",
+  "daily.time": "دقيقتان",
+  "daily.open": "اقرأ الدرس",
+  "daily.done": "قرأت درس اليوم",
+  "daily.streak": "المواظبة: {n} يوم",
+  "daily.streak.none": "ابدأ مواظبتك اليوم",
+  "daily.from": "من قسم {section}",
+  "daily.a11y": "درس اليوم: {title}، من قسم {section}",
 } as const;
 export type UiKey = keyof typeof uiAr;
