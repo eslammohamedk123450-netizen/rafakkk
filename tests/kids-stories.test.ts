@@ -28,11 +28,11 @@ const ATTRIBUTION = /(قال الله|قال تعالى|قال النبي|قال
 const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال النبي|قال رسول|رواه|روي عن|حرم الله|أوجب الله|حلال|حرام|واجب شرعًا|فرض عليك|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|تفسير)/;
 
 describe("قصص للأطفال", () => {
-  it("القسم مسجل وفيه القصص الثماني المتوقعة وكل قصة لها درس ودليل", () => {
+  it("القسم مسجل وفيه القصص الثلاثين المتوقعة وكل قصة لها درس ودليل", () => {
     expect(KIDS_STORIES_SECTIONS.length).toBe(1);
-    expect(KIDS_STORIES_TOPICS.length).toBe(8);
-    expect(KIDS_STORIES_SECTIONS[0].topics?.length).toBe(8);
-    expect(new Set(KIDS_STORIES_TOPICS.map((t) => t.id)).size).toBe(8);
+    expect(KIDS_STORIES_TOPICS.length).toBe(30);
+    expect(KIDS_STORIES_SECTIONS[0].topics?.length).toBe(30);
+    expect(new Set(KIDS_STORIES_TOPICS.map((t) => t.id)).size).toBe(30);
     for (const topic of KIDS_STORIES_TOPICS) expect(topic.items.length, topic.id).toBeGreaterThan(0);
   });
 
