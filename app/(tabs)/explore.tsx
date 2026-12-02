@@ -106,6 +106,7 @@ const groups: ExploreGroup[] = [
     { title: "القادة والأبطال", subtitle: "صلاح الدين وقطز وطارق بن زياد وابن بطوطة وسعد بن أبي وقاص وخالد بن الوليد وفتح المدائن", icon: "shield-sword-outline", route: "/figures" },
     { title: "العلماء المسلمون", subtitle: "الخوارزمي وابن الهيثم والرازي وابن سينا والبيروني وجابر بن حيان", icon: "flask-outline", route: "/scientists" },
     { title: "السيرة النبوية", subtitle: "دروس مقسمة إلى فصول في سيرة النبي صلى الله عليه وسلم من المولد إلى الوفاة", icon: "book-open-page-variant-outline", route: "/seerah" },
+    { title: "شمائل النبي ﷺ وأخلاقه", subtitle: "كرمه وحلمه وتواضعه ووفاؤه ومعاملته لأهله وللأطفال", icon: "heart-pulse", route: "/shamail" },
     { title: "سير الأعلام والشخصيات", subtitle: "دروس مقسمة إلى فصول في سير الخلفاء الراشدين وكبار الصحابة والأئمة", icon: "account-star-outline", route: "/personalities" },
     { title: "الدول الإسلامية عبر التاريخ", subtitle: "الأمويون والعباسيون والفاطميون والسلاجقة والأيوبيون والمغول والعثمانيون والحروب الصليبية", icon: "castle", route: "/states" },
     { title: "معارك ومحطات فاصلة", subtitle: "مؤتة وتبوك واليمامة والقادسية واليرموك وفتح مصر وفتح الأندلس وحطين وعين جالوت وفتح القسطنطينية", icon: "sword-cross", route: "/battles" },
