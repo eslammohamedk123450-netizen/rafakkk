@@ -3,6 +3,7 @@ import { getQuranVerse } from "../quran";
 import type { FamilyEvidence, FamilyTopic } from "./family-parents-data";
 import { MAMLUK_TOPIC } from "./cultures-mamluk";
 import { ISTANBUL_TOPIC } from "./cultures-istanbul";
+import { RASHIDUN_TOPIC } from "./cultures-rashidun";
 import { UMAYYAD_TOPIC } from "./cultures-umayyad";
 import { ABBASID_TOPIC } from "./cultures-abbasid";
 import { AYYUBID_TOPIC } from "./cultures-ayyubid";
@@ -41,6 +42,7 @@ export const CULTURES_TOPICS: FamilyTopic[] = [
   FEZ_MARRAKESH_TOPIC,
   MAKKAH_MADINAH_TOPIC,
   ISTANBUL_TOPIC,
+  RASHIDUN_TOPIC,
   UMAYYAD_TOPIC,
   ABBASID_TOPIC,
   AYYUBID_TOPIC,

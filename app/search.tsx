@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { useEffect, useMemo, useState } from "react";
+import { InteractionManager, Pressable, Text, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, useSulyTheme } from "@/components/suly-ui";
-import { searchAll, type SearchKind } from "@/lib/search";
+import { buildSearchEntries, searchAll, type SearchKind } from "@/lib/search";
 import { rowDir, startAlign } from "@/lib/i18n";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
@@ -14,7 +14,20 @@ export default function SearchScreen() {
   const router = useRouter();
   const { colors } = useSulyTheme();
   const [query, setQuery] = useState("");
-  const results = useMemo(() => searchAll(query), [query]);
+  const [ready, setReady] = useState(false);
+  const [debounced, setDebounced] = useState("");
+  // بناء فهرس البحث (تطبيع كل المحتوى) عمل ثقيل: نؤجله حتى تستقر الشاشة بدل تجميد أول ضغطة مفتاح.
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      setTimeout(() => { buildSearchEntries(); setReady(true); }, 0);
+    });
+    return () => task.cancel();
+  }, []);
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(query), 200);
+    return () => clearTimeout(timer);
+  }, [query]);
+  const results = useMemo(() => (ready ? searchAll(debounced) : []), [ready, debounced]);
 
   return (
     <AppScreen>
@@ -31,7 +44,10 @@ export default function SearchScreen() {
           style={{ flex: 1, color: colors.text, fontSize: 17, textAlign: startAlign(), paddingVertical: 13, outlineStyle: "none" } as never}
         />
       </View>
-      {query.trim().length > 0 && results.length === 0 ? (
+      {!ready && query.trim().length > 0 ? (
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 14, paddingTop: 20 }}>جارٍ تجهيز البحث...</Text>
+      ) : null}
+      {ready && debounced.trim().length > 0 && results.length === 0 ? (
         <Text style={{ color: colors.muted, textAlign: "center", fontSize: 15, paddingTop: 20 }}>لا توجد نتائج لهذه الكلمة</Text>
       ) : null}
       {results.map((entry) => (

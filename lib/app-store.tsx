@@ -6,6 +6,8 @@ import { DEFAULT_MEMORIZE_STATE, type MemorizeState } from "@/lib/memorize/plan"
 import { DEFAULT_FASTING_STATE, sanitizeFasting, type FastingState } from "@/lib/fasting/plan";
 import { DEFAULT_QADA_STATE, sanitizeQada, type QadaState } from "@/lib/qada/plan";
 import { DEFAULT_PATHS_STATE, sanitizePaths, type PathsState } from "./paths/progress";
+import { DEFAULT_ROUTINE_STATE, sanitizeRoutine, type RoutineState } from "./routine/plan";
+import { DEFAULT_ADHKAR_REMINDERS, sanitizeAdhkarReminders, type AdhkarReminderPrefs } from "./adhkar/reminders";
 import { LEARNING_PATHS } from "./paths/data";
 
 const PATH_LENGTHS_BY_ID: Record<string, number> = Object.fromEntries(LEARNING_PATHS.map((p) => [p.id, p.steps.length]));
@@ -80,6 +82,8 @@ export type AppStore = {
   /** دفتر الشكر والدعاء: على الجهاز فقط. */
   journal: JournalState;
   growth: GrowthState;
+  routine: RoutineState;
+  adhkarReminders: AdhkarReminderPrefs;
 }
 
 const defaultStore: AppStore = {
@@ -133,6 +137,8 @@ const defaultStore: AppStore = {
   khatmaPlan: null,
   journal: DEFAULT_JOURNAL,
   growth: EMPTY_GROWTH,
+  routine: DEFAULT_ROUTINE_STATE,
+  adhkarReminders: DEFAULT_ADHKAR_REMINDERS,
 };
 
 const StoreContext = createContext<{
@@ -165,6 +171,8 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
           khatmaPlan: saved.khatmaPlan ?? null,
           journal: { entries: Array.isArray(saved.journal?.entries) ? saved.journal.entries : [], reminder: { ...DEFAULT_JOURNAL.reminder, ...saved.journal?.reminder } },
           growth: sanitizeGrowth(saved.growth),
+          routine: sanitizeRoutine(saved.routine),
+          adhkarReminders: sanitizeAdhkarReminders(saved.adhkarReminders),
           notificationPrefsVersion: saved.notificationPrefsVersion ?? 0,
           notificationPrefs: {
             ...defaultStore.notificationPrefs,

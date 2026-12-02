@@ -22,6 +22,7 @@ import { trpc, createTRPCClient } from "@/lib/trpc";
 import { initManusRuntime, subscribeSafeAreaInsets } from "@/lib/_core/manus-runtime";
 import { AppStoreProvider } from "@/lib/app-store";
 import { GrowthSync } from "@/components/growth-sync";
+import { UpdateCheck } from "@/components/update-check";
 import { LanguageProvider } from "@/lib/i18n";
 import { NotificationReconciler } from "@/lib/notifications/reconciler";
 import { FirstRunPermissionsGate } from "@/lib/permissions/first-run";
@@ -111,6 +112,7 @@ export default function RootLayout() {
             <AutomaticLocationSetup />
             <NotificationReconciler />
             <GrowthSync />
+            <UpdateCheck />
             <FirstRunPermissionsGate />
             <Stack screenOptions={{ headerShown: false }}>
               <Stack.Screen name="(tabs)" />

@@ -6,9 +6,9 @@ export const CARD_H = 1350;
 // أطول نص يُعرض في البطاقة؛ ما فوقه يبقى للنسخ فقط حتى لا يُقتطع نص ديني.
 export const CARD_MAX_CHARS = 480;
 // سطر التذييل. اسم التطبيق فقط حتى يُحدَّد سطر الإحالة المعتمد.
-export const SHARE_CARD_FOOTER = "تطبيق رفيق";
 // عنوان التطبيق على الإنترنت، يُطبع تحت اسم التطبيق في كل بطاقة.
 export const SHARE_CARD_DOMAIN = "rafeeq.suly.cloud";
+export const SHARE_CARD_FOOTER = "تطبيق رفيق سولي";
 
 export type ShareCardKind = "ayah" | "hadith" | "lesson" | "story";
 export type ShareCardData = {
