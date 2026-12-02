@@ -24,6 +24,7 @@ const groups: ExploreGroup[] = [
     items: [
       { title: "المسلم الجديد: أول خطوات في الإسلام", subtitle: "معنى الشهادتين وأول وضوء وأول صلاة وأول رمضان والتعامل مع الأهل، دروس كاملة مرتبة", icon: "star-crescent", route: "/new-muslim" },
     { title: "مكتبة الأحاديث", subtitle: "أحاديث موثقة حسب الموضوع مع البحث", icon: "book-open-page-variant", route: "/hadith" },
+    { title: "علوم الحديث", subtitle: "الصحيح والحسن والضعيف والجرح والتعديل وكتب الحديث ودرجاتها", icon: "check-decagram", route: "/mustalah" },
     { title: "القصص الإسلامية", subtitle: "قصص الأنبياء والسيرة والصحابة والأئمة وقصص من السنة", icon: "book-heart-outline", route: "/islamic-stories" },
     { title: "أسماء الله الحسنى", subtitle: "معنى كل اسم مع دليله من القرآن والسنة", icon: "star-crescent", route: "/asma" },
     { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء وأدعية المؤمنين في القرآن مع معناها من تفسير ابن كثير", icon: "message-star-outline", route: "/prophets-duas" },
