@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkForUpdate, LATEST_JSON_URL } from "@/lib/updates/update-check";
+import { checkForUpdate, LATEST_JSON_URL } from "../lib/updates/update-check";
 
 describe("update check", () => {
   it("reports available when remote versionCode is newer", async () => {
