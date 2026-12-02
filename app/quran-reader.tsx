@@ -11,6 +11,7 @@ import {
 import { getAyahTafsir, TAFSIR_SOURCE_LABEL } from "@/lib/quran/tafsir";
 import { khatmaStatus } from "@/lib/quran/khatma-plan";
 import { rowDir, startAlign, useLanguage, writingDir } from "@/lib/i18n";
+import { searchQuran, QURAN_SEARCH_MIN_CHARS } from "@/lib/quran/search";
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
@@ -32,6 +33,9 @@ export default function QuranReaderScreen() {
   const [surahPickerVisible, setSurahPickerVisible] = useState(false);
   const [fontSize, setFontSize] = useState(27);
   const [notice, setNotice] = useState("");
+  const [searchText, setSearchText] = useState("");
+  const [foundAyah, setFoundAyah] = useState<{ surah: number; ayah: number } | null>(null);
+  const searchResult = useMemo(() => searchQuran(searchText), [searchText]);
   const [selectedAyah, setSelectedAyah] = useState<{ surah: number; ayah: number } | null>(null);
   const today = localDateKey(new Date(), store.location?.timeZone);
   const verses = useMemo(() => getQuranPage(page), [page]);
@@ -45,6 +49,7 @@ export default function QuranReaderScreen() {
   const goToPage = (target: number) => {
     const nextPage = clampPage(target);
     setSelectedAyah(null);
+    setFoundAyah(null);
     setPageDraft(null);
     setNotice("");
     updateStore((current) => ({
@@ -143,6 +148,42 @@ export default function QuranReaderScreen() {
           <SulyButton title={t("reader.khatma.goto")} secondary onPress={() => goToPage(khatmaPortion.fromPage)} />
         </SulyCard>
       ) : null}
+      <SulyCard>
+        <SulyInput label={t("quranSearch.label")} value={searchText} onChangeText={setSearchText} placeholder={t("quranSearch.placeholder")} returnKeyType="search" />
+        {searchText.trim().length > 0 && searchResult.total === 0 ? (
+          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>
+            {searchText.trim().length < QURAN_SEARCH_MIN_CHARS ? t("quranSearch.short") : t("quranSearch.none")}
+          </Text>
+        ) : null}
+        {searchResult.total > 0 ? (
+          <>
+            <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 13, fontWeight: "700" }}>
+              {searchResult.total > searchResult.hits.length
+                ? t("quranSearch.countMore", { n: arabicNumber(searchResult.total), shown: arabicNumber(searchResult.hits.length) })
+                : t("quranSearch.count", { n: arabicNumber(searchResult.total) })}
+            </Text>
+            <ScrollView nestedScrollEnabled style={{ maxHeight: 340 }} keyboardShouldPersistTaps="handled">
+              {searchResult.hits.map((hit) => (
+                <Pressable
+                  key={`${hit.surah}:${hit.ayah}`}
+                  onPress={() => {
+                    goToPage(hit.page);
+                    setFoundAyah({ surah: hit.surah, ayah: hit.ayah });
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={t("quranSearch.open", { surah: QURAN_SURAHS.find((x) => x.id === hit.surah)?.name ?? "", ayah: arabicNumber(hit.ayah), page: arabicNumber(hit.page) })}
+                  style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border, gap: 4 }}
+                >
+                  <Text numberOfLines={3} style={{ color: colors.text, fontFamily: "Amiri", fontSize: 19, lineHeight: 32, textAlign: "right", writingDirection: "rtl" }}>{hit.text}</Text>
+                  <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+                    {t("quranSearch.ref", { surah: QURAN_SURAHS.find((x) => x.id === hit.surah)?.name ?? "", ayah: arabicNumber(hit.ayah), page: arabicNumber(hit.page) })}
+                  </Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+          </>
+        ) : null}
+      </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card, paddingHorizontal: 18, paddingVertical: 24 }}>
         <View style={{ alignItems: "center", marginBottom: 16, gap: 4 }}>
@@ -166,7 +207,7 @@ export default function QuranReaderScreen() {
             <Text
               key={`${verse.surah}:${verse.ayah}`}
               onPress={() => setSelectedAyah(selectedAyah?.surah === verse.surah && selectedAyah.ayah === verse.ayah ? null : { surah: verse.surah, ayah: verse.ayah })}
-              style={selectedAyah?.surah === verse.surah && selectedAyah.ayah === verse.ayah ? { backgroundColor: colors.border } : undefined}
+              style={(selectedAyah?.surah === verse.surah && selectedAyah.ayah === verse.ayah) || (foundAyah?.surah === verse.surah && foundAyah.ayah === verse.ayah) ? { backgroundColor: colors.border } : undefined}
             >
               {verse.text}{" "}
               <Text style={{ color: colors.gold, fontSize: Math.round(fontSize * 0.72) }}>
