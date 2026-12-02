@@ -29,7 +29,7 @@ const buildGroups = (t: TranslateFn): ExploreGroup[] => [
     { title: "الأربعون النووية بشرح مبسط", subtitle: "اثنان وأربعون حديثًا: المعنى وما يُستفاد وكيف تطبّقه في يومك", icon: "book-open-page-variant-outline", route: "/arbaeen" },
     { title: "علوم الحديث", subtitle: "الصحيح والحسن والضعيف والجرح والتعديل وكتب الحديث ودرجاتها", icon: "check-decagram", route: "/mustalah" },
     { title: "القصص الإسلامية", subtitle: "قصص الأنبياء والسيرة والصحابة والأئمة وقصص من السنة", icon: "book-heart-outline", route: "/islamic-stories" },
-    { title: "أسماء الله الحسنى", subtitle: "معنى كل اسم مع دليله من القرآن والسنة", icon: "star-crescent", route: "/asma" },
+    { title: "أسماء الله الحسنى", subtitle: "الأسماء التسعة والتسعون، لكل اسم تأمل", icon: "star-crescent", route: "/asma" },
     { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء وأدعية المؤمنين في القرآن مع معناها من تفسير ابن كثير", icon: "message-star-outline", route: "/prophets-duas" },
     { title: "قصص القرآن من غير الأنبياء", subtitle: "قصص ليست للأنبياء: صاحب الجنتين وأصحاب الفيل وغيرهم", icon: "book-open-page-variant", route: "/qisas-quran" },
     { title: "قصص للأطفال", subtitle: "قصص قصيرة بلغة بسيطة يقرؤها الأب أو الأم لأطفالهم، من القرآن والسنة", icon: "teddy-bear", route: "/kids-stories" },

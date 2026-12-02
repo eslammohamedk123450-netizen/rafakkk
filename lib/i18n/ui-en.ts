@@ -222,4 +222,10 @@ export const uiEn: Record<UiKey, string> = {
   "journal.day.6": "Saturday",
   "journal.notify.title": "Gratitude and dua journal",
   "journal.notify.body": "Time to review your journal: thank Allah for what has passed and look at your duas.",
+  "adhkar.tab.adhkar": "Adhkar",
+  "adhkar.tab.duas": "Duas by situation",
+  "duas.grade": "Grade: {g}",
+  "duas.medicalNote": "Not a substitute for a doctor",
+  "home.nameOfDay": "Name of Allah today",
+  "asma.reflection": "Reflection",
 };

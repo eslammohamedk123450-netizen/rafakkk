@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ASMA_ENTRIES, ASMA_INTRO, ASMA_SIZES, ASMA_TOPICS } from "../lib/content/asma-data";
+import { ASMA_ENTRIES, ASMA_INTRO, ASMA_TOPICS, asmaNameExcerpts, asmaNameTopicId } from "../lib/content/asma-data";
+import { ASMA_NAMES } from "../lib/content/asma-names";
+import { ASMA_NAMES_EN } from "../lib/content/en/asma-names";
+import { getNameOfTheDay } from "../lib/asma-of-day";
 import { ASMA_SECTIONS } from "../lib/content/asma-sections";
 import { getQuranVerse } from "../lib/quran";
 
@@ -23,10 +26,35 @@ const STEM: Record<number, string> = {
 const HADITH_STEM: Record<number, string> = { 72: "المقدم", 91: "مانع", 100: "اصبر" };
 
 describe("أسماء الله الحسنى", () => {
-  it("القسم مسجل وفيه عشرة مواضيع وكل الأسماء موزعة عليها", () => {
-    expect(ASMA_SECTIONS[0].topics?.length).toBe(1 + ASMA_SIZES.length);
-    expect(ASMA_SIZES.reduce((a, b) => a + b, 0)).toBe(ASMA_ENTRIES.length);
+  it("القسم مسجل وفيه المقدمة وتسعة وتسعون اسمًا بمعرّفات فريدة وبالترتيب", () => {
+    expect(ASMA_NAMES.length).toBe(99);
+    expect(ASMA_NAMES.map((n) => n.num)).toEqual(Array.from({ length: 99 }, (_, i) => i + 1));
+    expect(ASMA_TOPICS.length).toBe(100);
     expect(ASMA_TOPICS.map((t) => t.id)[0]).toBe("asma-intro");
+    expect(new Set(ASMA_TOPICS.map((t) => t.id)).size).toBe(100);
+    expect(ASMA_SECTIONS[0].topics?.length).toBe(100);
+    for (const n of ASMA_NAMES) {
+      expect(ASMA_TOPICS.some((t) => t.id === asmaNameTopicId(n.num))).toBe(true);
+      expect(n.reflection.length, n.name).toBeGreaterThan(10);
+      const en = ASMA_NAMES_EN[n.num];
+      expect(en?.translit && en.meaning && en.reflection, String(n.num)).toBeTruthy();
+    }
+  });
+
+  it("كل مقتطف في أسماء الله الحسنى حرفي من شرح الخطابي", () => {
+    for (const n of ASMA_NAMES) {
+      const entry = ASMA_ENTRIES.find((e) => e.key === n.key)!;
+      const source = SOURCE.entries[String(entry.key)];
+      for (const excerpt of asmaNameExcerpts(n)) expect(letters(source.text).includes(letters(excerpt)), n.name).toBe(true);
+    }
+  });
+
+  it("اسم اليوم يدور على التسعة والتسعين كلها", () => {
+    const seen = new Set<number>();
+    const start = Date.UTC(2026, 0, 1);
+    for (let i = 0; i < 99; i++) seen.add(getNameOfTheDay(new Date(start + i * 86400000).toISOString().slice(0, 10)).num);
+    expect(seen.size).toBe(99);
+    expect(getNameOfTheDay("2026-12-02").num).toBe(getNameOfTheDay("2026-12-02").num);
   });
 
   it("كل مقتطف حرفي من شرح الخطابي المؤرشف", () => {
