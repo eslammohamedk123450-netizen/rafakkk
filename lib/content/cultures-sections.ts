@@ -4,7 +4,7 @@ import { CULTURES_TOPICS } from "./cultures-data";
 const byId = (ids: string[]) => ids.map((id) => CULTURES_TOPICS.find((topic) => topic.id === id)!);
 
 export const CULTURES_SECTIONS: FamilySection[] = [
-  { id: "cul-centers", title: "مراكز العلم في الحضارات", description: "بغداد وقرطبة ودمشق والقاهرة وفارس والروم، وكيف ازدهر العلم عند كل حضارة.", topics: byId(["baghdad", "cordoba", "qayrawan", "cairo-mamluk", "damascus", "persians-romans", "persia-science", "greeks-rome", "translation", "non-arab-scholars"]) },
+  { id: "cul-centers", title: "مراكز العلم في الحضارات", description: "بغداد وقرطبة ودمشق والقاهرة وفارس والروم، وكيف ازدهر العلم عند كل حضارة.", topics: byId(["baghdad", "cordoba", "qayrawan", "cairo-mamluk", "damascus", "makkah-madinah", "persians-romans", "persia-science", "greeks-rome", "translation", "non-arab-scholars"]) },
   { id: "cul-scholars", title: "علماء الأمم ودروس منهم", description: "الخوارزمي وابن الهيثم وابن سينا والرازي وجالينوس والحارث بن كلدة وغيرهم.", topics: byId(["khwarizmi", "ibn-haytham", "ibn-sina-rushd", "razi-zuhr", "galen", "galen-wisdom", "ptolemy-euclid", "harith", "bukhtishu"]) },
   { id: "cul-compare", title: "مقارنات بين الثقافات", description: "البداوة والحضارة، وتقليد الغالب، والقرية والمدينة في طلب العلم.", topics: byId(["badawa-hadara", "mughlub", "village-city"]) },
 ];
