@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -85,5 +85,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "بقية أمهات المؤمنين",
     description: "سير سودة وحفصة وزينب بنت جحش وأم حبيبة وجويرية وصفية وميمونة أمهات المؤمنين رضي الله عنهن: الهجرة والزواج والورع والصدقة، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: AZWAJ_TOPICS,
+  },
+  {
+    id: "zuhhad",
+    title: "الزهاد والعباد من السلف",
+    description: "سير الفضيل بن عياض وإبراهيم بن أدهم وداود الطائي وبشر الحافي ومعروف الكرخي وشقيق البلخي رحمهم الله: التوبة والورع والعبادة وخبز الحلال، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: ZUHHAD_TOPICS,
   },
 ];
