@@ -41,13 +41,17 @@ const SOURCE_KEY: Record<string, string[]> = {
   heatstroke: ["moh-heatstroke"],
   fitra: ["ifta-fitra"],
   "fasting-sick": ["ifta-fasting-sick"],
+  dental: ["moh-011"],
+  eye: ["moh-013"],
+  "animal-bites": ["moh-016"],
+  sunburn: ["moh-020"],
   cpr: ["moh-cpr"],
 };
 
 describe("الصحة والإسعافات", () => {
   it("القسم مسجل وفيه ستة مواضيع", () => {
-    expect(HEALTH_SECTIONS[0].topics?.length).toBe(15);
-    expect(HEALTH_TOPICS.map((t) => t.id)).toEqual(["burns", "choking", "drowning", "epilepsy", "head", "wounds", "fractures", "poisoning", "allergy", "nosebleed", "stings", "heatstroke", "cpr", "fitra", "fasting-sick"]);
+    expect(HEALTH_SECTIONS[0].topics?.length).toBe(19);
+    expect(HEALTH_TOPICS.map((t) => t.id)).toEqual(["burns", "choking", "drowning", "epilepsy", "head", "wounds", "fractures", "poisoning", "allergy", "nosebleed", "stings", "heatstroke", "cpr", "fitra", "fasting-sick", "dental", "eye", "animal-bites", "sunburn"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
