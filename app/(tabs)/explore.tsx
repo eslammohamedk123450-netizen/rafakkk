@@ -50,6 +50,7 @@ const groups: ExploreGroup[] = [
     { title: "رمضان والصيام والأعياد", subtitle: "الصيام والتراويح وليلة القدر وزكاة الفطر والعيد والأضحية", icon: "weather-night", route: "/ramadan" },
     { title: "دليل الزكاة", subtitle: "على من تجب والزروع والمصارف، مع حاسبة بسيطة وروابط لدروس الزكاة في المدرسة", icon: "hand-heart-outline", route: "/zakat" },
     { title: "الحج والعمرة والمناسك", subtitle: "الإحرام والطواف والسعي وعرفة والرمي والهدي والفدية", icon: "airplane-takeoff", route: "/hajj" },
+    { title: "الحلال والحرام في الطعام واللباس", subtitle: "الذبائح واللحوم والبحريات والمضافات والعطور والذهب والحرير", icon: "silverware-fork-knife", route: "/halal" },
     { title: "الرقية الشرعية", subtitle: "الرقية والتحصين بنصوص القرآن وصحيح البخاري ومسلم وفتاوى دار الإفتاء", icon: "shield-check-outline", route: "/ruqya" },
     ],
   },

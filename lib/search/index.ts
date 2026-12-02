@@ -18,6 +18,7 @@ import { HOME_ETHICS_SECTIONS } from "../content/home-ethics-sections";
 import { RELIGIONS_SECTIONS } from "../content/religions-sections";
 import { STORIES_REAL_SECTIONS } from "../content/stories-real-sections";
 import { EXCUSES_SECTIONS } from "../content/excuses-sections";
+import { HALAL_SECTIONS } from "../content/halal-sections";
 import { HEALTH_SECTIONS } from "../content/health-sections";
 import { ASMA_SECTIONS } from "../content/asma-sections";
 import { CHILDCARE_SECTIONS } from "../content/childcare-sections";
@@ -87,6 +88,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/home-ethics", sections: HOME_ETHICS_SECTIONS },
   { route: "/prayer-detail", sections: PRAYER_DETAIL_SECTIONS },
   { route: "/excuses", sections: EXCUSES_SECTIONS },
+  { route: "/halal", sections: HALAL_SECTIONS },
   { route: "/health", sections: HEALTH_SECTIONS },
   { route: "/asma", sections: ASMA_SECTIONS },
   { route: "/childcare", sections: CHILDCARE_SECTIONS },
