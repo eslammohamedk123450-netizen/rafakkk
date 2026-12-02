@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/i18n/core";
+
 export type HijriMonth = {
   year: number;
   month: number;
@@ -35,6 +37,8 @@ const MONTH_NAMES = [
   "ذو الحجة",
 ] as const;
 
+const MONTH_NAMES_EN = ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Shaban", "Ramadan", "Shawwal", "Dhu al-Qadah", "Dhu al-Hijjah"] as const;
+const monthLabel = (month: number) => (getLang() === "en" ? MONTH_NAMES_EN : MONTH_NAMES)[month - 1];
 const MONTH_STARTS: readonly (readonly [number, number, string, number])[] = [
   [1447, 1, "2025-06-26", 30],
   [1447, 2, "2025-07-26", 29],
@@ -147,7 +151,9 @@ export const UMM_AL_QURA_MONTHS: readonly HijriMonth[] = MONTH_STARTS.map(
   ([year, month, gregorianStart, days]) => ({
     year,
     month,
-    monthName: MONTH_NAMES[month - 1],
+    get monthName() {
+      return monthLabel(month);
+    },
     gregorianStart,
     days,
     startEpochDay: toEpochDay(gregorianStart),
@@ -194,7 +200,7 @@ export function gregorianToHijri(gregorianDate: string): HijriDate | null {
     year: selectedMonth.year,
     month: selectedMonth.month,
     day,
-    monthName: selectedMonth.monthName,
+    monthName: monthLabel(selectedMonth.month),
     gregorianDate,
   };
 }
@@ -202,9 +208,10 @@ export function gregorianToHijri(gregorianDate: string): HijriDate | null {
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
 export function toArabicDigits(value: number | string): string {
+  if (getLang() === "en") return String(value);
   return String(value).replace(/[0-9]/g, (digit) => ARABIC_DIGITS[Number(digit)]);
 }
 
 export function formatHijriDate(date: HijriDate): string {
-  return toArabicDigits(date.day) + " " + date.monthName + " " + toArabicDigits(date.year) + " هـ";
+  return toArabicDigits(date.day) + " " + date.monthName + " " + toArabicDigits(date.year) + (getLang() === "en" ? " AH" : " هـ");
 }

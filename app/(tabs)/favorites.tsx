@@ -9,6 +9,7 @@ import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
 import { HADITHS, formatHadithReference } from "@/lib/content/hadith-data";
 import { ad } from "@/lib/arabic-digits";
 import { rowDir, startAlign, t } from "@/lib/i18n";
+import { pick } from "@/lib/i18n/localize";
 import { arbaeenLessonRoute } from "@/lib/content/arbaeen-hadith";
 
 type FavoriteEntry = StoredContentRecord & { custom?: boolean };
@@ -30,11 +31,11 @@ export default function FavoritesScreen() {
     category: item.category,
     title: item.title,
     body: item.body,
-    repetition: `${ad(item.target)} مرة كهدف شخصي`,
-    sourceName: "نص مخصص من المستخدم",
-    sourceReference: "لم تتم مراجعته كمصدر ديني",
+    repetition: pick(`${ad(item.target)} مرة كهدف شخصي`, `${item.target} times as a personal goal`),
+    sourceName: pick("نص مخصص من المستخدم", "Custom text from the user"),
+    sourceReference: pick("لم تتم مراجعته كمصدر ديني", "Not reviewed as a religious source"),
     sourceUrl: "",
-    authenticity: "مخصص",
+    authenticity: pick("مخصص", "Custom"),
     origin: "builtin" as const,
     custom: true,
   }));
@@ -48,20 +49,20 @@ export default function FavoritesScreen() {
 
   return (
     <AppScreen floatingBackOnPress={null}>
-      <ScreenHeading title="المفضلة" subtitle="الأذكار والأحاديث التي اخترت الاحتفاظ بها" showBack />
+      <ScreenHeading title={pick("المفضلة", "Favorites")} subtitle={pick("الأذكار والأحاديث التي اخترت الاحتفاظ بها", "The adhkar and hadith you chose to keep")} showBack />
       {entries.length === 0 && hadithEntries.length === 0 ? (
         <SulyCard>
           <MaterialCommunityIcons name="heart-outline" size={34} color={colors.gold} />
-          <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: startAlign() }}>لسه مفيش عناصر في المفضلة</Text>
-          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>اضغط على علامة القلب بجانب أي ذكر أو حديث، وسيظهر هنا تلقائيًا.</Text>
-          <SulyButton title="افتح الأذكار" onPress={() => router.push("/(tabs)/adhkar")} secondary />
+          <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: startAlign() }}>{pick("لسه مفيش عناصر في المفضلة", "Nothing in your favorites yet")}</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>{pick("اضغط على علامة القلب بجانب أي ذكر أو حديث، وسيظهر هنا تلقائيًا.", "Tap the heart next to any dhikr or hadith and it will appear here automatically.")}</Text>
+          <SulyButton title={pick("افتح الأذكار", "Open adhkar")} onPress={() => router.push("/(tabs)/adhkar")} secondary />
         </SulyCard>
       ) : (
         <>
           {entries.map((entry) => (
             <SulyCard key={entry.id}>
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-                <Pressable onPress={() => removeFavorite(entry.id)} accessibilityRole="button" accessibilityLabel="إزالة من المفضلة" style={{ padding: 6 }}>
+                <Pressable onPress={() => removeFavorite(entry.id)} accessibilityRole="button" accessibilityLabel={pick("إزالة من المفضلة", "Remove from favorites")} style={{ padding: 6 }}>
                   <MaterialCommunityIcons name="heart" size={23} color={colors.gold} />
                 </Pressable>
                 <View style={{ flex: 1, alignItems: "flex-end", marginRight: 8 }}>
@@ -71,7 +72,7 @@ export default function FavoritesScreen() {
               </View>
               <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: startAlign() }}>{entry.body}</Text>
               <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{entry.sourceReference}</Text>
-              <SulyButton title="إزالة من المفضلة" secondary onPress={() => removeFavorite(entry.id)} />
+              <SulyButton title={pick("إزالة من المفضلة", "Remove from favorites")} secondary onPress={() => removeFavorite(entry.id)} />
             </SulyCard>
           ))}
           {hadithEntries.map((hadith) => (
@@ -80,7 +81,7 @@ export default function FavoritesScreen() {
                 <Pressable
                   onPress={() => removeFavorite("حديث-" + hadith.id)}
                   accessibilityRole="button"
-                  accessibilityLabel="إزالة الحديث من المفضلة"
+                  accessibilityLabel={pick("إزالة الحديث من المفضلة", "Remove hadith from favorites")}
                   style={{ padding: 6 }}
                 >
                   <MaterialCommunityIcons name="heart" size={23} color={colors.gold} />
@@ -88,13 +89,13 @@ export default function FavoritesScreen() {
                 <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{hadith.category}</Text>
               </View>
               <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: startAlign() }}>{hadith.text}</Text>
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>الراوي: {hadith.narrator}</Text>
+              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("الراوي", "Narrator")}: {hadith.narrator}</Text>
               <Text style={{ color: colors.gold, fontSize: 12, textAlign: startAlign() }}>{formatHadithReference(hadith)}</Text>
               <HadithSharhButton book={hadith.book} number={hadith.number} />
               {arbaeenLessonRoute(hadith.nawawi) ? (
                 <SulyButton title={t("arbaeen.openLesson")} secondary onPress={() => router.push(arbaeenLessonRoute(hadith.nawawi) as never)} />
               ) : null}
-              <SulyButton title="إزالة من المفضلة" secondary onPress={() => removeFavorite("حديث-" + hadith.id)} />
+              <SulyButton title={pick("إزالة من المفضلة", "Remove from favorites")} secondary onPress={() => removeFavorite("حديث-" + hadith.id)} />
             </SulyCard>
           ))}
         </>

@@ -5,6 +5,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, useSulyTheme } from "@/components/suly-ui";
 import { buildSearchEntries, searchAll, type SearchKind } from "@/lib/search";
 import { rowDir, startAlign } from "@/lib/i18n";
+import { pick } from "@/lib/i18n/localize";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 const KIND_LABEL: Record<SearchKind, string> = { topic: "موضوع", hadith: "حديث", story: "قصة" };
@@ -31,13 +32,13 @@ export default function SearchScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading title="البحث" subtitle="في المواضيع والأحاديث والقصص" showBack />
+      <ScreenHeading title={pick("البحث", "Search")} subtitle={pick("في المواضيع والأحاديث والقصص", "In topics, hadith and stories")} showBack />
       <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, paddingHorizontal: 14 }}>
         <MaterialCommunityIcons name="magnify" size={22} color={colors.gold} />
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="اكتب كلمة للبحث"
+          placeholder={pick("اكتب كلمة للبحث", "Type a word to search")}
           placeholderTextColor={colors.muted}
           autoFocus
           returnKeyType="search"
@@ -45,10 +46,10 @@ export default function SearchScreen() {
         />
       </View>
       {!ready && query.trim().length > 0 ? (
-        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 14, paddingTop: 20 }}>جارٍ تجهيز البحث...</Text>
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 14, paddingTop: 20 }}>{pick("جارٍ تجهيز البحث...", "Preparing search...")}</Text>
       ) : null}
       {ready && debounced.trim().length > 0 && results.length === 0 ? (
-        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 15, paddingTop: 20 }}>لا توجد نتائج لهذه الكلمة</Text>
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 15, paddingTop: 20 }}>{pick("لا توجد نتائج لهذه الكلمة", "No results for this word")}</Text>
       ) : null}
       {results.map((entry) => (
         <Pressable
@@ -61,7 +62,7 @@ export default function SearchScreen() {
             <MaterialCommunityIcons name={KIND_ICON[entry.kind]} size={22} color={colors.gold} />
           </View>
           <View style={{ flex: 1, gap: 4, alignItems: "flex-end" }}>
-            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{KIND_LABEL[entry.kind]}{entry.sectionTitle ? " · " + entry.sectionTitle : ""}</Text>
+            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{pick(KIND_LABEL[entry.kind], { topic: "Topic", hadith: "Hadith", story: "Story" }[entry.kind as "topic" | "hadith" | "story"])}{entry.sectionTitle ? " · " + entry.sectionTitle : ""}</Text>
             <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{entry.title}</Text>
             <Text numberOfLines={3} style={{ color: colors.muted, fontSize: 13, lineHeight: 22, textAlign: startAlign(), fontFamily: "Amiri" }}>{entry.snippet}</Text>
           </View>
