@@ -353,6 +353,12 @@ export default function SettingsScreen() {
         <SulyButton title="سياسة الخصوصية" secondary onPress={() => Linking.openURL(PRIVACY_URL)} />
       </SulyCard>
 
+      <SulyCard>
+        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{t("settings.sources.title")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{t("settings.sources.body")}</Text>
+        <SulyButton title={t("settings.sources.open")} secondary onPress={() => Linking.openURL("https://quranpedia.net")} />
+      </SulyCard>
+
       <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>رقم الإصدار: {appVersion}</Text>
       <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>رقم النسخة: {buildSha || "غير متاح"}</Text>
     </AppScreen>
