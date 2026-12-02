@@ -3,6 +3,8 @@ import { initializeLocalDatabase, installBuiltinContent, readLocalState, writeLo
 import { BUILTIN_CONTENT, BUILTIN_CONTENT_VERSION } from "@/lib/content/seed";
 import type { QuranPlanMode } from "@/lib/quran/progress";
 import { DEFAULT_MEMORIZE_STATE, type MemorizeState } from "@/lib/memorize/plan";
+import { DEFAULT_FASTING_STATE, sanitizeFasting, type FastingState } from "@/lib/fasting/plan";
+import { DEFAULT_QADA_STATE, sanitizeQada, type QadaState } from "@/lib/qada/plan";
 
 export type ThemeChoice = "system" | "light" | "dark";
 export type PrayerId = "fajr" | "dhuhr" | "asr" | "maghrib" | "isha";
@@ -63,6 +65,8 @@ export type AppStore = {
   };
   scoreEnabled: boolean;
   memorize: MemorizeState;
+  fasting: FastingState;
+  qada: QadaState;
 }
 
 const defaultStore: AppStore = {
@@ -109,6 +113,8 @@ const defaultStore: AppStore = {
   },
   scoreEnabled: false,
   memorize: DEFAULT_MEMORIZE_STATE,
+  fasting: DEFAULT_FASTING_STATE,
+  qada: DEFAULT_QADA_STATE,
 };
 
 const StoreContext = createContext<{
@@ -135,6 +141,8 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
           ...defaultStore,
           ...saved,
           memorize: { plans: Array.isArray(saved.memorize?.plans) ? saved.memorize.plans : [], reminders: { ...DEFAULT_MEMORIZE_STATE.reminders, ...saved.memorize?.reminders } },
+          fasting: sanitizeFasting(saved.fasting),
+          qada: sanitizeQada(saved.qada),
           notificationPrefsVersion: saved.notificationPrefsVersion ?? 0,
           notificationPrefs: {
             ...defaultStore.notificationPrefs,
