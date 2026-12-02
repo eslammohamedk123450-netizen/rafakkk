@@ -297,4 +297,9 @@ export const uiEn: Record<UiKey, string> = {
   "quiz.level.3": "Diligent",
   "quiz.level.4": "Skilled",
   "quiz.level.5": "Little scholar",
+  "arbaeen.hadithTitle": "Hadith text {n}",
+  "arbaeen.narrator": "Narrator: {name}",
+  "arbaeen.saveA11y": "Save hadith to favorites",
+  "arbaeen.unsaveA11y": "Remove hadith from favorites",
+  "arbaeen.openLesson": "Simple lesson",
 };
