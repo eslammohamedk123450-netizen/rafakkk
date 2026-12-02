@@ -59,11 +59,11 @@ describe("أذكار ودعاء المواقف", () => {
     }
   });
 
-  it("الدرس المبسط يحتوي نص الذكر حرفيًا ويسمّي المصدر ويحمل إرشادًا عامًا واسأل عالمًا، وبلا إنجليزية أو روابط", () => {
+  it("الدرس المبسط يحتوي نص الذكر حرفيًا ولا يسمّي المصدر ويحمل إرشادًا عامًا واسأل عالمًا، وبلا إنجليزية أو روابط", () => {
     for (const topic of SITUATIONS_TOPICS) {
       const plain = topic.plainLesson.text;
       for (const line of topic.lesson.text.split("\n")) expect(plain.includes(line), `${topic.id}: ${line.slice(0, 30)}`).toBe(true);
-      expect(plain).toContain("حصن المسلم");
+      expect(plain).not.toMatch(/حصن المسلم|دار الإفتاء/);
       expect(plain).toContain("إرشاد عام");
       expect(plain).toContain("اسأل عالمًا");
       expect(plain).not.toMatch(/[A-Za-z]|https?:|www\./);
