@@ -34,6 +34,7 @@ const SECTION_ICONS: Record<string, IconName> = {
   "s-people": "account-group-outline",
   "s-decision": "compass-outline",
   "prayer-adhkar": "hands-pray",
+  "marriage-rulings": "scale-balance",
   mahr: "ring",
   "choose-partner": "account-search-outline",
   khitba: "message-text-outline",
