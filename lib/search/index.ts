@@ -27,6 +27,7 @@ import { SURAH_INTROS_SECTIONS } from "../content/surah-intros-sections";
 import { PEOPLE_SECTIONS } from "../content/people-sections";
 import { AFTERLIFE_SECTIONS } from "../content/afterlife-sections";
 import { AKHIRA_SECTIONS } from "../content/akhira-sections";
+import { ARBAEEN_SECTIONS } from "../content/arbaeen-sections";
 import { ARKAN_SECTIONS } from "../content/arkan-sections";
 import { SIGNS_SECTIONS } from "../content/signs-sections";
 import { ZAKAT_SECTIONS } from "../content/zakat-sections";
@@ -98,6 +99,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/afterlife", sections: AFTERLIFE_SECTIONS },
   { route: "/akhira", sections: AKHIRA_SECTIONS },
   { route: "/arkan", sections: ARKAN_SECTIONS },
+  { route: "/arbaeen", sections: ARBAEEN_SECTIONS },
   { route: "/signs", sections: SIGNS_SECTIONS },
   { route: "/zakat", sections: ZAKAT_SECTIONS },
   { route: "/mawarith", sections: MAWARITH_SECTIONS },

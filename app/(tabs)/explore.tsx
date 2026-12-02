@@ -59,6 +59,7 @@ const groups: ExploreGroup[] = [
     icon: "weather-sunset",
     items: [
     { title: "رحلة الآخرة", subtitle: "البعث والحشر والحساب والحوض والصراط والشفاعة والجنة والنار", icon: "weather-sunset", route: "/akhira" },
+    { title: "الأربعون النووية بشرح مبسط", subtitle: "اثنان وأربعون حديثًا: المعنى وما يُستفاد وكيف تطبّقه في يومك", icon: "book-open-page-variant-outline", route: "/arbaeen" },
     { title: "أركان الإيمان والعقيدة", subtitle: "الأركان الستة والتوحيد والملائكة والكتب والرسل والقدر والغيب", icon: "star-crescent", route: "/arkan" },
     { title: "الجنائز والآخرة وأحوال القلب", subtitle: "الغسل والصلاة والدفن والتعزية والقبر والميزان والتوبة والتوكل والشكر", icon: "grave-stone", route: "/afterlife" },
     { title: "علامات الساعة", subtitle: "العلامات الصغرى والكبرى بالترتيب من أحاديث البخاري ومسلم", icon: "timer-sand", route: "/signs" },
