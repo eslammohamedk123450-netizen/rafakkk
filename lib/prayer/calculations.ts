@@ -1,22 +1,29 @@
+import { getLang } from "@/lib/i18n/core";
 import { CalculationMethod, Coordinates, Madhab, PrayerTimes } from "adhan";
 import type { PrayerId } from "@/lib/app-store";
 
-export const PRAYER_LABELS: Record<PrayerId, string> = {
-  fajr: "الفجر",
-  dhuhr: "الظهر",
-  asr: "العصر",
-  maghrib: "المغرب",
-  isha: "العشاء",
+const PRAYER_NAMES: Record<PrayerId, [string, string]> = {
+  fajr: ["الفجر", "Fajr"],
+  dhuhr: ["الظهر", "Dhuhr"],
+  asr: ["العصر", "Asr"],
+  maghrib: ["المغرب", "Maghrib"],
+  isha: ["العشاء", "Isha"],
 };
+// Getters so the label follows the current app language (see docs/ENGLISH.md).
+export const PRAYER_LABELS = Object.defineProperties(
+  {} as Record<PrayerId, string>,
+  Object.fromEntries((Object.keys(PRAYER_NAMES) as PrayerId[]).map((id) => [id, { enumerable: true, get: () => PRAYER_NAMES[id][getLang() === "en" ? 1 : 0] }])),
+);
 
-export const CALCULATION_METHODS = [
-  { id: "MuslimWorldLeague", label: "رابطة العالم الإسلامي" },
-  { id: "Egyptian", label: "الهيئة المصرية العامة للمساحة" },
-  { id: "Karachi", label: "جامعة العلوم الإسلامية بكراتشي" },
-  { id: "UmmAlQura", label: "أم القرى" },
-  { id: "NorthAmerica", label: "إسنا / أمريكا الشمالية" },
-  { id: "Singapore", label: "سنغافورة" },
+const METHOD_NAMES = [
+  { id: "MuslimWorldLeague", ar: "رابطة العالم الإسلامي", en: "Muslim World League" },
+  { id: "Egyptian", ar: "الهيئة المصرية العامة للمساحة", en: "Egyptian General Authority of Survey" },
+  { id: "Karachi", ar: "جامعة العلوم الإسلامية بكراتشي", en: "University of Islamic Sciences, Karachi" },
+  { id: "UmmAlQura", ar: "أم القرى", en: "Umm al-Qura" },
+  { id: "NorthAmerica", ar: "إسنا / أمريكا الشمالية", en: "ISNA / North America" },
+  { id: "Singapore", ar: "سنغافورة", en: "Singapore" },
 ] as const;
+export const CALCULATION_METHODS = METHOD_NAMES.map((m) => ({ id: m.id, get label() { return getLang() === "en" ? m.en : m.ar; } }));
 
 function getCalculationParameters(method: string, asrSchool: "shafi" | "hanafi") {
   const methods: Record<string, () => ReturnType<typeof CalculationMethod.MuslimWorldLeague>> = {
