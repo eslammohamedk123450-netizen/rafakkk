@@ -15,10 +15,10 @@ function letters(value: string): string {
 }
 
 describe("محاضرات القادة والأبطال", () => {
-  it("مسجلة في قسم واحد وفيها ست شخصيات", () => {
+  it("مسجلة في قسم واحد وفيها سبع شخصيات", () => {
     expect(FIGURES_SECTIONS.length).toBe(1);
     expect(FIGURES_SECTIONS[0].topics).toBe(FIGURES_TOPICS);
-    expect(FIGURES_TOPICS.length).toBe(6);
+    expect(FIGURES_TOPICS.length).toBe(7);
   });
 
   it("كل واقعة مذكورة في الفصل ومثبتة بعبارة من المصدر", () => {
