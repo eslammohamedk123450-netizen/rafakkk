@@ -21,9 +21,9 @@ const quranCorpus = QURAN.pages.flat().map((v) => letters(v[2]));
 const QUOTE = /«([^»]+)»/g;
 
 describe("السيرة النبوية", () => {
-  it("قسم العهد المكي مسجل وفيه درس المولد والنشأة", () => {
+  it("قسم العهد المكي مسجل وفيه درساه", () => {
     expect(SEERAH_SECTIONS.map((s) => s.id)).toContain("seerah-makki");
-    expect(SEERAH_MAKKI_TOPICS.map((t) => t.id)).toEqual(["seerah-mawlid"]);
+    expect(SEERAH_MAKKI_TOPICS.map((t) => t.id)).toEqual(["seerah-mawlid", "seerah-dawah"]);
     for (const t of SEERAH_MAKKI_TOPICS) expect(t.lecture, t.id).toBeDefined();
   });
 
