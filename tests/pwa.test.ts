@@ -45,6 +45,6 @@ describe("تثبيت التطبيق على الويب", () => {
     const src = rd("components/pwa-install-button.tsx");
     const texts = [...src.matchAll(/"([^"]*[ء-ي][^"]*)"/g)].map((m) => m[1]).join(" ");
     expect(texts).not.toMatch(/[A-Za-z]/);
-    expect(texts).toContain("ثبّت التطبيق");
+    expect(texts).toContain("إضافة إلى الشاشة الرئيسية");
   });
 });
