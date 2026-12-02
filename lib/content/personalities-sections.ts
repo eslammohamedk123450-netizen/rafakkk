@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS, SHAM_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -163,5 +163,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "علماء البصرة",
     description: "سير أيوب السختياني وعبد الله بن عون ويونس بن عبيد وثابت البناني وقتادة بن دعامة وسليمان التيمي رحمهم الله: أئمة البصرة من التابعين في الحديث والعمل، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: BASRA_TOPICS,
+  },
+  {
+    id: "sham",
+    title: "علماء الشام والجزيرة",
+    description: "سير مكحول ورجاء بن حيوة والضحاك بن مزاحم وأبي إدريس الخولاني وميمون بن مهران وعبد الرحمن بن غنم رحمهم الله: أئمة الشام والجزيرة من التابعين، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: SHAM_TOPICS,
   },
 ];
