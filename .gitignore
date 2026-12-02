@@ -65,3 +65,7 @@ Thumbs.db
 
 # Webdev artifacts (checkpoint zips, migrations, etc.)
 .webdev/
+
+# env files (secrets stay out of the public repo)
+.env
+.env.*
