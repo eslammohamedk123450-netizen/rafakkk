@@ -26,12 +26,12 @@ function anchors(text: string, size = 3): Set<string> {
 const sentences = (t: string) => t.split(/[.!؟?\n:]+/).map((s) => s.trim()).filter((s) => s.length > 0);
 const ATTRIBUTION = /(قال الله|قال تعالى|قال النبي|قال رسول|روي|رواه|أمر الله|نهى الله|حرم الله|أوجب الله|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه)/;
 const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال النبي|قال رسول|رواه|روي عن|حرم الله|أوجب الله|حلال|حرام|واجب شرعًا|فرض عليك|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|تفسير)/;
-const SOURCE_KEY: Record<string, string[]> = { "truth-lying": ["dar-19047"], ishlah: ["dar-art-5529"], gheeba: ["dar-18463", "dar-18485"], "gheeba-tawba": ["dar-18485"], namima: ["ik-68-11"], tanammur: ["dar-17736"], fadfada: ["dar-18470"] };
+const SOURCE_KEY: Record<string, string[]> = { "truth-lying": ["dar-19047"], ishlah: ["dar-art-5529"], gheeba: ["dar-18463", "dar-18485", "dar-18559"], "gheeba-tawba": ["dar-18485"], namima: ["ik-68-11"], tanammur: ["dar-17736"], fadfada: ["dar-18470"], "tongue-guarding": ["dar-17136"] };
 const ART = ["hands", "rinse", "face", "arms", "head", "ears", "feet", "pour", "wash", "earth", "pray"];
 
 describe("حفظ اللسان", () => {
   it("القسم مسجل وفيه خمسة مواضيع، والخطوات نصوص حرفية من الأحاديث المؤرشفة ولها رسوم معروفة", () => {
-    expect(TONGUE_SECTIONS[0].topics?.length).toBe(7);
+    expect(TONGUE_SECTIONS[0].topics?.length).toBe(8);
     for (const topic of TONGUE_TOPICS) {
       for (const step of topic.steps ?? []) {
         expect(ART, step.title).toContain(step.art);
