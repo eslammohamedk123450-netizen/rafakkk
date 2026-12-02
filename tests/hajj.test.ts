@@ -147,13 +147,15 @@ const SOURCE_KEY: Record<string, string[]> = {
   "umra-awqat": ["dar-19419"],
   "umra-arkan": ["dar-20047"],
   "mutamatti-bayn": ["dar-20684"],
-  "takrar-umra": ["dar-12703"]
+  "takrar-umra": ["dar-12703"],
+  "umra-baad-hajj": ["dar-20833"],
+  "tamattu-niyaba": ["dar-14339"]
 };
 
 describe("الحج والعمرة والمناسك", () => {
   it("القسم مسجل وفيه كل المواضيع", () => {
-    expect(HAJJ_SECTIONS.reduce((n, s) => n + (s.topics?.length ?? 0), 0)).toBe(48);
-    expect(HAJJ_TOPICS.map((t) => t.id)).toEqual(["types", "tarwiya", "arafa-day", "muzdalifa-steps", "nahr-day", "tashreeq", "umra-hukm", "umra-sunan", "ihram-clothes", "talbiya", "mahzurat", "tawaf", "tawaf-wajibat", "sai", "crowd", "wuquf", "mabit", "tawkil", "missed-ramy", "hady-time", "hady-eat", "tahallul", "wada", "fidya-time", "nasi", "cover-head", "multi-kaffara", "niqab", "hayd-tawaf", "shak", "safar", "hair", "niyaba", "loan", "ramy-sabaa", "ghusl-ihram", "fadl-makka", "rakataa-tawaf", "miqat-madina", "qudum-arafa", "tawaf-adwar", "mal-ghayr", "hajjatan", "hajj-umra-maytan", "umra-awqat", "umra-arkan", "mutamatti-bayn", "takrar-umra"]);
+    expect(HAJJ_SECTIONS.reduce((n, s) => n + (s.topics?.length ?? 0), 0)).toBe(50);
+    expect(HAJJ_TOPICS.map((t) => t.id)).toEqual(["types", "tarwiya", "arafa-day", "muzdalifa-steps", "nahr-day", "tashreeq", "umra-hukm", "umra-sunan", "ihram-clothes", "talbiya", "mahzurat", "tawaf", "tawaf-wajibat", "sai", "crowd", "wuquf", "mabit", "tawkil", "missed-ramy", "hady-time", "hady-eat", "tahallul", "wada", "fidya-time", "nasi", "cover-head", "multi-kaffara", "niqab", "hayd-tawaf", "shak", "safar", "hair", "niyaba", "loan", "ramy-sabaa", "ghusl-ihram", "fadl-makka", "rakataa-tawaf", "miqat-madina", "qudum-arafa", "tawaf-adwar", "mal-ghayr", "hajjatan", "hajj-umra-maytan", "umra-awqat", "umra-arkan", "mutamatti-bayn", "takrar-umra", "umra-baad-hajj", "tamattu-niyaba"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
