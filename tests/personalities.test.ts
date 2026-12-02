@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PERSONALITIES_SECTIONS } from "../lib/content/personalities-sections";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS } from "../lib/content/personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS } from "../lib/content/personalities-data";
 
 // حارس قسم سير الأعلام: كل نص بين « » داخل الدروس موجود حرفيًا إما في بيانات المصحف
 // داخل التطبيق أو في النسخ المؤرشفة من صحيحي البخاري ومسلم (data/source/personalities-hadith.json).
@@ -52,6 +52,9 @@ describe("سير الأعلام والشخصيات", () => {
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("andalus-mamalik");
     expect(ANDALUS_MAMALIK_TOPICS.map((t) => t.id)).toEqual(["ibn-hazm", "al-izz", "al-nawawi", "ibn-al-qayyim", "ibn-al-nafis"]);
     for (const t of ANDALUS_MAMALIK_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("futuhat");
+    expect(FUTUHAT_TOPICS.map((t) => t.id)).toEqual(["tariq-ziyad"]);
+    for (const t of FUTUHAT_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("tabiin");
     expect(TABIIIN_TOPICS.map((t) => t.id)).toEqual(["ibn-sirin", "said-musayyib", "al-zuhri", "ata", "sufyan-thawri", "sufyan-uyayna"]);
     for (const t of TABIIIN_TOPICS) expect(t.lecture, t.id).toBeDefined();
@@ -62,7 +65,7 @@ describe("سير الأعلام والشخصيات", () => {
 
   it("كل اقتباس بين « » موجود حرفيًا في المصحف أو في نسخ البخاري ومسلم المؤرشفة", () => {
     let quotes = 0;
-    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS, ...ULAMA_DAWLATAYN_TOPICS, ...ANDALUS_MAMALIK_TOPICS, ...TABIIIN_TOPICS, ...MUHADDITHIN_TOPICS]) {
+    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS, ...ULAMA_DAWLATAYN_TOPICS, ...ANDALUS_MAMALIK_TOPICS, ...TABIIIN_TOPICS, ...MUHADDITHIN_TOPICS, ...FUTUHAT_TOPICS]) {
       const texts = [t.lecture!.intro ?? "", ...t.lecture!.chapters.flatMap((c) => [c.title, ...c.paragraphs])];
       for (const text of texts) {
         for (const m of text.matchAll(QUOTE)) {
@@ -77,7 +80,7 @@ describe("سير الأعلام والشخصيات", () => {
   });
 
   it("المصادر المذكورة من البخاري ومسلم لها نسخة مؤرشفة", () => {
-    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS, ...ULAMA_DAWLATAYN_TOPICS, ...ANDALUS_MAMALIK_TOPICS, ...TABIIIN_TOPICS, ...MUHADDITHIN_TOPICS]) {
+    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS, ...ULAMA_DAWLATAYN_TOPICS, ...ANDALUS_MAMALIK_TOPICS, ...TABIIIN_TOPICS, ...MUHADDITHIN_TOPICS, ...FUTUHAT_TOPICS]) {
       for (const s of t.lecture!.sources) {
         if (s.startsWith("صحيح البخاري") || s.startsWith("صحيح مسلم")) {
           expect(HADITH.items[s], `${t.id}: ${s}`).toBeDefined();
