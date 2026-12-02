@@ -63,6 +63,7 @@ const groups: ExploreGroup[] = [
     { title: "الأربعون النووية بشرح مبسط", subtitle: "اثنان وأربعون حديثًا: المعنى وما يُستفاد وكيف تطبّقه في يومك", icon: "book-open-page-variant-outline", route: "/arbaeen" },
     { title: "الرحمة بالخلق", subtitle: "الرفق بالحيوان والذبح الرحيم والماء والشجر والبيئة والضعفاء والخادم والجار", icon: "hand-heart", route: "/mercy" },
     { title: "أركان الإيمان والعقيدة", subtitle: "الأركان الستة والتوحيد والملائكة والكتب والرسل والقدر والغيب", icon: "star-crescent", route: "/arkan" },
+    { title: "القواعد الفقهية الميسرة", subtitle: "الأمور بمقاصدها واليقين لا يزول بالشك وغيرهما: المعنى والدليل والتطبيق", icon: "scale-balance", route: "/qawaid" },
     { title: "الجنائز والآخرة وأحوال القلب", subtitle: "الغسل والصلاة والدفن والتعزية والقبر والميزان والتوبة والتوكل والشكر", icon: "grave-stone", route: "/afterlife" },
     { title: "علامات الساعة", subtitle: "العلامات الصغرى والكبرى بالترتيب من أحاديث البخاري ومسلم", icon: "timer-sand", route: "/signs" },
     ],

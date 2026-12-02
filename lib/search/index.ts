@@ -38,6 +38,7 @@ import { SIGNS_SECTIONS } from "../content/signs-sections";
 import { ZAKAT_SECTIONS } from "../content/zakat-sections";
 import { MAWARITH_SECTIONS } from "../content/mawarith-sections";
 import { AIMAN_SECTIONS } from "../content/aiman-sections";
+import { QAWAID_SECTIONS } from "../content/qawaid-sections";
 import { KIDS_STORIES_SECTIONS } from "../content/kids-stories-sections";
 import { MUASARA_SECTIONS } from "../content/muasara-sections";
 import { TECH_SECTIONS } from "../content/tech-sections";
@@ -118,6 +119,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/zakat", sections: ZAKAT_SECTIONS },
   { route: "/mawarith", sections: MAWARITH_SECTIONS },
   { route: "/aiman", sections: AIMAN_SECTIONS },
+  { route: "/qawaid", sections: QAWAID_SECTIONS },
   { route: "/kids-stories", sections: KIDS_STORIES_SECTIONS },
   { route: "/muasara", sections: MUASARA_SECTIONS },
   { route: "/tech", sections: TECH_SECTIONS },
