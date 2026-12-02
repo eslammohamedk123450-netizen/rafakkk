@@ -35,12 +35,13 @@ const SOURCE_KEY: Record<string, string[]> = {
   nafaqa: ["dar-16337", "dar-11506"],
   tarbiya: ["dar-17394"],
   taawwud: ["dar-19720"],
+  kafala: ["dar-18086"],
 };
 
 describe("رعاية الطفل", () => {
-  it("القسم مسجل وفيه ثمانية موضوعات", () => {
-    expect(CHILDCARE_SECTIONS[0].topics?.length).toBe(8);
-    expect(CHILDCARE_TOPICS.map((t) => t.id)).toEqual(["rights", "nursing", "gifts", "teaching", "custody", "nafaqa", "tarbiya", "taawwud"]);
+  it("القسم مسجل وفيه تسعة موضوعات", () => {
+    expect(CHILDCARE_SECTIONS[0].topics?.length).toBe(9);
+    expect(CHILDCARE_TOPICS.map((t) => t.id)).toEqual(["rights", "nursing", "gifts", "teaching", "custody", "nafaqa", "tarbiya", "taawwud", "kafala"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
