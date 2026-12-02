@@ -2,8 +2,9 @@
 import type { FamilyLecture, FamilyTopic } from "./family-parents-data";
 import { FIGURES_DEEP_TOPICS as TARIQ_DEEP } from "./figures-deep-tariq";
 import { FIGURES_DEEP_SALAH_TOPICS } from "./figures-deep-salah";
+import { FIGURES_DEEP_QUTUZ_TOPICS } from "./figures-deep-qutuz";
 
-const FIGURES_DEEP_TOPICS: FamilyTopic[] = [...TARIQ_DEEP, ...FIGURES_DEEP_SALAH_TOPICS];
+const FIGURES_DEEP_TOPICS: FamilyTopic[] = [...TARIQ_DEEP, ...FIGURES_DEEP_SALAH_TOPICS, ...FIGURES_DEEP_QUTUZ_TOPICS];
 
 export const SALAH_LECTURE: FamilyLecture = {
   intro: "هذه محاضرة عن السلطان صلاح الدين يوسف بن أيوب: كيف كان في صلاته وخلقه وجوده، وكيف جاهد، وكيف كانت وفاته.",
