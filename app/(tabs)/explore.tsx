@@ -22,6 +22,7 @@ const groups: ExploreGroup[] = [
     subtitle: "الأحاديث والقصص والأسماء والأدعية",
     icon: "book-cross",
     items: [
+      { title: "المسلم الجديد: أول خطوات في الإسلام", subtitle: "معنى الشهادتين وأول وضوء وأول صلاة وأول رمضان والتعامل مع الأهل، دروس كاملة مرتبة", icon: "star-crescent", route: "/new-muslim" },
     { title: "مكتبة الأحاديث", subtitle: "أحاديث موثقة حسب الموضوع مع البحث", icon: "book-open-page-variant", route: "/hadith" },
     { title: "القصص الإسلامية", subtitle: "قصص قرآنية مختصرة مع مراجع الآيات", icon: "book-heart-outline", route: "/islamic-stories" },
     { title: "أسماء الله الحسنى", subtitle: "معنى كل اسم مع دليله من القرآن والسنة", icon: "star-crescent", route: "/asma" },
