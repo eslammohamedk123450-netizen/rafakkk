@@ -49,6 +49,13 @@ const PHOTOS: Record<string, number> = {
   head: require("@/assets/art/tahara/head.webp"),
   wash: require("@/assets/art/tahara/wash.webp"),
   earth: require("@/assets/art/tahara/earth.webp"),
+  hands: require("@/assets/art/tahara/hands.webp"),
+  rinse: require("@/assets/art/tahara/rinse.webp"),
+  arms: require("@/assets/art/tahara/arms.webp"),
+  ears: require("@/assets/art/tahara/ears.webp"),
+  feet: require("@/assets/art/tahara/feet.webp"),
+  intention: require("@/assets/art/tahara/intention.webp"),
+  blow: require("@/assets/art/tahara/blow.webp"),
 };
 
 export function TaharaArt({ kind, stroke, accent, width = 220 }: { kind: string; stroke: string; accent: string; width?: number }) {
