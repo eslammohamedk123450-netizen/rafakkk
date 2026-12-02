@@ -3,6 +3,7 @@
 export const DISPUTED_HADITH_LABEL = "مختلف في درجته";
 
 export const DISPUTED_HADITH = new Set<string>([
+  "سنن أبي داود، حديث ١٤١٤",
   "سنن الترمذي، حديث ٣٤٢٨",
   "سنن الترمذي، حديث ٣٤٣١",
   "سنن ابن ماجه، حديث ٣٨٠٣",
