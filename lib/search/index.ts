@@ -45,6 +45,7 @@ import { KIDS_STORIES_SECTIONS } from "../content/kids-stories-sections";
 import { MUASARA_SECTIONS } from "../content/muasara-sections";
 import { TECH_SECTIONS } from "../content/tech-sections";
 import { MODERN_MONEY_SECTIONS } from "../content/modern-money-sections";
+import { HEART_SECTIONS } from "../content/heart-sections";
 import { TRAVEL_SECTIONS } from "../content/travel-sections";
 import { QUESTIONS_SECTIONS } from "../content/questions-sections";
 import { PROBLEMS_SECTIONS } from "../content/problems-sections";
@@ -135,6 +136,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/muasara", sections: MUASARA_SECTIONS },
   { route: "/tech", sections: TECH_SECTIONS },
   { route: "/modern-money", sections: MODERN_MONEY_SECTIONS },
+  { route: "/heart", sections: HEART_SECTIONS },
   { route: "/travel", sections: TRAVEL_SECTIONS },
   { route: "/questions", sections: QUESTIONS_SECTIONS },
   { route: "/problems", sections: PROBLEMS_SECTIONS },
