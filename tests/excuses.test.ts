@@ -36,12 +36,14 @@ const SOURCE_KEY: Record<string, string[]> = {
   "hayd-return": ["dar-21956"],
   "hayd-pill": ["dar-20048"],
   "hayd-janaba": ["dar-16128"],
+  "mushaf-hayd": ["dar-11599"],
+  "ghusl-janaba-hayd": ["dar-16407"],
 };
 
 describe("أحكام الأعذار", () => {
-  it("القسم مسجل وفيه تسعة مواضيع", () => {
-    expect(EXCUSES_SECTIONS[0].topics?.length).toBe(9);
-    expect(EXCUSES_TOPICS.map((t) => t.id)).toEqual(["hayd", "hayd-sawm", "nifas", "istihadha", "mani", "quran-hayd", "hayd-return", "hayd-pill", "hayd-janaba"]);
+  it("القسم مسجل وفيه أحد عشر موضوعًا", () => {
+    expect(EXCUSES_SECTIONS[0].topics?.length).toBe(11);
+    expect(EXCUSES_TOPICS.map((t) => t.id)).toEqual(["hayd", "hayd-sawm", "nifas", "istihadha", "mani", "quran-hayd", "hayd-return", "hayd-pill", "hayd-janaba", "mushaf-hayd", "ghusl-janaba-hayd"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
