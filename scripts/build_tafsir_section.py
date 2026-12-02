@@ -71,8 +71,12 @@ for sec, tid, title, icon, keys, guide, *rest in S["topics"]:
             t = TXT[key]; i = t.find(a); assert i >= 0, (tid, "start", a); j = t.find(b, i); assert j >= 0, (tid, "end", b)
             ex.append((key, t[i: j + len(b)]))
     else:
-        for key in keys[:3]:
-            e = auto(key); assert len(e) > 60, (tid, key, "short excerpt"); ex.append((key, e))
+        for key in keys:
+            e = auto(key)
+            m2 = re.search(r"\s(قال الله|قال تعالى|وقال تعالى|كما قال تعالى)\s*:?\s*$|\s(قال الله|قال تعالى)\s*:", e)
+            if m2 and m2.start() > 60: e = e[: m2.start()].rstrip(" ،:")
+            if len(e) > 60 and all(e != x for _, x in ex) and len(ex) < 3: ex.append((key, e))
+        assert ex, (tid, "no usable excerpt")
     for key, _ in ex: tafsir["ik-" + key.replace(":", "-")] = TXT[key]
     excerpts = [e for _, e in ex]
     ayat = [tuple(int(x) for x in k.split(":")) for k in keys]
