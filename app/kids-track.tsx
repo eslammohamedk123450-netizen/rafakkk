@@ -26,7 +26,7 @@ export default function KidsTrackScreen() {
       title={t("kidstrack.title")}
       subtitle={t(`kidstrack.sub.${tab}` as "kidstrack.sub.duas")}
       footer="للفتوى في أي مسألة خاصة: اسأل عالمًا أو دار الإفتاء المصرية"
-      topActions={all.filter((x) => x.id !== tab).map((x) => ({ label: x.label, hint: t("kidstrack.switch"), route: `/kids-track?tab=${x.id}`, icon: x.icon }))}
+      topActions={all.filter((x) => x.id !== tab).map((x) => ({ label: x.label, hint: t("kidstrack.switch"), route: `/kids-track?tab=${x.id}`, icon: x.icon, replace: true }))}
     />
   );
 }

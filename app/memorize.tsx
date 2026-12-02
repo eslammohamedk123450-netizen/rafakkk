@@ -4,6 +4,7 @@ import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { useFocusEffect } from "expo-router";
+import { useInnerBack } from "@/hooks/use-inner-back";
 import { IconChipGrid, type IconChip } from "@/components/icon-chip-grid";
 import { AyahRepeatCoach, HideTextTest } from "@/components/memorize-coach";
 import { AppScreen, ProgressBar, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
@@ -176,6 +177,11 @@ export default function MemorizeScreen() {
   }, [records]);
 
   const go = (v: View_) => { audio.stop(); setConfirmDelete(false); setView(v); };
+  // زر الرجوع في الجهاز يطابق سهم الشاشة: وحدة ← خطة ← التبويبات ← خروج من الشاشة.
+  useInnerBack(view.name !== "tabs", () => {
+    if (view.name === "unit") go({ name: "plan", id: view.id });
+    else { setRange(null); go({ name: "tabs" }); }
+  });
   const create = (c: Candidate) => {
     if (hasPlanFor(state.plans, c.kind, c.ref)) { setMessage(pick("هذه المادة لها خطة قائمة في «خططي».", "This material already has a plan in \"My plans\".")); return; }
     const plan = createPlan({ kind: c.kind, ref: c.ref, title: c.title, total: c.total }, today);

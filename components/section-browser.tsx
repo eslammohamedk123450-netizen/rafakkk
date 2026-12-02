@@ -231,7 +231,7 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
 
 export type SectionEn = Record<string, { title?: string; description?: string }>;
 
-export function SectionBrowser({ sections: builtinSections, packId: packIdProp, en, sectionEn, title, subtitle, footer, topActions, renderTopicHeader }: { sections: FamilySection[]; packId?: string; en?: Record<string, DeepPartial<FamilyTopic>>; sectionEn?: SectionEn; title: string; subtitle: string; footer?: string; renderTopicHeader?: (topic: FamilyTopic) => React.ReactNode; topActions?: { label: string; hint: string; route: string; icon?: IconName }[] }) {
+export function SectionBrowser({ sections: builtinSections, packId: packIdProp, en, sectionEn, title, subtitle, footer, topActions, renderTopicHeader }: { sections: FamilySection[]; packId?: string; en?: Record<string, DeepPartial<FamilyTopic>>; sectionEn?: SectionEn; title: string; subtitle: string; footer?: string; renderTopicHeader?: (topic: FamilyTopic) => React.ReactNode; topActions?: { label: string; hint: string; route: string; icon?: IconName; replace?: boolean }[] }) {
   const { colors } = useSulyTheme();
   const { lang, t } = useLanguage();
   const router = useRouter();
@@ -346,7 +346,7 @@ export function SectionBrowser({ sections: builtinSections, packId: packIdProp, 
                 key={action.route}
                 accessibilityRole="button"
                 accessibilityLabel={action.label}
-                onPress={() => router.push(action.route as never)}
+                onPress={() => (action.replace ? router.replace(action.route as never) : router.push(action.route as never))}
                 style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1, backgroundColor: colors.card, borderColor: colors.gold, borderWidth: 1, borderRadius: 20, padding: 14 })}
               >
                 <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10 }}>
