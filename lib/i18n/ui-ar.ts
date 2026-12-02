@@ -104,5 +104,15 @@ export const uiAr = {
   "paths.reset": "إعادة المسار من البداية",
   "paths.all": "كل المسارات",
   "paths.footer": "المسار يرتّب دروسًا موجودة في التطبيق، وكل درس يُفتح من مكانه الأصلي بمصادره.",
+  "tadabbur.title": "تدبر اليوم",
+  "tadabbur.subtitle": "آية تتغير كل يوم، مع معناها وسؤال للتدبر وعمل صغير لهذا اليوم",
+  "tadabbur.today": "تدبر هذا اليوم",
+  "tadabbur.meaning": "معنى الآية",
+  "tadabbur.question": "سؤال للتدبر",
+  "tadabbur.action": "عمل صغير لهذا اليوم",
+  "tadabbur.source": "المعنى من: التفسير الميسر، مجمع الملك فهد لطباعة المصحف الشريف",
+  "tadabbur.all": "كل التدبرات",
+  "explore.tadabbur.title": "تدبر اليوم",
+  "explore.tadabbur.subtitle": "آية يومية مع معناها من التفسير الميسر وسؤال للتدبر وعمل صغير",
 } as const;
 export type UiKey = keyof typeof uiAr;
