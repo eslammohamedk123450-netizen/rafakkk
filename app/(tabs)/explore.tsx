@@ -171,7 +171,7 @@ export default function ExploreScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading title="المزيد" subtitle="خدمات وأقسام التطبيق" />
+      <ScreenHeading title="استكشف" subtitle="خدمات وأقسام التطبيق" />
       <SulyCard style={{ backgroundColor: colors.card }}>
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: startAlign() }}>ابدأ من المكان الذي تحتاجه</Text>
         <Text style={{ color: colors.muted, lineHeight: 21, textAlign: startAlign() }}>الخدمات المتاحة تفتح أقسام التطبيق مباشرة، والميزات التي لم تكتمل موضّح أنها قيد الإعداد.</Text>
