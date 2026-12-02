@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useInnerBack } from "@/hooks/use-inner-back";
-import { ActivityIndicator, Animated, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, Text, TextInput, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as FileSystem from "expo-file-system/legacy";
 import { useRouter } from "expo-router";
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
+import { SpinningDisc } from "@/components/spinning-disc";
 import { AppScreen, ScreenHeading, SulyCard, SulyButton, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { QURAN_SURAHS } from "@/lib/quran";
 import { ad } from "@/lib/arabic-digits";
@@ -42,7 +43,6 @@ export default function AudioScreen() {
   const [isLive, setIsLive] = useState(false);
   const [savedTracks, setSavedTracks] = useState<SavedTrack[]>([]);
   const [downloadingKey, setDownloadingKey] = useState<string | null>(null);
-  const rotation = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: "doNotMix" }).catch(() => setNotice("تعذر تهيئة الصوت على هذا الجهاز."));
@@ -65,15 +65,6 @@ export default function AudioScreen() {
     return () => { active = false; };
   }, []);
 
-  useEffect(() => {
-    if (status.playing) {
-      rotation.setValue(0);
-      const loop = Animated.loop(Animated.timing(rotation, { toValue: 1, duration: 9000, useNativeDriver: true }));
-      loop.start();
-      return () => loop.stop();
-    }
-    rotation.stopAnimation();
-  }, [status.playing, rotation]);
 
   const reciter = reciters.find((item) => item.id === selectedReciter) ?? reciters[0];
   const moshaf = reciter?.moshaf?.find((item) => item.id === selectedMoshaf) ?? reciter?.moshaf?.[0];
@@ -169,7 +160,6 @@ export default function AudioScreen() {
     if (!Number.isFinite(seconds) || seconds < 0) return "00:00";
     return `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
   };
-  const rotationStyle = rotation.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] });
   const returnToReciters = () => {
     setSelectedReciter(null);
     setSelectedMoshaf(null);
@@ -191,10 +181,10 @@ export default function AudioScreen() {
         <Text style={{ color: colors.text, fontWeight: "800", fontSize: 17, textAlign: "center" }}>مشغل رفيقك الصوتي</Text>
         <View style={{ alignItems: "center", paddingVertical: 12 }}>
           <View style={{ width: 224, height: 224, alignItems: "center", justifyContent: "center" }}>
-            <Animated.View style={{ width: 208, height: 208, borderRadius: 104, backgroundColor: "#101114", borderWidth: 7, borderColor: "#292A2E", alignItems: "center", justifyContent: "center", transform: [{ rotate: rotationStyle }] }}>
+            <SpinningDisc spinning={status.playing} style={{ width: 208, height: 208, borderRadius: 104, backgroundColor: "#101114", borderWidth: 7, borderColor: "#292A2E", alignItems: "center", justifyContent: "center" }}>
               {[180, 156, 132, 108, 84].map((size) => <View key={size} style={{ position: "absolute", width: size, height: size, borderRadius: size / 2, borderWidth: 1, borderColor: "#414247" }} />)}
               <View style={{ width: 78, height: 78, borderRadius: 39, backgroundColor: colors.gold, borderWidth: 5, borderColor: "#E8D18A", alignItems: "center", justifyContent: "center" }}><Text style={{ color: "#151515", fontSize: 25, fontWeight: "900" }}>ر</Text><Text style={{ color: "#272014", fontSize: 8, fontWeight: "800" }}>رفيقك الصوتي</Text></View>
-            </Animated.View>
+            </SpinningDisc>
             <View style={{ position: "absolute", right: 0, top: 2, width: 82, height: 10, borderRadius: 6, backgroundColor: "#B7B7B7", transform: [{ rotate: "43deg" }], borderWidth: 1, borderColor: "#555" }}><View style={{ position: "absolute", right: -3, top: -4, width: 17, height: 17, borderRadius: 9, backgroundColor: "#D4AF37" }} /></View>
           </View>
           <Text style={{ color: colors.text, fontWeight: "800", fontSize: 16, textAlign: "center" }}>{trackTitle}</Text>
