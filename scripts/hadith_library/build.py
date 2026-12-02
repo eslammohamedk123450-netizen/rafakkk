@@ -54,6 +54,17 @@ for cat,b,ph in topics.T:
     key=(b,r['hadithnumber'])
     if key in seen: continue
     seen.add(key); add(cat,None,b,r)
+import topics2
+OKC={('tirmidhi',413),('muslim',849),('tirmidhi',1924),('muslim',1886),('muslim',7475),('muslim',6559),('bukhari',1419)}
+for cat,b,ph in topics2.T2:
+    r=pick(b,ph)
+    if r is None: continue
+    if isinstance(r,tuple):
+        r=r[1]
+        if (b,r['hadithnumber']) not in OKC: continue
+    key=(b,r['hadithnumber'])
+    if key in seen: continue
+    seen.add(key); add(cat,None,b,r)
 if __name__=='__main__':
     for r in rows:
         x=r['x'];m=matn(x)
