@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -43,5 +43,17 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "أعلام الأندلس وعصر المماليك",
     description: "سير ابن حزم والعز بن عبد السلام والنووي وابن قيم الجوزية وابن النفيس رحمهم الله: العلم والتصنيف والإنكار على المنكر، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: ANDALUS_MAMALIK_TOPICS,
+  },
+  {
+    id: "tabiin",
+    title: "أئمة التابعين",
+    description: "سير محمد بن سيرين وسعيد بن المسيب وابن شهاب الزهري وعطاء بن أبي رباح وسفيان الثوري وسفيان بن عيينة رحمهم الله: حملة العلم عن الصحابة، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: TABIIIN_TOPICS,
+  },
+  {
+    id: "muhaddithin",
+    title: "أئمة الحديث أصحاب الكتب",
+    description: "سير البخاري وأبي داود والترمذي والنسائي وابن ماجة رحمهم الله: الرحلة في طلب الحديث وتصنيف الصحاح والسنن، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: MUHADDITHIN_TOPICS,
   },
 ];
