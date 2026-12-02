@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -157,5 +157,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "علماء مكة",
     description: "سير عطاء بن أبي رباح ومجاهد بن جبر وعكرمة مولى ابن عباس وعمرو بن دينار وسعيد بن جبير وعبد الله بن أبي نجيح رحمهم الله: أئمة الحرم والتفسير من التابعين، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: MAKKAH_TOPICS,
+  },
+  {
+    id: "basra",
+    title: "علماء البصرة",
+    description: "سير أيوب السختياني وعبد الله بن عون ويونس بن عبيد وثابت البناني وقتادة بن دعامة وسليمان التيمي رحمهم الله: أئمة البصرة من التابعين في الحديث والعمل، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: BASRA_TOPICS,
   },
 ];
