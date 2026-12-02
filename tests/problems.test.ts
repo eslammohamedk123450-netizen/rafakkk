@@ -10,8 +10,8 @@ const AR = "٠١٢٣٤٥٦٧٨٩";
 const toArabic = (v: string | number) => String(v).replace(/[0-9]/g, (d) => AR[Number(d)]);
 
 describe("مشكلتك", () => {
-  it("القسم مسجل وفيه ثمانية وعشرين موضوعًا", () => {
-    expect(PROBLEMS_SECTIONS[0].topics?.length).toBe(28);
+  it("القسم مسجل وفيه سبعة وعشرين موضوعًا", () => {
+    expect(PROBLEMS_SECTIONS[0].topics?.length).toBe(27);
     expect(PROBLEMS_TOPICS.map((t) => t.id)).toEqual(Object.keys(SOURCE.fatwas));
   });
 

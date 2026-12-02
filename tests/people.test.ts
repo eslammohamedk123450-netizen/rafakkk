@@ -46,7 +46,6 @@ const SOURCE_KEY: Record<string, string[]> = {
   privacy: ["dar-16186"],
   advice: ["dar-24250"],
   shura: ["dar-18142"],
-  loan: ["dar-19472"],
   "doctor-secret": ["dar-22068"],
   mockery: ["dar-17103"],
   sir: ["dar-18055"],
