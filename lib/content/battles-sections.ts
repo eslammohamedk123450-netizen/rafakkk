@@ -1,0 +1,9 @@
+import type { FamilySection } from "./family-data";
+import { BATTLES_TOPICS } from "./battles-data";
+
+const byId = (ids: string[]) => ids.map((id) => BATTLES_TOPICS.find((topic) => topic.id === id)!);
+
+export const BATTLES_SECTIONS: FamilySection[] = [
+  { id: "battles-prophetic", title: "من العهد النبوي", description: "مؤتة أول لقاء كبير مع الروم، وتبوك آخر الغزوات وجيش العسرة.", topics: byId(["mutah-battle", "tabuk-campaign"]) },
+  { id: "battles-rashidun", title: "حروب الردة والفتوح الأولى", description: "اليمامة وحسم فتنة مسيلمة، والقادسية وكسر جيوش كسرى.", topics: byId(["yamama-battle", "qadisiyya-battle"]) },
+];

@@ -13,6 +13,7 @@ import { PROPHETS_DUAS_SECTIONS } from "../content/prophets-duas-sections";
 import { SCIENCE_SECTIONS } from "../content/science-sections";
 import { CULTURES_SECTIONS } from "../content/cultures-sections";
 import { STATES_SECTIONS } from "../content/states-sections";
+import { BATTLES_SECTIONS } from "../content/battles-sections";
 import { HOME_ETHICS_SECTIONS } from "../content/home-ethics-sections";
 import { RELIGIONS_SECTIONS } from "../content/religions-sections";
 import { STORIES_REAL_SECTIONS } from "../content/stories-real-sections";
@@ -81,6 +82,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/stories-real", sections: STORIES_REAL_SECTIONS },
   { route: "/cultures", sections: CULTURES_SECTIONS },
   { route: "/states", sections: STATES_SECTIONS },
+  { route: "/battles", sections: BATTLES_SECTIONS },
   { route: "/science", sections: SCIENCE_SECTIONS },
   { route: "/home-ethics", sections: HOME_ETHICS_SECTIONS },
   { route: "/prayer-detail", sections: PRAYER_DETAIL_SECTIONS },
