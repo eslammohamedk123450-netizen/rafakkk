@@ -76,8 +76,8 @@
     "key": "a096623f60bf62e1f43096fbfa1ffd2f9719dacbfb73fb41cd16a6b494f1482f"
   },
   "hajj": {
-    "revision": 2,
-    "key": "7202715cfb529a0265676c66a677cce97329d733d12501922c1d204b57d663ed"
+    "revision": 4,
+    "key": "201a64542755af3c3ff47e1efb3d774d815082afaa97206d1234c3b9f8fd93e4"
   },
   "hajj-quran": {
     "revision": 1,
@@ -200,8 +200,8 @@
     "key": "58c2b46b4d0c902640955cfb28cb216b23f0b0fff6db17df02356f3a8b9bf370"
   },
   "ramadan": {
-    "revision": 2,
-    "key": "aceb89dbc5314f8d2da9f8d26612614ef2904e3974e4338b3b70c457040f49e7"
+    "revision": 3,
+    "key": "6ca305ecb47214ddf703de2c6ae462a2c0784a32502a69a39b374edba67f5453"
   },
   "religions": {
     "revision": 1,
@@ -264,8 +264,8 @@
     "key": "60d63eb1da92faf84cacf56f82ea4250d321d12b11b3b7596aceea824642477b"
   },
   "tahara": {
-    "revision": 2,
-    "key": "0ac1fa10c460f33500dadba981d3a794c99a95a800d697379be583e64da327f9"
+    "revision": 5,
+    "key": "5c3e5daa0788fd6ec70853b1bc87e6b2e5f49345cf8a4213b06418c8bde2a4e6"
   },
   "tech": {
     "revision": 1,
@@ -288,8 +288,8 @@
     "key": "7a4c090b9da637d7604e299971c8142a134b93473e786d2001a96e35c00b9c61"
   },
   "zakat": {
-    "revision": 2,
-    "key": "57a4704fd1c6b7e809879225422ba042c2569325d67484d9a72fb638eb7034e1"
+    "revision": 4,
+    "key": "953223949e670845861286c45ef3896c2b22997d6710497054db0d89377b862c"
   },
   "zakat-quran": {
     "revision": 1,

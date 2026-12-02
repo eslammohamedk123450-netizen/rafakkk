@@ -53,6 +53,58 @@ const SOURCE_KEY: Record<string, string[]> = {
   ],
   "masah-jawrab": [
     "dar-15037"
+  ],
+  "janaza-salat": [
+    "dar-17767",
+    "dar-19963"
+  ],
+  "masah-jabira": [
+    "dar-19673",
+    "dar-17418"
+  ],
+  "imama-nisa": [
+    "dar-20057"
+  ],
+  "imama-fasiq": [
+    "dar-11482"
+  ],
+  "salat-naal": [
+    "dar-15999"
+  ],
+  "libas-dayyiq": [
+    "dar-13326",
+    "dar-16169"
+  ],
+  "nafila-jalis": [
+    "dar-12487"
+  ],
+  "qada-kathira": [
+    "dar-15576"
+  ],
+  "jam-matar": [
+    "dar-12466"
+  ],
+  "dua-jamai": [
+    "dar-14377"
+  ],
+  "zuhr-jumua": [
+    "dar-13450"
+  ],
+  "sunna-fajr-qada": [
+    "dar-19420"
+  ],
+  "masajid-adriha": [
+    "dar-12405"
+  ],
+  "tartib-fawait": [
+    "dar-20849"
+  ],
+  "wudu-tilaa": [
+    "dar-11890",
+    "dar-13886"
+  ],
+  "lams-mar2a-wudu": [
+    "dar-17108"
   ]
 };
 
@@ -60,7 +112,7 @@ describe("مسائل الطهارة والصلاة", () => {
   it("القسم مسجل وفيه موضوعاته بمعرفاتها",() => {
     const sec = TAHARA_SECTIONS.find((s) => s.id === "worship-fiqh")!;
     expect(sec.topics).toBe(WORSHIP_FIQH_TOPICS);
-    expect(WORSHIP_FIQH_TOPICS.map((t) => t.id)).toEqual(["tayammum-farida", "masah-khuffain", "eid-home", "eid-imam-takbir", "kusuf-qada", "tayammum-cold", "tayammum-dust", "masah-jawrab"]);
+    expect(WORSHIP_FIQH_TOPICS.map((t) => t.id)).toEqual(["tayammum-farida", "masah-khuffain", "eid-home", "eid-imam-takbir", "kusuf-qada", "tayammum-cold", "tayammum-dust", "masah-jawrab", "janaza-salat", "masah-jabira", "imama-nisa", "imama-fasiq", "salat-naal", "libas-dayyiq", "nafila-jalis", "qada-kathira", "jam-matar", "dua-jamai", "zuhr-jumua", "sunna-fajr-qada", "masajid-adriha", "tartib-fawait", "wudu-tilaa", "lams-mar2a-wudu"]);
     expect(new Set(WORSHIP_FIQH_TOPICS.map((t) => t.id)).size).toBe(WORSHIP_FIQH_TOPICS.length);
   });
 
