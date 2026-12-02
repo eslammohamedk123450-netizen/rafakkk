@@ -84,6 +84,7 @@ const groups: ExploreGroup[] = [
     { title: "شرح المواريث", subtitle: "آيات المواريث وموانع الإرث وما يخرج من التركة والخلاف بين العلماء", icon: "scale-balance", route: "/mawarith" },
     { title: "الأيمان والنذور", subtitle: "حكم اليمين وأنواعها وكفارتها واليمين الغموس والنذر والوفاء به", icon: "hand-heart-outline", route: "/aiman" },
     { title: "قضايا وفتاوى معاصرة", subtitle: "العملات الرقمية والبنوك والتأمين والعمل أونلاين والألعاب الإلكترونية وغيرها من فتاوى دار الإفتاء", icon: "scale-balance", route: "/muasara" },
+    { title: "الإسلام والتقنية ووسائل التواصل", subtitle: "الغيبة على الإنترنت والخصوصية والتصوير والألعاب والشائعات وإدمان الهاتف والتعامل مع الغرباء والربح من الإنترنت", icon: "web", route: "/tech" },
     { title: "الصحة والإسعافات", subtitle: "الحروق والغصة والغرق ونوبة الصرع وإصابات الرأس", icon: "medical-bag", route: "/health" },
     { title: "مشكلتك", subtitle: "اختر مشكلتك ويظهر لك الجواب", icon: "lifebuoy", route: "/problems" },
     ],
