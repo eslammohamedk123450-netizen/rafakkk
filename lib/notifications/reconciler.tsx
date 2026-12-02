@@ -7,6 +7,8 @@ import { rescheduleMotivationNotifications } from "@/lib/notifications/motivatio
 import { rescheduleMemorizeNotifications } from "@/lib/notifications/memorize";
 import { rescheduleFastingNotifications } from "@/lib/notifications/fasting";
 import { rescheduleKhatmaNotifications } from "@/lib/notifications/khatma";
+import { rescheduleJournalNotifications } from "@/lib/notifications/journal";
+import { refreshNextPrayerWidget } from "@/lib/widget/refresh";
 import { localDateTimeToUtc } from "@/lib/time-zones";
 
 let scheduleQueue = Promise.resolve();
@@ -89,8 +91,10 @@ export function NotificationReconciler() {
       await rescheduleMemorizeNotifications(store);
       await rescheduleFastingNotifications(store);
       await rescheduleKhatmaNotifications(store);
+      await rescheduleJournalNotifications(store);
+      await refreshNextPrayerWidget();
     });
-  }, [hydrated, foregroundCycle, dayCycle, systemTimeZone, store.location?.latitude, store.location?.longitude, store.location?.timeZone, store.location?.source, store.calculationMethod, store.asrSchool, store.notificationPrefs, store.prayerLogs, store.memorize, store.fasting, store.khatmaPlan]);
+  }, [hydrated, foregroundCycle, dayCycle, systemTimeZone, store.location?.latitude, store.location?.longitude, store.location?.timeZone, store.location?.source, store.calculationMethod, store.asrSchool, store.notificationPrefs, store.prayerLogs, store.memorize, store.fasting, store.khatmaPlan, store.journal.reminder]);
 
   return null;
 }

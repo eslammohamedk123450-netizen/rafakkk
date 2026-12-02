@@ -119,6 +119,24 @@ const config: ExpoConfig = {
       },
     ],
     [
+      "react-native-android-widget",
+      {
+        widgets: [
+          {
+            name: "NextPrayer",
+            label: "الصلاة التالية",
+            description: "الصلاة التالية ووقتها والمتبقي عليها",
+            minWidth: "180dp",
+            minHeight: "110dp",
+            targetCellWidth: 3,
+            targetCellHeight: 2,
+            resizeMode: "horizontal|vertical",
+            updatePeriodMillis: 1800000,
+          },
+        ],
+      },
+    ],
+    [
       "expo-splash-screen",
       {
         image: "./assets/images/splash-icon.png",
