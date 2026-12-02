@@ -8,6 +8,7 @@ import { DIVORCE_SECTIONS } from "../lib/content/divorce-sections";
 type Paragraph = { text: string; basis: "guidance" | "lesson" | "evidence" };
 const read = (name: string) => JSON.parse(readFileSync(new URL("../data/source/" + name, import.meta.url), "utf8"));
 const LESSONS: { topics: Record<string, { excerpts: string[]; paragraphs: Paragraph[] }> } = read("divorce-lessons.json");
+const HADITH: { items: Record<string, { fullText: string; grades: { name: string; grade: string }[] }> } = read("divorce-hadith.json");
 const TAFSIR: { tafsir: Record<string, string> } = read("divorce-tafsir.json");
 
 function letters(value: string): string {
@@ -88,5 +89,18 @@ describe("الطلاق والخلع والعدة", () => {
         if (p.basis === "guidance") expect(FORBIDDEN_IN_GUIDANCE.test(p.text), `${topic.id}: ${p.text.slice(0, 60)}`).toBe(false);
       expect(topic.lecture?.chapters.length ?? 0, topic.id).toBeGreaterThanOrEqual(3);
     }
+  });
+  it("نص كل حديث معروض موجود كما هو في الأرشيف، وصحيحَا البخاري ومسلم لا يحتاجان درجة", () => {
+    let count = 0;
+    for (const topic of DIVORCE_TOPICS) {
+      for (const item of topic.items.filter((i) => i.type === "hadith")) {
+        count++;
+        expect(/البخاري|مسلم/.test(item.reference), item.reference).toBe(true);
+        const entry = HADITH.items[item.reference];
+        expect(entry, item.reference).toBeDefined();
+        expect(words(entry.fullText).join(" ").includes(words(item.text).join(" ")), `${item.reference}: النص غير مطابق للأرشيف`).toBe(true);
+      }
+    }
+    expect(count).toBe(1);
   });
 });

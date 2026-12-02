@@ -1,4 +1,6 @@
 import { SEERAH_MADANI_TOPICS } from "../content/seerah-madani-data";
+import { EN as EN_MADANI } from "../content/en/seerah-madani-data";
+import { getLang } from "../i18n/core";
 import type { SeerahMapEvent, SeerahMapStop } from "../content/seerah-map";
 
 export type Pt = { x: number; y: number };
@@ -29,8 +31,12 @@ export function stopChapters(stop: SeerahMapStop): StopChapter[] {
   const topic = SEERAH_MADANI_TOPICS.find((t) => t.id === stop.topic);
   const chapters = topic?.lecture?.chapters ?? [];
   return stop.chapters.flatMap((title) => {
-    const c = chapters.find((x) => x.title === title);
-    return c ? [{ title: c.title, paragraphs: c.paragraphs }] : [];
+    const idx = chapters.findIndex((x) => x.title === title);
+    const c = chapters[idx];
+    if (!c) return [];
+    // English edition: same chapter by position (counts equal the Arabic ones).
+    const en = getLang() === "en" ? (EN_MADANI[stop.topic]?.lecture?.chapters as { title?: string; paragraphs?: string[] }[] | undefined)?.[idx] : undefined;
+    return [{ title: en?.title ?? c.title, paragraphs: (en?.paragraphs as string[] | undefined) ?? c.paragraphs }];
   });
 }
 

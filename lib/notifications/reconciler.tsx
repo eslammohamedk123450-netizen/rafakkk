@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AppState, Platform } from "react-native";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import { buildPrayerScheduleDays, shiftDateKey } from "@/lib/prayer/dates";
+import { consumeNativePrayerLogs } from "@/lib/adhan-native";
 import { reschedulePrayerNotifications } from "@/lib/notifications";
 import { rescheduleMotivationNotifications } from "@/lib/notifications/motivation";
 import { rescheduleMemorizeNotifications } from "@/lib/notifications/memorize";
@@ -58,6 +59,23 @@ export function NotificationReconciler() {
       ? { ...current, location: { ...current.location, timeZone: systemTimeZone } }
       : current);
   }, [hydrated, store.location, systemTimeZone, updateStore]);
+
+  // أزرار «تسجيل الصلاة» في إشعار الأذان تحفظ السجل في الجهاز؛ نطبقه عند فتح التطبيق أو عودته للواجهة.
+  useEffect(() => {
+    if (!hydrated || Platform.OS !== "android") return;
+    const apply = () => {
+      const logs = consumeNativePrayerLogs();
+      if (!logs.length) return;
+      updateStore((current) => {
+        const next = { ...current.prayerLogs };
+        for (const log of logs) next[log.dateKey] = { ...next[log.dateKey], [log.prayerId]: "completed" };
+        return { ...current, prayerLogs: next };
+      });
+    };
+    apply();
+    const sub = AppState.addEventListener("change", (state) => { if (state === "active") apply(); });
+    return () => sub.remove();
+  }, [hydrated, updateStore]);
 
   const timeZone = store.location?.timeZone || systemTimeZone;
   useEffect(() => {

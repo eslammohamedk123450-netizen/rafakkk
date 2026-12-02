@@ -11,6 +11,8 @@ import {
 } from "@/lib/quran";
 import { getAyahTafsir, TAFSIR_SOURCE_LABEL } from "@/lib/quran/tafsir";
 import { khatmaStatus } from "@/lib/quran/khatma-plan";
+import { getTradDetail, GHARIB_TRAD_BOOKS } from "@/lib/quran/gharib-trad";
+import { getAyahGharib, GHARIB_BOOKS, splitVerse, type GharibEntry } from "@/lib/quran/gharib";
 import { rowDir, startAlign, useLanguage, writingDir } from "@/lib/i18n";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { MushafImagesModal } from "@/components/mushaf-images-modal";
@@ -54,6 +56,9 @@ export default function QuranReaderScreen() {
   const [repeatError, setRepeatError] = useState(false);
   const ayahPlayer = useAudioPlayer(null, { updateInterval: 500 });
   const ayahStatus = useAudioPlayerStatus(ayahPlayer);
+  const [showGharib, setShowGharib] = useState(true);
+  const [selectedWord, setSelectedWord] = useState<{ phrase: string; entry: GharibEntry; surah: number; ayah: number } | null>(null);
+  const [showTrad, setShowTrad] = useState(false);
   const today = localDateKey(new Date(), store.location?.timeZone);
 
   useEffect(() => {
@@ -265,16 +270,61 @@ export default function QuranReaderScreen() {
           {verses.map((verse) => (
             <Text
               key={`${verse.surah}:${verse.ayah}`}
-              onPress={() => setSelectedAyah(selectedAyah?.surah === verse.surah && selectedAyah.ayah === verse.ayah ? null : { surah: verse.surah, ayah: verse.ayah })}
+              onPress={() => { setSelectedWord(null); setSelectedAyah(selectedAyah?.surah === verse.surah && selectedAyah.ayah === verse.ayah ? null : { surah: verse.surah, ayah: verse.ayah }); }}
               style={(selectedAyah?.surah === verse.surah && selectedAyah.ayah === verse.ayah) || (foundAyah?.surah === verse.surah && foundAyah.ayah === verse.ayah) ? { backgroundColor: colors.border } : undefined}
             >
-              {verse.text}{" "}
+              {showGharib
+                ? splitVerse(verse.text, getAyahGharib(verse.surah, verse.ayah)).map((part, index) =>
+                    part.entry ? (
+                      <Text
+                        key={index}
+                        onPress={() => { setSelectedAyah(null); setShowTrad(false); setSelectedWord(selectedWord?.entry === part.entry ? null : { phrase: part.text, entry: part.entry!, surah: verse.surah, ayah: verse.ayah }); }}
+                        style={{ textDecorationLine: "underline", textDecorationStyle: "dotted", textDecorationColor: colors.gold, backgroundColor: selectedWord?.entry === part.entry ? colors.border : undefined }}
+                      >
+                        {part.text}
+                      </Text>
+                    ) : (
+                      part.text
+                    ),
+                  )
+                : verse.text}{" "}
               <Text style={{ color: colors.gold, fontSize: Math.round(fontSize * 0.72) }}>
                 ﴿{arabicNumber(verse.ayah)}﴾
               </Text>{" "}
             </Text>
           ))}
         </Text>
+        <Pressable onPress={() => { setShowGharib((value) => !value); setSelectedWord(null); }} accessibilityRole="button" style={{ alignSelf: "center", padding: 6 }}>
+          <Text style={{ color: colors.gold, fontWeight: "700", fontSize: 13 }}>{showGharib ? t("reader.gharib.hide") : t("reader.gharib.show")}</Text>
+        </Pressable>
+        {selectedWord ? (
+          <View style={{ marginTop: 8, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.border, gap: 8 }}>
+            <Text style={{ color: colors.gold, fontWeight: "700", textAlign: startAlign() }}>{t("reader.gharib.title")}</Text>
+            <Text style={{ color: colors.text, textAlign: startAlign(), writingDirection: "rtl", fontFamily: "Amiri", fontSize: 22 }}>{selectedWord.phrase}</Text>
+            <Text style={{ color: colors.text, textAlign: startAlign(), writingDirection: "rtl", fontSize: 17, lineHeight: 30 }}>{selectedWord.entry[2]}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>
+              {t("reader.gharib.source", { book: GHARIB_BOOKS[selectedWord.entry[3]].name, author: GHARIB_BOOKS[selectedWord.entry[3]].author })}
+            </Text>
+            {getTradDetail(selectedWord.surah, selectedWord.ayah, selectedWord.entry).length > 0 ? (
+              <Pressable onPress={() => setShowTrad((value) => !value)} accessibilityRole="button" style={{ alignSelf: "flex-start", padding: 6 }}>
+                <Text style={{ color: colors.gold, fontWeight: "700" }}>{showTrad ? t("reader.gharib.lessDetail") : t("reader.gharib.moreDetail")}</Text>
+              </Pressable>
+            ) : null}
+            {showTrad
+              ? getTradDetail(selectedWord.surah, selectedWord.ayah, selectedWord.entry).map((item, index) => (
+                  <View key={index} style={{ gap: 4, paddingTop: 6, borderTopWidth: 1, borderTopColor: colors.border }}>
+                    <Text style={{ color: colors.text, textAlign: startAlign(), writingDirection: "rtl", fontSize: 16, lineHeight: 28 }}>{item[2]}</Text>
+                    <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>
+                      {t("reader.gharib.source", { book: GHARIB_TRAD_BOOKS[item[3]].name, author: GHARIB_TRAD_BOOKS[item[3]].author })}
+                    </Text>
+                  </View>
+                ))
+              : null}
+            <Pressable onPress={() => { setSelectedWord(null); setShowTrad(false); }} accessibilityRole="button" style={{ alignSelf: "flex-start", padding: 6 }}>
+              <Text style={{ color: colors.gold, fontWeight: "700" }}>{t("reader.gharib.close")}</Text>
+            </Pressable>
+          </View>
+        ) : null}
         {selectedAyah ? (
           <View style={{ marginTop: 16, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.border, gap: 8 }}>
             <Text style={{ color: colors.gold, fontWeight: "700", textAlign: startAlign() }}>

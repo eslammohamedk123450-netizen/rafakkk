@@ -69,7 +69,7 @@ export default function SeerahMapScreen() {
             </Pressable>
           ))}
         </ScrollView>
-        <Text style={{ color: colors.gold, fontSize: 12.5, fontWeight: "900", textAlign: startAlign() }}>{event.date}</Text>
+        <Text style={{ color: colors.gold, fontSize: 12.5, fontWeight: "900", textAlign: startAlign() }}>{pick(event.date, event.dateEn)}</Text>
         <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, alignItems: "center", padding: 6 }}>
           <Svg width={W} height={H}>
             {pts.slice(1).map((p, i) => (

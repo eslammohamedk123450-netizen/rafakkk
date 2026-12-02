@@ -3,6 +3,7 @@ import * as Notifications from "expo-notifications";
 import type { AdhanSoundId } from "@/lib/app-store";
 import { buildPrayerScheduleDays } from "@/lib/prayer/dates";
 import type { AppStore } from "@/lib/app-store";
+import { scheduleNativeAdhanTest } from "@/lib/adhan-native";
 import { adhanChannelId, adhanSoundFile, prepareNotificationChannel, reschedulePrayerNotifications } from "@/lib/notifications";
 
 export const ADHAN_TEST_DELAY_SECONDS = 20;
@@ -39,6 +40,7 @@ export async function readScheduledAdhan(now = Date.now()): Promise<ScheduledAdh
 export async function scheduleAdhanTest(sound: AdhanSoundId, title: string, body: string, loud?: boolean) {
   if (Platform.OS !== "android") return false;
   await prepareNotificationChannel();
+  if (scheduleNativeAdhanTest(adhanSoundFile(sound), adhanChannelId(sound, loud), title, body, loud !== false, ADHAN_TEST_DELAY_SECONDS)) return true;
   await Notifications.scheduleNotificationAsync({
     content: { title, body, sound: adhanSoundFile(sound), data: { kind: "suly-adhan-test" } },
     trigger: {

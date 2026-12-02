@@ -1,14 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
-import { STORIES, STORY_GROUPS, type QuranStory, type StoryGroupId } from "@/lib/content/stories-data";
+import { STORIES as BUILTIN_STORIES, STORY_GROUPS as BUILTIN_GROUPS, type QuranStory, type StoryGroupId } from "@/lib/content/stories-data";
+import { useStoriesContent } from "@/lib/content-packs/loader";
 import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
 import { ShareExcerptButton } from "@/components/share-excerpt-button";
 import { clipLine } from "@/lib/share-card";
+import { pick, localize } from "@/lib/i18n/localize";
+import { STORIES_EN } from "@/lib/content/stories-en";
+import { getLang } from "@/lib/i18n/core";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -17,6 +21,9 @@ const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 function arabicNumber(value: number): string {
   return String(value).replace(/[0-9]/g, (digit) => ARABIC_DIGITS[Number(digit)]);
 }
+
+const GROUP_TITLE_EN: Record<string, string> = { sira: "The Prophet's Biography", prophets: "The Prophets", quran: "Short Quranic Stories", companions: "The Companions", imams: "The Imams", hadith: "Stories from the Sunnah" };
+const groupTitle = (id: string, ar: string) => (getLang() === "en" ? GROUP_TITLE_EN[id] ?? ar : ar);
 
 function StoryButton({
   title,
@@ -64,7 +71,7 @@ function GroupCard({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={"افتح " + title}
+      accessibilityLabel={pick("افتح " + title, "Open " + title)}
       onPress={onPress}
       style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1, flex: 1 })}
     >
@@ -74,7 +81,7 @@ function GroupCard({
         </View>
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: startAlign(), lineHeight: 25, fontFamily: "Amiri-Bold" }}>{title}</Text>
         <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: startAlign() }}>
-          {arabicCount(count, { one: "قصة واحدة", two: "قصتان", few: "قصص", many: "قصة" })}
+          {pick(arabicCount(count, { one: "قصة واحدة", two: "قصتان", few: "قصص", many: "قصة" }), count === 1 ? "1 story" : `${count} stories`)}
         </Text>
       </View>
     </Pressable>
@@ -86,7 +93,7 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={"افتح قصة " + story.title}
+      accessibilityLabel={pick("افتح قصة " + story.title, "Open story " + story.title)}
       onPress={onOpen}
       style={({ pressed }) => ({ opacity: pressed ? 0.78 : 1 })}
     >
@@ -100,8 +107,8 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
             <Text style={{ color: colors.gold, fontSize: 12, textAlign: startAlign() }}>{story.reference}</Text>
             <Text style={{ color: colors.muted, fontSize: 12 }}>
               {story.group === "sira"
-                ? arabicCount(story.pages.length, { one: "قسم واحد", two: "قسمان", few: "أقسام", many: "قسمًا" })
-                : arabicCount(story.pages.length, { one: "صفحة واحدة", two: "صفحتان", few: "صفحات", many: "صفحة" })}
+                ? pick(arabicCount(story.pages.length, { one: "قسم واحد", two: "قسمان", few: "أقسام", many: "قسمًا" }), `${story.pages.length} ${story.pages.length === 1 ? "section" : "sections"}`)
+                : pick(arabicCount(story.pages.length, { one: "صفحة واحدة", two: "صفحتان", few: "صفحات", many: "صفحة" }), `${story.pages.length} ${story.pages.length === 1 ? "page" : "pages"}`)}
             </Text>
           </View>
           <MaterialCommunityIcons name="chevron-left" size={25} color={colors.muted} />
@@ -113,7 +120,10 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
 
 export default function IslamicStoriesScreen() {
   const { colors } = useSulyTheme();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  // حزمة المحتوى (إن نُشرت نسخة أحدث من القصص) وإلا المدمج، ثم تُطبَّق الترجمة الإنجليزية فوقها.
+  const { stories: PACK_STORIES, groups: STORY_GROUPS } = useStoriesContent("islamic-stories", BUILTIN_STORIES, BUILTIN_GROUPS);
+  const STORIES = useMemo(() => localize(PACK_STORIES, STORIES_EN, lang), [PACK_STORIES, lang]);
   const [activeGroupId, setActiveGroupId] = useState<StoryGroupId | null>(null);
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
@@ -204,16 +214,16 @@ export default function IslamicStoriesScreen() {
             ))}
             {!isSira ? (
               <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center", fontWeight: "700" }}>
-                صفحة {arabicNumber(pageIndex + 1)} من {arabicNumber(activeStory.pages.length)}
+                {pick(`صفحة ${arabicNumber(pageIndex + 1)} من ${arabicNumber(activeStory.pages.length)}`, `Page ${pageIndex + 1} of ${activeStory.pages.length}`)}
               </Text>
             ) : null}
             {(isSira || isLastPage) && activeStory.lessons && activeStory.lessons.length > 0 ? (
               <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, gap: 12 }}>
-                <Text style={{ color: colors.gold, fontSize: 14, fontWeight: "900", textAlign: startAlign() }}>الدروس المستفادة</Text>
+                <Text style={{ color: colors.gold, fontSize: 14, fontWeight: "900", textAlign: startAlign() }}>{pick("الدروس المستفادة", "Lessons learned")}</Text>
                 {activeStory.lessons.map((storyLesson, lessonIndex) => (
                   <View key={activeStory.id + "-lesson-" + lessonIndex} style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12, gap: 8 }}>
                     <Text style={{ color: colors.text, fontSize: 16, lineHeight: 29, textAlign: startAlign(), fontFamily: "Amiri" }}>{storyLesson.text}</Text>
-                    <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: startAlign() }}>كيف تطبقها في يومك</Text>
+                    <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: startAlign() }}>{pick("كيف تطبقها في يومك", "How to apply it in your day")}</Text>
                     <Text style={{ color: colors.muted, fontSize: 14, lineHeight: 25, textAlign: startAlign(), fontFamily: "Amiri" }}>{storyLesson.application}</Text>
                   </View>
                 ))}
@@ -223,7 +233,7 @@ export default function IslamicStoriesScreen() {
 
           <View style={{ flexDirection: rowDir(), gap: 10 }}>
             <StoryButton
-              title={isSira ? "الفصل التالي" : "التالي"}
+              title={isSira ? pick("الفصل التالي", "Next chapter") : pick("التالي", "Next")}
               disabled={isSira ? !nextSiraChapter : isLastPage}
               onPress={() => {
                 if (isSira) {
@@ -234,7 +244,7 @@ export default function IslamicStoriesScreen() {
               }}
             />
             <StoryButton
-              title={isSira ? "الفصل السابق" : "السابق"}
+              title={isSira ? pick("الفصل السابق", "Previous chapter") : pick("السابق", "Previous")}
               disabled={isSira ? !prevSiraChapter : pageIndex === 0}
               onPress={() => {
                 if (isSira) {
@@ -249,8 +259,8 @@ export default function IslamicStoriesScreen() {
       ) : activeGroupId ? (
         <>
           <ScreenHeading
-            title={STORY_GROUPS.find((group) => group.id === activeGroupId)?.title ?? "القصص"}
-            subtitle="اختر قصة لتقرأها كاملة"
+            title={groupTitle(activeGroupId, STORY_GROUPS.find((group) => group.id === activeGroupId)?.title ?? pick("القصص", "Stories"))}
+            subtitle={pick("اختر قصة لتقرأها كاملة", "Choose a story to read in full")}
             showBack
             onBack={() => setActiveGroupId(null)}
           />
@@ -260,7 +270,7 @@ export default function IslamicStoriesScreen() {
         </>
       ) : (
         <>
-          <ScreenHeading title="القصص الإسلامية" subtitle="قصص الأنبياء والصحابة والأئمة، بلا صور" showBack />
+          <ScreenHeading title={pick("القصص الإسلامية", "Islamic Stories")} subtitle={pick("قصص الأنبياء والصحابة والأئمة، بلا صور", "Stories of the prophets, the Companions and the imams, without images")} showBack />
           <View style={{ gap: 12 }}>
             {[0, 1, 2].map((row) => {
               const slice = groups.slice(row * 2, row * 2 + 2);
@@ -270,7 +280,7 @@ export default function IslamicStoriesScreen() {
                   {slice.map((group) => (
                     <GroupCard
                       key={group.id}
-                      title={group.title}
+                      title={groupTitle(group.id, group.title)}
                       icon={group.icon}
                       count={STORIES.filter((story) => story.group === group.id).length}
                       onPress={() => setActiveGroupId(group.id)}
@@ -282,7 +292,7 @@ export default function IslamicStoriesScreen() {
             })}
           </View>
           <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 20, textAlign: "center" }}>
-            السيرة النبوية بنصها الكامل المنقول حرفيًا من كتب ابن كثير، وبقية القصص بمعانٍ موجزة من الآيات والسيرة، دون إضافة تفاصيل لا يدل عليها النص.
+            {pick("السيرة النبوية بنصها الكامل المنقول حرفيًا من كتب ابن كثير، وبقية القصص بمعانٍ موجزة من الآيات والسيرة، دون إضافة تفاصيل لا يدل عليها النص.", "The Prophet's biography is given in full, quoted word for word from Ibn Kathir's books. The other stories give brief meanings from the verses and the Seerah, without adding details the text does not support.")}
           </Text>
         </>
       )}

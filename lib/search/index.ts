@@ -1,4 +1,6 @@
 import { HADITHS, formatHadithReference } from "../content/hadith-data";
+import { activeHadiths } from "../content/hadith-active";
+import { packSectionsSync, packStoriesSync, packsVersion } from "../content-packs/registry";
 import { FAMILY_SECTIONS, type FamilySection } from "../content/family-data";
 import { MARRIAGE_SECTIONS } from "../content/marriage-sections";
 import { STORIES } from "../content/stories-data";
@@ -156,12 +158,28 @@ function firstSentences(text: string, limit = 150): string {
   return flat.length <= limit ? flat : flat.slice(0, limit).replace(/\s\S*$/, "") + "…";
 }
 
+/** الشاشات بأحدث محتوى: حزمة منزَّلة أحدث من المدمج تحلّ محله، وإلا يبقى المدمج. */
+export function effectiveScreens(): { route: string; sections: FamilySection[] }[] {
+  return SCREENS.map((s) => {
+    if (s.route === "/kids-track") {
+      // شاشة واحدة بحزمتين: الأدعية والآداب.
+      const duas = packSectionsSync<FamilySection>("kids-track-duas", KIDS_TRACK_DUA_SECTIONS);
+      const manners = packSectionsSync<FamilySection>("kids-track-manners", KIDS_TRACK_MANNERS_SECTIONS);
+      return duas === KIDS_TRACK_DUA_SECTIONS && manners === KIDS_TRACK_MANNERS_SECTIONS ? s : { route: s.route, sections: [...duas, ...manners] };
+    }
+    const id = s.route.replace(/^\//, "");
+    const sections = packSectionsSync<FamilySection>(id, s.sections);
+    return sections === s.sections ? s : { route: s.route, sections };
+  });
+}
+
 let cache: SearchEntry[] | null = null;
+let cacheVersion = -1;
 
 export function buildSearchEntries(): SearchEntry[] {
-  if (cache) return cache;
+  if (cache && cacheVersion === packsVersion()) return cache;
   const entries: SearchEntry[] = [];
-  for (const screen of SCREENS) {
+  for (const screen of effectiveScreens()) {
     for (const section of screen.sections) {
       for (const topic of section.topics ?? []) {
         const body = [topic.plainLesson.text, topic.lesson.text, ...topic.items.map((item) => item.text), ...(topic.lecture ? [topic.lecture.intro ?? "", ...topic.lecture.chapters.flatMap((c) => [c.title, ...c.paragraphs])] : [])].join(" ");
@@ -196,7 +214,7 @@ export function buildSearchEntries(): SearchEntry[] {
       });
     });
   }
-  for (const hadith of HADITHS) {
+  for (const hadith of activeHadiths()) {
     entries.push({
       id: "hadith:" + hadith.id,
       kind: "hadith",
@@ -208,7 +226,7 @@ export function buildSearchEntries(): SearchEntry[] {
       titleKey: normalizeArabic(hadith.category),
     });
   }
-  for (const story of STORIES) {
+  for (const story of packStoriesSync<(typeof STORIES)[number]>("islamic-stories", STORIES)) {
     const body = story.pages.map((page) => page.text).join(" ");
     entries.push({
       id: "story:" + story.id,
@@ -222,6 +240,7 @@ export function buildSearchEntries(): SearchEntry[] {
     });
   }
   cache = entries;
+  cacheVersion = packsVersion();
   return entries;
 }
 

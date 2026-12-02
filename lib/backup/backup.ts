@@ -5,6 +5,8 @@ import { sanitizeQada } from "../qada/plan";
 import { sanitizePaths } from "../paths/progress";
 import { LEARNING_PATHS } from "../paths/data";
 import { DEFAULT_MEMORIZE_STATE } from "../memorize/plan";
+import { sanitizeRoutine } from "../routine/plan";
+import { sanitizeAdhkarReminders } from "../adhkar/reminders";
 
 /** Backup format. Plain JSON text, so it can be shared as text, saved to a file, and pasted back. No server involved. */
 export const BACKUP_APP = "rafeeq";
@@ -101,6 +103,7 @@ export function restoreBackup(text: string, current: AppStore, defaults: AppStor
     keys++;
   }
   const savedPrefs = (next.notificationPrefs ?? defaults.notificationPrefs) as AppStore["notificationPrefs"];
+  const journal = next.journal as Partial<AppStore["journal"]> | undefined;
   const memorize = next.memorize as Partial<AppStore["memorize"]> | undefined;
   const restored: AppStore = {
     ...(next as AppStore),
@@ -114,6 +117,12 @@ export function restoreBackup(text: string, current: AppStore, defaults: AppStor
     paths: sanitizePaths(next.paths, PATH_LENGTHS),
     khatmaPlan: (next.khatmaPlan as AppStore["khatmaPlan"]) ?? null,
     growth: sanitizeGrowth(next.growth),
+    routine: sanitizeRoutine(next.routine),
+    adhkarReminders: sanitizeAdhkarReminders(next.adhkarReminders),
+    journal: {
+      entries: Array.isArray(journal?.entries) ? journal!.entries : [],
+      reminder: { ...defaults.journal?.reminder, ...journal?.reminder },
+    },
     notificationPrefs: {
       ...defaults.notificationPrefs,
       ...savedPrefs,

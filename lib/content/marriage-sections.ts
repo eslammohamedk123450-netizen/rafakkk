@@ -31,13 +31,13 @@ export const MARRIAGE_SECTIONS: FamilySection[] = [
   {
     id: "married-life",
     title: "الحياة الزوجية",
-    description: "الحقوق المتبادلة بين الزوجين، وعلاج الخلاف والنشوز، وأحكام الطلاق.",
-    topics: pick(["spouses-rights", "nushuz-shiqaq", "talaq-rules"]),
+    description: "الحقوق المتبادلة بين الزوجين، وعلاج الخلاف والنشوز. وللطلاق وأحكامه قسم مفصل مستقل.",
+    topics: pick(["spouses-rights", "nushuz-shiqaq"]),
   },
   {
     id: "marriage-rulings",
-    title: "أحكام العقد والنفقة والعدة",
-    description: "الإشهاد في عقد الزواج، ونفقة الزوجة وما تشمله، وعدة المطلقة التي تحيض.",
-    topics: pick(["m-witness", "m-nafaqa", "m-idda"]),
+    title: "أحكام العقد والنفقة",
+    description: "الإشهاد في عقد الزواج، ونفقة الزوجة وما تشمله. ولعدة المطلقة دروس في قسم الطلاق والخلع والعدة.",
+    topics: pick(["m-witness", "m-nafaqa"]),
   },
 ];

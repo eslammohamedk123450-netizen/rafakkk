@@ -3,6 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import { IconChipGrid, type IconChip } from "@/components/icon-chip-grid";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { ad } from "@/lib/arabic-digits";
+import { usePackData } from "@/lib/content-packs/loader";
 import { MAX_PLAYERS, POINTS_PER_CORRECT, buildSession, levelFor, playerForQuestion, scoreAnswer, winners, type QuizFilter } from "@/lib/quiz/logic";
 import { loadTotalPoints, saveTotalPoints } from "@/lib/quiz/store";
 import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
@@ -31,7 +32,8 @@ export default function QuizScreen() {
   const [total, setTotal] = useState(0);
 
   useEffect(() => { void loadTotalPoints().then(setTotal); }, []);
-  const session = useMemo(() => buildSession(filter, COUNT, seed), [filter, seed]);
+  const quizPack = usePackData("quiz", null as unknown);
+  const session = useMemo(() => buildSession(filter, COUNT, seed), [filter, seed, quizPack]);
   const done = started && index >= session.length;
   const level = levelFor(total);
   const playerName = (i: number) => t("quiz.player", { n: num(i + 1) });

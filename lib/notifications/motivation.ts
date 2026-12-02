@@ -1,19 +1,13 @@
 import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import type { AppStore } from "@/lib/app-store";
+import { MOTIVATION_MESSAGES, type MessageCategory, type MotivationMessages } from "@/lib/content/motivation-messages";
+import { packDataSync } from "@/lib/content-packs/registry";
 import { nextPrayerDates } from "@/lib/prayer/dates";
 import { localDateTimeToUtc } from "@/lib/time-zones";
 
-export const MOTIVATION_MESSAGES = {
-  prayer: ["إذا جاء وقت الصلاة، خذ لحظة هادئة وابدأ بما تستطيع.", "موعد الصلاة مساحة قصيرة للعودة إلى يومك بهدوء."],
-  repentance: ["البدء من جديد متاح، خطوة صغيرة في الوقت الذي يناسبك.", "امنح نفسك فرصة للعودة إلى ما تحب من الخير."],
-  istighfar: ["اجعل للاستغفار مساحة من يومك، بالقدر الذي يناسبك.", "لحظات الاستغفار لا تحتاج إلى استعجال."],
-  quran: ["صفحة واحدة بتركيز قد تكون بداية طيبة لوردك.", "اختر مقدارًا من القراءة ينسجم مع وقتك اليوم."],
-  dhikr: ["وقفة قصيرة للذكر متاحة متى وجدت لها وقتًا.", "تذكّر ما يطمئنك، دون أن تثقل على يومك."],
-  encouragement: ["تقدمك هنا هو ما اخترت تسجيله، وليس مقياسًا لقيمتك.", "يكفي أن تختار خطوة تناسب يومك."],
-} as const;
+export { MOTIVATION_MESSAGES };
 
-type MessageCategory = keyof typeof MOTIVATION_MESSAGES;
 
 function isQuietTime(clock: string, quietStart: string, quietEnd: string) {
   if (!/^\d{2}:\d{2}$/.test(quietStart) || !/^\d{2}:\d{2}$/.test(quietEnd)) return false;
@@ -31,6 +25,7 @@ export async function rescheduleMotivationNotifications(store: AppStore) {
   const permission = await Notifications.getPermissionsAsync();
   if (!permission.granted) return;
 
+  const bank = packDataSync<MotivationMessages>("motivation", MOTIVATION_MESSAGES);
   const categories = (Object.keys(MOTIVATION_MESSAGES) as MessageCategory[]).filter((key) => prefs.messageCategories[key]);
   const times = prefs.messageTimes.filter((clock) => /^([01]\d|2[0-3]):[0-5]\d$/.test(clock)).slice(0, Math.max(1, Math.min(8, prefs.dailyLimit)));
   if (!categories.length || !times.length) return;
@@ -48,7 +43,7 @@ export async function rescheduleMotivationNotifications(store: AppStore) {
       const scheduledAt = localDateTimeToUtc(key, clock, timeZone, now);
       if (!scheduledAt || scheduledAt.getTime() <= now) return;
       const category = categories[(dayIndex * times.length + timeIndex) % categories.length];
-      const messages = MOTIVATION_MESSAGES[category];
+      const messages = bank[category];
       const occurrence = seenByCategory.get(category) ?? 0;
       const message = messages[(firstDayOffset + occurrence) % messages.length];
       seenByCategory.set(category, occurrence + 1);

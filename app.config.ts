@@ -105,6 +105,9 @@ const config: ExpoConfig = {
     [
       "expo-notifications",
       {
+        // أيقونة الإشعار الصغيرة: شعار رفيق أبيض على خلفية شفافة (أندرويد يرفض الأيقونة الملونة ويعرضها مربعًا).
+        icon: "./assets/images/notification-icon.png",
+        color: "#188D7F",
         sounds: [
           "./assets/sounds/adhan_1.mp3",
           "./assets/sounds/adhan_2.m4a",

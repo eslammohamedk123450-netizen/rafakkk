@@ -1,3 +1,4 @@
+import { getLang } from "../i18n/core";
 // خطط الحفظ: كل مادة تُحوَّل تلقائيًا إلى سلسلة وحدات (اليوم الأول، الثاني...) ثم مراجعة كاملة. دوال نقية بلا واجهة.
 export type MemorizeKind = "hadith" | "dhikr" | "quran";
 
@@ -50,6 +51,7 @@ const DIGITS = "٠١٢٣٤٥٦٧٨٩";
 const ORDINALS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر", "السابع عشر", "الثامن عشر", "التاسع عشر", "العشرون"];
 
 export function arabicDigits(n: number): string {
+  if (getLang() === "en") return String(n);
   return String(n).replace(/\d/g, (d) => DIGITS[Number(d)]);
 }
 
