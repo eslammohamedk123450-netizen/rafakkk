@@ -26,13 +26,13 @@ function anchors(text: string, size = 3): Set<string> {
 const sentences = (t: string) => t.split(/[.!؟?\n:]+/).map((s) => s.trim()).filter((s) => s.length > 0);
 const ATTRIBUTION = /(قال الله|قال تعالى|قال النبي|قال رسول|روي|رواه|أمر الله|نهى الله|حرم الله|أوجب الله|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه)/;
 const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال النبي|قال رسول|رواه|روي عن|حرم الله|أوجب الله|حلال|حرام|واجب شرعًا|فرض عليك|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|تفسير)/;
-const SOURCE_KEY: Record<string, string[]> = { "shabka-alternatives": ["dar-18328"], "mahr-ease": ["dar-12643"], kafaa: ["dar-266"], "partner-criteria": ["dar-17635"], istikhara: ["dar-11388"], nazar: ["dar-260"], "khitba-limits": ["dar-17099", "dar-14845", "dar-19203"], "khitba-trust": ["dar-17806"], fatiha: ["dar-13144"], "contract-limits": ["dar-17845", "dar-14845", "dar-17093"], "mahr-basics": ["dar-16485"], "mahr-forms": ["dar-16742"], qaima: ["dar-12509", "dar-12538"], walima: ["dar-16510"], "spouses-rights": ["dar-11472"], "nushuz-shiqaq": ["dar-11719", "dar-art-8303"], "girl-guardian": ["dar-11511", "dar-15456"], "families-consent": ["dar-15623", "dar-11423", "dar-14464"], "m-witness": ["dar-17416"], "m-nafaqa": ["dar-16565"], "m-idda": ["dar-16279"] };
+const SOURCE_KEY: Record<string, string[]> = { "shabka-alternatives": ["dar-18328"], "mahr-ease": ["dar-12643"], kafaa: ["dar-266"], "partner-criteria": ["dar-17635"], istikhara: ["dar-11388"], nazar: ["dar-260"], "khitba-limits": ["dar-17099", "dar-14845", "dar-19203"], "khitba-trust": ["dar-17806"], fatiha: ["dar-13144"], "contract-limits": ["dar-17845", "dar-14845", "dar-17093"], "mahr-basics": ["dar-16485"], "mahr-forms": ["dar-16742"], qaima: ["dar-12509", "dar-12538"], walima: ["dar-16510"], "spouses-rights": ["dar-11472"], "nushuz-shiqaq": ["dar-11719", "dar-art-8303"], "girl-guardian": ["dar-11511", "dar-15456"], "families-consent": ["dar-15623", "dar-11423", "dar-14464"], "m-witness": ["dar-17416"], "m-nafaqa": ["dar-16565"] };
 const ART = ["hands", "rinse", "face", "arms", "head", "ears", "feet", "pour", "wash", "earth", "pray"];
 
 describe("الخطوبة والزواج", () => {
   it("الأقسام مسجلة وفيها أربعة عشر موضوعًا، والخطوات نصوص حرفية من الأحاديث المؤرشفة ولها رسوم معروفة", () => {
-    expect(MARRIAGE_SECTIONS.map((x) => x.topics?.length)).toEqual([4, 5, 2, 5, 2, 3]);
-    expect(MARRIAGE_TOPICS.length).toBe(21);
+    expect(MARRIAGE_SECTIONS.map((x) => x.topics?.length)).toEqual([4, 5, 2, 5, 2, 2]);
+    expect(MARRIAGE_TOPICS.length).toBe(20);
     for (const topic of MARRIAGE_TOPICS) {
       for (const step of topic.steps ?? []) {
         expect(ART, step.title).toContain(step.art);
