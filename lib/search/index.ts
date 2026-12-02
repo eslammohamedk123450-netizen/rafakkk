@@ -18,6 +18,7 @@ import { ASMA_SECTIONS } from "../content/asma-sections";
 import { CHILDCARE_SECTIONS } from "../content/childcare-sections";
 import { HAJJ_SECTIONS } from "../content/hajj-sections";
 import { RUQYA_SECTIONS } from "../content/ruqya-sections";
+import { QURAN_SCIENCES_SECTIONS } from "../content/quran-sciences-sections";
 import { PEOPLE_SECTIONS } from "../content/people-sections";
 import { AFTERLIFE_SECTIONS } from "../content/afterlife-sections";
 import { SIGNS_SECTIONS } from "../content/signs-sections";
@@ -72,6 +73,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/asma", sections: ASMA_SECTIONS },
   { route: "/childcare", sections: CHILDCARE_SECTIONS },
   { route: "/ruqya", sections: RUQYA_SECTIONS },
+  { route: "/quran-sciences", sections: QURAN_SCIENCES_SECTIONS },
   { route: "/ramadan", sections: RAMADAN_SECTIONS },
   { route: "/civilizations", sections: CIV_SECTIONS },
   { route: "/scientists", sections: SCIENTISTS_SECTIONS },
