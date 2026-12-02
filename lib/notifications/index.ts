@@ -29,6 +29,14 @@ const ADHAN_CHANNEL_IDS: Record<AdhanSoundId, string> = {
   adhan_3: "suly-adhan-3",
 };
 
+export function adhanChannelId(sound: AdhanSoundId) {
+  return ADHAN_CHANNEL_IDS[sound];
+}
+
+export function adhanSoundFile(sound: AdhanSoundId) {
+  return ADHAN_SOUND_FILES[sound];
+}
+
 export async function prepareNotificationChannel() {
   if (Platform.OS !== "android") return;
   await Promise.all([
