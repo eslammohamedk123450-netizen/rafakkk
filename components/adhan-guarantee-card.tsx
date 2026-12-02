@@ -8,11 +8,15 @@ import {
   ADHAN_TEST_DELAY_SECONDS,
   openBatteryOptimizationSettings,
   openExactAlarmSettings,
+  listScheduledPrayerAlerts,
   readScheduledAdhan,
+  rescheduleNow,
+  type ScheduledAlert,
   scheduleAdhanTest,
   type ScheduledAdhanInfo,
 } from "@/lib/notifications/adhan-guarantee";
 import { requestNotificationPermission } from "@/lib/notifications";
+import { enableAllPrayerAlerts, enabledPrayerCount } from "@/lib/notifications/enable-all";
 import { PRAYER_LABELS } from "@/lib/prayer/calculations";
 import {
   EMPTY_ACK,
@@ -59,12 +63,14 @@ export function AdhanGuaranteeCard() {
   const [location, setLocation] = useState(false);
   const [notifications, setNotifications] = useState(false);
   const [ack, setAck] = useState<GuideAck>(EMPTY_ACK);
+  const [alerts, setAlerts] = useState<ScheduledAlert[]>([]);
+  const [showList, setShowList] = useState(false);
 
   const refresh = useCallback(async () => {
     setLocation(await readLocationGranted());
     setNotifications(await readNotificationsGranted());
     setAck(await readGuideAck());
-    try { setInfo(await readScheduledAdhan()); } catch { setInfo(null); }
+    try { setInfo(await readScheduledAdhan()); setAlerts(await listScheduledPrayerAlerts()); } catch { setInfo(null); setAlerts([]); }
   }, []);
   useEffect(() => { void refresh(); }, [refresh, store.notificationPrefs, store.location?.latitude]);
   useEffect(() => {
@@ -108,6 +114,16 @@ export function AdhanGuaranteeCard() {
     setNotice(granted ? "" : t("adhanGuard.test.denied"));
     await refresh();
   };
+  const enableAll = async () => {
+    setNotice("");
+    const granted = await requestNotificationPermission();
+    if (!granted) { setNotice(t("adhanGuard.test.denied")); await refresh(); return; }
+    const next = enableAllPrayerAlerts(store);
+    updateStore(() => next);
+    try { await rescheduleNow(next); } catch { /* the automatic scheduler retries on the next change */ }
+    setNotice(store.location ? t("adhanGuard.enabled") : t("adhanGuard.enabled.noLocation"));
+    await refresh();
+  };
   const runTest = async () => {
     setNotice("");
     const granted = await requestNotificationPermission();
@@ -123,6 +139,23 @@ export function AdhanGuaranteeCard() {
       <Text style={{ color: colors.text, fontSize: 18, fontWeight: "800", textAlign: startAlign() }}>{t("adhanGuard.title")}</Text>
       <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22, fontSize: 13 }}>{t("adhanGuard.intro")}</Text>
       <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 13, fontWeight: "700" }}>{status}</Text>
+
+      <View style={{ gap: 4, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
+        <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: startAlign() }}>{t("adhanGuard.diag.title")}</Text>
+        <Text style={{ color: store.notificationPrefs.enabled ? colors.gold : colors.muted, textAlign: startAlign(), fontSize: 13 }}>{t(store.notificationPrefs.enabled ? "adhanGuard.diag.masterOn" : "adhanGuard.diag.masterOff")}</Text>
+        <Text style={{ color: enabledPrayerCount(store.notificationPrefs) === 5 ? colors.gold : colors.muted, textAlign: startAlign(), fontSize: 13 }}>{t("adhanGuard.diag.prayers", { n: enabledPrayerCount(store.notificationPrefs).toLocaleString(digits) })}</Text>
+        <Text style={{ color: store.location ? colors.gold : colors.muted, textAlign: startAlign(), fontSize: 13 }}>{store.location ? t("adhanGuard.diag.location", { name: store.location.name }) : t("adhanGuard.diag.noLocation")}</Text>
+        <SulyButton title={t("adhanGuard.enableAll")} onPress={() => void enableAll()} />
+        <Pressable onPress={() => setShowList((open) => !open)} accessibilityRole="button" style={{ paddingVertical: 6 }}>
+          <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "700", fontSize: 13 }}>{showList ? "▾ " : "◂ "}{t("adhanGuard.diag.list", { n: alerts.length.toLocaleString(digits) })}</Text>
+        </Pressable>
+        {showList ? alerts.slice(0, 20).map((alert, index) => (
+          <Text key={`${alert.prayerId}-${alert.phase}-${index}`} style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>
+            {`${PRAYER_LABELS[alert.prayerId as PrayerId] ?? alert.prayerId} · ${t(`adhanGuard.phase.${alert.phase}` as "adhanGuard.phase.time")} · ${alert.at.toLocaleString(lang === "ar" ? "ar-EG" : "en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: store.location?.timeZone })}`}
+          </Text>
+        )) : null}
+        {showList && alerts.length === 0 ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{t("adhanGuard.diag.empty")}</Text> : null}
+      </View>
 
       <Row title={t("perm.location.title")} why={t("perm.location.why")} state={autoRowState(location)} stateLabel={label(autoRowState(location))} action={t("perm.location.action")} onAction={() => void askLocation()} />
       <Row title={t("perm.notifications.title")} why={t("perm.notifications.why")} state={autoRowState(notifications)} stateLabel={label(autoRowState(notifications))} action={t("perm.notifications.action")} onAction={() => void askNotifications()} />
