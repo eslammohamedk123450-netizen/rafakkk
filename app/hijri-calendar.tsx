@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { FloatingBackButton, ScreenHeading, SulyCard, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
+import { FloatingBackButton, ScreenHeading, SulyCard, useFloatingBack, useSulyTheme, contentColumn } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import {
   formatHijriDate,
@@ -100,7 +100,7 @@ export default function HijriCalendarScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView onScroll={floating.onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 8, paddingBottom: 20, gap: 14 }}>
+      <ScrollView onScroll={floating.onScroll} scrollEventThrottle={16} contentContainerStyle={{ ...contentColumn, paddingHorizontal: 18, paddingTop: 8, paddingBottom: 20, gap: 14 }}>
         <ScreenHeading title="التقويم الهجري" subtitle="تقويم أم القرى" showBack />
 
         {month ? (

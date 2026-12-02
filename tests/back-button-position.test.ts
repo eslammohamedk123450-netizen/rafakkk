@@ -20,3 +20,12 @@ describe("موضع أزرار الرجوع والتنقل", () => {
     expect(source).toContain("scrollTopKey={page}");
   });
 });
+
+describe("عرض المحتوى على الشاشات العريضة", () => {
+  it("كل الشاشات تحدّ عرض المحتوى بـ contentColumn", () => {
+    for (const file of ["components/suly-ui.tsx", "components/section-browser.tsx", "app/hijri-calendar.tsx", "app/zakat-calculator.tsx"]) {
+      expect(read(file)).toContain("...contentColumn");
+    }
+    expect(read("components/suly-ui.tsx")).toContain("CONTENT_MAX_WIDTH = 720");
+  });
+});

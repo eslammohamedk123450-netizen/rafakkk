@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import * as Clipboard from "expo-clipboard";
-import { AppScreen, ScreenHeading, SulyCard, SulyInput, useSulyTheme } from "@/components/suly-ui";
+import { AppScreen, ScreenHeading, SulyCard, SulyInput, useSulyTheme, contentColumn } from "@/components/suly-ui";
 import { getPack } from "@/lib/library/registry";
 import { searchEntries } from "@/lib/library/search";
 
@@ -35,7 +35,7 @@ export default function LibraryBookScreen() {
         data={entries}
         keyExtractor={(entry) => entry.id}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ gap: 12, paddingBottom: 24 }}
+        contentContainerStyle={{ ...contentColumn, gap: 12, paddingBottom: 24 }}
         ListEmptyComponent={
           <SulyCard>
             <Text style={{ color: colors.muted, textAlign: "right" }}>لا توجد نتائج</Text>
