@@ -4,6 +4,7 @@ import { useRouter, type Href } from "expo-router";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { useAppStore } from "@/lib/app-store";
 import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
+import { pick } from "@/lib/i18n/localize";
 
 type ExploreItem = {
   title: string;
@@ -15,6 +16,355 @@ type ExploreItem = {
 };
 
 type ExploreGroup = { title: string; subtitle: string; icon: ExploreItem["icon"]; items: ExploreItem[] };
+
+const ITEMS_EN: Record<string, [string, string]> = {
+ "مكتبة الأحاديث": [
+  "Hadith library",
+  "Authenticated hadith by topic, with search"
+ ],
+ "الأربعون النووية بشرح مبسط": [
+  "Forty Hadith of Nawawi, simply explained",
+  "Forty-two hadith: the meaning, what we learn, and how to apply it in your day"
+ ],
+ "علوم الحديث": [
+  "Hadith sciences",
+  "Sahih, hasan and da'if, narrator criticism, and the hadith books and their grades"
+ ],
+ "القصص الإسلامية": [
+  "Islamic stories",
+  "Stories of the prophets, the Seerah, the Companions, the imams, and stories from the Sunnah"
+ ],
+ "أسماء الله الحسنى": [
+  "The names of Allah",
+  "The meaning of each name with its proof from the Quran and Sunnah"
+ ],
+ "دعاء الأنبياء": [
+  "Prayers of the prophets",
+  "Prayers of the prophets and the believers in the Quran, with their meaning from Ibn Kathir"
+ ],
+ "قصص القرآن من غير الأنبياء": [
+  "Quran stories beyond the prophets",
+  "Stories not about prophets: the owner of the two gardens, the people of the elephant, and more"
+ ],
+ "قصص للأطفال": [
+  "Stories for children",
+  "Short, simple stories for a parent to read to their children, from the Quran and Sunnah"
+ ],
+ "وصايا القرآن": [
+  "Counsel of the Quran",
+  "The counsel of Luqman, Al-An'am, Al-Isra, and the etiquette of Al-Hujurat, with meaning from Ibn Kathir"
+ ],
+ "أذكار ودعاء المواقف": [
+  "Supplications for situations",
+  "Adhkar and supplications for daily situations, from Hisn al-Muslim and authentic hadith"
+ ],
+ "علوم القرآن والتجويد": [
+  "Quran sciences and tajweed",
+  "Revelation and compilation, Makki and Madani, reasons of revelation, tajweed rules, recitation etiquette, and virtues of the surahs"
+ ],
+ "تعريف بسور القرآن": [
+  "Introducing the surahs",
+  "When each surah was revealed, its theme, and its virtue, from what is established in the Sahihayn"
+ ],
+ "احفظ وتعلّم": [
+  "Memorize and learn",
+  "A plan to memorize hadith, adhkar and verses, with review and reminders"
+ ],
+ "معلومات سريعة": [
+  "Quick facts",
+  "Numbers and facts from the Mushaf and the adhkar, with a short quiz"
+ ],
+ "المسارات التعليمية": [
+  "Learning paths",
+  "7, 14 and 30 day plans: new Muslim, prayer from scratch, family life, and Quran habits for children"
+ ],
+ "المسلم الجديد: أول خطوات في الإسلام": [
+  "New Muslim: first steps in Islam",
+  "The meaning of the two testimonies, first wudu, first prayer, first Ramadan, and dealing with family, in full ordered lessons"
+ ],
+ "الطهارة والصلاة": [
+  "Purification and prayer",
+  "Wudu, ghusl and tayammum step by step, with illustrations"
+ ],
+ "الصلاة تفصيليًا": [
+  "Prayer in detail",
+  "Forgetfulness, travel, illness, Friday, congregation and sunnahs, from Dar al-Ifta fatwas"
+ ],
+ "أحكام الأعذار": [
+  "Rulings on excuses",
+  "Menstruation, postnatal bleeding, irregular bleeding, and making up fasts"
+ ],
+ "متتبع الصيام": [
+  "Fasting tracker",
+  "Mondays and Thursdays, the white days, Arafah, Ashura, and six of Shawwal, with reminders and a count of the days you fasted"
+ ],
+ "عداد قضاء الصلوات": [
+  "Missed prayers counter",
+  "Enter how many prayers you missed, reduce it with each one made up, and track what remains and the expected finish date"
+ ],
+ "الصيام وشهر رمضان": [
+  "Fasting and Ramadan",
+  "Verses on fasting, its rulings, the virtue of Ramadan and Laylat al-Qadr, from the Quran and Ibn Kathir"
+ ],
+ "رمضان والصيام والأعياد": [
+  "Ramadan, fasting and Eids",
+  "Fasting, Taraweeh, Laylat al-Qadr, Zakat al-Fitr, Eid and the sacrifice"
+ ],
+ "شهور الهجرة ومواسم الطاعة": [
+  "Hijri months and seasons of worship",
+  "Muharram, Rajab, Sha'ban, the last ten nights, the first ten days of Dhul Hijjah, six of Shawwal, and the white days"
+ ],
+ "دليل الزكاة": [
+  "Zakat guide",
+  "Who must pay, crops, and recipients, with a simple calculator and links to the Zakat lessons in the school"
+ ],
+ "الزكاة وتزكية المال": [
+  "Zakat and purifying wealth",
+  "Verses on spending, Zakat, charity and purifying wealth, from the Quran"
+ ],
+ "الحج والعمرة والمناسك": [
+  "Hajj, Umrah and rites",
+  "Ihram, tawaf, sa'i, Arafah, stoning, the sacrifice, and the penalty offering"
+ ],
+ "الحج والعمرة من القرآن": [
+  "Hajj and Umrah in the Quran",
+  "The House of Allah, the rites and symbols, and their wisdom, from the Quran"
+ ],
+ "الحلال والحرام في الطعام واللباس": [
+  "Halal and haram in food and clothing",
+  "Slaughter, meat, seafood, additives, perfumes, gold and silk"
+ ],
+ "الرقية الشرعية": [
+  "Ruqyah",
+  "Ruqyah and protection from the Quran, Sahih al-Bukhari and Muslim, and Dar al-Ifta fatwas"
+ ],
+ "رحلة الآخرة": [
+  "Journey to the Hereafter",
+  "Resurrection, gathering, reckoning, the Pool, the Sirat, intercession, Paradise and Hell"
+ ],
+ "الجنائز والآخرة وأحوال القلب": [
+  "Funerals, the Hereafter and states of the heart",
+  "Washing, prayer, burial, condolence, the grave, the Scale, repentance, trust in Allah and gratitude"
+ ],
+ "علامات الساعة": [
+  "Signs of the Hour",
+  "The minor and major signs in order, from the hadith of Bukhari and Muslim"
+ ],
+ "أركان الإيمان والعقيدة": [
+  "Pillars of faith and creed",
+  "The six pillars, tawhid, angels, books, messengers, destiny and the unseen"
+ ],
+ "أخلاق القلوب": [
+  "Character of the heart",
+  "Fear, hope, contentment, patience and other works of the heart, from Dar al-Ifta fatwas and articles"
+ ],
+ "الأسرة والمجتمع": [
+  "Family and society",
+  "Good companionship, raising children, honoring parents, and dealing with people"
+ ],
+ "الخطوبة والزواج": [
+  "Engagement and marriage",
+  "The dowry, the list, the bride's consent, and the guardian"
+ ],
+ "الطلاق والخلع والعدة": [
+  "Divorce, khul' and iddah",
+  "Conditions of divorce, innovative divorce, khul', iddah, maintenance, custody, return, and the rights of the divorced woman"
+ ],
+ "شرح المواريث": [
+  "Inheritance explained",
+  "Verses of inheritance, barriers to inheriting, what is taken from the estate, and scholarly differences"
+ ],
+ "الأيمان والنذور": [
+  "Oaths and vows",
+  "The ruling on oaths, their types, expiation, the false oath, vows, and fulfilling them"
+ ],
+ "رعاية الطفل": [
+  "Child care",
+  "The child's rights, breastfeeding, naming, aqiqah, and teaching worship"
+ ],
+ "أحكام المولود": [
+  "Rulings for a newborn",
+  "The adhan, tahnik, naming, aqiqah, circumcision, breastfeeding, and supplications for the newborn"
+ ],
+ "عبادات الأطفال": [
+  "Worship for children",
+  "We learn prayer, fasting and dhikr: wudu step by step, prayer, gradual fasting, adhkar and mosque etiquette"
+ ],
+ "بيت الأخلاق والمودة": [
+  "House of character and affection",
+  "Gentleness, greeting, cooperation, generosity, and controlling anger"
+ ],
+ "الآداب": [
+  "Etiquette",
+  "Etiquette of eating and drinking, sleep, greeting, home, mosque, travel, visiting the sick, and neighbors"
+ ],
+ "حفظ اللسان": [
+  "Guarding the tongue",
+  "Truthfulness, lying, backbiting, gossip, and reconciling between people"
+ ],
+ "الرحمة بالخلق": [
+  "Mercy to creation",
+  "Kindness to animals, merciful slaughter, water, trees, the environment, the weak, servants and neighbors"
+ ],
+ "سلوكيات الفرد والمجتمع": [
+  "Conduct of individual and society",
+  "Lessons and real stories from Sahih al-Bukhari: repentance, trust, mercy and generosity"
+ ],
+ "التعامل مع الناس وحل المشكلات": [
+  "Dealing with people and solving problems",
+  "Debts, envy, quarrels, suspicion, trust and covenants, from Dar al-Ifta fatwas"
+ ],
+ "قضايا وفتاوى معاصرة": [
+  "Contemporary issues and fatwas",
+  "Cryptocurrency, banks, insurance, online work, video games and more, from Dar al-Ifta fatwas"
+ ],
+ "المال الحديث": [
+  "Modern finance",
+  "Banks, certificates, funds, insurance, work and e-commerce, from Dar al-Ifta fatwas"
+ ],
+ "الإسلام والتقنية ووسائل التواصل": [
+  "Islam, technology and social media",
+  "Online backbiting, privacy, photography, games, rumors, phone addiction, dealing with strangers, and earning online"
+ ],
+ "أحكام السفر والغربة": [
+  "Rulings on travel and living abroad",
+  "Shortening prayer, the traveler's fast, Friday, Zakat, sacrifice, living in a foreign country, and etiquette of being abroad"
+ ],
+ "الصحة والإسعافات": [
+  "Health and first aid",
+  "Burns, choking, drowning, seizures and head injuries"
+ ],
+ "أسئلة يسألها غير المسلمين": [
+  "Questions non-Muslims ask",
+  "God, the Messiah, Mary, jihad, hijab, polygyny, legal penalties and the spread of Islam"
+ ],
+ "مشكلتك": [
+  "Your problem",
+  "Pick your problem and the answer appears"
+ ],
+ "قبل أن تقدم": [
+  "Before you proceed",
+  "Facing a big step? Review the authenticated lessons before you begin"
+ ],
+ "المدرسة الدينية": [
+  "Religious school",
+  "Worship, the heart, transactions, health, funerals and knowledge, from the Quran and Sunnah"
+ ],
+ "العلوم": [
+  "The sciences",
+  "The divisions of the religious, rational and natural sciences, from Ibn Khaldun's Muqaddimah"
+ ],
+ "القواعد الفقهية الميسرة": [
+  "Simplified legal maxims",
+  "Matters are judged by their intentions, certainty is not removed by doubt, and others: meaning, proof and application"
+ ],
+ "أسئلة الشباب بأدب": [
+  "Young people's questions, politely",
+  "Faith, destiny, knowledge, hijab, mixing, and whom to ask when in doubt"
+ ],
+ "السيرة النبوية": [
+  "The Prophet's biography",
+  "Chaptered lessons on the life of the Prophet (peace be upon him), from birth to death"
+ ],
+ "شمائل النبي ﷺ وأخلاقه": [
+  "The Prophet's ﷺ character and manners",
+  "His generosity, forbearance, humility, loyalty, and treatment of his family and children"
+ ],
+ "سير الأعلام والشخصيات": [
+  "Biographies of notable figures",
+  "Chaptered lessons on the Rightly Guided Caliphs, the great Companions and the imams"
+ ],
+ "الصحابيات": [
+  "Women of the Companions",
+  "Umm Atiyyah al-Ansariyyah, Asma bint Umays and Umm Haram bint Milhan: lives of the Companions' women from the Sahihayn and Al-Bidayah wa'l-Nihayah"
+ ],
+ "القادة والأبطال": [
+  "Leaders and heroes",
+  "Saladin, Qutuz, Tariq ibn Ziyad, Ibn Battuta, Sa'd ibn Abi Waqqas, Khalid ibn al-Walid and the conquest of Mada'in"
+ ],
+ "العلماء المسلمون": [
+  "Muslim scholars",
+  "Al-Khwarizmi, Ibn al-Haytham, Al-Razi, Ibn Sina, Al-Biruni and Jabir ibn Hayyan"
+ ],
+ "الدول الإسلامية عبر التاريخ": [
+  "Islamic states through history",
+  "The Umayyads, Abbasids, Fatimids, Seljuks, Ayyubids, Mongols, Ottomans and the Crusades"
+ ],
+ "معارك ومحطات فاصلة": [
+  "Decisive battles and milestones",
+  "Mu'tah, Tabuk, Yamama, Qadisiyyah, Yarmuk, the conquest of Egypt and Andalusia, Hattin, Ain Jalut and the conquest of Constantinople"
+ ],
+ "الثقافات والحضارات": [
+  "Cultures and civilizations",
+  "Centers of learning, scholars of the nations, and comparisons between cultures"
+ ],
+ "الدول والحضارات": [
+  "States and civilizations",
+  "Historical lectures in chapters: Greece and others"
+ ],
+ "الأديان والملل": [
+  "Religions and sects",
+  "Neutral cultural descriptions from Ibn Kathir and Ibn al-Nadim's Fihrist"
+ ],
+ "أدوات الصلاة": [
+  "Prayer tools",
+  "Prayer times, qibla and calendar in one place"
+ ],
+ "عدّاد الأذكار اليومي": [
+  "Daily dhikr counter",
+  "Daily goals from the Sunnah with a counter at your fingertip"
+ ],
+ "خطة ختم رمضان": [
+  "Ramadan Quran completion plan",
+  "Spread the rest of the Mushaf over the remaining days of the month"
+ ],
+ "حاسبة المواريث المبسطة": [
+  "Simple inheritance calculator",
+  "A guideline estimate of the shares of close heirs"
+ ],
+ "المساجد القريبة": [
+  "Nearby mosques",
+  "Open a search for mosques around your location"
+ ],
+ "المفضلة": [
+  "Favorites",
+  "The adhkar and hadith you saved"
+ ],
+ "إنجازاتي": [
+  "My achievements",
+  "Review your progress and records"
+ ],
+ "الإعدادات": [
+  "Settings",
+  "Manage location, prayer times and alerts"
+ ]
+};
+const GROUPS_EN: Record<string, [string, string]> = {
+ "القرآن والحديث والأذكار": [
+  "Quran, hadith and adhkar",
+  "Hadith, stories, names and supplications"
+ ],
+ "العبادات": [
+  "Worship",
+  "Prayer, purification, fasting, Zakat, Hajj and ruqyah"
+ ],
+ "الآخرة والقلب": [
+  "The Hereafter and the heart",
+  "Funerals, death, signs of the Hour and states of the heart"
+ ],
+ "الأسرة والحياة اليومية": [
+  "Family and daily life",
+  "Home, marriage, children, etiquette and dealing with people"
+ ],
+ "العلم والتاريخ": [
+  "Knowledge and history",
+  "Religious school, sciences, biographies, civilizations and religions"
+ ],
+ "أدواتي": [
+  "My tools",
+  "Prayer, mosques, favorites, achievements and settings"
+ ]
+};
 
 // أقسام المزيد مجمعة تحت عناوين صغيرة ليسهل الوصول، والبحث يغطي كل الأقسام.
 type TranslateFn = ReturnType<typeof useLanguage>["t"];
@@ -171,27 +521,27 @@ export default function ExploreScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading title="استكشف" subtitle="خدمات وأقسام التطبيق" />
+      <ScreenHeading title={pick("استكشف", "Explore")} subtitle={pick("خدمات وأقسام التطبيق", "App services and sections")} />
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: startAlign() }}>ابدأ من المكان الذي تحتاجه</Text>
-        <Text style={{ color: colors.muted, lineHeight: 21, textAlign: startAlign() }}>الخدمات المتاحة تفتح أقسام التطبيق مباشرة، والميزات التي لم تكتمل موضّح أنها قيد الإعداد.</Text>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: startAlign() }}>{pick("ابدأ من المكان الذي تحتاجه", "Start where you need")}</Text>
+        <Text style={{ color: colors.muted, lineHeight: 21, textAlign: startAlign() }}>{pick("الخدمات المتاحة تفتح أقسام التطبيق مباشرة، والميزات التي لم تكتمل موضّح أنها قيد الإعداد.", "Available services open app sections directly; unfinished features are marked as in preparation.")}</Text>
       </SulyCard>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="ابحث في كل التطبيق"
+        accessibilityLabel={pick("ابحث في كل التطبيق", "Search the whole app")}
         onPress={() => router.push("/search" as never)}
         style={({ pressed }) => ({ flexDirection: rowDir(), alignItems: "center", gap: 10, borderRadius: 19, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.surface, padding: 14, opacity: pressed ? 0.75 : 1 })}
       >
         <MaterialCommunityIcons name="magnify" size={24} color={colors.gold} />
-        <Text style={{ color: colors.muted, fontSize: 14, textAlign: startAlign(), flex: 1 }}>ابحث في الأقسام والأحاديث والقصص</Text>
+        <Text style={{ color: colors.muted, fontSize: 14, textAlign: startAlign(), flex: 1 }}>{pick("ابحث في الأقسام والأحاديث والقصص", "Search sections, hadith and stories")}</Text>
       </Pressable>
       {buildGroups(t).map((group) => (
         <View key={group.title} style={{ gap: 10 }}>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, marginTop: 8 }}>
             <MaterialCommunityIcons name={group.icon} size={22} color={colors.gold} />
             <View style={{ flex: 1 }}>
-              <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{group.title}</Text>
-              <Text style={{ color: colors.muted, fontSize: 11.5, textAlign: startAlign() }}>{group.subtitle}</Text>
+              <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{pick(group.title, GROUPS_EN[group.title]?.[0] ?? group.title)}</Text>
+              <Text style={{ color: colors.muted, fontSize: 11.5, textAlign: startAlign() }}>{pick(group.subtitle, GROUPS_EN[group.title]?.[1] ?? group.subtitle)}</Text>
             </View>
           </View>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 10 }}>
@@ -217,8 +567,8 @@ export default function ExploreScreen() {
                 <MaterialCommunityIcons name={item.icon} size={23} color={colors.gold} />
               </View>
               <View style={{ alignItems: "flex-end", gap: 4 }}>
-                <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800", textAlign: startAlign() }}>{item.title}</Text>
-                <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 17, textAlign: startAlign() }}>{item.comingSoon ? "قريبًا" : item.subtitle}</Text>
+                <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800", textAlign: startAlign() }}>{pick(item.title, ITEMS_EN[item.title]?.[0] ?? item.title)}</Text>
+                <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 17, textAlign: startAlign() }}>{item.comingSoon ? pick("قريبًا", "Coming soon") : pick(item.subtitle, ITEMS_EN[item.title]?.[1] ?? item.subtitle)}</Text>
               </View>
             </Pressable>
           ))}
