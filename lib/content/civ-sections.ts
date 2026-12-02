@@ -1,6 +1,7 @@
 import type { FamilySection } from "./family-data";
 import { CIV_GREEKS_TOPICS } from "./civ-greeks-data";
 import { CIV_ROMANS_TOPICS } from "./civ-romans-data";
+import { CIV_PERSIANS_TOPICS } from "./civ-persians-data";
 
 // كل حضارة أو دولة قسم، وكل قسم فيه محاضرتها مقسّمة إلى فصول.
 export const CIV_SECTIONS: FamilySection[] = [
@@ -15,5 +16,11 @@ export const CIV_SECTIONS: FamilySection[] = [
     title: "الروم",
     description: "من أغسطس قيصر إلى هرقل، وصراع الروم والفرس، وظهور العرب.",
     topics: CIV_ROMANS_TOPICS,
+  },
+  {
+    id: "civ-persians",
+    title: "الفرس",
+    description: "من أردشير مؤسس الدولة الساسانية إلى أنوشروان وأبرويز، وسقوط ملكهم أمام العرب.",
+    topics: CIV_PERSIANS_TOPICS,
   },
 ];
