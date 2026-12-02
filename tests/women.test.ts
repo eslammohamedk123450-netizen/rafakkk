@@ -35,7 +35,7 @@ describe("قسم أحكام المرأة", () => {
     expect(new Set(WOMEN_TOPICS.map((t) => t.id)).size).toBe(WOMEN_TOPICS.length);
     for (const topic of WOMEN_TOPICS) {
       expect(topic.items.length, topic.id).toBeGreaterThan(0);
-      expect(topic.lesson.reference, topic.id).toMatch(/^دار الإفتاء المصرية، (فتوى رقم [٠-٩]+ بعنوان «.+»|مقال) بتاريخ /);
+      expect(topic.lesson.reference, topic.id).toMatch(/^دار الإفتاء المصرية، (فتوى (رقم [٠-٩]+ )?بعنوان «.+»|مقال) بتاريخ /);
       expect(topic.lesson.text, topic.id).not.toMatch(/الإفتاء|[A-Za-z]/);
     }
   });
@@ -75,10 +75,10 @@ describe("قسم أحكام المرأة", () => {
   });
 
   it("أرقام صحيح مسلم هي أرقام عبد الباقي المعروفة", () => {
-    const expected = new Set(["٣٣٥", "١١٤٦", "٣٣٤", "٨٩٠", "١٤٤٤", "١٤٨٤"]);
-    const got = WOMEN_TOPICS.flatMap((t) => t.items).filter((i) => /صحيح مسلم/.test(i.reference ?? ""));
+    const expected = new Set(["٣٣٥", "١١٤٦", "٣٣٤", "٨٩٠", "١٤٤٤", "١٤٨٤", "١٤٨٣", "٣٣٢", "١٣٤١", "١٤٢١", "٢١٢٨"]);
+    const got = [...new Set(WOMEN_TOPICS.flatMap((t) => t.items).filter((i) => /صحيح مسلم/.test(i.reference ?? "")).map((i) => i.reference ?? ""))];
     expect(got.length).toBe(expected.size);
-    for (const i of got) expect(expected.has((i.reference ?? "").replace("صحيح مسلم، حديث ", "")), i.reference).toBe(true);
+    for (const r of got) expect(expected.has(r.replace("صحيح مسلم، حديث ", "")), r).toBe(true);
   });
 
   it("النص المعروض هو فقرات الأرشيف بالضبط وخالٍ من الإنجليزية والروابط", () => {
@@ -87,6 +87,31 @@ describe("قسم أحكام المرأة", () => {
       expect(topic.plainLesson.text, topic.id).toBe(joined);
       expect(topic.plainLesson.text).not.toMatch(/[A-Za-z]|https?:|www\./);
       expect(topic.title).not.toMatch(/[A-Za-z]/);
+    }
+  });
+
+
+  it("فصول الدروس الموسعة ثلاثة على الأقل واقتباساتها حرفية من الأرشيف", () => {
+    const QURAN = JSON.parse(readFileSync(new URL("../assets/quran/quran-data.json", import.meta.url), "utf8"));
+    const VERSES: string[] = QURAN.pages.flatMap((pg: [number, number, string][]) => pg.map(([, , t]) => words(t).join(" ")));
+    const FULLTEXTS = Object.values(HADITH.items).map((h) => words(h.fullText).join(" "));
+    for (const topic of WOMEN_TOPICS) {
+      if (!topic.lecture) continue;
+      expect(topic.lecture.chapters.length, topic.id).toBeGreaterThanOrEqual(3);
+      for (const ch of topic.lecture.chapters) {
+        if (ch.paragraphs.length > 1) expect(ch.paragraphs[0], `${topic.id}: أول فقرة فيها اقتباس`).not.toContain("«");
+        for (const p of ch.paragraphs) {
+          expect(p, topic.id).not.toMatch(/حدثنا|أخبرنا|[A-Za-z]|https?:/);
+          for (const m of p.matchAll(/«([^»]+)»/g)) {
+            const q = words(m[1]).join(" ");
+            expect(FULLTEXTS.some((f) => f.includes(q)), `${topic.id}: حديث غير حرفي: ${m[1].slice(0, 40)}`).toBe(true);
+          }
+          for (const m of p.matchAll(/﴿([^﴾]+)﴾/g)) {
+            const q = words(m[1]).join(" ");
+            expect(VERSES.some((v) => v.includes(q)), `${topic.id}: آية غير حرفية: ${m[1].slice(0, 40)}`).toBe(true);
+          }
+        }
+      }
     }
   });
 
