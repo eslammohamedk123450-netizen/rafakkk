@@ -43,24 +43,30 @@ function formatCountdown(target: Date, now: number) {
   return [hours, minutes, remainder].map((value) => arabicDigits(value).padStart(2, "٠")).join(":");
 }
 
+/** العدّ التنازلي له مؤقته الخاص حتى لا تُعاد رسم تبويب الصلاة كله كل ثانية. */
+function Countdown({ target, style }: { target: Date; style: object }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [target]);
+  return <Text style={style}>{formatCountdown(target, now)}</Text>;
+}
+
 export default function PrayerScreen() {
   const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
   const todayKey = localDateKey(new Date(), store.location?.timeZone);
   const [selectedDay, setSelectedDay] = useState(todayKey);
-  const [now, setNow] = useState(() => Date.now());
+  const [boundary, setBoundary] = useState(0);
   const [soundPickerOpen, setSoundPickerOpen] = useState(false);
   const [playingSound, setPlayingSound] = useState<AdhanSoundId | null>(null);
   const [alertNotice, setAlertNotice] = useState("");
   const selectedSound = store.notificationPrefs.adhanSound ?? "adhan_1";
   const player = useAudioPlayer(ADHAN_SOUNDS[0].source);
   const playerStatus = useAudioPlayerStatus(player);
-
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   const log = store.prayerLogs[selectedDay] ?? {};
   const completedCount = Object.values(log).filter((value) => value === "completed").length;
@@ -70,12 +76,19 @@ export default function PrayerScreen() {
     if (!store.location || !todayTimes) return null;
     const next = PRAYER_IDS
       .map((id) => ({ id, time: todayTimes[id] }))
-      .filter((item) => item.time.getTime() > now)
+      .filter((item) => item.time.getTime() > Date.now())
       .sort((a, b) => a.time.getTime() - b.time.getTime())[0];
     if (next) return next;
     const tomorrow = calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(shiftDateKey(todayKey, 1)), store.calculationMethod, store.asrSchool);
     return { id: "fajr" as PrayerId, time: tomorrow.fajr };
-  }, [store.location, store.calculationMethod, store.asrSchool, todayTimes, todayKey, now]);
+  }, [store.location, store.calculationMethod, store.asrSchool, todayTimes, todayKey, boundary]);
+  // إعادة حساب الصلاة القادمة مرة واحدة عند حلول موعدها بدل كل ثانية.
+  const nextTime = nextPrayer?.time.getTime() ?? null;
+  useEffect(() => {
+    if (nextTime === null) return;
+    const timer = setTimeout(() => setBoundary((value) => value + 1), Math.min(2_000_000_000, Math.max(1000, nextTime - Date.now() + 500)));
+    return () => clearTimeout(timer);
+  }, [nextTime]);
   const dateLabel = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(dateFromKey(selectedDay));
 
   const togglePrayer = (id: PrayerId) => {
@@ -164,7 +177,7 @@ export default function PrayerScreen() {
           <Text style={{ color: "#D7EBDD", textAlign: startAlign(), fontSize: 13, fontWeight: "600" }}>الصلاة القادمة</Text>
           <Text style={{ color: "#FFFFFF", textAlign: startAlign(), fontSize: 25, fontWeight: "800" }}>{PRAYER_LABELS[nextPrayer.id]}</Text>
           <Text style={{ color: "#FFFFFF", textAlign: startAlign(), fontSize: 17, fontWeight: "700" }}>{formatPrayerTime(nextPrayer.time, store.location.timeZone)}</Text>
-          <Text style={{ color: "#F0DFAE", textAlign: startAlign(), fontSize: 27, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{formatCountdown(nextPrayer.time, now)}</Text>
+          <Countdown target={nextPrayer.time} style={{ color: "#F0DFAE", textAlign: startAlign(), fontSize: 27, fontWeight: "800", fontVariant: ["tabular-nums"] }} />
           <View style={{ height: 1, backgroundColor: "rgba(255,255,255,0.24)", marginVertical: 3 }} />
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 7 }}>
             <Text style={{ color: "#FFFFFF", fontSize: 13 }}>{store.location.name}</Text>

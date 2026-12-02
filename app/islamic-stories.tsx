@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { useLocalSearchParams } from "expo-router";
+import { useEffect, useRef, useState } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
@@ -118,9 +118,13 @@ export default function IslamicStoriesScreen() {
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
   const { story: storyParam } = useLocalSearchParams<{ story?: string }>();
+  const router = useRouter();
+  /** القصة فُتحت من رابط (البحث مثلًا): الرجوع منها يعود إلى الشاشة التي جاء منها لا إلى قائمة القصص. */
+  const openedFromLink = useRef(false);
   useEffect(() => {
     const target = storyParam ? STORIES.find((story) => story.id === String(storyParam)) : undefined;
     if (target) {
+      openedFromLink.current = true;
       setActiveGroupId(target.group);
       setActiveStoryId(target.id);
       setPageIndex(0);
@@ -133,11 +137,18 @@ export default function IslamicStoriesScreen() {
   const groupStories = activeGroupId ? STORIES.filter((story) => story.group === activeGroupId) : [];
 
   const openStory = (story: QuranStory) => {
+    openedFromLink.current = false;
     setActiveStoryId(story.id);
     setPageIndex(0);
   };
 
   const closeStory = () => {
+    if (openedFromLink.current && router.canGoBack()) {
+      openedFromLink.current = false;
+      router.back();
+      return;
+    }
+    openedFromLink.current = false;
     setActiveStoryId(null);
     setPageIndex(0);
   };
