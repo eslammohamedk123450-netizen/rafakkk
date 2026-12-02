@@ -5,7 +5,7 @@ import { useSulyTheme } from "@/components/suly-ui";
 import { canInstall, isIosBrowser, isStandalone, promptInstall, subscribeInstall } from "@/lib/pwa";
 import { rowDir, startAlign } from "@/lib/i18n";
 
-export const INSTALL_LABEL = "ثبّت التطبيق على جهازك";
+export const INSTALL_LABEL = "أضف رفيق إلى الشاشة الرئيسية";
 export const INSTALL_IOS_HINT = "للتثبيت على الآيفون: اضغط زر المشاركة في المتصفح ثم اختر إضافة إلى الشاشة الرئيسية.";
 
 export function PwaInstallButton() {

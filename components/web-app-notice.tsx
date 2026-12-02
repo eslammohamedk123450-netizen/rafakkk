@@ -1,14 +1,17 @@
-import { Platform, Text, View } from "react-native";
+import { Linking, Platform, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSulyTheme } from "@/components/suly-ui";
 import { PwaInstallButton } from "@/components/pwa-install-button";
 import { rowDir, startAlign } from "@/lib/i18n";
 
-export const WEB_NOTICE_TITLE = "بعض الميزات تحتاج تطبيق أندرويد";
+export const WEB_NOTICE_TITLE = "نسخة الويب وتطبيق أندرويد";
+// ضع هنا رابط تحميل ملف APK العام (مثلًا صفحة إصدارات GitHub). إذا ظل فارغًا يختفي زر التحميل.
+export const APK_DOWNLOAD_URL = "";
+export const APK_BUTTON_LABEL = "حمّل تطبيق أندرويد (APK) للأذان والتنبيهات";
 export const WEB_NOTICE_ITEMS: { icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"]; text: string }[] = [
-  { icon: "bell-ring-outline", text: "الأذان وتنبيهات الصلاة في الخلفية" },
-  { icon: "alarm", text: "المنبه والتذكيرات" },
-  { icon: "headphones", text: "الصوتيات الكبيرة" },
+  { icon: "bell-ring-outline", text: "الأذان وتنبيهات الصلاة في الخلفية (في تطبيق أندرويد فقط)" },
+  { icon: "alarm", text: "المنبه والتذكيرات (في تطبيق أندرويد فقط)" },
+  { icon: "headphones", text: "الصوتيات الكبيرة (في تطبيق أندرويد فقط)" },
 ];
 
 export function WebAppNotice() {
@@ -28,8 +31,19 @@ export function WebAppNotice() {
           </View>
         ))}
       </View>
-      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 19, textAlign: startAlign() }}>باقي الميزات تعمل هنا كما في التطبيق، وبعد أول زيارة تعمل بدون إنترنت.</Text>
+      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 19, textAlign: startAlign() }}>تثبيت نسخة الويب يضيف رفيق إلى شاشتك الرئيسية ويعمل بدون إنترنت بعد أول زيارة، لكنه لا يشغّل الأذان ولا تنبيهات الصلاة. باقي المحتوى هو نفسه في النسختين.</Text>
       <PwaInstallButton />
+      {APK_DOWNLOAD_URL ? (
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={APK_BUTTON_LABEL}
+          onPress={() => void Linking.openURL(APK_DOWNLOAD_URL)}
+          style={({ pressed }) => ({ flexDirection: rowDir(), alignItems: "center", justifyContent: "center", gap: 8, borderColor: colors.gold, borderWidth: 1, borderRadius: 14, paddingVertical: 11, opacity: pressed ? 0.8 : 1 })}
+        >
+          <MaterialCommunityIcons name="android" size={20} color={colors.gold} />
+          <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800" }}>{APK_BUTTON_LABEL}</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
