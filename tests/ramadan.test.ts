@@ -68,8 +68,8 @@ const SOURCE_KEY: Record<string, string[]> = {
 
 describe("رمضان والصيام والأعياد", () => {
   it("القسم مسجل وفيه اثنان وثلاثون موضوعًا في خمسة مجالات", () => {
-    expect(RAMADAN_SECTIONS.length).toBe(5);
-    expect(RAMADAN_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(43);
+    expect(RAMADAN_SECTIONS.length).toBe(6);
+    expect(RAMADAN_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(44);
     expect(RAMADAN_TOPICS.map((t) => t.id)).toEqual(["niyyah", "mufattirat", "sick-traveler", "qada-fidya", "intentional", "suhoor", "taraweeh", "qiyam-khatm", "qadr", "itikaf", "zakat-fitr", "eid-prayer", "takbeer", "eid-adab", "udhiya-hukm", "udhiya-shurut", "shawwal", "arafah", "traveler", "traveler-start", "ashura", "white-days", "nafl-qada", "siwak-fursha", "huqan", "tabarrud", "hayd", "hamil-murdi", "qay-balgham", "qatra-ayn", "jumua-sawm", "hijama-dam", "dukhan", "bakhakh", "madmada", "baqaya", "balal", "imsak-time", "fadl-sawm", "yaum-shakk", "shaaban-sawm", "sawm-dawud", "ithnayn-khamis"]);
   });
 
