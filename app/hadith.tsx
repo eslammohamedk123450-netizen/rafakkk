@@ -23,7 +23,11 @@ import {
 import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
 import { ShareCardModal } from "@/components/share-card-modal";
 import { canShareAsCard, type ShareCardData } from "@/lib/share-card";
+import { pick } from "@/lib/i18n/localize";
+import { getLang } from "@/lib/i18n/core";
 
+const CATEGORY_EN: Record<string, string> = {"الكل": "All", "أحاديث مختارة": "Selected hadiths", "الإخلاص والنية": "Sincerity and Intention", "الأخلاق": "Character", "الرحمة والرفق": "Mercy and Gentleness", "الصلاة": "Prayer", "العلم": "Knowledge", "الأسرة": "Family", "الصدق والأمانة": "Honesty and Trust", "الأربعون النووية": "The Forty Nawawi", "الإيمان": "Faith", "الطهارة": "Purification", "الصيام": "Fasting", "الصدقة والإنفاق": "Charity and Spending", "الذكر والدعاء": "Remembrance and Supplication", "الصبر والتوكل": "Patience and Reliance on Allah", "التوبة": "Repentance", "الجيرة والأرحام": "Neighbors and Kinship", "القرآن": "The Quran", "المعاملات وحقوق الناس": "Dealings and People's Rights", "الموت والآخرة": "Death and the Hereafter", "الحياء": "Modesty"};
+const catLabel = (c: string) => (getLang() === "en" ? CATEGORY_EN[c] ?? c : c);
 const FEATURED = "أحاديث مختارة";
 const FAVORITE_PREFIX = "حديث-";
 const FILTER_ICONS: Record<string, React.ComponentProps<typeof import("@expo/vector-icons").MaterialCommunityIcons>["name"]> = {
@@ -117,18 +121,18 @@ function HadithCard({
       <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between" }}>
         <View style={{ backgroundColor: colors.card, borderRadius: 99, paddingHorizontal: 11, paddingVertical: 6 }}>
           <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>
-            {hadith.nawawi ? `${NAWAWI_CATEGORY} · الحديث ${formatHadithNumber(hadith.nawawi)}` : hadith.category}
+            {hadith.nawawi ? pick(`${NAWAWI_CATEGORY} · الحديث ${formatHadithNumber(hadith.nawawi)}`, `${catLabel(NAWAWI_CATEGORY)} · Hadith ${hadith.nawawi}`) : catLabel(hadith.category)}
           </Text>
         </View>
         {hadith.source && isDisputedHadith(hadith.source) ? (
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 5, borderColor: colors.gold, borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
             <MaterialCommunityIcons name="alert-circle-outline" size={14} color={colors.gold} />
-            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{DISPUTED_HADITH_LABEL}</Text>
+            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{pick(DISPUTED_HADITH_LABEL, "Grading disputed")}</Text>
           </View>
         ) : null}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={favorite ? "إزالة الحديث من المفضلة" : "إضافة الحديث إلى المفضلة"}
+          accessibilityLabel={favorite ? pick("إزالة الحديث من المفضلة", "Remove hadith from favorites") : pick("إضافة الحديث إلى المفضلة", "Add hadith to favorites")}
           onPress={onFavorite}
           hitSlop={8}
           style={{ padding: 5 }}
@@ -142,7 +146,7 @@ function HadithCard({
       </Text>
 
       <View style={{ gap: 5, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>الراوي: {hadith.narrator}</Text>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("الراوي: ", "Narrator: ")}{hadith.narrator}</Text>
         <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>
           {formatHadithReference(hadith)}
         </Text>
@@ -150,13 +154,13 @@ function HadithCard({
 
       <View style={{ flexDirection: rowDir(), gap: 8 }}>
         <HadithAction
-          title={copied ? "تم النسخ" : "نسخ الحديث"}
+          title={copied ? pick("تم النسخ", "Copied") : pick("نسخ الحديث", "Copy hadith")}
           icon={copied ? "check" : "content-copy"}
           onPress={onCopy}
           selected={copied}
         />
         <HadithAction
-          title={favorite ? "في المفضلة" : "إضافة للمفضلة"}
+          title={favorite ? pick("في المفضلة", "In favorites") : pick("إضافة للمفضلة", "Add to favorites")}
           icon={favorite ? "heart" : "heart-outline"}
           onPress={onFavorite}
           selected={favorite}
@@ -166,7 +170,7 @@ function HadithCard({
       </View>
       {copyError ? (
         <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>
-          تعذّر النسخ؛ حاول مرة أخرى
+          {pick("تعذّر النسخ؛ حاول مرة أخرى", "Could not copy; try again")}
         </Text>
       ) : null}
     </SulyCard>
@@ -227,7 +231,7 @@ export default function HadithScreen() {
   };
 
   const copyHadith = async (hadith: Hadith) => {
-    const text = hadith.text + "\nالراوي: " + hadith.narrator + "\n" + formatHadithReference(hadith);
+    const text = hadith.text + pick("\nالراوي: ", "\nNarrator: ") + hadith.narrator + "\n" + formatHadithReference(hadith);
     try {
       const copied = await Clipboard.setStringAsync(text);
       setCopiedId(copied ? hadith.id : null);
@@ -240,24 +244,24 @@ export default function HadithScreen() {
 
   return (
     <AppScreen floatingBackOnPress={null}>
-      <ScreenHeading title="مكتبة الأحاديث" subtitle="الأربعون النووية وأحاديث الموضوعات من الكتب الستة" showBack />
+      <ScreenHeading title={pick("مكتبة الأحاديث", "Hadith Library")} subtitle={pick("الأربعون النووية وأحاديث الموضوعات من الكتب الستة", "The Forty Nawawi and thematic hadiths from the Six Books")} showBack />
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
           <MaterialCommunityIcons name="book-check-outline" size={21} color={colors.gold} />
           <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: startAlign(), flex: 1 }}>
-            كل الأحاديث في مكان واحد
+            {pick("كل الأحاديث في مكان واحد", "All the hadiths in one place")}
           </Text>
         </View>
         <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 21, textAlign: startAlign() }}>
-          المتون معروضة بالتشكيل، مع الراوي واسم الكتاب ورقم الحديث، وما اختلف في درجته عليه علامة.
+          {pick("المتون معروضة بالتشكيل، مع الراوي واسم الكتاب ورقم الحديث، وما اختلف في درجته عليه علامة.", "Texts are shown with full vowel marks, with the narrator, book name and hadith number. Hadiths whose grading is disputed are marked.")}
         </Text>
         <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>
-          {String(HADITHS.length).replace(/[0-9]/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)])} حديثًا
+          {pick(`${String(HADITHS.length).replace(/[0-9]/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)])} حديثًا`, `${HADITHS.length} hadiths`)}
         </Text>
       </SulyCard>
 
       <IconChipGrid
-        items={FILTERS.map((category) => ({ id: category, label: category, icon: FILTER_ICONS[category] ?? "star-outline" }))}
+        items={FILTERS.map((category) => ({ id: category, label: catLabel(category), icon: FILTER_ICONS[category] ?? "star-outline" }))}
         selected={activeCategory}
         onSelect={(category) => {
           setActiveCategory(category as typeof activeCategory);
@@ -266,11 +270,11 @@ export default function HadithScreen() {
         }}
       />
 
-      <SulyInput label="بحث في الأحاديث" value={query} onChangeText={setQuery} placeholder="اكتب كلمة أو عبارة" />
+      <SulyInput label={pick("بحث في الأحاديث", "Search hadiths")} value={query} onChangeText={setQuery} placeholder={pick("اكتب كلمة أو عبارة", "Type a word or phrase")} />
 
       {visibleHadiths.length === 0 ? (
         <SulyCard>
-          <Text style={{ color: colors.muted, textAlign: startAlign() }}>لا توجد نتائج</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign() }}>{pick("لا توجد نتائج", "No results")}</Text>
         </SulyCard>
       ) : null}
       <View style={{ gap: 12 }}>
