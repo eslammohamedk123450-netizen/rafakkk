@@ -8,5 +8,5 @@ export const RAMADAN_SECTIONS: FamilySection[] = [
   { id: "ram-qiyam", title: "القيام وليلة القدر والاعتكاف", description: "التراويح، وختم القرآن، وليلة القدر، والاعتكاف.", topics: byId(["taraweeh", "qiyam-khatm", "qadr", "itikaf"]) },
   { id: "ram-eid", title: "زكاة الفطر والعيد", description: "زكاة الفطر، وصلاة العيد، وتكبير العيد، وسنن العيد.", topics: byId(["zakat-fitr", "eid-prayer", "takbeer", "eid-adab"]) },
   { id: "ram-adha", title: "الأضحية", description: "حكم الأضحية وشروطها ووقتها.", topics: byId(["udhiya-hukm", "udhiya-shurut"]) },
-  { id: "ram-nafl", title: "صيام التطوع", description: "ستة من شوال، ويوم عرفة، وعاشوراء، والأيام البيض، والجمع مع نية القضاء.", topics: byId(["shawwal", "arafah", "ashura", "white-days", "nafl-qada", "jumua-sawm", "yaum-shakk", "shaaban-sawm"]) },
+  { id: "ram-nafl", title: "صيام التطوع", description: "ستة من شوال، ويوم عرفة، وعاشوراء، والأيام البيض، والجمع مع نية القضاء.", topics: byId(["shawwal", "arafah", "ashura", "white-days", "nafl-qada", "jumua-sawm", "yaum-shakk", "shaaban-sawm", "sawm-dawud"]) },
 ];
