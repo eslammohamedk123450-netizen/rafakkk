@@ -17,6 +17,7 @@ import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme } from
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
 const SECTION_ICONS: Record<string, IconName> = {
+  "women-fiqh": "human-female",
   spouses: "handshake-outline",
   children: "human-child",
   parents: "human-male-female-child",
