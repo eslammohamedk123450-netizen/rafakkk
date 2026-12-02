@@ -23,6 +23,7 @@ import { MAWARITH_SECTIONS } from "../content/mawarith-sections";
 import { PROBLEMS_SECTIONS } from "../content/problems-sections";
 import { PERSONALITIES_SECTIONS } from "../content/personalities-sections";
 import { SCHOOL_SECTIONS } from "../content/school-sections";
+import { ADAB_SECTIONS } from "../content/adab-sections";
 import { RAMADAN_SECTIONS } from "../content/ramadan-sections";
 import { CIV_SECTIONS } from "../content/civ-sections";
 import { SITUATIONS_SECTIONS } from "../content/situations-data";
@@ -49,6 +50,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/tongue", sections: TONGUE_SECTIONS },
   { route: "/people", sections: PEOPLE_SECTIONS },
   { route: "/school", sections: SCHOOL_SECTIONS },
+  { route: "/adab", sections: ADAB_SECTIONS },
   { route: "/situations", sections: SITUATIONS_SECTIONS },
   { route: "/religions", sections: RELIGIONS_SECTIONS },
   { route: "/stories-real", sections: STORIES_REAL_SECTIONS },
