@@ -65,6 +65,12 @@ for cat,b,ph in topics2.T2:
     key=(b,r['hadithnumber'])
     if key in seen: continue
     seen.add(key); add(cat,None,b,r)
+import topics3,narr3
+for cat,b,n3,nr in topics3.T3:
+    x=next(y for y in h.D[b] if y['hadithnumber']==n3)
+    key=(b,n3)
+    if key in seen: continue
+    seen.add(key); add(cat,None,b,x)
 if __name__=='__main__':
     for r in rows:
         x=r['x'];m=matn(x)
