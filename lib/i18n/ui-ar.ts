@@ -221,5 +221,11 @@ export const uiAr = {
   "journal.day.6": "السبت",
   "journal.notify.title": "دفتر الشكر والدعاء",
   "journal.notify.body": "حان وقت مراجعة دفترك: اشكر الله على ما مضى، وانظر في دعواتك.",
+  "adhkar.tab.adhkar": "الأذكار",
+  "adhkar.tab.duas": "أدعية المواقف",
+  "duas.grade": "الحكم المنقول: {g}",
+  "duas.medicalNote": "ليست بديلًا عن الطبيب",
+  "home.nameOfDay": "اسم الله اليوم",
+  "asma.reflection": "تأمل",
 } as const;
 export type UiKey = keyof typeof uiAr;

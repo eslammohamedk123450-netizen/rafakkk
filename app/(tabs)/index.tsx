@@ -16,6 +16,7 @@ import { currentDailyStreak, dailyLessonDone, getDailyLesson, markDailyLessonRea
 import { forwardChevron, getLang, rowDir, startAlign, useLanguage } from "@/lib/i18n";
 import { QURAN_TOTAL_PAGES } from "@/lib/quran/khatma";
 import { khatmaStatus } from "@/lib/quran/khatma-plan";
+import { NameOfTheDayCard } from "@/components/name-of-the-day-card";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -165,6 +166,8 @@ export default function HomeScreen() {
           </View>
         </View>
       </Pressable>
+
+      <NameOfTheDayCard dateKey={today} />
 
       <SectionTitle>التسجيل السريع للصلوات</SectionTitle>
       <SulyCard style={{ padding: 12 }}>

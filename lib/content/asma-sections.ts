@@ -5,7 +5,7 @@ export const ASMA_SECTIONS: FamilySection[] = [
   {
     id: "asma",
     title: "أسماء الله الحسنى",
-    description: "معنى كل اسم من أسماء الله الحسنى مع دليله من القرآن والسنة.",
+    description: "الأسماء الحسنى التسعة والتسعون، لكل اسم معناه ودليله وتأمل قصير.",
     topics: ASMA_TOPICS,
   },
 ];
