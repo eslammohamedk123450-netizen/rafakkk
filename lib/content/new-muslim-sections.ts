@@ -1,7 +1,7 @@
 import type { FamilySection } from "./family-data";
 import { NEW_MUSLIM_TOPICS } from "./new-muslim-data";
 
-// قسم واحد للمسلم الجديد: ثلاثة عشر درسًا مرتبة كطريق من الشهادة إلى الاستفتاء.
+// قسم واحد للمسلم الجديد: ثلاثة عشر درسًا مرتبة كطريق من الشهادة إلى الاستقامة.
 export const NEW_MUSLIM_SECTIONS: FamilySection[] = [
   {
     id: "new-muslim",

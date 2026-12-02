@@ -95,9 +95,10 @@ describe("evening adhkar source data", () => {
 
   it("preserves every original morning source definition and legacy seed block", () => {
     const source = readFileSync(new URL("../lib/content/seed.ts", import.meta.url), "utf8");
-    expect(sourceBlockHash(source, "const LEGACY_BUILTIN_CONTENT")).toBe("202e0501");
+    // تغيرت بصمة الكتلة القديمة عمدًا: حُذفت بطاقة builtin-morning-001 (لفظ مساء خاطئ ومكررة).
+    expect(sourceBlockHash(source, "const LEGACY_BUILTIN_CONTENT")).toBe("cb0dd851");
     expect(sourceBlockHash(source, "const MORNING_EVENING: HisnSource[] = [")).toBe("7e639590");
-    expect(BUILTIN_CONTENT.filter((item) => item.category === "morning")).toHaveLength(18);
+    expect(BUILTIN_CONTENT.filter((item) => item.category === "morning")).toHaveLength(17);
   });
 
   it("keeps evening URLs secure and all displayed evening text Arabic-only", () => {

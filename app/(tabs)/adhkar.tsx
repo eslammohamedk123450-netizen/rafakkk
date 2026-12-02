@@ -144,6 +144,7 @@ export default function AdhkarScreen() {
       ) : visibleEntries.map((entry) => {
         const count = todayCounts[entry.id] ?? 0;
         const favorite = store.favorites.includes(entry.id);
+        const gradeRepeated = !!entry.authenticity && (entry.sourceReference ?? "").trim().endsWith(entry.authenticity);
         return (
           <SulyCard key={entry.id}>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
@@ -153,7 +154,7 @@ export default function AdhkarScreen() {
             <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 38, textAlign: startAlign(), fontFamily: "Amiri" }}>{entry.body}</Text>
             <View style={{ padding: 11, borderRadius: 13, backgroundColor: colors.card, gap: 4 }}>
               <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{entry.sourceReference}</Text>
-              {entry.authenticity && entry.authenticity !== "مخصص" ? <Text style={{ color: colors.accent, fontSize: 12, textAlign: startAlign() }}>الحكم المنقول: {entry.authenticity}</Text> : <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>نص مخصص؛ لم تتم مراجعته كمصدر ديني.</Text>}
+              {entry.authenticity && entry.authenticity !== "مخصص" ? (gradeRepeated ? null : <Text style={{ color: colors.accent, fontSize: 12, textAlign: startAlign() }}>الحكم المنقول: {entry.authenticity}</Text>) : <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>نص مخصص؛ لم تتم مراجعته كمصدر ديني.</Text>}
             </View>
             <SulyButton title={`سجّل الذكر · ${ad(count)} اليوم`} secondary onPress={() => addCount(entry.id)} />
           </SulyCard>

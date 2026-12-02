@@ -323,7 +323,7 @@ export default function SettingsScreen() {
         <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>الأذونات والخصوصية</Text>
         <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>لا نرفع سجلات الصلاة أو الورد أو الأذكار إلى خادم.</Text>
         <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>يُستخدم الموقع محليًا لحساب المواقيت، ويمكنك إدارة الأذونات من إعدادات الهاتف.</Text>
-        <SulyButton title="فتح إعدادات الهاتف" secondary onPress={() => Linking.openSettings()} />
+        {Platform.OS !== "web" ? <SulyButton title="فتح إعدادات الهاتف" secondary onPress={() => Linking.openSettings()} /> : null}
       </SulyCard>
 
       <SulyCard>

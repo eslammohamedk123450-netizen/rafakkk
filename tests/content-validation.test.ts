@@ -69,7 +69,7 @@ describe("Hisn al-Muslim built-in adhkar library", () => {
   };
 
   it("ships the next built-in content version", () => {
-    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-6");
+    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-7");
   });
 
   it("meets every requested category minimum", () => {

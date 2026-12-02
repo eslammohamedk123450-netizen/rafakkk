@@ -92,11 +92,16 @@ describe("published content versions", () => {
       sourceReference: "مرجع قديم",
       origin: "builtin" as const,
     };
-    storage.set("suly-local-content", JSON.stringify([existingBuiltin, staleBuiltin, published]));
+    const removedBuiltin: StoredContentRecord = {
+      ...existingBuiltin,
+      id: "builtin-removed",
+      title: "بطاقة حذفت من المكتبة الأساسية",
+    };
+    storage.set("suly-local-content", JSON.stringify([existingBuiltin, staleBuiltin, published, removedBuiltin]));
     storage.set("suly-local-state:app", JSON.stringify(savedAppState));
     storage.set("suly-content-version", "builtin-3");
 
-    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-6");
+    expect(BUILTIN_CONTENT_VERSION).toBe("builtin-7");
     await installBuiltinContent([existingBuiltin, newBuiltin, additionalBuiltin], BUILTIN_CONTENT_VERSION);
 
     const entries = await getContentEntries();
@@ -112,7 +117,9 @@ describe("published content versions", () => {
       origin: "builtin",
     });
     expect(entries.find((entry) => entry.id === "published-entry")).toEqual(published);
-    expect(await getContentVersion()).toBe("builtin-6");
+    // سجل أساسي لم يعد يُشحن مع التطبيق يُحذف من المكتبة.
+    expect(entries.find((entry) => entry.id === "builtin-removed")).toBeUndefined();
+    expect(await getContentVersion()).toBe("builtin-7");
     expect(JSON.parse(storage.get("suly-local-state:app")!)).toEqual(savedAppState);
 
     await installBuiltinContent([existingBuiltin, newBuiltin, additionalBuiltin], BUILTIN_CONTENT_VERSION);

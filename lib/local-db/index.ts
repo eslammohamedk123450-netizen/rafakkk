@@ -157,13 +157,16 @@ export async function installBuiltinContent(entries: ContentRecord[], version: s
     const existing = await getContentEntries();
     const incomingById = new Map(entries.map((entry) => [entry.id, entry]));
     const existingIds = new Set(existing.map((entry) => entry.id));
-    const refreshed = existing.map((stored) => {
+    // حذف سجلات المكتبة الأساسية التي لم تعد تُشحن مع التطبيق؛ المحتوى المنشور ونصوص المستخدم تبقى.
+    const kept = existing.filter((stored) => stored.origin !== "builtin" || incomingById.has(stored.id));
+    const removedCount = existing.length - kept.length;
+    const refreshed = kept.map((stored) => {
       const current = incomingById.get(stored.id);
       if (!current || stored.origin === "published") return stored;
       return { ...stored, sourceName: current.sourceName, sourceReference: current.sourceReference };
     });
     const missing = entries.filter((entry) => !existingIds.has(entry.id));
-    if (missing.length > 0 || refreshed.some((entry, index) => entry !== existing[index])) {
+    if (missing.length > 0 || removedCount > 0 || refreshed.some((entry, index) => entry !== kept[index])) {
       await AsyncStorage.setItem(
         WEB_CONTENT_KEY,
         JSON.stringify([
@@ -199,6 +202,12 @@ export async function installBuiltinContent(entries: ContentRecord[], version: s
         entry.sourceReference,
         entry.sourceUrl,
         entry.authenticity ?? null,
+      );
+    }
+    if (entries.length > 0) {
+      await db.runAsync(
+        `DELETE FROM content_entries WHERE origin = 'builtin' AND id NOT IN (${entries.map(() => "?").join(",")})`,
+        ...entries.map((entry) => entry.id),
       );
     }
     await db.runAsync(

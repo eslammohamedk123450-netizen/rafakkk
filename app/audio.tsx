@@ -147,7 +147,7 @@ export default function AudioScreen() {
         uri: result.uri, remoteUrl, savedAt: Date.now(),
       };
       await persistTracks([item, ...savedTracks]);
-      setNotice("تم تنزيل السورة. تقدر تسمعها الآن من المحفوظات بدون إنترنت.");
+      setNotice("تم تنزيل السورة. يمكنك سماعها الآن من المحفوظات دون اتصال بالإنترنت.");
     } catch {
       setNotice("فشل التنزيل. تأكد من الإنترنت ومساحة الجهاز وحاول مرة أخرى.");
     } finally { setDownloadingKey(null); }
@@ -268,18 +268,18 @@ export default function AudioScreen() {
 
       {!loading && !error && section === "downloads" ? <SulyCard>
         <Text style={{ color: colors.text, fontWeight: "900", fontSize: 18, textAlign: startAlign() }}>التلاوات المحفوظة على جهازك</Text>
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>تقدر تشغل الملفات دي بدون إنترنت. التنزيلات محفوظة داخل مساحة التطبيق.</Text>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>يمكنك تشغيل هذه الملفات دون اتصال بالإنترنت. التنزيلات محفوظة داخل مساحة التطبيق.</Text>
         {savedTracks.length ? savedTracks.map((track) => <View key={track.key} style={{ flexDirection: rowDir(), alignItems: "center", gap: 8, borderTopWidth: 1, borderTopColor: colors.border, paddingVertical: 11 }}>
           <View style={{ flex: 1 }}><Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>{track.surahName}</Text><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>{track.reciterName}</Text></View>
           <Pressable onPress={() => playSaved(track)} style={{ backgroundColor: colors.gold + "20", borderRadius: 10, padding: 9 }}><Text style={{ color: colors.gold }}>▶ تشغيل</Text></Pressable>
           <Pressable onPress={() => void deleteSaved(track)} style={{ borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 9 }}><Text style={{ color: colors.muted }}>حذف</Text></Pressable>
-        </View>) : <Text style={{ color: colors.muted, textAlign: "center", paddingVertical: 20 }}>لسه مفيش سور محفوظة. افتح قارئ واضغط تنزيل بجانب السورة.</Text>}
+        </View>) : <Text style={{ color: colors.muted, textAlign: "center", paddingVertical: 20 }}>لا توجد سور محفوظة بعد. افتح قارئًا واضغط تنزيل بجانب السورة.</Text>}
       </SulyCard> : null}
 
       {!loading && !error && section === "radio" ? <>
         <SulyCard>
           <Text style={{ color: colors.text, fontWeight: "900", fontSize: 19, textAlign: startAlign() }}>إذاعات القرآن الكريم الرسمية</Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), lineHeight: 20, marginTop: 5 }}>هنا هتسمع الإذاعة ببرامجها وفقراتها المباشرة، مش قناة قارئ واحد. اختار الدولة واضغط على الإذاعة للتشغيل داخل التطبيق.</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), lineHeight: 20, marginTop: 5 }}>هنا تسمع الإذاعة ببرامجها وفقراتها المباشرة، لا قناة قارئ واحد. اختر الدولة واضغط على الإذاعة للتشغيل داخل التطبيق.</Text>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 7, marginTop: 12 }}>
             <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.gold }} />
             <Text style={{ color: colors.muted, fontSize: 11 }}>بث مباشر • يحتاج اتصال بالإنترنت</Text>
