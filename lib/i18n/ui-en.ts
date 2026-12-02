@@ -302,4 +302,12 @@ export const uiEn: Record<UiKey, string> = {
   "arbaeen.saveA11y": "Save hadith to favorites",
   "arbaeen.unsaveA11y": "Remove hadith from favorites",
   "arbaeen.openLesson": "Simple lesson",
+  "kidstrack.title": "Kids track",
+  "kidstrack.tab.duas": "Duas",
+  "kidstrack.tab.manners": "Manners",
+  "kidstrack.tab.stories": "Stories",
+  "kidstrack.switch": "Go to this tab",
+  "kidstrack.sub.duas": "Short duas for home, the mosque, meals and sleep.",
+  "kidstrack.sub.manners": "Good character and table manners from the Prophet's words (Arabic text).",
+  "kidstrack.sub.stories": "Short, simple stories for a parent to read aloud (Arabic text).",
 };

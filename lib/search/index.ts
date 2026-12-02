@@ -16,6 +16,7 @@ import { STATES_SECTIONS } from "../content/states-sections";
 import { BATTLES_SECTIONS } from "../content/battles-sections";
 import { HOME_ETHICS_SECTIONS } from "../content/home-ethics-sections";
 import { RELIGIONS_SECTIONS } from "../content/religions-sections";
+import { KIDS_TRACK_DUA_SECTIONS, KIDS_TRACK_MANNERS_SECTIONS } from "../content/kids-track-sections";
 import { YOUTH_SECTIONS } from "../content/youth-sections";
 import { MUSTALAH_SECTIONS } from "../content/mustalah-sections";
 import { STORIES_REAL_SECTIONS } from "../content/stories-real-sections";
@@ -101,6 +102,7 @@ export const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/situations", sections: SITUATIONS_SECTIONS },
   { route: "/religions", sections: RELIGIONS_SECTIONS },
   { route: "/youth", sections: YOUTH_SECTIONS },
+  { route: "/kids-track", sections: [...KIDS_TRACK_DUA_SECTIONS, ...KIDS_TRACK_MANNERS_SECTIONS] },
   { route: "/mustalah", sections: MUSTALAH_SECTIONS },
   { route: "/stories-real", sections: STORIES_REAL_SECTIONS },
   { route: "/cultures", sections: CULTURES_SECTIONS },

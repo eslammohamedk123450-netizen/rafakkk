@@ -301,5 +301,13 @@ export const uiAr = {
   "arbaeen.saveA11y": "حفظ الحديث في المفضلة",
   "arbaeen.unsaveA11y": "إزالة الحديث من المفضلة",
   "arbaeen.openLesson": "الدرس المبسط",
+  "kidstrack.title": "مسار الأطفال",
+  "kidstrack.tab.duas": "الأدعية",
+  "kidstrack.tab.manners": "الآداب",
+  "kidstrack.tab.stories": "القصص",
+  "kidstrack.switch": "انتقل إلى هذا التبويب",
+  "kidstrack.sub.duas": "أدعية قصيرة للبيت والمسجد والطعام والنوم.",
+  "kidstrack.sub.manners": "أخلاق وآداب طعام من كلام النبي صلى الله عليه وسلم.",
+  "kidstrack.sub.stories": "قصص قصيرة بلغة بسيطة يقرؤها الأب أو الأم.",
 } as const;
 export type UiKey = keyof typeof uiAr;
