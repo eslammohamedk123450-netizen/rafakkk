@@ -7,7 +7,9 @@ import { localDateKey, useAppStore } from "@/lib/app-store";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
 import { ad } from "@/lib/arabic-digits";
 import { summarizeKhatma } from "@/lib/quran/khatma";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
+import { khatmaStatus } from "@/lib/quran/khatma-plan";
+import { dailyGoalResumePage, khatmaResumePage, sessionResumePage } from "@/lib/quran/reading-position";
 
 const modes = [
   { id: "pages", label: "صفحات", unit: "صفحة" },
@@ -20,6 +22,7 @@ export default function QuranScreen() {
   const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
+  const { t } = useLanguage();
   const today = localDateKey(new Date(), store.location?.timeZone);
   const pagesReadToday = store.quranReader.pagesReadByDate[today]?.length ?? 0;
   const progress = calculateQuranDayProgress({
@@ -44,6 +47,16 @@ export default function QuranScreen() {
   const khatma = summarizeKhatma({ pagesReadByDate: store.quranReader.pagesReadByDate, startDate: store.quranPlan.khatmaStartDate, mode: store.quranPlan.mode, target: store.quranPlan.target, daysLeftToEndDate: endDateDays });
   const startNewKhatma = () => updateStore((current) => ({ ...current, quranPlan: { ...current.quranPlan, khatmaStartDate: today, khatmasCompleted: (current.quranPlan.khatmasCompleted ?? 0) + (khatma.completed ? 1 : 0) } }));
 
+  const openReaderAt = (page: number) => {
+    updateStore((current) => ({ ...current, quranReader: { ...current.quranReader, lastPage: page } }));
+    router.push("/quran-reader" as Href);
+  };
+  const openDailyGoal = () => {
+    const portion = store.khatmaPlan ? khatmaStatus(store.khatmaPlan, today, store.quranReader.pagesReadByDate).portion : null;
+    openReaderAt(dailyGoalResumePage(portion, store.quranReader.pagesReadByDate[today] ?? [], lastPage));
+  };
+  const openKhatma = () => openReaderAt(khatmaResumePage(store.quranReader.pagesReadByDate, store.quranPlan.khatmaStartDate, lastPage));
+  const openSession = () => openReaderAt(sessionResumePage(lastPage));
   const savePlan = () => {
     setNotice("");
     const numericTarget = Math.max(1, Number.parseInt(target, 10) || 1);
@@ -92,6 +105,7 @@ export default function QuranScreen() {
           <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>القراء والمحطات</Text>
         </Pressable>
       </View>
+      <Pressable onPress={openDailyGoal} accessibilityRole="button" accessibilityLabel={t("wird.goal.open")}>
       <SulyCard style={{ backgroundColor: colors.card, gap: 14 }}>
         <Text style={{ color: colors.muted, textAlign: startAlign() }}>ورد اليوم</Text>
         <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 19, fontWeight: "700" }}>{goalCaption}</Text>
@@ -101,8 +115,11 @@ export default function QuranScreen() {
         {store.quranPlan.targetEndDate ? <Text style={{ color: colors.muted, textAlign: startAlign() }}>موعد هدف الختم: {store.quranPlan.targetEndDate}{endDateDays !== null ? endDateDays >= 0 ? ` · متبقٍ ${ad(endDateDays)} يومًا` : " · تجاوز الموعد المحدد" : ""}</Text> : null}
         {store.quranPlan.mode === "pages" ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>يُحدّث تقدم الصفحات تلقائيًا عند تسجيل قراءة الصفحة في المصحف.</Text> : <View style={{ flexDirection: "row", gap: 10 }}><SulyButton title={`أتممت ${store.quranPlan.mode === "minutes" ? "١٠ دقائق" : "وحدة واحدة"}`} onPress={() => addProgress(store.quranPlan.mode === "minutes" ? 10 : 1)} /><View style={{ width: 92 }}><SulyButton title="تراجع" secondary onPress={() => addProgress(store.quranPlan.mode === "minutes" ? -10 : -1)} /></View></View>}
         <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>التقدم محفوظ على هذا الجهاز، ويمكن تعديله في أي وقت.</Text>
+        <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "700", fontSize: 13 }}>{t("wird.goal.hint", { page: ad(dailyGoalResumePage(store.khatmaPlan ? khatmaStatus(store.khatmaPlan, today, store.quranReader.pagesReadByDate).portion : null, store.quranReader.pagesReadByDate[today] ?? [], lastPage)) })}</Text>
       </SulyCard>
+      </Pressable>
 
+      <Pressable onPress={openKhatma} accessibilityRole="button" accessibilityLabel={t("wird.khatma.open")}>
       <SulyCard style={{ backgroundColor: colors.card, gap: 12 }}>
         <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700", fontSize: 18 }}>ختمتك</Text>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Text style={{ color: colors.muted }}>متبقي {ad(khatma.pagesRemaining)} صفحة</Text><Text style={{ color: colors.text, fontSize: 24, fontWeight: "800" }}>{ad(khatma.pagesRead)} / ٦٠٤</Text></View>
@@ -112,7 +129,9 @@ export default function QuranScreen() {
         {khatma.pagesPerDayNeeded !== null ? <Text style={{ color: colors.muted, textAlign: startAlign() }}>لتختم في موعدك تحتاج نحو {ad(khatma.pagesPerDayNeeded)} صفحة يوميًا.</Text> : null}
         {(store.quranPlan.khatmasCompleted ?? 0) > 0 ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>الختمات المكتملة: {ad(store.quranPlan.khatmasCompleted ?? 0)}</Text> : null}
         {khatma.completed || khatma.pagesRead > 0 ? <SulyButton title={khatma.completed ? "ابدأ ختمة جديدة" : "ابدأ الختمة من جديد"} secondary={!khatma.completed} onPress={startNewKhatma} /> : null}
+        <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "700", fontSize: 13 }}>{t("wird.khatma.hint", { page: ad(khatmaResumePage(store.quranReader.pagesReadByDate, store.quranPlan.khatmaStartDate, lastPage)) })}</Text>
       </SulyCard>
+      </Pressable>
 
       <SulyCard>
         <Text style={{ color: colors.text, fontWeight: "700", fontSize: 18, textAlign: startAlign() }}>خطة الورد</Text>
@@ -127,11 +146,14 @@ export default function QuranScreen() {
         {notice ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{notice}</Text> : null}
       </SulyCard>
 
+      <Pressable onPress={openSession} accessibilityRole="button" accessibilityLabel={t("wird.session.open")}>
       <SulyCard style={{ backgroundColor: colors.card }}>
         <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700" }}>جلساتك لهذا اليوم</Text>
         <Text style={{ color: colors.muted, textAlign: startAlign() }}>عدد الجلسات: {store.quranPlan.sessionsPerDay}</Text>
         {store.quranPlan.sessionTimes.length ? <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>{store.quranPlan.sessionTimes.map((time, index) => <View key={`${time}-${index}`} style={{ paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, backgroundColor: colors.surface }}><Text style={{ color: colors.text }}>{time}</Text></View>)}</View> : <Text style={{ color: colors.muted, textAlign: startAlign() }}>لم تُحدد مواعيد للجلسات.</Text>}
+        <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "700", fontSize: 13 }}>{t("wird.session.hint", { page: ad(sessionResumePage(lastPage)) })}</Text>
       </SulyCard>
+      </Pressable>
     </AppScreen>
   );
 }
