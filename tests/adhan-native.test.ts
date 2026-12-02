@@ -68,3 +68,15 @@ describe("الأذان الأصلي: شيفرة أندرويد (فحص نصي)",
     expect(read("lib/adhan-native/index.ts")).toContain("requireOptionalNativeModule");
   });
 });
+
+describe("شعار الإشعارات", () => {
+  it("أيقونة صغيرة بيضاء شفافة ولون في إعداد الإضافة، وأيقونة كبيرة في الخدمة الأصلية", () => {
+    const cfg = readFileSync("app.config.ts", "utf8");
+    expect(cfg).toContain('icon: "./assets/images/notification-icon.png"');
+    expect(cfg).toContain("color:");
+    const n = read(K + "AdhanNotifications.kt");
+    expect((n.match(/branded\(ctx/g) ?? []).length).toBeGreaterThanOrEqual(3);
+    expect(n).toContain("setLargeIcon");
+    expect(n).toContain("setColor");
+  });
+});
