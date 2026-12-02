@@ -50,7 +50,7 @@ describe("سير الأعلام والشخصيات", () => {
     expect(ULAMA_DAWLATAYN_TOPICS.map((t) => t.id)).toEqual(["hasan-basri", "al-awzai", "al-layth", "ibn-al-mubarak", "abu-yusuf"]);
     for (const t of ULAMA_DAWLATAYN_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("andalus-mamalik");
-    expect(ANDALUS_MAMALIK_TOPICS.map((t) => t.id)).toEqual(["ibn-hazm", "al-izz", "al-nawawi", "ibn-al-qayyim", "ibn-al-nafis"]);
+    expect(ANDALUS_MAMALIK_TOPICS.map((t) => t.id)).toEqual(["ibn-hazm", "al-izz", "al-nawawi", "ibn-al-qayyim", "ibn-al-nafis", "al-suyuti"]);
     for (const t of ANDALUS_MAMALIK_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("futuhat");
     expect(FUTUHAT_TOPICS.map((t) => t.id)).toEqual(["muhammad-qasim"]);
@@ -62,7 +62,7 @@ describe("سير الأعلام والشخصيات", () => {
     expect(MUHADDITHIN_TOPICS.map((t) => t.id)).toEqual(["al-bukhari", "abu-dawud", "al-tirmidhi", "al-nasai", "ibn-majah"]);
     for (const t of MUHADDITHIN_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("muarrikhun");
-    expect(MUARRIKHUN_TOPICS.map((t) => t.id)).toEqual(["al-tabari", "ibn-qutayba", "al-khatib", "al-bayhaqi", "ibn-al-jawzi", "ibn-al-athir"]);
+    expect(MUARRIKHUN_TOPICS.map((t) => t.id)).toEqual(["al-tabari", "ibn-qutayba", "al-khatib", "al-bayhaqi", "ibn-al-jawzi", "ibn-al-athir", "ibn-khaldun"]);
     for (const t of MUARRIKHUN_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("huffaz");
     expect(HUFFAZ_TOPICS.map((t) => t.id)).toEqual(["ibn-khuzayma", "al-tahawi", "al-tabarani", "al-daraqutni", "al-baghawi", "al-mizzi"]);
