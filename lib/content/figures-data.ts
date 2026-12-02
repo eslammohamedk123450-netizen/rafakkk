@@ -1,6 +1,9 @@
 // محاضرات «القادة والأبطال»: لكل شخصية محاضرة في فصول، كل فصل يختم بدرس مستفاد. المصدر المسمّى في أسفل الدرس لا داخل متنه.
 import type { FamilyLecture, FamilyTopic } from "./family-parents-data";
-import { FIGURES_DEEP_TOPICS } from "./figures-deep-tariq";
+import { FIGURES_DEEP_TOPICS as TARIQ_DEEP } from "./figures-deep-tariq";
+import { FIGURES_DEEP_SALAH_TOPICS } from "./figures-deep-salah";
+
+const FIGURES_DEEP_TOPICS: FamilyTopic[] = [...TARIQ_DEEP, ...FIGURES_DEEP_SALAH_TOPICS];
 
 export const SALAH_LECTURE: FamilyLecture = {
   intro: "هذه محاضرة عن السلطان صلاح الدين يوسف بن أيوب: كيف كان في صلاته وخلقه وجوده، وكيف جاهد، وكيف كانت وفاته.",
