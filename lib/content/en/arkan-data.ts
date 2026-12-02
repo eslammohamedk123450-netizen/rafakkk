@@ -8,8 +8,8 @@ import type { DeepPartial } from "@/lib/i18n/localize";
 // - Qur'an meanings: Marmaduke Pickthall, "The Meaning of the Glorious Koran" (1930, public domain),
 //   read from the Quran.com edition (translation id 19). Where the Arabic quotes part of a verse, only that part is given.
 // - Hadith: English from Sunnah.com (Sahih al-Bukhari, Muhsin Khan translation; Sahih Muslim, Abdul Hamid Siddiqui
-//   translation), lightly adapted for readability. The hadith of Gabriel and the faith-branches hadith (Muslim 8, 35)
-//   did not load on Sunnah.com, so their English follows the Arabic text quoted in the app.
+//   translation), followed word for word, except that Sunnah.com's bracketed explanatory glosses are left out in some quotations (checked against the pages on 2 Dec 2026). The hadith of Gabriel and the faith-branches hadith (Muslim 8, 35)
+//   are quoted from Sunnah.com as well (Muslim 8 and 35, Siddiqui translation).
 export const EN: Record<string, DeepPartial<FamilyTopic>> = {
   "arkan-sitta": {
     id: "arkan-sitta",
@@ -23,14 +23,14 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "A stranger in the gathering",
           paragraphs: [
             "The companions were sitting with the Prophet, peace be upon him, when a man came in whose clothes were very white and whose hair was very black. There was no sign of travel on him and none of them knew him. He sat in front of the Prophet, touched his knees to the Prophet's knees, and asked questions whose answers were teaching for the whole nation. At the end of the hadith the Prophet, peace be upon him, made clear that this man was Gabriel, who had come to teach them their religion.",
-            "The Prophet, peace be upon him, defined Islam: “Islam is that you testify that there is no god but Allah and that Muhammad is the Messenger of Allah, that you establish the prayer, pay the zakat, fast Ramadan, and make the pilgrimage to the House if you are able to find a way to it.”",
+            "The Prophet, peace be upon him, defined Islam: “Al-Islam implies that you testify that there is no god but Allah and that Muhammad is the messenger of Allah, and you establish prayer, pay Zakat, observe the fast of Ramadan, and perform pilgrimage to the (House) if you are solvent enough (to bear the expense of) the journey.”",
           ],
         },
         {
           title: "The six pillars",
           paragraphs: [
             "Then he asked him about faith, and the Prophet, peace be upon him, listed six pillars. Whoever denies one of them, his faith is not complete. They are the foundations of belief on which everything is built: we believe in Allah as one Lord, in the angels as His creation, in the books He sent down, in the messengers He sent, in the Day of Resurrection, and that everything is by Allah's decree.",
-            "The Prophet, peace be upon him, said: “That you believe in Allah, His angels, His books, His messengers and the Last Day, and that you believe in the divine decree, its good and its bad.”",
+            "The Prophet, peace be upon him, said: “That you affirm your faith in Allah, in His angels, in His Books, in His Apostles, in the Day of Judgment, and you affirm your faith in the Divine Decree about good and evil.”",
             "Allah gathered these pillars in one verse, saying: “The messenger believeth in that which hath been revealed unto him from his Lord and (so do) believers. Each one believeth in Allah and His angels and His scriptures and His messengers - We make no distinction between any of His messengers - and they say: We hear, and we obey. (Grant us) Thy forgiveness, our Lord. Unto Thee is the journeying.” [Al-Baqarah: 285]",
           ],
         },
@@ -45,7 +45,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "Faith grows and has branches",
           paragraphs: [
             "Faith is not only a word that is said. It includes many deeds, small and large. The more good we do, the more it grows in the heart, and the more we fall short, the weaker it becomes. One of its branches is modesty, a character trait that keeps its owner from the ugly and drives him to the beautiful.",
-            "The Prophet, peace be upon him, said: “Faith has over seventy branches, and modesty is a branch of faith.”",
+            "The Prophet, peace be upon him, said: “Iman has over seventy branches, and modesty is a branch of Iman.”",
           ],
         },
         {
@@ -88,7 +88,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "Allah's right over His servants",
           paragraphs: [
             "Mu'adh ibn Jabal, may Allah be pleased with him, was riding behind the Prophet, peace be upon him, on a mount, and the Prophet asked him a question that helps us understand the relationship between servant and Lord: what is Allah's right over us, and what is our right over Him? He explained that Allah's right is that we worship Him alone, and our right over Him, by His mercy and His promise, is that He does not punish whoever died without associating anything with Him.",
-            "The Prophet, peace be upon him, said: “O Mu'adh! Do you know what Allah's right upon His slaves is?” I said: “Allah and His Messenger know best.” He said: “To worship Him alone and to join none in worship with Him.”",
+            "The Prophet, peace be upon him, said: “O Mu'adh! Do you know what Allah's right upon His slaves is?” I said: “Allah and His Messenger know best.” He said: “To worship Him (Allah) Alone and to join none in worship with Him.”",
             "Then he said: “Do you know what their right upon Him is?” I replied: “Allah and His Messenger know best.” He said: “Not to punish them.”",
           ],
         },
@@ -124,7 +124,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "What were they created from?",
           paragraphs: [
             "The Prophet, peace be upon him, told us that Allah created the angels from light, the jinn from a flame of fire, and Adam from earth. Each creation has a different origin, and Allah has power over all things.",
-            "The Prophet, peace be upon him, said: “The angels were created from light, the jinn were created from a smokeless flame of fire, and Adam was created from what has been described to you.”",
+            "The Prophet, peace be upon him, said: “The angels were born out of light and the jinns were born out of the spark of fire and Adam was born as he has been defined in the Qur'an for you.”",
           ],
         },
         {
@@ -267,7 +267,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
         {
           title: "The messengers of firm resolve",
           paragraphs: [
-            "Allah favoured some messengers over others and made some of them “those of firm resolve,” meaning people of patience and steadfastness. Allah told His Prophet Muhammad, peace be upon him, to be patient as they were patient.",
+            "Allah favoured some messengers over others and made some of them the messengers of firm resolve (Ulu al-'Azm), meaning people of patience and steadfastness. Allah told His Prophet Muhammad, peace be upon him, to be patient as they were patient.",
             "Allah says: “Then have patience (O Muhammad) even as the stout of heart among the messengers (of old) had patience, and seek not to hasten on (the doom) for them. On the day when they see that which they are promised (it will seem to them) as though they had tarried but an hour of daylight. A clear message. Shall any be destroyed save evil-living folk?” [Al-Ahqaf: 35]",
           ],
         },
@@ -325,14 +325,14 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "A good deed ten times over",
           paragraphs: [
             "Part of Allah's mercy is that He multiplies good deeds and does not multiply bad ones. Whoever intends a good deed and does not do it has one good deed written for him, so what of when he does it?",
-            "The Prophet, peace be upon him, said, relating from his Lord: “If somebody intends to do a good deed and he does not do it, then Allah will write for him a full good deed with Him; and if he intends to do it and actually does it, then Allah will write for him from ten to seven hundred times to many more times.”",
+            "The Prophet, peace be upon him, said, relating from his Lord: “If somebody intends to do a good deed and he does not do it, then Allah will write for him a full good deed (in his account with Him); and if he intends to do a good deed and actually did it, then Allah will write for him (in his account) with Him (its reward equal) from ten to seven hundred times to many more times.”",
           ],
         },
         {
           title: "Patience and gratitude",
           paragraphs: [
             "The believer in the Last Day handles this world well in all its states: if good reaches him he is grateful, and if harm reaches him he is patient, knowing Allah does not waste his reward.",
-            "The Prophet, peace be upon him, said: “Strange are the ways of a believer, for there is good in every affair of his, and this is not the case with anyone else except the believer: if he has an occasion to feel delight, he thanks Allah, and there is good for him in it.”",
+            "The Prophet, peace be upon him, said: “Strange are the ways of a believer for there is good in every affair of his and this is not the case with anyone else except in the case of a believer for if he has an occasion to feel delight, he thanks (God), thus there is a good for him in it.”",
           ],
         },
         {
@@ -383,7 +383,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "Adam and Moses",
           paragraphs: [
             "The companions reported that Adam and Moses, peace be upon them, argued, and Moses blamed Adam for leaving Paradise, and Adam answered that this had been decreed before he was created. The hadith teaches us to repent of what is past and to submit to Allah's command, since what happened was by His decree.",
-            "The Prophet, peace be upon him, said: “Adam and Moses argued with each other. Moses said to Adam: You are Adam whose mistake expelled you from Paradise. Adam said to him: You are Moses whom Allah selected as His Messenger and as the one to whom He spoke directly; yet you blame me for a thing which had already been written in my fate before my creation? The Messenger of Allah, peace be upon him, said twice: So Adam overcame Moses.”",
+            "The Prophet, peace be upon him, said: “Adam and Moses argued with each other. Moses said to Adam: You are Adam whose mistake expelled you from Paradise. Adam said to him: You are Moses whom Allah selected as His Messenger and as the one to whom He spoke directly; yet you blame me for a thing which had already been written in my fate before my creation? Allah's Messenger (peace be upon him) said twice, 'So, Adam overpowered Moses.'”",
           ],
         },
         {
@@ -426,7 +426,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "The five keys of the unseen",
           paragraphs: [
             "The Prophet, peace be upon him, mentioned five matters that are the keys of the unseen which only Allah knows. They show most clearly the limits of human knowledge however far people advance.",
-            "The Prophet, peace be upon him, said: “The keys of the unseen are five: Verily with Allah alone is the knowledge of the Hour, He sends down the rain and knows what is in the wombs. No soul knows what it will earn tomorrow, and no soul knows in what land it will die. Verily, Allah is All-Knowing, All-Aware.”",
+            "The Prophet, peace be upon him, said: “The keys of the Unseen are five: Verily with Allah (Alone) is the knowledge of the Hour, He sends down the rain and knows what is in the wombs. No soul knows what it will earn tomorrow, and no soul knows in what land it will die. Verily, Allah is All-Knowing, All-Aware.”",
             "They are mentioned at the end of Surat Luqman: “Lo! Allah! With Him is knowledge of the Hour. He sendeth down the rain, and knoweth that which is in the wombs. No soul knoweth what it will earn to-morrow, and no soul knoweth in what land it will die. Lo! Allah is Knower, Aware.” [Luqman: 34]",
           ],
         },
@@ -461,7 +461,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "The sound natural disposition",
           paragraphs: [
             "Every child is born with a natural disposition that leans toward knowing Allah and believing in Him. Then the family's role comes, either protecting this disposition or bending it. So we do not fear children's questions. They are a sign of life in the heart.",
-            "The Prophet, peace be upon him, said: “Every child is born with a true faith, to worship none but Allah alone, but his parents convert him to Judaism or Christianity or Magianism, as an animal delivers a perfect baby animal. Do you find it mutilated?”",
+            "The Prophet, peace be upon him, said: “Every child is born with a true faith (i.e. to worship none but Allah Alone) but his parents convert him to Judaism or to Christianity or to Magianism, as an animal delivers a perfect baby animal. Do you find it mutilated?”",
             "And Allah says: “So set thy purpose (O Muhammad) for religion as a man by nature upright - the nature (framed) of Allah, in which He hath created man. There is no altering (the laws of) Allah's creation. That is the right religion, but most men know not.” [Ar-Rum: 30]",
           ],
         },
@@ -493,7 +493,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           paragraphs: [
             "This world is a home of testing, with joy and sorrow, illness and health. Allah is merciful to us and wrongs no one, and He made patience and gratitude doors to reward. We tell the child: your Lord loves you and knows what is good for you even if you do not understand it now.",
             "Allah says: “And surely We shall try you with something of fear and hunger, and loss of wealth and lives and crops; but give glad tidings to the steadfast.” [Al-Baqarah: 155]",
-            "And the Prophet, peace be upon him, said: “Strange are the ways of a believer, for there is good in every affair of his, and this is not the case with anyone else except the believer: if he has an occasion to feel delight, he thanks Allah, and there is good for him in it.”",
+            "And the Prophet, peace be upon him, said: “Strange are the ways of a believer for there is good in every affair of his and this is not the case with anyone else except in the case of a believer for if he has an occasion to feel delight, he thanks (God), thus there is a good for him in it.”",
           ],
         },
         {
@@ -589,7 +589,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           paragraphs: [
             "The greatest sin with Allah is associating others with Him, because it is a wrong against the Lord of the worlds and puts Him on the same level as His creation. Allah told us that He does not forgive this sin alone for one who dies on it unless he repents.",
             "Allah says: “Lo! Allah forgiveth not that a partner should be ascribed unto Him. He forgiveth (all) save that to whom He will. Whoso ascribeth partners to Allah, he hath indeed invented a tremendous sin.” [An-Nisa: 48]",
-            "The Prophet, peace be upon him, counted the destructive sins: “Avoid the seven great destructive sins.” The people enquired: “O Allah's Messenger! What are they?” He said: “To join others in worship along with Allah, to practice sorcery, to kill the life which Allah has forbidden except for a just cause, to eat up Riba, to eat up an orphan's wealth, to turn back and flee from the battlefield at the time of fighting, and to accuse chaste women who never even think of anything touching chastity and are good believers.”",
+            "The Prophet, peace be upon him, counted the destructive sins: “Avoid the seven great destructive sins.” The people enquired: “O Allah's Messenger! What are they?” He said: “To join others in worship along with Allah, to practice sorcery, to kill the life which Allah has forbidden except for a just cause, (according to Islamic law), to eat up Riba (usury), to eat up an orphan's wealth, to give back to the enemy and fleeing from the battlefield at the time of fighting, and to accuse, chaste women, who never even think of anything touching chastity and are good believers.”",
             "So the first thing we beware of is worshipping anything alongside Allah.",
           ],
         },
@@ -621,7 +621,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "The opposite of shirk, and what we learn",
           paragraphs: [
             "Against the punishment of one who dies on shirk stands a great glad tiding for one who dies on pure Tawhid, whatever his sins.",
-            "The Prophet, peace be upon him, said: “He who dies without associating anyone with Allah would enter Paradise and he who dies associating anything with Allah would enter the Fire of Hell.”",
+            "The Prophet, peace be upon him, said: “He who dies without associating anyone with Allah would (necessarily) enter Paradise and he who dies associating anything with Allah would enter the (Fire of) Hell.”",
             "We beware of shirk, open and hidden, we review our intentions in every deed, and we ask Allah for sincerity.",
           ],
         },
@@ -661,7 +661,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "Abandoning prayer, and the scholars' disagreement",
           paragraphs: [
             "Prayer is the pillar of the religion and there is a severe warning about abandoning it. The scholars distinguished: whoever denies that it is obligatory is a disbeliever by the consensus of the Muslims. As for one who leaves it out of laziness while believing it is obligatory, the majority hold that he does not become a disbeliever by that, though he commits a grave wrong, and a group of scholars held that he does.",
-            "The Prophet, peace be upon him, said: “Verily between man and polytheism and unbelief is the negligence of prayer.”",
+            "The Prophet, peace be upon him, said: “Verily between man and between polytheism and unbelief is the negligence of prayer.”",
             "This disagreement over the ruling on the negligent is mentioned as the people of knowledge established it, and the duty on every Muslim remains to keep up his prayer.",
           ],
         },
@@ -718,7 +718,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           paragraphs: [
             "The generation of the Prophet, peace be upon him, is the best of all eras, followed by the generation of the Successors, then theirs, because they were the closest people to guidance and the most truthful in following.",
             "The Prophet, peace be upon him, said: “The best of my Umma would be those of the generation nearest to mine. Then those nearest to them, then those nearest to them, then people would come whose witness would precede the oath and the oath will precede the witness.”",
-            "And in Sahih al-Bukhari, from Imran ibn Husayn, may Allah be pleased with him, the same with the wording “The best of my followers are those living in my generation.”",
+            "And in Sahih al-Bukhari, from Imran ibn Husayn, may Allah be pleased with him, the same with the wording “The best people are those living in my generation, then those coming after them, and then those coming after (the second generation).”",
             "So their merit is established by the words of the Messenger of Allah, peace be upon him.",
           ],
         },
@@ -783,7 +783,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "The scholars' disagreement over intercession for the people of major sins",
           paragraphs: [
             "The majority of Ahl as-Sunnah affirm intercession for the people of major sins from this nation, while the Khawarij and Mu'tazila denied it, claiming that one who commits a major sin stays in the Fire forever.",
-            "The people of knowledge answered them that the verses that deny intercession are about the disbelievers, because intercession benefits only one whose faith is on his side, as Ibn Kathir established on the words of Allah: “So the intercession of the intercessors will not benefit them.”",
+            "The people of knowledge answered them that the verses that deny intercession are about the disbelievers, because intercession benefits only one whose faith is on his side, as Ibn Kathir established on the words of Allah: “The mediation of no mediators will avail them then.” [Al-Muddaththir: 48]",
             "The disagreement is well known and is recorded in the books of creed, and what the majority of the nation hold is that it is established by sound hadiths whose meaning is mass-transmitted.",
           ],
         },
