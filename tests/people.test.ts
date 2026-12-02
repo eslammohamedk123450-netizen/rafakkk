@@ -42,6 +42,13 @@ const SOURCE_KEY: Record<string, string[]> = {
   "husn-zann": ["dar-17690"],
   salam: ["dar-16805"],
   "kadhib-mazah": ["dar-19047"],
+  bullying: ["dar-17736"],
+  privacy: ["dar-16186"],
+  advice: ["dar-24250"],
+  shura: ["dar-18142"],
+  loan: ["dar-19472"],
+  "doctor-secret": ["dar-22068"],
+  mockery: ["dar-17103"],
 };
 
 describe("التعامل مع الناس وحل المشكلات", () => {
