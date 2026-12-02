@@ -1,5 +1,8 @@
 // خدمة العمل دون إنترنت: تحفظ الصفحة وملفاتها عند أول زيارة، وتفتحها من الذاكرة عند انقطاع الاتصال.
-const CACHE = "rafeeq-pwa-v3";
+// اسم الكاش مربوط ببصمة البناء (?v= تأتي من شفرة التسجيل في lib/pwa.ts) حتى يحل التحديث محتواه الجديد فورًا
+// ويُحذف الكاش القديم عند التفعيل، بدل اسم ثابت يُبقي نسخة قديمة بعد كل نشر.
+const BUILD = new URL(self.location.href).searchParams.get("v") || "dev";
+const CACHE = "rafeeq-pwa-" + BUILD;
 const BASE = new URL("./", self.location).pathname;
 const STATIC_ASSETS = [
   "manifest.webmanifest",
@@ -38,7 +41,9 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   const url = new URL(req.url);
-  if (req.method !== "GET" || url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
+  // طلبات Range (تقديم الصوت وإرجاعه) تمر إلى الشبكة مباشرة: لا تُعترض ولا تُخبأ،
+  // فالاستجابة الجزئية (206) لا تصلح للتخبئة واعتراضها يكسر التشغيل.
+  if (req.method !== "GET" || req.headers.has("range") || url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
   if (req.mode === "navigate") {
     event.respondWith((async () => {
       try {
