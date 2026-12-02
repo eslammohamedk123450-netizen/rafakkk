@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
-import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, useSulyTheme } from "@/components/suly-ui";
+import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
+import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import {
   getQuranPage,
@@ -15,6 +16,7 @@ import { ShareCardModal } from "@/components/share-card-modal";
 import { canShareAsCard, type ShareCardData } from "@/lib/share-card";
 import { getQuranVerse } from "@/lib/quran";
 import { searchQuran, QURAN_SEARCH_MIN_CHARS } from "@/lib/quran/search";
+import { AYAH_AUDIO_RECITERS, REPEAT_OPTIONS, ayahAudioUrl } from "@/lib/quran/ayah-audio";
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
@@ -41,7 +43,56 @@ export default function QuranReaderScreen() {
   const [foundAyah, setFoundAyah] = useState<{ surah: number; ayah: number } | null>(null);
   const searchResult = useMemo(() => searchQuran(searchText), [searchText]);
   const [selectedAyah, setSelectedAyah] = useState<{ surah: number; ayah: number } | null>(null);
+  const [repeatReciter, setRepeatReciter] = useState(AYAH_AUDIO_RECITERS[0].id);
+  const [repeatCount, setRepeatCount] = useState<number>(REPEAT_OPTIONS[1]);
+  const [repeatJob, setRepeatJob] = useState<{ key: string; remaining: number; total: number } | null>(null);
+  const [repeatError, setRepeatError] = useState(false);
+  const ayahPlayer = useAudioPlayer(null, { updateInterval: 500 });
+  const ayahStatus = useAudioPlayerStatus(ayahPlayer);
   const today = localDateKey(new Date(), store.location?.timeZone);
+
+  useEffect(() => {
+    void setAudioModeAsync({ playsInSilentMode: true }).catch(() => undefined);
+  }, []);
+
+  const stopRepeat = () => {
+    setRepeatJob(null);
+    ayahPlayer.pause();
+  };
+
+  const startRepeat = () => {
+    if (!selectedAyah) return;
+    const reciter = AYAH_AUDIO_RECITERS.find((r) => r.id === repeatReciter) ?? AYAH_AUDIO_RECITERS[0];
+    const url = ayahAudioUrl(reciter.edition, selectedAyah.surah, selectedAyah.ayah);
+    if (!url) return;
+    setRepeatError(false);
+    try {
+      ayahPlayer.replace(url);
+      ayahPlayer.play();
+      setRepeatJob({ key: `${selectedAyah.surah}:${selectedAyah.ayah}:${reciter.id}:${repeatCount}`, remaining: repeatCount, total: repeatCount });
+    } catch {
+      setRepeatError(true);
+    }
+  };
+
+  useEffect(() => {
+    if (!ayahStatus.didJustFinish || !repeatJob) return;
+    if (repeatJob.remaining > 1) {
+      setRepeatJob({ ...repeatJob, remaining: repeatJob.remaining - 1 });
+      ayahPlayer.seekTo(0).then(() => ayahPlayer.play()).catch(() => setRepeatError(true));
+    } else {
+      setRepeatJob(null);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ayahStatus.didJustFinish]);
+
+  // إيقاف التكرار عند إغلاق الآية أو تغييرها أو تغيير الصفحة.
+  useEffect(() => {
+    if (!repeatJob) return;
+    const keyAyah = repeatJob.key.split(":").slice(0, 2).join(":");
+    if (!selectedAyah || `${selectedAyah.surah}:${selectedAyah.ayah}` !== keyAyah) stopRepeat();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedAyah, page]);
   const verses = useMemo(() => getQuranPage(page), [page]);
   const currentSurah = QURAN_SURAHS.find((surah) => surah.id === verses[0]?.surah);
   const pagesReadToday = store.quranReader.pagesReadByDate[today] ?? [];
@@ -246,6 +297,38 @@ export default function QuranReaderScreen() {
                 />
               );
             })()}
+            <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 8 }}>
+              <Text style={{ color: colors.text, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{t("repeat.title")}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, lineHeight: 20 }}>{t("repeat.hint")}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, fontWeight: "800" }}>{t("repeat.reciter")}</Text>
+              <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
+                {AYAH_AUDIO_RECITERS.map((reciter) => (
+                  <TinyTag
+                    key={reciter.id}
+                    title={t(("repeat.reciter." + reciter.id) as "repeat.reciter.alafasy")}
+                    selected={repeatReciter === reciter.id}
+                    onPress={() => setRepeatReciter(reciter.id)}
+                  />
+                ))}
+              </View>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, fontWeight: "800" }}>{t("repeat.count")}</Text>
+              <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
+                {REPEAT_OPTIONS.map((n) => (
+                  <TinyTag key={n} title={num(n)} selected={repeatCount === n} onPress={() => setRepeatCount(n)} />
+                ))}
+              </View>
+              {repeatJob ? (
+                <View style={{ gap: 6 }}>
+                  <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "800" }}>
+                    {t("repeat.progress", { done: num(repeatJob.total - repeatJob.remaining + 1), total: num(repeatJob.total) })}
+                  </Text>
+                  <SulyButton title={t("repeat.stop")} secondary onPress={stopRepeat} />
+                </View>
+              ) : (
+                <SulyButton title={t("repeat.play", { n: num(repeatCount) })} onPress={startRepeat} />
+              )}
+              {repeatError ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>{t("repeat.error")}</Text> : null}
+            </View>
             <Pressable onPress={() => setSelectedAyah(null)} accessibilityRole="button" style={{ alignSelf: "flex-start", padding: 6 }}>
               <Text style={{ color: colors.gold, fontWeight: "700" }}>إغلاق</Text>
             </Pressable>

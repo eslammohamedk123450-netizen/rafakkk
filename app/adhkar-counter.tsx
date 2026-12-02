@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Platform, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   AppScreen,
@@ -9,6 +9,7 @@ import {
   SulyButton,
   SulyCard,
   SulyInput,
+  TinyTag,
   useSulyTheme,
 } from "@/components/suly-ui";
 import { useAppStore, localDateKey } from "@/lib/app-store";
@@ -25,7 +26,9 @@ import {
   resetCount,
   type DhikrGoal,
 } from "@/lib/adhkar/counter";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
+import { ADHKAR_REMINDER_MAX_TIMES, ADHKAR_REMINDER_PRESETS } from "@/lib/adhkar/reminders";
+import { requestNotificationPermission } from "@/lib/notifications";
 
 const CUSTOM_CATEGORY = "adhkar-counter-goal";
 
@@ -93,9 +96,30 @@ function GoalCard({ goal, counts, onTap, onReset, onRemove }: {
 export default function AdhkarCounterScreen() {
   const { colors } = useSulyTheme();
   const { store, updateStore } = useAppStore();
+  const { t, lang } = useLanguage();
   const [phrase, setPhrase] = useState("");
   const [target, setTarget] = useState("");
+  const [reminderDenied, setReminderDenied] = useState(false);
   const today = localDateKey();
+  const reminders = store.adhkarReminders;
+  const timeLabel = (time: string) => (lang === "ar" ? ad(time) : time);
+
+  const toggleReminders = async (enabled: boolean) => {
+    if (enabled && Platform.OS !== "web") {
+      const granted = await requestNotificationPermission().catch(() => false);
+      setReminderDenied(!granted);
+      if (!granted) return;
+    }
+    updateStore((s) => ({ ...s, adhkarReminders: { ...s.adhkarReminders, enabled } }));
+  };
+
+  const toggleReminderTime = (time: string) => updateStore((s) => {
+    const current = s.adhkarReminders.times;
+    const next = current.includes(time)
+      ? current.filter((x) => x !== time)
+      : [...current, time].slice(0, ADHKAR_REMINDER_MAX_TIMES);
+    return { ...s, adhkarReminders: { ...s.adhkarReminders, times: next.length ? next : current } };
+  });
 
   const customGoals = useMemo<DhikrGoal[]>(() =>
     store.customDhikr
@@ -135,6 +159,29 @@ export default function AdhkarCounterScreen() {
         <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 24, textAlign: startAlign(), fontFamily: "Amiri" }}>
           الأعداد مأخوذة من أحاديث صحيحة مذكورة مراجعها تحت كل ذكر، والزيادة على الهدف مستحبة ولا تُحسب نقصًا.
         </Text>
+      </SulyCard>
+
+      <SulyCard>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{t("dhikrReminders.title")}</Text>
+        <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 22, textAlign: startAlign() }}>{t("dhikrReminders.hint")}</Text>
+        <SulyButton
+          title={reminders.enabled ? t("dhikrReminders.off") : t("dhikrReminders.on")}
+          secondary={reminders.enabled}
+          onPress={() => void toggleReminders(!reminders.enabled)}
+        />
+        {reminderDenied ? <Text style={{ color: colors.muted, fontSize: 13, textAlign: startAlign() }}>{t("dhikrReminders.denied")}</Text> : null}
+        {reminders.enabled ? (
+          <View style={{ gap: 8 }}>
+            <Text style={{ color: colors.muted, fontSize: 13, fontWeight: "800", textAlign: startAlign() }}>
+              {t("dhikrReminders.times", { n: lang === "ar" ? ad(ADHKAR_REMINDER_MAX_TIMES) : String(ADHKAR_REMINDER_MAX_TIMES) })}
+            </Text>
+            <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
+              {ADHKAR_REMINDER_PRESETS.map((time) => (
+                <TinyTag key={time} title={timeLabel(time)} selected={reminders.times.includes(time)} onPress={() => toggleReminderTime(time)} />
+              ))}
+            </View>
+          </View>
+        ) : null}
       </SulyCard>
 
       <SectionTitle>أهداف اليوم</SectionTitle>
