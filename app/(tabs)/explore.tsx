@@ -3,7 +3,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter, type Href } from "expo-router";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { useAppStore } from "@/lib/app-store";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
 
 type ExploreItem = {
   title: string;
@@ -17,7 +17,9 @@ type ExploreItem = {
 type ExploreGroup = { title: string; subtitle: string; icon: ExploreItem["icon"]; items: ExploreItem[] };
 
 // أقسام المزيد مجمعة تحت عناوين صغيرة ليسهل الوصول، والبحث يغطي كل الأقسام.
-const groups: ExploreGroup[] = [
+type TranslateFn = ReturnType<typeof useLanguage>["t"];
+
+const buildGroups = (t: TranslateFn): ExploreGroup[] => [
   {
     title: "القرآن والحديث والأذكار",
     subtitle: "الأحاديث والقصص والأسماء والأدعية",
@@ -35,6 +37,7 @@ const groups: ExploreGroup[] = [
     { title: "أذكار ودعاء المواقف", subtitle: "أذكار وأدعية لمواقف اليوم من حصن المسلم والأحاديث الصحيحة", icon: "hands-pray", route: "/situations" },
     { title: "علوم القرآن والتجويد", subtitle: "نزول القرآن وجمعه والمكي والمدني وأسباب النزول وأحكام التجويد وآداب التلاوة وفضل السور", icon: "book-open-variant", route: "/quran-sciences" },
     { title: "تعريف بسور القرآن", subtitle: "نزول كل سورة وموضوعها وفضلها مما ثبت في الصحيحين", icon: "book-open-page-variant-outline", route: "/surah-intros" },
+    { title: t("explore.tadabbur.title"), subtitle: t("explore.tadabbur.subtitle"), icon: "thought-bubble-outline", route: "/tadabbur" },
     { title: "احفظ وتعلّم", subtitle: "خطة حفظ أحاديث وأذكار وآيات بمراجعة وتذكير", icon: "brain", route: "/memorize" },
     { title: "معلومات سريعة", subtitle: "أرقام وحقائق من المصحف والأذكار مع اختبار قصير", icon: "lightbulb-on-outline", route: "/facts" },
     ],
@@ -144,6 +147,7 @@ const groups: ExploreGroup[] = [
 
 export default function ExploreScreen() {
   const router = useRouter();
+  const { t } = useLanguage();
   const { store } = useAppStore();
   const { colors } = useSulyTheme();
 
@@ -174,7 +178,7 @@ export default function ExploreScreen() {
         <MaterialCommunityIcons name="magnify" size={24} color={colors.gold} />
         <Text style={{ color: colors.muted, fontSize: 14, textAlign: startAlign(), flex: 1 }}>ابحث في الأقسام والأحاديث والقصص</Text>
       </Pressable>
-      {groups.map((group) => (
+      {buildGroups(t).map((group) => (
         <View key={group.title} style={{ gap: 10 }}>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, marginTop: 8 }}>
             <MaterialCommunityIcons name={group.icon} size={22} color={colors.gold} />
