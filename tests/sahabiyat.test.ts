@@ -12,7 +12,7 @@ archive.push(...Object.values(JSON.parse(readFileSync(new URL("../data/source/sa
 
 describe("دروس الصحابيات", () => {
   it("ستة دروس مسجلة في قسمها", () => {
-    expect(SAHABIYAT_TOPICS.length).toBe(6);
+    expect(SAHABIYAT_TOPICS.length).toBe(10);
     const ids = SAHABIYAT_SECTIONS.flatMap((s) => s.topics ?? []).map((t) => t.id);
     for (const t of SAHABIYAT_TOPICS) expect(ids, t.id).toContain(t.id);
   });
@@ -53,7 +53,7 @@ describe("دروس الصحابيات", () => {
         }
       }
     }
-    expect(quotes).toBeGreaterThan(20);
+    expect(quotes).toBeGreaterThan(35);
     expect(verses).toBeGreaterThan(2);
   });
 });
