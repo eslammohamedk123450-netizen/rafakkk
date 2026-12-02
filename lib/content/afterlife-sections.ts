@@ -8,7 +8,7 @@ export const AFTERLIFE_SECTIONS: FamilySection[] = [
     id: "janaiz",
     title: "أحكام الجنائز",
     description: "الغسل والتكفين والصلاة والدفن والتعزية وحدود الحزن وما ينفع الميت وقراءة القرآن عليهم وإهداء ثوابها لهم والصلاة على الغائب ونقل الميت، من فتاوى دار الإفتاء المصرية.",
-    topics: byId(["ghusl-kafan", "janaza-prayer", "dafn", "condolence", "condolence-food", "ihdad", "grave-visit", "benefit-dead", "quran-ala-mawta", "salat-ghaib", "naql-mayt"]),
+    topics: byId(["ghusl-kafan", "janaza-prayer", "adab-janaza", "dafn", "condolence", "condolence-food", "ihdad", "grave-visit", "benefit-dead", "quran-ala-mawta", "salat-ghaib", "naql-mayt"]),
   },
   {
     id: "barzakh",
