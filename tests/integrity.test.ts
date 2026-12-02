@@ -1,4 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { SCREENS } from "../lib/search";
 import { BEFORE_ACT_SITUATIONS, resolveBeforeActLink } from "../lib/content/before-act-data";
@@ -31,6 +33,74 @@ function topicHasSource(topic: { lesson?: { reference?: string }; lecture?: { so
   if (topic.lesson?.reference?.trim()) return true;
   return (topic.lecture?.sources ?? []).some((s) => s.trim());
 }
+
+describe("توافق المنصات: حزمة أندرويد والويب وPWA من مصدر واحد", () => {
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  const read = (p: string) => readFileSync(join(root, p), "utf8");
+
+  function walk(dir: string): string[] {
+    const out: string[] = [];
+    for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+      const rel = dir + "/" + entry.name;
+      if (entry.isDirectory()) {
+        if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
+        out.push(...walk(rel));
+      } else out.push(rel);
+    }
+    return out;
+  }
+
+  it("عامل الخدمة (PWA) لا يخبئ شاشات بأسمائها: لا رابط من سجل الشاشات أو المزيد داخله، وقائمته الثابتة موجودة فعلًا، ونسخة الكاش مرقمة", () => {
+    const sw = read("public/sw.js");
+    expect(sw).toMatch(/const CACHE = "rafeeq-pwa-v\d+"/);
+    const assetsBlock = sw.slice(sw.indexOf("STATIC_ASSETS"), sw.indexOf("].map"));
+    const assets = [...assetsBlock.matchAll(/"([\w./-]+\.(?:webmanifest|ico|png))"/g)].map((m) => m[1]);
+    expect(assets.length).toBeGreaterThan(0);
+    for (const asset of assets) {
+      expect(existsSync(join(root, "public", asset)), "ملف يخبئه عامل الخدمة وغير موجود: " + asset).toBe(true);
+    }
+    for (const route of [...exploreRoutes(), ...SCREENS.map((s) => s.route)]) {
+      expect(sw.includes('"' + route + '"'), "عامل الخدمة يخبئ شاشة باسمها: " + route).toBe(false);
+    }
+  });
+
+  it("بيان الويب (manifest) متزامن مع إعدادات التطبيق: الاسم والاتجاه والألوان والأيقونات", () => {
+    const manifest = JSON.parse(read("public/manifest.webmanifest")) as {
+      name: string; short_name: string; lang: string; dir: string;
+      theme_color: string; background_color: string; icons: { src: string }[];
+    };
+    const appConfig = read("app.config.ts");
+    expect(manifest.name).toBe("رفيق");
+    expect(manifest.short_name).toBe("رفيق");
+    expect(appConfig).toContain('appName: "رفيق"');
+    expect(manifest.lang).toBe("ar");
+    expect(manifest.dir).toBe("rtl");
+    expect(appConfig).toContain('"' + manifest.theme_color + '"');
+    expect(appConfig).toContain('"' + manifest.background_color + '"');
+    for (const icon of manifest.icons) {
+      expect(existsSync(join(root, "public", icon.src)), "أيقونة في البيان بلا ملف: " + icon.src).toBe(true);
+    }
+  });
+
+  it("لا ملفات خاصة بمنصة دون قائمة السماح: أي تفريع web/ios/android جديد يُراجع قبل أن يتباين المحتوى بين المنصات", () => {
+    const allowlist = new Set([
+      "app/admin.web.tsx", // أداة مراجعة داخلية للمشرف على الويب فقط، لا محتوى فيها.
+      "components/ui/icon-symbol.ios.tsx", // بديل أيقونات iOS القياسي من قالب إكسبو، شكل لا محتوى.
+    ]);
+    const variants = [...walk("app"), ...walk("components")].filter((p) => /\.(ios|android|native|web)\.(tsx|ts)$/.test(p));
+    for (const variant of variants) {
+      expect(allowlist.has(variant), "ملف خاص بمنصة خارج قائمة السماح: " + variant).toBe(true);
+    }
+  });
+
+  it("المحتوى مصدر واحد لكل المنصات: لا جلب شبكي ولا تفريع منصة داخل lib/content", () => {
+    for (const file of walk("lib/content").filter((p) => p.endsWith(".ts"))) {
+      const source = read(file);
+      expect(source.includes("fetch("), "جلب شبكي في " + file).toBe(false);
+      expect(source.includes("Platform."), "تفريع منصة في " + file).toBe(false);
+    }
+  });
+});
 
 describe("مسح السلامة العام", () => {
   it("سجل المزيد: لا روابط مكررة، وكل رابط له شاشة موجودة، وكل قسم في سجل الشاشات مسجل في المزيد (بيت واحد لكل موضوع)", () => {
