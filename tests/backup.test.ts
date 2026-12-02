@@ -61,6 +61,20 @@ describe("backup and restore", () => {
     expect(r.ok).toBe(true);
     if (r.ok) { expect(r.store.favorites).toEqual([]); expect(r.store.qada).toBeTruthy(); }
   });
+  it("sanitizes routine, adhkar reminders and journal like a normal app load", () => {
+    const env = JSON.parse(createBackup(filled()));
+    env.data.routine = { junk: 1 };
+    env.data.adhkarReminders = "bad";
+    env.data.journal = { entries: "nope", reminder: { enabled: true } };
+    env.checksum = checksumOf(JSON.stringify(Object.fromEntries(Object.entries(env.data).sort(([a], [b]) => (a < b ? -1 : 1)))));
+    const r = restore(JSON.stringify(env), defaultStore, { ...defaultStore, journal: { entries: [], reminder: { enabled: false, time: "21:00" } } } as unknown as AppStore);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(Array.isArray(r.store.journal.entries)).toBe(true);
+    expect(r.store.journal.entries).toEqual([]);
+    expect(r.store.routine).toBeTruthy();
+    expect(r.store.adhkarReminders).toBeTruthy();
+  });
   it("names the file by date", () => {
     expect(backupFileName(new Date("2026-12-02T10:00:00Z"))).toBe("rafeeq-backup-2026-12-02.json");
   });
