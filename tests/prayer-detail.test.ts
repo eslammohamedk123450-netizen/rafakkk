@@ -52,13 +52,19 @@ const SOURCE_KEY: Record<string, string[]> = {
   "ziyarat-qubur-jumua": ["dar-17289"],
   "salat-kusuf": ["dar-17674"],
   "qunut-fajr": ["dar-16423"],
+  "qiyam-layl": ["dar-17123"],
+  "taraweeh": ["dar-18383"],
+  "istikhara": ["dar-11388"],
+  "salat-hajah": ["dar-22483"],
+  "salat-tasabih": ["dar-16945"],
+  "nawafil-asbab": ["dar-17114"],
 };
 
 describe("الصلاة تفصيليًا", () => {
   it("القسم مسجل وفيه خمسة عشر موضوعًا موزعة على أربعة أقسام", () => {
-    expect(PRAYER_DETAIL_TOPICS.map((t) => t.id)).toEqual(["sahw-shak", "qasr", "jam", "sick-prayer", "jumua", "jamaa", "masbooq", "rawatib", "tumanina", "transport", "sujud-tilawa", "makraoh-times", "salat-al-duha", "shak-waqt", "witr-naqd", "eid-prayer", "ghusl-jumua", "sujud-dua", "jam-matar", "tabkir-jumua", "insat-khutba", "qasr-bidaya", "ziyarat-qubur-jumua", "salat-kusuf", "qunut-fajr"]);
+    expect(PRAYER_DETAIL_TOPICS.map((t) => t.id)).toEqual(["sahw-shak", "qasr", "jam", "sick-prayer", "jumua", "jamaa", "masbooq", "rawatib", "tumanina", "transport", "sujud-tilawa", "makraoh-times", "salat-al-duha", "shak-waqt", "witr-naqd", "eid-prayer", "ghusl-jumua", "sujud-dua", "jam-matar", "tabkir-jumua", "insat-khutba", "qasr-bidaya", "ziyarat-qubur-jumua", "salat-kusuf", "qunut-fajr", "qiyam-layl", "taraweeh", "istikhara", "salat-hajah", "salat-tasabih", "nawafil-asbab"]);
     expect(PRAYER_DETAIL_SECTIONS.length).toBe(4);
-    expect(PRAYER_DETAIL_SECTIONS.reduce((n, sec) => n + (sec.topics?.length ?? 0), 0)).toBe(25);
+    expect(PRAYER_DETAIL_SECTIONS.reduce((n, sec) => n + (sec.topics?.length ?? 0), 0)).toBe(31);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
@@ -80,7 +86,7 @@ describe("الصلاة تفصيليًا", () => {
         expect(full.includes(shown), `${item.reference}: النص غير مطابق للأرشيف`).toBe(true);
         expect(item.grade && item.gradeBy, item.reference).toBeTruthy();
         if (!/البخاري|مسلم/.test(item.reference)) {
-          const wanted = item.grade === "حسن صحيح" ? "hasan sahih" : item.grade === "صحيح" ? "sahih" : "hasan";
+          const wanted = item.grade === "حسن صحيح" ? "hasan sahih" : item.grade === "صحيح" ? "sahih" : item.grade === "ضعيف" ? "daif" : "hasan";
           const g = entry.grades.find((x) => x.grade.toLowerCase() === wanted);
           expect(g, `${item.reference}: الدرجة غير موجودة في الأرشيف`).toBeDefined();
         }
