@@ -25,6 +25,7 @@ export type SeerahMapEvent = {
   title: string;
   titleEn: string;
   date: string;
+  dateEn: string;
   stops: SeerahMapStop[];
 };
 
@@ -37,6 +38,7 @@ export const SEERAH_MAP_EVENTS: SeerahMapEvent[] = [
     title: "الهجرة",
     titleEn: "The Hijra",
     date: "السنة الأولى من الهجرة",
+    dateEn: "Year 1 after the Hijra",
     stops: [
       { id: "makkah", name: "مكة", nameEn: "Makkah", ...MAKKAH, topic: "seerah-hijrah", chapters: ["الخروج من مكة"] },
       { id: "thawr", name: "غار ثور", nameEn: "Cave of Thawr", lat: 21.37682, lon: 39.85004, topic: "seerah-hijrah", chapters: ["في الغار", "سراقة وأم معبد"] },
@@ -49,6 +51,7 @@ export const SEERAH_MAP_EVENTS: SeerahMapEvent[] = [
     title: "بدر",
     titleEn: "Badr",
     date: "رمضان، السنة الثانية من الهجرة",
+    dateEn: "Ramadan, year 2 after the Hijra",
     stops: [
       { id: "madinah", name: "المدينة", nameEn: "Madinah", ...MADINAH, topic: "seerah-badr", chapters: ["العير والخروج", "المشورة"] },
       { id: "badr", name: "بدر", nameEn: "Badr", lat: 23.78, lon: 38.7906, topic: "seerah-badr", chapters: ["الماء والمطر", "ليلة السابع عشر من رمضان", "الحصيلة"] },
@@ -59,6 +62,7 @@ export const SEERAH_MAP_EVENTS: SeerahMapEvent[] = [
     title: "أحد",
     titleEn: "Uhud",
     date: "شوال، السنة الثالثة من الهجرة",
+    dateEn: "Shawwal, year 3 after the Hijra",
     stops: [
       { id: "madinah", name: "المدينة", nameEn: "Madinah", ...MADINAH, topic: "seerah-uhud", chapters: ["المشورة والخروج"] },
       { id: "uhud", name: "جبل أحد", nameEn: "Mount Uhud", lat: 24.5103, lon: 39.6139, topic: "seerah-uhud", chapters: ["التعبئة وأمر الرماة", "يوم الامتحان", "الحصيلة"] },
@@ -69,6 +73,7 @@ export const SEERAH_MAP_EVENTS: SeerahMapEvent[] = [
     title: "الخندق",
     titleEn: "The Trench",
     date: "شوال، السنة الخامسة من الهجرة",
+    dateEn: "Shawwal, year 5 after the Hijra",
     stops: [
       { id: "madinah", name: "المدينة", nameEn: "Madinah", ...MADINAH, topic: "seerah-khandaq", chapters: ["حفر الخندق", "شهر الحصار", "انجلاء الأحزاب"] },
     ],
@@ -78,6 +83,7 @@ export const SEERAH_MAP_EVENTS: SeerahMapEvent[] = [
     title: "فتح مكة",
     titleEn: "The Conquest of Makkah",
     date: "رمضان، السنة الثامنة من الهجرة",
+    dateEn: "Ramadan, year 8 after the Hijra",
     stops: [
       { id: "madinah", name: "المدينة", nameEn: "Madinah", ...MADINAH, topic: "seerah-fath-makkah", chapters: ["الجهاز في سرية"] },
       { id: "makkah", name: "مكة", nameEn: "Makkah", ...MAKKAH, topic: "seerah-fath-makkah", chapters: ["دخول مكة", "يوم الفتح في المسجد الحرام"] },
