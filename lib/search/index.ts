@@ -1,5 +1,9 @@
 import { HADITHS, formatHadithReference } from "../content/hadith-data";
 import { activeHadiths } from "../content/hadith-active";
+import { BEFORE_ACT_SITUATIONS } from "../content/before-act-data";
+import { FACT_CATEGORIES } from "../content/facts-data";
+import { SABR_STORY_GROUPS } from "../content/sabr-stories-data";
+import { TADABBUR_ENTRIES } from "../content/tadabbur-data";
 import { packSectionsSync, packStoriesSync, packsVersion } from "../content-packs/registry";
 import { FAMILY_SECTIONS, type FamilySection } from "../content/family-data";
 import { MARRIAGE_SECTIONS } from "../content/marriage-sections";
@@ -70,7 +74,7 @@ import { PRAYER_DETAIL_SECTIONS } from "../content/prayer-detail-sections";
 import { PRAYER_GUIDE_SECTIONS } from "../content/prayer-guide";
 import { normalizeArabic } from "../library/normalize";
 
-export type SearchKind = "topic" | "hadith" | "story";
+export type SearchKind = "topic" | "hadith" | "story" | "tool";
 
 export type SearchEntry = {
   id: string;
@@ -214,6 +218,29 @@ export function buildSearchEntries(): SearchEntry[] {
       });
     });
   }
+  // شاشات الأدوات ذات النص الخاص: لا أقسام فيها، فنفهرسها بمدخل لكل موضوع يفتح الشاشة نفسها.
+  const toolEntry = (id: string, route: string, title: string, sectionTitle: string, text: string) =>
+    entries.push({
+      id: "tool:" + id,
+      kind: "tool",
+      title,
+      sectionTitle,
+      snippet: firstSentences(text),
+      route,
+      haystack: normalizeArabic(title + " " + sectionTitle + " " + text),
+      titleKey: normalizeArabic(title + " " + sectionTitle),
+      ownTitleKey: normalizeArabic(title),
+    });
+  for (const situation of BEFORE_ACT_SITUATIONS) toolEntry("before-act:" + situation.id, "/before-act", situation.title, "قبل أن تقدم", situation.intro);
+  for (const group of SABR_STORY_GROUPS) toolEntry("sabr:" + group.id, "/sabr-stories", group.title.ar, "قصص الصبر", group.hint.ar);
+  for (const category of FACT_CATEGORIES) toolEntry("facts:" + category.id, "/facts", category.title, "معلومات سريعة", category.sourceNote);
+  toolEntry(
+    "tadabbur",
+    "/tadabbur",
+    "تدبر اليوم",
+    "تدبر",
+    TADABBUR_ENTRIES.map((entry) => entry.question.ar + " " + entry.action.ar).join(" "),
+  );
   for (const hadith of activeHadiths()) {
     entries.push({
       id: "hadith:" + hadith.id,

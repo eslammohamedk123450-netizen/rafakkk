@@ -23,3 +23,14 @@ describe("البحث الشامل", () => {
     expect(JSON.stringify(searchAll("الصلاة").map((e) => e.title))).not.toMatch(/[A-Za-z]/);
   });
 });
+
+describe("بحث شاشات الأدوات", () => {
+  it("قبل أن تقدم وقصص الصبر والمعلومات السريعة وتدبر اليوم تظهر في البحث وتفتح شاشتها", () => {
+    const routes = new Set(buildSearchEntries().filter((e) => e.id.startsWith("tool:")).map((e) => e.route));
+    expect([...routes].sort()).toEqual(["/before-act", "/facts", "/sabr-stories", "/tadabbur"]);
+    expect(searchAll("قبل أن تسافر").some((e) => e.route === "/before-act")).toBe(true);
+    expect(searchAll("عند الهم والكرب").some((e) => e.route === "/sabr-stories")).toBe(true);
+    expect(searchAll("عدد آيات السور").some((e) => e.route === "/facts")).toBe(true);
+    expect(searchAll("تدبر").some((e) => e.route === "/tadabbur")).toBe(true);
+  });
+});
