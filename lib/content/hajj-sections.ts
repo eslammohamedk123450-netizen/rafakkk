@@ -12,5 +12,5 @@ export const HAJJ_SECTIONS: FamilySection[] = [
   { id: "hajj-ramy-hady", title: "الرمي والهدي والتحلل", description: "التوكيل في الرمي ومن فاته الرمي، والهدي ووقته والأكل منه، والتحلل وطواف الوداع.", topics: byId(["tawkil", "ramy-sabaa", "missed-ramy", "hady-time", "hady-eat", "tahallul", "wada"]) },
   { id: "hajj-fidya", title: "الفدية والأخطاء", description: "وقت دم الفدية، واللبس نسيانًا، وتغطية الرأس للبرد، وتعدد الكفارات.", topics: byId(["fidya-time", "nasi", "cover-head", "multi-kaffara"]) },
   { id: "hajj-women", title: "المرأة والحج", description: "النقاب، والحيض أثناء الطواف، وسفر المرأة، وحلق شعر المرأة.", topics: byId(["niqab", "hayd-tawaf", "shak", "safar", "hair"]) },
-  { id: "hajj-problems", title: "مشكلات شائعة", description: "الحج عن الغير، والاقتراض أو الدين قبل الحج.", topics: byId(["niyaba", "loan"]) },
+  { id: "hajj-problems", title: "مشكلات شائعة", description: "الحج عن الغير ومن مال غير الميت، وتعدد الحج عن ميت واحد، والجمع بين الحج والعمرة عن ميتين، والاقتراض أو الدين قبل الحج.", topics: byId(["niyaba", "loan", "mal-ghayr", "hajjatan", "hajj-umra-maytan"]) },
 ];
