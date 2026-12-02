@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ANAM_TOPICS, HUJURAT_TOPICS, ISRA_TOPICS, LUQMAN_TOPICS } from "../lib/content/wasaya-data";
+import { ANAM_TOPICS, HUJURAT_TOPICS, ISRA_TOPICS, LUQMAN_TOPICS, FURQAN_TOPICS } from "../lib/content/wasaya-data";
 import { WASAYA_SECTIONS } from "../lib/content/wasaya-sections";
 
 // حارس قسم الطهارة: الدرس الأساسي مقتطف حرفي من تفسير ابن كثير المؤرشف، والأحاديث مطابقة لنسخ الكتب المؤرشفة،
@@ -15,7 +15,7 @@ function letters(value: string): string {
     .replace(/[ً-ْ]/g, "").replace(/ٰ/g, "ا").replace(/ـ/g, "").replace(/ٱ/g, "ا")
     .replace(/[^ء-ي]/g, "").replace(/[ءأإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
 }
-const ALL = [...LUQMAN_TOPICS, ...ANAM_TOPICS, ...ISRA_TOPICS, ...HUJURAT_TOPICS];
+const ALL = [...LUQMAN_TOPICS, ...ANAM_TOPICS, ...ISRA_TOPICS, ...HUJURAT_TOPICS, ...FURQAN_TOPICS];
 const words = (v: string) => v.split(/\s+/).map(letters).filter((w) => w.length > 0);
 function anchors(text: string, size = 3): Set<string> {
   const ws = words(text);
@@ -28,8 +28,8 @@ const ATTRIBUTION = /(قال الله|قال تعالى|قال النبي|قال
 const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال النبي|قال رسول|رواه|روي عن|حرم الله|أوجب الله|حلال|حرام|واجب شرعًا|فرض عليك|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|تفسير)/;
 
 describe("الوصايا", () => {
-  it("أربعة أقسام و٢٥ موضوعًا", () => {
-    expect(WASAYA_SECTIONS.map((x) => x.topics?.length)).toEqual([5, 4, 10, 6]);
+  it("خمسة أقسام و٤٥ موضوعًا", () => {
+    expect(WASAYA_SECTIONS.map((x) => x.topics?.length)).toEqual([8, 4, 13, 13, 7]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نص ابن كثير المؤرشف", () => {
