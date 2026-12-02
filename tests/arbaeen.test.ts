@@ -16,6 +16,11 @@ describe("الأربعون النووية بشرح مبسط", () => {
     }
   });
 
+  it("القسم كامل: اثنان وأربعون درسًا في ثلاثة أقسام", () => {
+    expect(ARBAEEN_TOPICS.map((t) => t.id)).toEqual(Array.from({ length: 42 }, (_, i) => "arbaeen-" + (i + 1)));
+    expect(ARBAEEN_SECTIONS.map((s) => s.topics?.length)).toEqual([14, 14, 14]);
+  });
+
   it("المعرفات متتابعة وفريدة وكل درس يقع في قسم واحد", () => {
     const ids = ARBAEEN_TOPICS.map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
