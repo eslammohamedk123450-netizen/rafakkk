@@ -9,7 +9,7 @@ RUN pnpm install --frozen-lockfile
 
 COPY . .
 ENV NODE_ENV=production \
-    SULY_PUBLIC_ORIGIN=https://suly-ky79x.manus.space
+    SULY_PUBLIC_ORIGIN=https://rafeeq.suly.cloud
 RUN pnpm build && pnpm exec expo export --platform web --output-dir dist-web
 
 EXPOSE 3000

@@ -36,7 +36,7 @@ const publicRuntime = {
   apiBaseUrl:
     process.env.NODE_ENV === "development"
       ? process.env.EXPO_PUBLIC_API_BASE_URL ?? ""
-      : process.env.SULY_PUBLIC_ORIGIN ?? "https://suly-ky79x.manus.space",
+      : process.env.SULY_PUBLIC_ORIGIN ?? "https://rafeeq.suly.cloud",
 };
 
 const config: ExpoConfig = {
