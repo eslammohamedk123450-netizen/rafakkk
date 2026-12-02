@@ -77,6 +77,7 @@ const groups: ExploreGroup[] = [
     { title: "سلوكيات الفرد والمجتمع", subtitle: "عبر وقصص من الواقع من صحيح البخاري: التوبة والأمانة والرحمة والكرم", icon: "book-heart", route: "/stories-real" },
     { title: "التعامل مع الناس وحل المشكلات", subtitle: "الديون والحسد والخصام وسوء الظن والأمانة والعهد من فتاوى دار الإفتاء", icon: "account-multiple-outline", route: "/people" },
     { title: "شرح المواريث", subtitle: "آيات المواريث وموانع الإرث وما يخرج من التركة والخلاف بين العلماء", icon: "scale-balance", route: "/mawarith" },
+    { title: "الأيمان والنذور", subtitle: "حكم اليمين وأنواعها وكفارتها واليمين الغموس والنذر والوفاء به", icon: "hand-heart-outline", route: "/aiman" },
     { title: "الصحة والإسعافات", subtitle: "الحروق والغصة والغرق ونوبة الصرع وإصابات الرأس", icon: "medical-bag", route: "/health" },
     { title: "مشكلتك", subtitle: "اختر مشكلتك ويظهر لك الجواب", icon: "lifebuoy", route: "/problems" },
     ],
