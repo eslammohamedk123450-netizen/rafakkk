@@ -1,4 +1,4 @@
-import { getLang } from "@/lib/i18n/core";
+import { getLang } from "../i18n/core";
 
 export type HijriMonth = {
   year: number;

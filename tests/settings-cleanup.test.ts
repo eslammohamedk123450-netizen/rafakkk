@@ -54,7 +54,7 @@ describe("تنظيف شاشة الإعدادات", () => {
       expect(advanced).toContain(text);
     }
 
-    const nameField = settings.indexOf('label="اسم المدينة أو الموقع"');
+    const nameField = settings.indexOf('label={pick("اسم المدينة أو الموقع"');
     const start = settings.indexOf("{advancedOpen ? (");
     const end = settings.indexOf(") : null}", start);
     expect(nameField).toBeGreaterThan(start);

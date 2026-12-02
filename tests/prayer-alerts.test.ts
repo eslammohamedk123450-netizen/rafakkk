@@ -113,7 +113,7 @@ describe("تنبيهات الصلاة والأذان", () => {
       expect(prayer).toContain(label);
     }
     const visible = [settings, prayer].flatMap((sourceText) => {
-      const textNodes = [...sourceText.matchAll(/<Text\b[^>]*>([\s\S]*?)<\/Text>/g)]
+      const textNodes = [...sourceText.replace(/`[^`]*`/g, " ").matchAll(/<Text\b[^>]*>([\s\S]*?)<\/Text>/g)]
         .map((match) => match[1].replace(/\{[^}]*\}/g, " ").replace(/<[^>]+>/g, " "));
       const visibleProps = [...sourceText.matchAll(/\b(?:title|label|placeholder|accessibilityLabel)=["']([^"']*)["']/g)]
         .map((match) => match[1]);

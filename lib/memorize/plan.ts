@@ -1,4 +1,4 @@
-import { getLang } from "@/lib/i18n/core";
+import { getLang } from "../i18n/core";
 // خطط الحفظ: كل مادة تُحوَّل تلقائيًا إلى سلسلة وحدات (اليوم الأول، الثاني...) ثم مراجعة كاملة. دوال نقية بلا واجهة.
 export type MemorizeKind = "hadith" | "dhikr" | "quran";
 
