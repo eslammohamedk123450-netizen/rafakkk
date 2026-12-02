@@ -27,6 +27,7 @@ const groups: ExploreGroup[] = [
     { title: "أسماء الله الحسنى", subtitle: "معنى كل اسم مع دليله من القرآن والسنة", icon: "star-crescent", route: "/asma" },
     { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء وأدعية المؤمنين في القرآن مع معناها من تفسير ابن كثير", icon: "message-star-outline", route: "/prophets-duas" },
     { title: "قصص قرآنية", subtitle: "قصص ليست للأنبياء: صاحب الجنتين وأصحاب الفيل وغيرهم", icon: "book-open-page-variant", route: "/qisas-quran" },
+    { title: "قصص للأطفال", subtitle: "قصص قصيرة بلغة بسيطة يقرؤها الأب أو الأم لأطفالهم، من القرآن والسنة", icon: "teddy-bear", route: "/kids-stories" },
     { title: "الحج والعمرة من القرآن", subtitle: "بيت الله والمناسك والشعائر وحكمتها، من القرآن", icon: "map-marker-path", route: "/hajj-quran" },
     { title: "الزكاة وتزكية المال", subtitle: "آيات الإنفاق والزكاة والصدقة وتزكية المال، من القرآن", icon: "cash-multiple", route: "/zakat-quran" },
     { title: "الصيام وشهر رمضان", subtitle: "آيات الصيام وأحكامه وفضل رمضان وليلة القدر، من القرآن وتفسير ابن كثير", icon: "moon-waning-crescent", route: "/siyam" },

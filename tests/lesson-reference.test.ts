@@ -29,9 +29,19 @@ describe("مرجع الدرس تحت الشرح", () => {
     expect(bare.map((r) => `${r.file}: ${r.reference}`)).toEqual([]);
   });
 
-  it("دروس التفسير المقتطفة تسمّي تفسير ابن كثير في مرجعها", () => {
-    const tafsir = allLessonReferences().filter((r) => r.reference.includes("سورة"));
-    expect(tafsir.length).toBeGreaterThan(0);
-    for (const r of tafsir) expect(r.reference, `${r.file}: ${r.reference}`).toMatch(/^تفسير ابن كثير، سورة/);
+  it("دروس التفسير المقتطفة تسمّي تفسير ابن كثير في مرجعها، ودروس القرآن المجردة تسمّي القرآن الكريم في مرجعها", () => {
+    const withSurah = allLessonReferences().filter((r) => r.reference.includes("سورة"));
+    expect(withSurah.length).toBeGreaterThan(0);
+    for (const r of withSurah)
+      expect(
+        /^(تفسير ابن كثير، سورة|القرآن الكريم، سورة)/.test(r.reference),
+        `${r.file}: ${r.reference}`
+      ).toBe(true);
+  });
+
+  it("قصص الأطفال القرآنية تذكر القرآن الكريم في مرجعها صراحة", () => {
+    const quran = allLessonReferences().filter((r) => r.reference.startsWith("القرآن الكريم، سورة"));
+    expect(quran.length).toBeGreaterThan(0);
+    for (const r of quran) expect(r.file, r.reference).toBe("kids-stories-data.ts");
   });
 });
