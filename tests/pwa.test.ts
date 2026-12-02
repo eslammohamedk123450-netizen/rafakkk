@@ -35,7 +35,7 @@ describe("تثبيت التطبيق على الويب", () => {
     const src = rd("lib/pwa.ts");
     expect(src).toContain('name: "mobile-web-app-capable", content: "yes"');
     expect(src).toContain('name: "apple-mobile-web-app-capable", content: "yes"');
-    expect(src).toContain('name: "apple-mobile-web-app-title", content: "رفيق"');
+    expect(src).toContain('name: "apple-mobile-web-app-title", content: "Rafeeq Suly"');
     expect(src).toContain("apple-mobile-web-app-status-bar-style");
   });
   it("ملف الوصف يثبّت الاتجاه الطولي مثل التطبيق", () => {
@@ -44,7 +44,7 @@ describe("تثبيت التطبيق على الويب", () => {
   it("زر التثبيت بنص عربي بلا إنجليزي", () => {
     const src = rd("components/pwa-install-button.tsx");
     const texts = [...src.matchAll(/"([^"]*[ء-ي][^"]*)"/g)].map((m) => m[1]).join(" ");
-    expect(texts).not.toMatch(/[A-Za-z]/);
+    expect(texts.replace(/Rafeeq Suly/g, "")).not.toMatch(/[A-Za-z]/);
     expect(texts).toContain("إضافة إلى الشاشة الرئيسية");
   });
 });

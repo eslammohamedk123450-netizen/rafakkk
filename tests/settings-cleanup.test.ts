@@ -67,7 +67,7 @@ describe("تنظيف شاشة الإعدادات", () => {
     const visibleProps = [...settings.matchAll(/\b(?:title|label|placeholder|accessibilityLabel)=["']([^"']*)["']/g)]
       .map((match) => match[1]);
 
-    expect([...textNodes, ...visibleProps].join(" ")).not.toMatch(/[A-Za-z]/);
+    expect([...textNodes, ...visibleProps].join(" ").replace(/Rafeeq Suly/g, "")).not.toMatch(/[A-Za-z]/);
   });
 
   it("يبقي الأقسام الظاهرة خارج المتقدم", () => {

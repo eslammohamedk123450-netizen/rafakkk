@@ -31,14 +31,14 @@ export function startPwa(): void {
     addTag("meta", { name: "mobile-web-app-capable", content: "yes" });
     addTag("meta", { name: "apple-mobile-web-app-capable", content: "yes" });
     addTag("meta", { name: "apple-mobile-web-app-status-bar-style", content: "default" });
-    addTag("meta", { name: "apple-mobile-web-app-title", content: "رفيق" });
+    addTag("meta", { name: "apple-mobile-web-app-title", content: "Rafeeq Suly" });
     addTag("link", { rel: "apple-touch-icon", href: PWA_BASE + "icons/apple-touch-icon.png" });
     addTag("link", { rel: "icon", href: PWA_BASE + "favicon.ico", sizes: "any" });
     addTag("link", { rel: "icon", type: "image/png", sizes: "48x48", href: PWA_BASE + "icons/favicon-48.png" });
     addTag("link", { rel: "canonical", href: SITE_URL });
     addTag("meta", { property: "og:url", content: SITE_URL });
     addTag("meta", { property: "og:type", content: "website" });
-    addTag("meta", { property: "og:title", content: "رفيق" });
+    addTag("meta", { property: "og:title", content: "Rafeeq Suly" });
     addTag("meta", { property: "og:image", content: SITE_URL + "icons/og-image.png" });
   }
   window.addEventListener("beforeinstallprompt", (event) => {

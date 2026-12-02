@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import ts from "typescript";
 
 const root = new URL("..", import.meta.url).pathname;
-const notifications = readFileSync(join(root, "lib/notifications/index.ts"), "utf8");
+const notifications = readFileSync(join(root, "lib/notifications/index.ts"), "utf8") + "\n" + readFileSync(join(root, "lib/notifications/plan.ts"), "utf8");
 const storeSource = readFileSync(join(root, "lib/app-store.tsx"), "utf8");
 const settings = readFileSync(join(root, "app/settings.tsx"), "utf8");
 const prayer = readFileSync(join(root, "app/(tabs)/prayer.tsx"), "utf8");
@@ -53,10 +53,10 @@ const makeSavedState = () => ({
 
 describe("تنبيهات الصلاة والأذان", () => {
   it("ينشئ القنوات الثلاث وقناة ما قبل الصلاة ويستخدم الصوت المختار", () => {
-    for (const channel of ["suly-adhan-1", "suly-adhan-2", "suly-adhan-3", "suly-prayer-before"]) {
+    for (const channel of ["suly-adhan-1", "suly-adhan-2", "suly-adhan-3", "suly-adhan-alarm-1", "suly-adhan-alarm-2", "suly-adhan-alarm-3", "suly-prayer-before"]) {
       expect(notifications).toContain(channel);
     }
-    expect(notifications).toContain("ADHAN_CHANNEL_IDS[selectedSound]");
+    expect(notifications).toContain("adhanChannelFor(selectedSound, globalPreferences.adhanLoud)");
     expect(notifications).toContain("globalPreferences.adhanSound");
     expect(notifications).toContain('sound: ADHAN_SOUND_FILES[id]');
     expect(notifications).toContain('"suly-prayer-before"');
@@ -119,7 +119,7 @@ describe("تنبيهات الصلاة والأذان", () => {
         .map((match) => match[1]);
       return [...textNodes, ...visibleProps];
     }).join(" ");
-    expect(visible).not.toMatch(/[A-Za-z]/);
+    expect(visible.replace(/Rafeeq Suly/g, "")).not.toMatch(/[A-Za-z]/);
     expect(prayer).toContain("اختيار صوت الأذان");
     expect(settings).toContain("التنبيهات متاحة على تطبيق أندرويد");
   });

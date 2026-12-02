@@ -1,3 +1,4 @@
+import { applyAutomaticPrayerAlerts } from "@/lib/notifications/enable-all";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { initializeLocalDatabase, installBuiltinContent, readLocalState, writeLocalState } from "@/lib/local-db";
 import { BUILTIN_CONTENT, BUILTIN_CONTENT_VERSION } from "@/lib/content/seed";
@@ -65,6 +66,7 @@ export type AppStore = {
     beforeMinutes?: number;
     adhanMode?: "adhan" | "silent";
     adhanSound?: AdhanSoundId;
+    adhanLoud?: boolean;
     prayers: Record<PrayerId, { enabled: boolean; atTime: boolean; beforeMinutes: number; followupMinutes: number; silent: boolean }>;
     gentleMessages: boolean;
     messageCategories: Record<"prayer" | "repentance" | "istighfar" | "quran" | "dhikr" | "encouragement", boolean>;
@@ -181,8 +183,9 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
             messageCategories: { ...defaultStore.notificationPrefs.messageCategories, ...savedPrefs.messageCategories },
           },
         };
-        currentRef.current = merged;
-        setStore(merged);
+        const loaded = applyAutomaticPrayerAlerts(merged);
+        currentRef.current = loaded;
+        setStore(loaded);
       })
       .catch((error) => {
         console.warn("Unable to initialize local Suly data", error);

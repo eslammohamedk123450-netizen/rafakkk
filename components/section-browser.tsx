@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -21,6 +21,7 @@ const SECTION_ICONS: Record<string, IconName> = {
   spouses: "handshake-outline",
   children: "human-child",
   parents: "human-male-female-child",
+  relatives: "account-group-outline",
   inheritance: "scale-balance",
   social: "home-group",
   tahara: "water-outline",
@@ -231,8 +232,11 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions, 
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
   const params = useLocalSearchParams<{ section?: string; topic?: string }>();
+  /** الموضوع فُتح من رابط (البحث مثلًا): الرجوع منه يعود إلى الشاشة التي جاء منها. */
+  const openedFromLink = useRef(false);
   useEffect(() => {
     if (params.section && params.topic) {
+      openedFromLink.current = true;
       setActiveSectionId(String(params.section));
       setActiveTopicId(String(params.topic));
     }
@@ -248,6 +252,11 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions, 
   const floating = useFloatingBack();
 
   const goBack = () => {
+    if (openedFromLink.current && router.canGoBack()) {
+      openedFromLink.current = false;
+      router.back();
+      return;
+    }
     if (activeTopic && !topicIsDirect) {
       setActiveTopicId(null);
       return;
@@ -334,7 +343,7 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions, 
               return (
                 <View key={row} style={{ flexDirection: rowDir(), gap: 12 }}>
                   {slice.map((topic) => (
-                    <TopicCard key={topic.id} topic={topic} onPress={() => setActiveTopicId(topic.id)} />
+                    <TopicCard key={topic.id} topic={topic} onPress={() => { openedFromLink.current = false; setActiveTopicId(topic.id); }} />
                   ))}
                   {slice.length === 1 ? <View style={{ flex: 1 }} /> : null}
                 </View>
@@ -348,7 +357,7 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions, 
               return (
                 <View key={row} style={{ flexDirection: rowDir(), gap: 12 }}>
                   {slice.map((section) => (
-                    <SectionCard key={section.id} section={section} onPress={() => setActiveSectionId(section.id)} />
+                    <SectionCard key={section.id} section={section} onPress={() => { openedFromLink.current = false; setActiveSectionId(section.id); }} />
                   ))}
                   {slice.length === 1 ? <View style={{ flex: 1 }} /> : null}
                 </View>

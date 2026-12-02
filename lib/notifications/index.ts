@@ -1,7 +1,8 @@
 import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import type { AdhanSoundId, PrayerId } from "@/lib/app-store";
-import { PRAYER_LABELS, type DailyPrayerTimes } from "@/lib/prayer/calculations";
+import type { DailyPrayerTimes } from "@/lib/prayer/calculations";
+import { ADHAN_CHANNEL_IDS, ADHAN_LOUD_CHANNEL_IDS, ADHAN_SOUND_FILES, adhanChannelFor, planPrayerAlerts } from "@/lib/notifications/plan";
 
 export type PrayerNotificationPrefs = Record<PrayerId, {
   enabled: boolean;
@@ -15,22 +16,12 @@ export type PrayerNotificationGlobalPrefs = {
   beforeMinutes?: number;
   adhanMode?: "adhan" | "silent";
   adhanSound?: AdhanSoundId;
+  /** الأذان العالي (مجرى المنبّه). الافتراضي: مفعّل. */
+  adhanLoud?: boolean;
 };
 
-const ADHAN_SOUND_FILES: Record<AdhanSoundId, string> = {
-  adhan_1: "adhan_1.mp3",
-  adhan_2: "adhan_2.m4a",
-  adhan_3: "adhan_3.mp3",
-};
-
-const ADHAN_CHANNEL_IDS: Record<AdhanSoundId, string> = {
-  adhan_1: "suly-adhan-1",
-  adhan_2: "suly-adhan-2",
-  adhan_3: "suly-adhan-3",
-};
-
-export function adhanChannelId(sound: AdhanSoundId) {
-  return ADHAN_CHANNEL_IDS[sound];
+export function adhanChannelId(sound: AdhanSoundId, loud?: boolean) {
+  return adhanChannelFor(sound, loud);
 }
 
 export function adhanSoundFile(sound: AdhanSoundId) {
@@ -58,6 +49,20 @@ export async function prepareNotificationChannel() {
       vibrationPattern: [0, 180, 120, 180],
       sound: "default",
     }),
+    ...(["adhan_1", "adhan_2", "adhan_3"] as const).map((id, index) =>
+      Notifications.setNotificationChannelAsync(ADHAN_LOUD_CHANNEL_IDS[id], {
+        name: ["الأذان العالي - المؤذن الأول", "الأذان العالي - المؤذن الثاني", "الأذان العالي - المؤذن الثالث"][index],
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 300, 150, 300],
+        sound: ADHAN_SOUND_FILES[id],
+        audioAttributes: {
+          usage: Notifications.AndroidAudioUsage.ALARM,
+          contentType: Notifications.AndroidAudioContentType.MUSIC,
+        },
+        enableVibrate: true,
+        lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+      }),
+    ),
     ...(["adhan_1", "adhan_2", "adhan_3"] as const).map((id, index) =>
       Notifications.setNotificationChannelAsync(ADHAN_CHANNEL_IDS[id], {
         name: ["الأذان - المؤذن الأول", "الأذان - المؤذن الثاني", "الأذان - المؤذن الثالث"][index],
@@ -95,57 +100,19 @@ export async function reschedulePrayerNotifications(
   if (!permission.granted) return;
 
   await prepareNotificationChannel();
-  const now = Date.now();
-  const schedules: Promise<string>[] = [];
-  for (const day of days) {
-    for (const prayerId of Object.keys(PRAYER_LABELS) as PrayerId[]) {
-      const prefs = preferences[prayerId];
-      if (!prefs?.enabled) continue;
-      const prayerTime = day.times[prayerId];
-      const beforeMinutes = globalPreferences.beforeMinutes ?? prefs.beforeMinutes;
-      const silentAtTime = globalPreferences.adhanMode === "silent"
-        ? true
-        : globalPreferences.adhanMode === "adhan"
-          ? false
-          : prefs.silent;
-      const selectedSound = globalPreferences.adhanSound ?? "adhan_1";
-      const alerts: { at: Date; suffix: string; phase: "time" | "before" | "followup" }[] = [];
-      if (prefs.atTime) alerts.push({ at: prayerTime, suffix: "دخل وقت", phase: "time" });
-      if (beforeMinutes > 0) {
-        alerts.push({ at: new Date(prayerTime.getTime() - beforeMinutes * 60_000), suffix: `باقي ${beforeMinutes.toLocaleString("ar-EG")} دقيقة على`, phase: "before" });
-      }
-      if (prefs.followupMinutes > 0 && prayerLogs[day.dateKey]?.[prayerId] !== "completed") {
-        alerts.push({ at: new Date(prayerTime.getTime() + prefs.followupMinutes * 60_000), suffix: "تذكير اختياري بشأن", phase: "followup" });
-      }
-      for (const alert of alerts) {
-        if (alert.at.getTime() <= now) continue;
-        const isBefore = alert.phase === "before";
-        const isAtTime = alert.phase === "time";
-        const channelId = isBefore
-          ? "suly-prayer-before"
-          : isAtTime
-            ? silentAtTime ? "suly-prayer-silent" : ADHAN_CHANNEL_IDS[selectedSound]
-            : prefs.silent ? "suly-prayer-silent" : "suly-prayer";
-        const sound = isBefore
-          ? "default"
-          : isAtTime
-            ? silentAtTime ? false : ADHAN_SOUND_FILES[selectedSound]
-            : prefs.silent ? false : "default";
-        schedules.push(Notifications.scheduleNotificationAsync({
-          content: {
-            title: `${alert.suffix} صلاة ${PRAYER_LABELS[prayerId]}`,
-            body: alert.phase === "before" ? "اقترب موعد الصلاة، استعد لها بهدوء." : alert.phase === "followup" ? "إن كنت قد صليت، يمكنك تسجيلها؛ وإن لم يكن التنبيه مناسبًا فتجاهله." : "خذ لحظة هادئة، وسجّل صلاتك حين ترغب.",
-            sound,
-            data: { kind: "suly-prayer", prayerId, dateKey: day.dateKey, phase: alert.phase },
-          },
-          trigger: {
-            type: Notifications.SchedulableTriggerInputTypes.DATE,
-            date: alert.at,
-            ...(Platform.OS === "android" ? { channelId } : {}),
-          },
-        }));
-      }
-    }
-  }
+  const planned = planPrayerAlerts(days, preferences, globalPreferences, prayerLogs, Date.now());
+  const schedules: Promise<string>[] = planned.map((alert) => Notifications.scheduleNotificationAsync({
+    content: {
+      title: alert.title,
+      body: alert.body,
+      sound: alert.sound,
+      data: { kind: "suly-prayer", prayerId: alert.prayerId, dateKey: alert.dateKey, phase: alert.phase },
+    },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.DATE,
+      date: alert.at,
+      ...(Platform.OS === "android" ? { channelId: alert.channelId } : {}),
+    },
+  }));
   await Promise.all(schedules);
 }

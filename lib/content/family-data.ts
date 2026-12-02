@@ -7,6 +7,7 @@ import { WORK_TOPICS } from "./work-data";
 import { ELDERS_TOPICS } from "./elders-data";
 import { KIDS_TOPICS } from "./kids-data";
 import { WOMEN_TOPICS } from "./women-data";
+import { RELATIVES_TOPICS } from "./family-relatives-data";
 import { PARENT_TOPICS, type FamilyTopic } from "./family-parents-data";
 
 export type FamilySection = {
@@ -28,6 +29,12 @@ export const FAMILY_SECTIONS: FamilySection[] = [
     title: "تربية الأبناء",
     description: "معانٍ تربوية تساعد على بناء الإيمان والخلق والرفق داخل البيت.",
     topics: CHILDREN_TOPICS,
+  },
+  {
+    id: "relatives",
+    title: "علاقات أسرية خاصة",
+    description: "الأصهار وأهل الزوجين وحدود التدخل بينهم، ومعها المراهقون وخلافات الإخوة. تتصل بقسمي حسن العشرة بين الزوجين وتربية الأبناء.",
+    topics: RELATIVES_TOPICS,
   },
   {
     id: "parents",
