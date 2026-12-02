@@ -33,6 +33,8 @@ describe("تغطية البحث والاستكشاف", () => {
     const orphans: string[] = [];
     for (const file of screens) {
       if (!/<SectionBrowser/.test(read("app/" + file))) continue;
+      // «المكتبات الجديدة» تصل من حزم المحتوى وتُفتح من بطاقة الصفحة الرئيسية، لا من الاستكشاف.
+      if (file === "library.tsx") continue;
       const route = "/" + file.replace(/\.tsx$/, "");
       if (!explore.includes(`route: "${route}"`)) orphans.push(route);
     }

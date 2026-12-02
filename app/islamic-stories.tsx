@@ -5,7 +5,8 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
-import { STORIES as STORIES_AR, STORY_GROUPS, type QuranStory, type StoryGroupId } from "@/lib/content/stories-data";
+import { STORIES as BUILTIN_STORIES, STORY_GROUPS as BUILTIN_GROUPS, type QuranStory, type StoryGroupId } from "@/lib/content/stories-data";
+import { useStoriesContent } from "@/lib/content-packs/loader";
 import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
 import { ShareExcerptButton } from "@/components/share-excerpt-button";
 import { clipLine } from "@/lib/share-card";
@@ -120,7 +121,9 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
 export default function IslamicStoriesScreen() {
   const { colors } = useSulyTheme();
   const { t, lang } = useLanguage();
-  const STORIES = useMemo(() => localize(STORIES_AR, STORIES_EN, lang), [lang]);
+  // حزمة المحتوى (إن نُشرت نسخة أحدث من القصص) وإلا المدمج، ثم تُطبَّق الترجمة الإنجليزية فوقها.
+  const { stories: PACK_STORIES, groups: STORY_GROUPS } = useStoriesContent("islamic-stories", BUILTIN_STORIES, BUILTIN_GROUPS);
+  const STORIES = useMemo(() => localize(PACK_STORIES, STORIES_EN, lang), [PACK_STORIES, lang]);
   const [activeGroupId, setActiveGroupId] = useState<StoryGroupId | null>(null);
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
   const [pageIndex, setPageIndex] = useState(0);

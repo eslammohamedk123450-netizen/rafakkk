@@ -7,6 +7,7 @@ import { WebAppNotice } from "@/components/web-app-notice";
 import { AppScreen, ScreenHeading, SectionTitle, SulyButton, SulyCard, useSulyTheme, ProgressBar } from "@/components/suly-ui";
 import { ProgressRing } from "@/components/progress-ring";
 import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
+import { NewLibrariesCard } from "@/components/new-libraries-card";
 import { calculatePrayerTimes, formatPrayerCountdown, formatPrayerTime, getNextPrayer, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
@@ -130,6 +131,8 @@ export default function HomeScreen() {
           </View>
         )}
       </SulyCard>
+
+      <NewLibrariesCard />
 
       <Pressable
         onPress={() => router.push("/(tabs)/prayer")}

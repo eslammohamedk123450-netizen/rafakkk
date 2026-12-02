@@ -5,6 +5,7 @@ import type { MaterialCommunityIcons } from "@expo/vector-icons";
 import { BUILTIN_CONTENT } from "./seed";
 import { HADITH_FACTS } from "./facts-hadith.generated";
 import { getLang } from "../i18n/core";
+import { packDataSync } from "../content-packs/registry";
 import { SURAH_NAMES_EN } from "./en/surah-names";
 
 export type FactCategoryId = "quran-verses" | "quran-pages" | "quran-totals" | "adhkar-counts" | "arkan" | "salah" | "sawm" | "zakat" | "akhlaq";
@@ -118,5 +119,6 @@ export function factsIn(category: FactCategoryId | "all"): Fact[] {
     EN_FACTS_CACHE ??= quranFactsEn();
     return category === "all" ? EN_FACTS_CACHE : EN_FACTS_CACHE.filter((fact) => fact.category === category);
   }
-  return category === "all" ? FACTS : FACTS.filter((fact) => fact.category === category);
+  const facts = packDataSync("facts", FACTS);
+  return category === "all" ? facts : facts.filter((fact) => fact.category === category);
 }
