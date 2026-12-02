@@ -4,6 +4,9 @@ import { MARRIAGE_SECTIONS } from "../content/marriage-sections";
 import { STORIES } from "../content/stories-data";
 import { TAHARA_SECTIONS } from "../content/tahara-sections";
 import { TONGUE_SECTIONS } from "../content/tongue-sections";
+import { HAJJQ_SECTIONS } from "../content/hajj-quran-data";
+import { ZAKATQ_SECTIONS } from "../content/zakat-quran-data";
+import { SIYAM_SECTIONS } from "../content/siyam-data";
 import { WASAYA_SECTIONS } from "../content/wasaya-sections";
 import { PROPHETS_DUAS_SECTIONS } from "../content/prophets-duas-sections";
 import { SCIENCE_SECTIONS } from "../content/science-sections";
@@ -55,6 +58,9 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/tahara", sections: TAHARA_SECTIONS },
   { route: "/marriage", sections: MARRIAGE_SECTIONS },
   { route: "/tongue", sections: TONGUE_SECTIONS },
+  { route: "/hajj-quran", sections: HAJJQ_SECTIONS },
+  { route: "/zakat-quran", sections: ZAKATQ_SECTIONS },
+  { route: "/siyam", sections: SIYAM_SECTIONS },
   { route: "/wasaya", sections: WASAYA_SECTIONS },
   { route: "/prophets-duas", sections: PROPHETS_DUAS_SECTIONS },
   { route: "/people", sections: PEOPLE_SECTIONS },
