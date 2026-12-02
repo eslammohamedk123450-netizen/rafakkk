@@ -100,6 +100,13 @@ describe("توافق المنصات: حزمة أندرويد والويب وPWA 
       expect(source.includes("Platform."), "تفريع منصة في " + file).toBe(false);
     }
   });
+
+  it("لا صور بعيدة في الشاشات والمكونات: لا ويكيميديا ولا روابط صور، حتى يعمل التطبيق كاملًا دون اتصال في المنصات الثلاث", () => {
+    const remoteImage = /commons\.wikimedia\.org|https?:\/\/[^"'`\s]+\.(?:jpg|jpeg|png|gif|webp|avif)/i;
+    for (const file of [...walk("app"), ...walk("components")].filter((p) => /\.(tsx|ts)$/.test(p))) {
+      expect(remoteImage.test(read(file)), "صورة بعيدة في " + file).toBe(false);
+    }
+  });
 });
 
 describe("مسح السلامة العام", () => {

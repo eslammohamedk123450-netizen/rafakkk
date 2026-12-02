@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS, SHAM_TOPICS, MISR_TOPICS, MADINA_TOPICS, SHUHADA_TOPICS, AALBAYT_TOPICS, NAHW_TOPICS, MALIKIYYA_TOPICS, HADITH2_TOPICS, TABIUN2_TOPICS, KUFA2_TOPICS, ANSAR_TOPICS, MIX_TOPICS, SAH3_TOPICS, SAH4_TOPICS, SAH5_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS, SHAM_TOPICS, MISR_TOPICS, MADINA_TOPICS, SHUHADA_TOPICS, AALBAYT_TOPICS, NAHW_TOPICS, MALIKIYYA_TOPICS, HADITH2_TOPICS, TABIUN2_TOPICS, KUFA2_TOPICS, ANSAR_TOPICS, MIX_TOPICS, SAH3_TOPICS, SAH4_TOPICS, SAH5_TOPICS, SAH6_TOPICS, SAH7_TOPICS, SAH8_TOPICS, SAH9_TOPICS, SAH10_TOPICS, SAH11_TOPICS, SAH12_TOPICS, SAH13_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -253,5 +253,53 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "صحابة بين العلم والعبادة والفروسية",
     description: "سير عبد الله بن عمرو بن العاص وأبي قتادة الأنصاري وعمران بن حصين وأبي أمامة الباهلي وعوف بن مالك الأشجعي رضي الله عنهم، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
     topics: SAH5_TOPICS,
+  },
+  {
+    id: "sahaba-nabil-shahid",
+    title: "صحابة بين الرمي والشهادة والفقه",
+    description: "سير سهل بن حنيف والنعمان بن مقرن وخزيمة بن ثابت رضي الله عنهم من سير أعلام النبلاء.",
+    topics: SAH6_TOPICS,
+  },
+  {
+    id: "sahaba-habb-abid",
+    title: "صحابة بين الحب والزهد",
+    description: "سير أسامة بن زيد وعثمان بن مظعون رضي الله عنهما من سير أعلام النبلاء.",
+    topics: SAH7_TOPICS,
+  },
+  {
+    id: "tabiun-salim-mubarak",
+    title: "من أعلام التابعين وأتباعهم: سالم وابن المبارك",
+    description: "سير سالم بن عبد الله بن عمر وعبد الله بن المبارك رحمهما الله من سير أعلام النبلاء.",
+    topics: SAH8_TOPICS,
+  },
+  {
+    id: "huffaz-ibn-mahdi",
+    title: "نقاد الحديث: ابن مهدي",
+    description: "سيرة عبد الرحمن بن مهدي رحمه الله من سير أعلام النبلاء.",
+    topics: SAH9_TOPICS,
+  },
+  {
+    id: "huffaz-fazari-yazid",
+    title: "حفاظ ومرابطون: الفزاري ويزيد بن هارون",
+    description: "سير أبي إسحاق الفزاري ويزيد بن هارون رحمهما الله من سير أعلام النبلاء.",
+    topics: SAH10_TOPICS,
+  },
+  {
+    id: "huffaz-wahb-humaydi",
+    title: "أئمة الحديث: ابن وهب والحميدي",
+    description: "سير عبد الله بن وهب والحميدي رحمهما الله من سير أعلام النبلاء.",
+    topics: SAH11_TOPICS,
+  },
+  {
+    id: "muhaddith-sham-ismail",
+    title: "محدث الشام: إسماعيل بن عياش",
+    description: "سيرة إسماعيل بن عياش رحمه الله من سير أعلام النبلاء، وبيان أقوال النقاد في حديثه.",
+    topics: SAH12_TOPICS,
+  },
+  {
+    id: "huffaz-juraij-razzaq",
+    title: "حفاظ الحديث: ابن جريج وعبد الرزاق",
+    description: "سير ابن جريج المكي وعبد الرزاق الصنعاني رحمهما الله من سير أعلام النبلاء.",
+    topics: SAH13_TOPICS,
   },
 ];

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useInnerBack } from "@/hooks/use-inner-back";
-import { ActivityIndicator, Animated, Image, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Animated, Platform, Pressable, Text, TextInput, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as FileSystem from "expo-file-system/legacy";
 import { useRouter } from "expo-router";
@@ -21,35 +21,6 @@ const OFFICIAL_RADIO_STATIONS: RadioStation[] = [
   { id: "saudi-mecca", name: "إذاعة القرآن الكريم السعودية", country: "المملكة العربية السعودية", flag: "🇸🇦", city: "مكة المكرمة", description: "بث إذاعي قرآني سعودي متواصل، مع تلاوات وبرامج دينية من الإذاعة السعودية.", url: "https://n12.radiojar.com/0tpy1h0kxtzuv", sourceLabel: "بث إذاعة السعودية" },
 ];
 const SURAH_NAMES = QURAN_SURAHS.map((surah) => surah.name);
-const RECITER_PHOTOS: { match: string[]; uri: string; credit: string }[] = [
-  { match: ["الحصري", "الحصرى", "Husary", "Hussary"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Hussary.jpg?width=480", credit: "ويكيميديا كومنز • الملكية العامة" },
-  { match: ["المنشاوي", "المنشاوى", "Minshawi", "Minshawy"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Elminshwey.jpg?width=480", credit: "ويكيميديا كومنز • الملكية العامة" },
-  { match: ["عبد الباسط", "عبدالباسط", "Abdul Basit", "Abdel Basit"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_%283%29_%28cropped%29.jpg?width=480", credit: "ويكيميديا كومنز • الملكية العامة" },
-  { match: ["السديس", "Sudais"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdul-Rahman_Al-Sudais_%28Cropped%2C_2011%29.jpg?width=480", credit: "الصورة: مكتب رئيس الوزراء الهندي • ترخيص حكومي مفتوح" },
-  { match: ["ماهر المعيقلي", "المعيقلي", "Mueaqly", "Muaiqly"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Maher_Al_Mueaqly.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٣.٠)" },
-  { match: ["العفاسي", "Alafasy", "Afasy"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg?width=480", credit: "ويكيميديا كومنز" },
-  { match: ["المطرود", "Matrood", "Matroud"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdullah_Al_Matroud.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
-  { match: ["الجهني", "الجُهني", "Juhany"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Abdullah_Al_Juhany_%28Cropped%29.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
-  { match: ["الكلباني", "Kalbani"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Kalbani.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٣.٠)" },
-  { match: ["العجمي", "Al-Ajmi", "Ajmi"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Ahmad_bin_Ali_Al-Ajmi.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٣.٠)" },
-  { match: ["الحذيفي", "Hudhaify", "Huthaify"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Huthaify.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
-  { match: ["علي جابر", "Ali Jaber"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B9%D9%84%D9%8A_%D8%AC%D8%A7%D8%A8%D8%B1.png?width=480", credit: "ويكيميديا كومنز • ملكية عامة دون قيود" },
-  { match: ["بندر بليلة", "Bandar Baleela"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Bandar_Baleela.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٣.٠)" },
-  { match: ["محمد جبريل", "Muhammad Jibreel", "Jebril"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Qari_Muhammad_Jebril%2C_Ramadan_2019.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة ٣.٠)" },
-  { match: ["ناصر القطامي", "Nasser Al Qatami", "Al-Qatami"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%B5%D9%88%D8%B1%D8%A9_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
-  { match: ["رعد الكردي", "Raad Al-Kurdi", "Raad Mohammad"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Raad_Mohammad_Al_Kurdi.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
-  { match: ["سعد الغامدي", "Saad Al-Ghamdi", "Saad al Ghamdi"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Saad_al_Ghamdi.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
-  { match: ["سعود الشريم", "Saud Ash-Shuraim", "Saud Shuraim"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Saud_Shuraim_doing_the_Khutbah.png?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
-  { match: ["مصطفى إسماعيل", "مصطفى اسماعيل", "Mustafa Ismail", "Mostafa Ismaeel"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Mostafa_Ismaeel.jpg?width=480", credit: "ويكيميديا كومنز • الملكية العامة" },
-  { match: ["صالح البدير", "Salah Al-Budair"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Salah_Ibn_Mohammed_Al_Budair.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
-  { match: ["ياسر الدوسري", "Yasser Al-Dossari", "Yasser Al-Dosari"], uri: "https://commons.wikimedia.org/wiki/Special:FilePath/Yasser_Al-Dosari_%28cropped%29.jpg?width=480", credit: "ويكيميديا كومنز • رخصة المشاع الإبداعي (النسبة والمشاركة بالمثل ٤.٠)" },
-];
-
-function getReciterPhoto(name: string) {
-  const normalized = name.toLocaleLowerCase();
-  return RECITER_PHOTOS.find((item) => item.match.some((part) => normalized.includes(part.toLocaleLowerCase())));
-}
-
 export default function AudioScreen() {
   const router = useRouter();
   const { colors } = useSulyTheme();
@@ -251,11 +222,9 @@ export default function AudioScreen() {
         </SulyCard>
         <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", justifyContent: "space-between", gap: 10 }}>
           {filteredReciters.map((item) => {
-            const photo = getReciterPhoto(item.name);
-            const count = item.moshaf?.reduce((sum, edition) => sum + (edition.surah_total || 0), 0) ?? 0;
+                        const count = item.moshaf?.reduce((sum, edition) => sum + (edition.surah_total || 0), 0) ?? 0;
             return <Pressable key={item.id} onPress={() => { setSelectedReciter(item.id); setSelectedMoshaf(item.moshaf?.[0]?.id ?? null); setSelectedSurah(1); }} style={{ width: "48%", backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 9, alignItems: "center" }}>
-              {photo ? <Image source={{ uri: photo.uri }} resizeMode="cover" style={{ width: "100%", height: 128, borderRadius: 11, backgroundColor: colors.border }} /> : <View style={{ width: "100%", height: 128, borderRadius: 11, backgroundColor: colors.gold + "22", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: 42, fontWeight: "900" }}>{item.name.trim().charAt(0)}</Text><Text style={{ color: colors.muted, fontSize: 10 }}>القارئ</Text></View>}
-              {photo ? <Text style={{ color: colors.muted, fontSize: 8, textAlign: "center", marginTop: 3 }}>{photo.credit}</Text> : null}
+              <View style={{ width: "100%", height: 128, borderRadius: 11, backgroundColor: colors.gold + "22", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: 42, fontWeight: "900" }}>{item.name.trim().charAt(0)}</Text><Text style={{ color: colors.muted, fontSize: 10 }}>القارئ</Text></View>
               <Text numberOfLines={2} style={{ color: colors.text, fontWeight: "800", textAlign: "center", marginTop: 9, minHeight: 38 }}>{item.name}</Text>
               <Text style={{ color: colors.muted, fontSize: 11, marginTop: 3 }}>{ad(item.moshaf?.length ?? 0)} مصحف • {ad(count)} سورة متاحة</Text>
               <Text style={{ color: colors.gold, fontSize: 11, marginTop: 7 }}>عرض التلاوات ←</Text>
@@ -268,13 +237,12 @@ export default function AudioScreen() {
       {!loading && !error && section === "reciters" && selectedReciter && reciter ? <>
         <SulyCard>
           <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 12 }}>
-            {getReciterPhoto(reciter.name) ? <Image source={{ uri: getReciterPhoto(reciter.name)!.uri }} style={{ width: 88, height: 104, borderRadius: 12 }} resizeMode="cover" /> : <View style={{ width: 88, height: 104, borderRadius: 12, backgroundColor: colors.gold + "22", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: 34, fontWeight: "900" }}>{reciter.name.charAt(0)}</Text></View>}
+            <View style={{ width: 88, height: 104, borderRadius: 12, backgroundColor: colors.gold + "22", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: 34, fontWeight: "900" }}>{reciter.name.charAt(0)}</Text></View>
             <View style={{ flex: 1, alignItems: "flex-end" }}>
               <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: "right" }}>{reciter.name}</Text>
               <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right", marginTop: 5 }}>{ad(availableSurahs.length)} سورة متاحة في المصحف المحدد</Text>
             </View>
           </View>
-          {getReciterPhoto(reciter.name) ? <Text style={{ color: colors.muted, fontSize: 9, textAlign: "center", marginTop: 8 }}>{getReciterPhoto(reciter.name)?.credit}</Text> : null}
         </SulyCard>
         {reciter.moshaf?.length ? <SulyCard>
           <Text style={{ color: colors.text, fontWeight: "800", textAlign: "right" }}>اختر الرواية أو المصحف الصوتي</Text>
