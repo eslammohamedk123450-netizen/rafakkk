@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -127,5 +127,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "شعراء الإسلام",
     description: "سير كعب بن مالك وعبد الله بن رواحة وكعب بن زهير رضي الله عنهم: شعراء رسول الله صلى الله عليه وسلم، دروس مقسمة إلى فصول من كتب التراجم والسيرة.",
     topics: SHUARAA_TOPICS,
+  },
+  {
+    id: "kufa",
+    title: "فقهاء الكوفة من التابعين",
+    description: "سير علقمة بن قيس والأسود بن يزيد ومسروق بن الأجدع وإبراهيم النخعي والشعبي والحكم بن عتيبة رحمهم الله: أصحاب ابن مسعود وورثة فقهه، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: KUFA_TOPICS,
   },
 ];
