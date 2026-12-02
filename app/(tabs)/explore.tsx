@@ -42,6 +42,8 @@ const buildGroups = (t: TranslateFn): ExploreGroup[] => [
     { title: "دفتر الشكر والدعاء", subtitle: "اكتب نعم الله عليك ودعواتك على جهازك فقط، مع تذكير بمراجعتها", icon: "notebook-heart-outline", route: "/journal" },
     { title: "خطة الختم والورد", subtitle: "اختم المصحف على ٣٠ أو ٦٠ أو ٩٠ يومًا بورد يومي متابع من المصحف", icon: "book-check-outline", route: "/khatma" },
     { title: "معلومات سريعة", subtitle: "أرقام وحقائق من المصحف والأذكار مع اختبار قصير", icon: "lightbulb-on-outline", route: "/facts" },
+    { title: "تحديات الطاعة", subtitle: "صلة الرحم والصدقة والاستغفار وبر الوالدين لمدة ٧ أو ٣٠ يومًا بعلامة يومية وسلسلة", icon: "flag-checkered", route: "/challenges" },
+    { title: "اختبار العائلة", subtitle: "أسئلة من القرآن والسيرة والفقه الميسر بنقاط ومستويات ولاعبين متناوبين", icon: "account-group", route: "/quiz" },
     ],
   },
   {
