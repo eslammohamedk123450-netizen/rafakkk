@@ -79,6 +79,7 @@ const groups: ExploreGroup[] = [
     items: [
     { title: "المدرسة الدينية", subtitle: "العبادات والقلب والمعاملات والصحة والجنائز والعلم من القرآن والسنة", icon: "school", route: "/school" },
     { title: "العلوم", subtitle: "أقسام العلوم الشرعية والعقلية والكونية من مقدمة ابن خلدون", icon: "atom", route: "/science" },
+    { title: "القادة والأبطال", subtitle: "صلاح الدين وقطز وطارق بن زياد", icon: "shield-sword-outline", route: "/figures" },
     { title: "العلماء المسلمون", subtitle: "الخوارزمي وابن الهيثم والرازي وابن سينا والبيروني وجابر بن حيان", icon: "flask-outline", route: "/scientists" },
     { title: "سير الأعلام والشخصيات", subtitle: "دروس مقسمة إلى فصول في سير الخلفاء الراشدين وكبار الصحابة والأئمة", icon: "account-star-outline", route: "/personalities" },
     { title: "الدول الإسلامية عبر التاريخ", subtitle: "الأمويون والعباسيون والفاطميون والسلاجقة والأيوبيون والمغول والعثمانيون والحروب الصليبية", icon: "castle", route: "/states" },

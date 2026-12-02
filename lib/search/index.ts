@@ -29,6 +29,7 @@ import { ADAB_SECTIONS } from "../content/adab-sections";
 import { RAMADAN_SECTIONS } from "../content/ramadan-sections";
 import { CIV_SECTIONS } from "../content/civ-sections";
 import { SCIENTISTS_SECTIONS } from "../content/scientists-sections";
+import { FIGURES_SECTIONS } from "../content/figures-sections";
 import { SITUATIONS_SECTIONS } from "../content/situations-data";
 import { PRAYER_DETAIL_SECTIONS } from "../content/prayer-detail-sections";
 import { normalizeArabic } from "../library/normalize";
@@ -71,6 +72,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/ramadan", sections: RAMADAN_SECTIONS },
   { route: "/civilizations", sections: CIV_SECTIONS },
   { route: "/scientists", sections: SCIENTISTS_SECTIONS },
+  { route: "/figures", sections: FIGURES_SECTIONS },
   { route: "/hajj", sections: HAJJ_SECTIONS },
   { route: "/afterlife", sections: AFTERLIFE_SECTIONS },
   { route: "/signs", sections: SIGNS_SECTIONS },
