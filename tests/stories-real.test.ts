@@ -30,8 +30,8 @@ const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال الن�
 describe("سلوكيات الفرد والمجتمع: عبر وقصص", () => {
   it("القسم مسجل وفيه كل المواضيع المتوقعة وكل موضوع له درس ودليل", () => {
     const all = STORIES_REAL_SECTIONS.flatMap((s) => s.topics ?? []);
-    expect(STORIES_REAL_SECTIONS.length).toBe(3);
-    expect(all.length).toBe(9);
+    expect(STORIES_REAL_SECTIONS.length).toBe(5);
+    expect(all.length).toBe(16);
     expect(new Set(all.map((t) => t.id)).size).toBe(all.length);
     for (const topic of all) expect(topic.items.length, topic.id).toBeGreaterThan(0);
   });
