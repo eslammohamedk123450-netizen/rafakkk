@@ -5,6 +5,7 @@ import { SOCIAL2_TOPICS } from "./social2-data";
 import { KIDSMONEY_TOPICS } from "./kidsmoney-data";
 import { WORK_TOPICS } from "./work-data";
 import { ELDERS_TOPICS } from "./elders-data";
+import { KIDS_TOPICS } from "./kids-data";
 import { PARENT_TOPICS, type FamilyTopic } from "./family-parents-data";
 
 export type FamilySection = {
@@ -62,5 +63,11 @@ export const FAMILY_SECTIONS: FamilySection[] = [
     title: "كبار السن ورعاية الوالدين",
     description: "بر الوالدين في الكبر، ورعايتهما وحدود الطاعة، وضابط العقوق، ودور رعاية المسنين.",
     topics: ELDERS_TOPICS,
+  },
+  {
+    id: "kids-adab",
+    title: "الصلاة والخلق وأنا صغير",
+    description: "دروس سهلة للصغار: أتعلم الصلاة، وأقول الصدق، وأبر أبوي، وأتحلى بالخلق الحلو.",
+    topics: KIDS_TOPICS,
   },
 ];
