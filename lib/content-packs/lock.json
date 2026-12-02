@@ -40,7 +40,7 @@
     "key": "be213ebd5e9cb88652dcfcdb4e4f53d9afdd23566f406b550a4b6ed709452048"
   },
   "childcare": {
-    "revision": 3,
+    "revision": 2,
     "key": "6425447c22b360f178d339ac6c24bb3070b898dbc80852c5f25fa005eea33dac"
   },
   "civilizations": {
@@ -104,8 +104,8 @@
     "key": "849f42178116a7b4fc395c33d4dce7a5ee5f2b240c07293e5d24d3c71947c252"
   },
   "islamic-stories": {
-    "revision": 5,
-    "key": "5179047be6befc32a37f1a419fa68fe72167465661a4d220b1daaf117918792a"
+    "revision": 6,
+    "key": "09382ef557734c326065ad4f4127585ff4dba8a2d1a22d689b7d1405e71d5348"
   },
   "kids-stories": {
     "revision": 1,
@@ -164,7 +164,7 @@
     "key": "ce43c137e242d7504727a007d058ef5791d5c75d85d300cded3da28e9d86ca0b"
   },
   "personalities": {
-    "revision": 4,
+    "revision": 2,
     "key": "9f0dee8d719a2b3c6bbbfdc38e94371697a7aca2bf819ecfd1a20d8c1ddbfc50"
   },
   "prayer-detail": {
