@@ -62,18 +62,6 @@ export function KidsArt({ kind, stroke, accent, width = 200 }: { kind: string; s
         </G>
       );
       break;
-    case "adhkar":
-      body = (
-        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
-          <Path d="M 80 96 C 46 92 30 66 40 42 C 50 20 110 20 120 42 C 130 66 114 92 80 96" />
-          <Circle cx={80} cy={22} r={4} stroke={accent} /><Circle cx={56} cy={28} r={4} stroke={accent} /><Circle cx={104} cy={28} r={4} stroke={accent} />
-          <Circle cx={40} cy={44} r={4} stroke={accent} /><Circle cx={120} cy={44} r={4} stroke={accent} />
-          <Circle cx={36} cy={64} r={4} stroke={accent} /><Circle cx={124} cy={64} r={4} stroke={accent} />
-          <Circle cx={46} cy={82} r={4} stroke={accent} /><Circle cx={114} cy={82} r={4} stroke={accent} />
-          <Line x1={80} y1={96} x2={80} y2={104} stroke={accent} /><Circle cx={80} cy={108} r={2.5} stroke={accent} />
-        </G>
-      );
-      break;
     case "friends":
       body = (
         <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
@@ -125,18 +113,6 @@ export function KidsArt({ kind, stroke, accent, width = 200 }: { kind: string; s
           <Path d="M 62 38 C 66 44 66 48 62 50 C 58 48 58 44 62 38 Z" stroke={accent} />
           <Path d="M 98 38 C 102 44 102 48 98 50 C 94 48 94 44 98 38 Z" stroke={accent} />
           <Line x1={56} y1={78} x2={104} y2={78} />
-        </G>
-      );
-      break;
-    case "adhkar":
-      body = (
-        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
-          <Path d="M 80 96 C 46 92 30 66 40 42 C 50 20 110 20 120 42 C 130 66 114 92 80 96" />
-          <Circle cx={80} cy={22} r={4} stroke={accent} /><Circle cx={56} cy={28} r={4} stroke={accent} /><Circle cx={104} cy={28} r={4} stroke={accent} />
-          <Circle cx={40} cy={44} r={4} stroke={accent} /><Circle cx={120} cy={44} r={4} stroke={accent} />
-          <Circle cx={36} cy={64} r={4} stroke={accent} /><Circle cx={124} cy={64} r={4} stroke={accent} />
-          <Circle cx={46} cy={82} r={4} stroke={accent} /><Circle cx={114} cy={82} r={4} stroke={accent} />
-          <Line x1={80} y1={96} x2={80} y2={104} stroke={accent} /><Circle cx={80} cy={108} r={2.5} stroke={accent} />
         </G>
       );
       break;
