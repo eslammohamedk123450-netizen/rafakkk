@@ -55,6 +55,7 @@ const groups: ExploreGroup[] = [
     subtitle: "الجنائز والموت وعلامات الساعة وأحوال القلب",
     icon: "weather-sunset",
     items: [
+    { title: "رحلة الآخرة", subtitle: "البعث والحشر والحساب والحوض والصراط والشفاعة والجنة والنار", icon: "weather-sunset", route: "/akhira" },
     { title: "الجنائز والآخرة وأحوال القلب", subtitle: "الغسل والصلاة والدفن والتعزية والقبر والميزان والتوبة والتوكل والشكر", icon: "grave-stone", route: "/afterlife" },
     { title: "علامات الساعة", subtitle: "العلامات الصغرى والكبرى بالترتيب من أحاديث البخاري ومسلم", icon: "timer-sand", route: "/signs" },
     ],
