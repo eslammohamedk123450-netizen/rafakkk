@@ -310,4 +310,9 @@ export const uiEn: Record<UiKey, string> = {
   "kidstrack.sub.duas": "Short duas for home, the mosque, meals and sleep.",
   "kidstrack.sub.manners": "Good character and table manners from the Prophet's words (Arabic text).",
   "kidstrack.sub.stories": "Short, simple stories for a parent to read aloud (Arabic text).",
+  "sabrStories.title": "Stories of Patience",
+  "sabrStories.subtitle": "Stories from Sahih al-Bukhari arranged by what you are feeling, opening in their original place",
+  "sabrStories.footer": "Stories open in their original section with full sources. This is general guidance; for personal matters ask a scholar or Dar al-Ifta",
+  "explore.sabrStories.title": "Patience stories by feeling",
+  "explore.sabrStories.subtitle": "In worry, grief, tight provision, or after a slip: a story that steadies you, from its original place",
 };

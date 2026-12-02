@@ -30,6 +30,7 @@ const buildGroups = (t: TranslateFn): ExploreGroup[] => [
     { title: "علوم الحديث", subtitle: "الصحيح والحسن والضعيف والجرح والتعديل وكتب الحديث ودرجاتها", icon: "check-decagram", route: "/mustalah" },
     { title: "القصص الإسلامية", subtitle: "قصص الأنبياء والسيرة والصحابة والأئمة وقصص من السنة", icon: "book-heart-outline", route: "/islamic-stories" },
     { title: "أسماء الله الحسنى", subtitle: "الأسماء التسعة والتسعون، لكل اسم تأمل", icon: "star-crescent", route: "/asma" },
+    { title: t("explore.sabrStories.title"), subtitle: t("explore.sabrStories.subtitle"), icon: "heart-multiple-outline", route: "/sabr-stories" },
     { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء وأدعية المؤمنين في القرآن مع معناها من تفسير ابن كثير", icon: "message-star-outline", route: "/prophets-duas" },
     { title: "قصص القرآن من غير الأنبياء", subtitle: "قصص ليست للأنبياء: صاحب الجنتين وأصحاب الفيل وغيرهم", icon: "book-open-page-variant", route: "/qisas-quran" },
     { title: "مسار الأطفال", subtitle: "أدعية وآداب وقصص في تبويبات للصغار", icon: "human-child", route: "/kids-track" },
