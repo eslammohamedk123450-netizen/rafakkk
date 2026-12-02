@@ -44,12 +44,12 @@
     "key": "0b969092f3dfdb48cb7bad3ed6956879ea4a966b7f8c8cb3e23d1ad986b8996a"
   },
   "civilizations": {
-    "revision": 1,
-    "key": "5c562c2194385f97325d1b2e760f20041642cc9cae72b33a75b1d1fa28b2fe8a"
+    "revision": 2,
+    "key": "a26fb24a67fdc71d7a33570834f3ecc1b4b285938f80db7eab78e82e66c993bd"
   },
   "cultures": {
-    "revision": 4,
-    "key": "811808fd1d6107ce9a897a41ecb162b3ea771c961e405dc8f24f537dbf14ce07"
+    "revision": 5,
+    "key": "d54d2dff9d9a67466a107ad1a9cbdb03e83a21b5681ad3a23e127152b84331af"
   },
   "divorce": {
     "revision": 3,
@@ -76,7 +76,7 @@
     "key": "a096623f60bf62e1f43096fbfa1ffd2f9719dacbfb73fb41cd16a6b494f1482f"
   },
   "hajj": {
-    "revision": 4,
+    "revision": 3,
     "key": "201a64542755af3c3ff47e1efb3d774d815082afaa97206d1234c3b9f8fd93e4"
   },
   "hajj-quran": {
@@ -116,7 +116,7 @@
     "key": "37417f7ea4ebba1d175019177a96c0757397e5f0a55cc31ee2b425e3f05e57b3"
   },
   "kids-track-manners": {
-    "revision": 5,
+    "revision": 2,
     "key": "ccddf969b37706438ba887c5f55c60ef6295e9e87dce79fbbc53318641904621"
   },
   "kids-worship": {
@@ -164,8 +164,8 @@
     "key": "ce43c137e242d7504727a007d058ef5791d5c75d85d300cded3da28e9d86ca0b"
   },
   "personalities": {
-    "revision": 3,
-    "key": "dcc19fad09735b42bc136f07732568beaad75d551177abb2c9953d8703c8fab7"
+    "revision": 4,
+    "key": "8dc70665eaa564b96907e69670c12235763ac7de7cf094551debfa8d418cc5b0"
   },
   "prayer-detail": {
     "revision": 3,
@@ -264,7 +264,7 @@
     "key": "60d63eb1da92faf84cacf56f82ea4250d321d12b11b3b7596aceea824642477b"
   },
   "tahara": {
-    "revision": 5,
+    "revision": 3,
     "key": "5c3e5daa0788fd6ec70853b1bc87e6b2e5f49345cf8a4213b06418c8bde2a4e6"
   },
   "tech": {
@@ -288,8 +288,8 @@
     "key": "7a4c090b9da637d7604e299971c8142a134b93473e786d2001a96e35c00b9c61"
   },
   "zakat": {
-    "revision": 4,
-    "key": "953223949e670845861286c45ef3896c2b22997d6710497054db0d89377b862c"
+    "revision": 3,
+    "key": "05f6d27e4472725ceee4afa7f8927fccf3cf2c5b156c35c4f6410646ebc8bd51"
   },
   "zakat-quran": {
     "revision": 1,
