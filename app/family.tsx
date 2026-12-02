@@ -10,6 +10,7 @@ export default function FamilyScreen() {
       topActions={[
         { label: "حفظ اللسان", hint: "الصدق والغيبة والنميمة والتوبة منها في قسم مخصص", route: "/tongue", icon: "chat-alert-outline" },
         { label: "حق الجار", hint: "حقوق الجار وتحريم الاعتداء عليه في قسم التعامل مع الناس", route: "/people?section=people&topic=jar", icon: "home-city-outline" },
+        { label: "التنمر والسخرية", hint: "حرمة التنمر والسخرية والاستهزاء في قسم التعامل مع الناس", route: "/people?section=people&topic=bullying", icon: "emoticon-neutral-outline" },
       ]}
     />
   );
