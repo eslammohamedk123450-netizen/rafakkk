@@ -10,6 +10,7 @@ import { AppScreen, ScreenHeading, SulyCard, SulyButton, TinyTag, useSulyTheme }
 import { QURAN_SURAHS } from "@/lib/quran";
 import { ad } from "@/lib/arabic-digits";
 import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
+import { ASSUMED_KBPS, formatBytes, monthKey, readUsage, recordUsage, totalBytes, type UsageKind, type UsageStore } from "@/lib/audio-usage";
 import { SLEEP_TIMER_OPTIONS, remainingMinutes, sleepDeadline } from "@/lib/sleep-timer";
 
 type Moshaf = { id: number; name: string; server: string; surah_total: number; surah_list?: string };
@@ -66,6 +67,18 @@ export default function AudioScreen() {
     }, minutes * 60_000);
   };
 
+  const [usage, setUsage] = useState<UsageStore>({});
+  const usageKindRef = useRef<UsageKind | null>(null);
+  useEffect(() => { void readUsage().then(setUsage); }, []);
+  useEffect(() => {
+    if (!status.playing) return;
+    const timer = setInterval(() => {
+      const kind = usageKindRef.current;
+      if (!kind) return;
+      void recordUsage(kind, 5).then(setUsage);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [status.playing]);
   useEffect(() => () => { if (sleepTimerRef.current) clearTimeout(sleepTimerRef.current); }, []);
   const [trackArtist, setTrackArtist] = useState("رفيقك نحو الالتزام");
   const [isLive, setIsLive] = useState(false);
@@ -118,6 +131,7 @@ export default function AudioScreen() {
       setTrackTitle(title);
       setTrackArtist(artist);
       setIsLive(live);
+      usageKindRef.current = /^file:/i.test(url) ? null : live ? "radio" : "reciter";
       player.pause();
       player.replace(url);
       player.setActiveForLockScreen(true, { title, artist, albumTitle: "Rafeeq Suly" }, { isLiveStream: live });
@@ -137,6 +151,7 @@ export default function AudioScreen() {
     setTrackTitle(track.surahName);
     setTrackArtist(track.reciterName);
     setIsLive(false);
+    usageKindRef.current = null;
     try {
       player.pause();
       player.replace(track.uri);
@@ -236,6 +251,15 @@ export default function AudioScreen() {
               ))}
             </View>
             {sleepAt !== null ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: 12 }}>{t("sleep.remaining", { n: num(remainingMinutes(sleepAt, Date.now())) })}</Text> : null}
+          </View>
+          <View style={{ width: "100%", marginTop: 10, gap: 4 }}>
+            <Text style={{ color: colors.muted, textAlign: "center", fontSize: 13, fontWeight: "800" }}>{t("usage.title")}</Text>
+            {(["radio", "reciter", "quran"] as const).map((kind) => {
+              const f = formatBytes((usage[monthKey()] ?? { radio: 0, reciter: 0, quran: 0 })[kind]);
+              return <Text key={kind} style={{ color: colors.muted, textAlign: "center", fontSize: 12 }}>{t(`usage.${kind}`, { n: num(f.value), unit: t(`usage.unit.${f.unit}`) })}</Text>;
+            })}
+            <Text style={{ color: colors.gold, textAlign: "center", fontSize: 12, fontWeight: "700" }}>{t("usage.total", { n: num(formatBytes(totalBytes(usage[monthKey()] ?? { radio: 0, reciter: 0, quran: 0 })).value), unit: t(`usage.unit.${formatBytes(totalBytes(usage[monthKey()] ?? { radio: 0, reciter: 0, quran: 0 })).unit}`) })}</Text>
+            <Text style={{ color: colors.muted, textAlign: "center", fontSize: 11 }}>{t("usage.note", { kbps: num(ASSUMED_KBPS.radio) })}</Text>
           </View>
         </View>
         {notice ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: 12 }}>{notice}</Text> : null}
