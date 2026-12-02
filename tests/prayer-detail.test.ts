@@ -40,13 +40,14 @@ const SOURCE_KEY: Record<string, string[]> = {
   "sujud-tilawa": ["dar-22162", "dar-16497", "dar-16780"],
   "makraoh-times": ["dar-11593"],
   "salat-al-duha": ["dar-20135", "dar-18032"],
+  "shak-waqt": ["dar-22009"],
 };
 
 describe("الصلاة تفصيليًا", () => {
-  it("القسم مسجل وفيه ثلاثة عشر موضوعًا موزعة على أربعة أقسام", () => {
-    expect(PRAYER_DETAIL_TOPICS.map((t) => t.id)).toEqual(["sahw-shak", "qasr", "jam", "sick-prayer", "jumua", "jamaa", "masbooq", "rawatib", "tumanina", "transport", "sujud-tilawa", "makraoh-times", "salat-al-duha"]);
+  it("القسم مسجل وفيه أربعة عشر موضوعًا موزعة على أربعة أقسام", () => {
+    expect(PRAYER_DETAIL_TOPICS.map((t) => t.id)).toEqual(["sahw-shak", "qasr", "jam", "sick-prayer", "jumua", "jamaa", "masbooq", "rawatib", "tumanina", "transport", "sujud-tilawa", "makraoh-times", "salat-al-duha", "shak-waqt"]);
     expect(PRAYER_DETAIL_SECTIONS.length).toBe(4);
-    expect(PRAYER_DETAIL_SECTIONS.reduce((n, sec) => n + (sec.topics?.length ?? 0), 0)).toBe(13);
+    expect(PRAYER_DETAIL_SECTIONS.reduce((n, sec) => n + (sec.topics?.length ?? 0), 0)).toBe(14);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
