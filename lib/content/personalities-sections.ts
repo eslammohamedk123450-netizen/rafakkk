@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS, SHAM_TOPICS, MISR_TOPICS, MADINA_TOPICS, SHUHADA_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS, SHAM_TOPICS, MISR_TOPICS, MADINA_TOPICS, SHUHADA_TOPICS, AALBAYT_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -187,5 +187,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "شهداء",
     description: "سير جعفر بن أبي طالب وزيد بن حارثة وسعد بن معاذ وخبيب بن عدي وعمرو بن الجموح وسعد بن الربيع رضي الله عنهم: شهداء مؤتة والخندق والرجيع وأحد، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: SHUHADA_TOPICS,
+  },
+  {
+    id: "aalbayt",
+    title: "علماء من آل البيت",
+    description: "سير علي بن الحسين زين العابدين ومحمد الباقر وجعفر الصادق وزيد بن علي والحسن بن الحسن وموسى الكاظم رحمهم الله: أعلام من آل البيت في العلم والعبادة، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: AALBAYT_TOPICS,
   },
 ];
