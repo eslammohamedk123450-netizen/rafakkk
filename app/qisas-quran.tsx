@@ -5,7 +5,7 @@ export default function QisasQuranScreen() {
   return (
     <SectionBrowser
       sections={QQ_SECTIONS}
-      title="قصص قرآنية"
+      title="قصص القرآن من غير الأنبياء"
       subtitle="قصص ليست للأنبياء: صاحب الجنتين وأصحاب الفيل وغيرهم"
       footer="إرشادات عامة للتعلم، وفي الحالات الخاصة اسأل عالمًا أو دار الإفتاء"
     />

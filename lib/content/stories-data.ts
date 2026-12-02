@@ -41,7 +41,7 @@ export type QuranStory = {
 export const STORY_GROUPS: StoryGroup[] = [
   { id: "sira", title: "السيرة النبوية", icon: "mosque" },
   { id: "prophets", title: "الأنبياء", icon: "star-crescent" },
-  { id: "quran", title: "قصص قرآنية", icon: "book-open-variant" },
+  { id: "quran", title: "قصص قرآنية مختصرة", icon: "book-open-variant" },
   { id: "companions", title: "الصحابة", icon: "account-group-outline" },
   { id: "imams", title: "الأئمة", icon: "book-education-outline" },
   { id: "hadith", title: "قصص من السنة", icon: "book-heart" },

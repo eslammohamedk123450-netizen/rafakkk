@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { QQ_TOPICS } from "../lib/content/qisas-quran-data";
 import { QQ_LECTURES } from "../lib/content/qisas-quran-lectures";
 
-// حارس دروس قصص قرآنية المفصلة: كل نص بين «» حرفي من آيات الموضوع نفسه أو من الحديث المؤرشف، ولا مصادر مسماة ولا إسناد داخل المتن.
+// حارس دروس قصص القرآن من غير الأنبياء المفصلة: كل نص بين «» حرفي من آيات الموضوع نفسه أو من الحديث المؤرشف، ولا مصادر مسماة ولا إسناد داخل المتن.
 const HADITH: { items: Record<string, { fullText: string }> } = JSON.parse(readFileSync(new URL("../data/source/qisas-quran-hadith.json", import.meta.url), "utf8"));
 
 function letters(value: string): string {
@@ -15,7 +15,7 @@ const norm = (v: string) =>
   v.split(/\s+/).map(letters).filter(Boolean).map((w) => w.replace(/(?<=.)ا/g, "").replace(/ي+/g, "ي").replace(/و+/g, "و")).join(" ");
 const FORBIDDEN = /(ابن كثير|صحيح البخاري|صحيح مسلم|الترمذي|الإمام أحمد|دار الإفتاء|الأزهر|ويكيبيديا|حدثنا|أخبرنا|رواه|أخرجه|[A-Za-z])/;
 
-describe("دروس قصص قرآنية المفصلة", () => {
+describe("دروس قصص القرآن من غير الأنبياء المفصلة", () => {
   it("كل درس بثلاثة فصول على الأقل، وفي موضوع موجود، ومصادره في الأسفل", () => {
     for (const [id, lecture] of Object.entries(QQ_LECTURES)) {
       const topic = QQ_TOPICS.find((t) => t.id === id);
