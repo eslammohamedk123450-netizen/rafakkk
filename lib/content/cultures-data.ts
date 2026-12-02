@@ -14,6 +14,7 @@ import { NISHAPUR_TOPIC } from "./cultures-nishapur";
 import { BASRA_TOPIC } from "./cultures-basra";
 import { KUFA_TOPIC } from "./cultures-kufa";
 import { KHWARAZM_TOPIC } from "./cultures-khwarazm";
+import { ALEPPO_TOPIC } from "./cultures-aleppo";
 import { DAMASCUS_TOPIC } from "./cultures-damascus";
 import { SAMARKAND_BUKHARA_TOPIC } from "./cultures-samarkand-bukhara";
 import { FEZ_MARRAKESH_TOPIC } from "./cultures-fez-marrakesh";
@@ -51,6 +52,7 @@ export const CULTURES_TOPICS: FamilyTopic[] = [
   BASRA_TOPIC,
   KUFA_TOPIC,
   KHWARAZM_TOPIC,
+  ALEPPO_TOPIC,
   {
     id: "persians-romans",
     title: "الفرس والروم: أكثر من عني بالعلوم قبل الإسلام",
