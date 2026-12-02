@@ -11,4 +11,5 @@ export const ADAB_SECTIONS: FamilySection[] = [
   { id: "adab-sick", title: "المريض", description: "زيارة المريض والدعاء له وكلمة تطمئنه.", topics: byId(["adab-sick-visit"]) },
   { id: "adab-neighbor", title: "الجار", description: "حق الجار وإكرامه وعدم أذاه.", topics: byId(["adab-neighbors"]) },
   { id: "adab-sleep", title: "النوم والاستيقاظ", description: "ما يفعله الإنسان قبل أن ينام وعند أن يستيقظ.", topics: byId(["adab-sleep"]) },
+  { id: "adab-dress", title: "اللباس", description: "ما يليق بالمسلم في ثوبه من ستر وجمال بلا خيلاء.", topics: byId(["adab-libas"]) },
 ];

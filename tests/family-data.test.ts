@@ -120,7 +120,7 @@ describe("محتوى قسم الأسرة", () => {
   it("يقسم قسم بر الوالدين إلى موضوعات بأيقونات وبين نصين وثمانية نصوص لكل موضوع", () => {
     const parents = FAMILY_SECTIONS.find((section) => section.id === "parents");
     expect(parents?.topics).toBe(PARENT_TOPICS);
-    expect(PARENT_TOPICS.length).toBe(6);
+    expect(PARENT_TOPICS.length).toBe(8);
     expect(new Set(PARENT_TOPICS.map((topic) => topic.id)).size).toBe(PARENT_TOPICS.length);
     for (const topic of PARENT_TOPICS) {
       expect(topic.title).not.toMatch(hasLatin);
