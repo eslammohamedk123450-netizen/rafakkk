@@ -7,11 +7,15 @@ import { IconChipGrid } from "@/components/icon-chip-grid";
 import { AppScreen, ScreenHeading, SulyCard, SulyInput, useSulyTheme } from "@/components/suly-ui";
 import { normalizeArabic } from "@/lib/library/normalize";
 import { useAppStore } from "@/lib/app-store";
+import { DISPUTED_HADITH_LABEL, isDisputedHadith } from "@/lib/content/hadith-disputed";
 import {
   HADITHS,
   HADITH_CATEGORIES,
+  CORE_HADITH_CATEGORIES,
+  NAWAWI_CATEGORY,
   filterHadithsByCategory,
   formatHadithReference,
+  formatHadithNumber,
   type Hadith,
   type HadithCategory,
 } from "@/lib/content/hadith-data";
@@ -28,10 +32,23 @@ const FILTER_ICONS: Record<string, React.ComponentProps<typeof import("@expo/vec
   "العلم": "book-open-variant",
   "الأسرة": "account-group-outline",
   "الصدق والأمانة": "scale-balance",
+  "الأربعون النووية": "numeric-1-box-multiple-outline",
+  "الإيمان": "star-crescent",
+  "الطهارة": "water-outline",
+  "الصيام": "moon-waning-crescent",
+  "الصدقة والإنفاق": "hand-coin-outline",
+  "الذكر والدعاء": "hands-pray",
+  "الصبر والتوكل": "shield-check-outline",
+  "التوبة": "backup-restore",
+  "الجيرة والأرحام": "home-heart",
+  "القرآن": "book-open-page-variant-outline",
+  "المعاملات وحقوق الناس": "handshake-outline",
+  "الموت والآخرة": "weather-night",
+  "الحياء": "emoticon-outline",
 };
 
 // أحاديث مختارة: أول حديث من كل تصنيف، اختيار ثابت لا يغيّر نص أي حديث.
-const FEATURED_IDS = new Set(HADITH_CATEGORIES.map((category) => HADITHS.find((hadith) => hadith.category === category)?.id));
+const FEATURED_IDS = new Set(CORE_HADITH_CATEGORIES.map((category) => HADITHS.find((hadith) => hadith.category === category)?.id));
 const FILTERS: (HadithCategory | "الكل" | typeof FEATURED)[] = ["الكل", FEATURED, ...HADITH_CATEGORIES];
 
 function HadithAction({
@@ -92,8 +109,16 @@ function HadithCard({
     <SulyCard style={{ gap: 13 }}>
       <View style={{ flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between" }}>
         <View style={{ backgroundColor: colors.card, borderRadius: 99, paddingHorizontal: 11, paddingVertical: 6 }}>
-          <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{hadith.category}</Text>
+          <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>
+            {hadith.nawawi ? `${NAWAWI_CATEGORY} · الحديث ${formatHadithNumber(hadith.nawawi)}` : hadith.category}
+          </Text>
         </View>
+        {hadith.source && isDisputedHadith(hadith.source) ? (
+          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 5, borderColor: colors.gold, borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
+            <MaterialCommunityIcons name="alert-circle-outline" size={14} color={colors.gold} />
+            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{DISPUTED_HADITH_LABEL}</Text>
+          </View>
+        ) : null}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={favorite ? "إزالة الحديث من المفضلة" : "إضافة الحديث إلى المفضلة"}
@@ -188,7 +213,7 @@ export default function HadithScreen() {
 
   return (
     <AppScreen floatingBackOnPress={null}>
-      <ScreenHeading title="مكتبة الأحاديث" subtitle="أحاديث موثقة من صحيحي البخاري ومسلم" showBack />
+      <ScreenHeading title="مكتبة الأحاديث" subtitle="الأربعون النووية وأحاديث الموضوعات من الكتب الستة" showBack />
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 8 }}>
           <MaterialCommunityIcons name="book-check-outline" size={21} color={colors.gold} />
@@ -197,7 +222,7 @@ export default function HadithScreen() {
           </Text>
         </View>
         <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 21, textAlign: "right" }}>
-          المتون معروضة بالتشكيل، مع الراوي واسم الكتاب ورقم الحديث ودرجته.
+          المتون معروضة بالتشكيل، مع الراوي واسم الكتاب ورقم الحديث، وما اختلف في درجته عليه علامة.
         </Text>
         <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: "right" }}>
           {String(HADITHS.length).replace(/[0-9]/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)])} حديثًا

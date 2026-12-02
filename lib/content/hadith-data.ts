@@ -1,5 +1,22 @@
+import { LIBRARY_HADITHS } from "./hadith-library.generated";
+
 export type HadithGrade = "صحيح" | "حسن";
+export type HadithBook = "البخاري" | "مسلم" | "أبو داود" | "الترمذي" | "النسائي" | "ابن ماجه";
+export const NAWAWI_CATEGORY = "الأربعون النووية";
 export type HadithCategory =
+  | "الأربعون النووية"
+  | "الإيمان"
+  | "الطهارة"
+  | "الصيام"
+  | "الصدقة والإنفاق"
+  | "الذكر والدعاء"
+  | "الصبر والتوكل"
+  | "التوبة"
+  | "الجيرة والأرحام"
+  | "القرآن"
+  | "المعاملات وحقوق الناس"
+  | "الموت والآخرة"
+  | "الحياء"
   | "الإخلاص والنية"
   | "الأخلاق"
   | "الرحمة والرفق"
@@ -12,13 +29,18 @@ export type Hadith = {
   id: string;
   text: string;
   narrator: string;
-  book: "البخاري" | "مسلم";
+  book: HadithBook;
   number: number | string;
-  grade: HadithGrade;
+  // الدرجة تُعرض لأحاديث الصحيحين المختارة فقط. أحاديث بقية الكتب لا تحمل درجة، والمختلف فيه منها يحمل العلامة.
+  grade?: HadithGrade;
   category: HadithCategory;
+  // رقم الحديث في الأربعين النووية، إن كان منها.
+  nawawi?: number;
+  // مفتاح المصدر في data/source/hadith-library-hadith.json (يُستعمل للعلامة المختلف فيها).
+  source?: string;
 };
 
-export const HADITH_CATEGORIES: HadithCategory[] = [
+export const CORE_HADITH_CATEGORIES: HadithCategory[] = [
   "الإخلاص والنية",
   "الأخلاق",
   "الرحمة والرفق",
@@ -28,7 +50,30 @@ export const HADITH_CATEGORIES: HadithCategory[] = [
   "الصدق والأمانة"
 ];
 
-export const HADITHS: Hadith[] = [
+export const HADITH_CATEGORIES: HadithCategory[] = [
+  "الأربعون النووية",
+  "الإخلاص والنية",
+  "الأخلاق",
+  "الرحمة والرفق",
+  "الصلاة",
+  "العلم",
+  "الأسرة",
+  "الصدق والأمانة",
+  "الإيمان",
+  "الطهارة",
+  "الصيام",
+  "الصدقة والإنفاق",
+  "الذكر والدعاء",
+  "الصبر والتوكل",
+  "التوبة",
+  "الجيرة والأرحام",
+  "القرآن",
+  "المعاملات وحقوق الناس",
+  "الموت والآخرة",
+  "الحياء"
+];
+
+const CORE_HADITHS: Hadith[] = [
   {
     "id": "البخاري-١",
     "text": "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ",
@@ -445,6 +490,14 @@ export const HADITHS: Hadith[] = [
   }
 ];
 
+// أحاديث الأصل التي هي من الأربعين النووية: نفس المتن، تُوسم برقمها بدل تكرارها.
+const NAWAWI_OF_CORE: Record<string, number> = { "البخاري-١": 1, "البخاري-١٣": 13, "مسلم-٢٢٣": 23, "البخاري-٦١١٦": 16 };
+
+export const HADITHS: Hadith[] = [
+  ...CORE_HADITHS.map((hadith) => (NAWAWI_OF_CORE[hadith.id] ? { ...hadith, nawawi: NAWAWI_OF_CORE[hadith.id] } : hadith)),
+  ...(LIBRARY_HADITHS as unknown as Hadith[]),
+];
+
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
 export function formatHadithNumber(value: number | string): string {
@@ -452,9 +505,12 @@ export function formatHadithNumber(value: number | string): string {
 }
 
 export function formatHadithReference(hadith: Hadith): string {
-  return `رواه ${hadith.book}، رقم ${formatHadithNumber(hadith.number)} · ${hadith.grade}`;
+  const base = `رواه ${hadith.book}، رقم ${formatHadithNumber(hadith.number)}`;
+  return hadith.grade ? `${base} · ${hadith.grade}` : base;
 }
 
 export function filterHadithsByCategory(category: HadithCategory | "الكل"): Hadith[] {
-  return category === "الكل" ? HADITHS : HADITHS.filter((hadith) => hadith.category === category);
+  if (category === "الكل") return HADITHS;
+  if (category === NAWAWI_CATEGORY) return HADITHS.filter((hadith) => hadith.nawawi).sort((a, b) => (a.nawawi ?? 0) - (b.nawawi ?? 0));
+  return HADITHS.filter((hadith) => hadith.category === category);
 }
