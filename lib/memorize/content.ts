@@ -1,4 +1,5 @@
 import { HADITHS, formatHadithReference } from "../content/hadith-data";
+import { activeHadiths } from "../content/hadith-active";
 import { QURAN_PAGE_COUNT, QURAN_SURAHS, getQuranPage, getQuranVerse } from "../quran";
 import { arabicDigits, parseQuranRef, quranRef, type MemorizeKind, type Plan, type Unit } from "./plan";
 
@@ -45,7 +46,7 @@ export function basmalaText(): string {
 }
 
 export function hadithCandidates(): Candidate[] {
-  return HADITHS.map((h) => {
+  return activeHadiths().map((h) => {
     const words = wordsOf(h.text);
     return { kind: "hadith" as const, ref: h.id, title: `${h.category}: ${words.slice(0, 5).join(" ")}…`, text: h.text, source: formatHadithReference(h), total: words.length };
   });

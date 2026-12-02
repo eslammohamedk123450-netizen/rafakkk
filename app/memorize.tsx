@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { activeHadiths } from "@/lib/content/hadith-active";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
@@ -169,7 +170,7 @@ export default function MemorizeScreen() {
   const setMem = (fn: (s: typeof state) => typeof state) => updateStore((c) => ({ ...c, memorize: fn(c.memorize) }));
   const savePlan = (plan: Plan) => setMem((s) => ({ ...s, plans: upsertPlan(s.plans, plan) }));
   const textOf = useCallback((k: MemorizeKind, ref: string) => {
-    if (k === "hadith") { const h = HADITHS.find((x) => x.id === ref); return h ? { text: h.text, source: formatHadithReference(h) } : undefined; }
+    if (k === "hadith") { const h = activeHadiths().find((x) => x.id === ref); return h ? { text: h.text, source: formatHadithReference(h) } : undefined; }
     const r = records.find((x) => x.id === ref);
     return r ? { text: r.body, source: r.sourceName } : undefined;
   }, [records]);

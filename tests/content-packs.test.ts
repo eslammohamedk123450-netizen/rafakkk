@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   BUILTIN_PACK_REVISIONS, MAX_PACK_BYTES, PACK_SCHEMA, UNKNOWN_NET_MAX_BYTES, isActiveOn, netAllows, parseManifest, planDownloads,
-  syncPacks, validatePackFile, validateSectionsData, validateStoriesData, type Manifest, type PackEntry, type SyncDeps,
+  syncPacks, validatePackFile, verifyInstalled, validateSectionsData, validateStoriesData, type Manifest, type PackEntry, type SyncDeps,
 } from "../lib/content-packs/core";
 import { emitPacks, nextLock, sha256, type Lock, type NewLibrary } from "../lib/content-packs/build";
 import { PACK_SOURCES } from "../lib/content-packs/sources";
@@ -255,5 +255,134 @@ describe("adhkar pack", () => {
     expect(effectiveAdhkar()).toBe(BUILTIN_CONTENT);
     clearLoadedPacks();
     expect(effectiveAdhkar()).toBe(BUILTIN_CONTENT);
+  });
+});
+
+describe("quiz pack", () => {
+  it("builtin questions validate; duplicate or bad options rejected; override feeds buildSession", async () => {
+    const { validatePackFile, BUILTIN_PACK_REVISIONS } = await import("../lib/content-packs/core");
+    const { QUIZ_QUESTIONS } = await import("../lib/content/quiz-data");
+    const { buildSession } = await import("../lib/quiz/logic");
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    const f = (data: unknown) => validatePackFile({ schema: PACK_SCHEMA, id: "quiz", kind: "data", revision: 2, data });
+    expect(f(QUIZ_QUESTIONS)).not.toBeNull();
+    expect(f([{ ...QUIZ_QUESTIONS[0], wrong: [QUIZ_QUESTIONS[0].answer, "ب", "ج"] }])).toBeNull();
+    const one = [QUIZ_QUESTIONS[0]];
+    setLoadedPack("quiz", { schema: PACK_SCHEMA, id: "quiz", kind: "data", revision: BUILTIN_PACK_REVISIONS.quiz + 1, data: one });
+    expect(buildSession("all", 50, 1)).toHaveLength(1);
+    clearLoadedPacks();
+    expect(buildSession("all", 50, 1).length).toBeGreaterThan(1);
+  });
+});
+
+describe("hadith pack", () => {
+  it("builtin validates; bad grade/category/duplicates rejected; override reaches search and filters", async () => {
+    const { validatePackFile, BUILTIN_PACK_REVISIONS } = await import("../lib/content-packs/core");
+    const { HADITHS, filterHadithsByCategory } = await import("../lib/content/hadith-data");
+    const { activeHadiths } = await import("../lib/content/hadith-active");
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    const f = (data: unknown) => validatePackFile({ schema: PACK_SCHEMA, id: "hadith", kind: "data", revision: 2, data });
+    expect(f(HADITHS)).not.toBeNull();
+    expect(f([{ ...HADITHS[0], grade: "ضعيف" }])).toBeNull();
+    expect(f([{ ...HADITHS[0], category: "غير موجود" }])).toBeNull();
+    expect(f([HADITHS[0], HADITHS[0]])).toBeNull();
+    const one = [HADITHS[0]];
+    setLoadedPack("hadith", { schema: PACK_SCHEMA, id: "hadith", kind: "data", revision: BUILTIN_PACK_REVISIONS.hadith + 1, data: one });
+    expect(activeHadiths()).toEqual(one);
+    expect(filterHadithsByCategory("الكل", activeHadiths())).toHaveLength(1);
+    clearLoadedPacks();
+    expect(activeHadiths()).toBe(HADITHS);
+  });
+});
+
+describe("asma and kids-track packs", () => {
+  it("are pack sources, and a kids-track pack reaches effectiveScreens", async () => {
+    const { PACK_SOURCES } = await import("../lib/content-packs/sources");
+    const { BUILTIN_PACK_REVISIONS, PACK_SCHEMA: SCH } = await import("../lib/content-packs/core");
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    const { effectiveScreens, SCREENS } = await import("../lib/search");
+    const ids = PACK_SOURCES.map((s) => s.id);
+    for (const id of ["asma", "kids-track-duas", "kids-track-manners"]) expect(ids).toContain(id);
+    const section = { id: "s-k", title: "قسم", description: "وصف", topics: [{ id: "t-k", title: "موضوع", icon: "star", plainLesson: { text: "نص" }, lesson: { text: "نص", reference: "مرجع" }, items: [] }] };
+    setLoadedPack("kids-track-duas", { schema: SCH, id: "kids-track-duas", kind: "sections", revision: BUILTIN_PACK_REVISIONS["kids-track-duas"] + 1, data: [section] });
+    const kt = effectiveScreens().find((s) => s.route === "/kids-track")!;
+    expect(kt.sections[0].id).toBe("s-k");
+    expect(kt.sections.length).toBeGreaterThan(1);
+    clearLoadedPacks();
+    expect(effectiveScreens().find((s) => s.route === "/kids-track")).toBe(SCREENS.find((s) => s.route === "/kids-track"));
+  });
+});
+
+describe("حزم المحتوى: أعطال وتراجع", () => {
+  const id = Object.keys(BUILTIN_PACK_REVISIONS)[0];
+  const b = BUILTIN_PACK_REVISIONS[id];
+  const mk = (rev: number) => {
+    const lk = { ...lock, [id]: { revision: rev, key: "k" + rev } };
+    return emitPacks([PACK_SOURCES.find((s) => s.id === id)!], lk, []);
+  };
+  const run = async (rev: number, over: Partial<SyncDeps>) => {
+    const out = mk(rev);
+    return fakeDeps(over, { "manifest.json": JSON.stringify(out.manifest), ...out.files });
+  };
+
+  it("انقطاع التنزيل: فشل الجلب لا يكتب شيئًا ولا يكسر بقية الحزم", async () => {
+    const out = mk(b + 1);
+    const { deps, written } = fakeDeps({ fetchText: async (u) => { if (u.endsWith("manifest.json")) return JSON.stringify(out.manifest); throw new Error("network dropped"); } }, {});
+    expect(await syncPacks(deps)).toMatchObject({ checked: true, updated: [], failed: [id] });
+    expect(written).toEqual([]);
+  });
+  it("التخزين ممتلئ: الكتابة تفشل فتُسجَّل فشلًا دون استثناء", async () => {
+    const { deps } = await run(b + 1, { writePack: async () => { throw new Error("ENOSPC"); } });
+    expect(await syncPacks(deps)).toMatchObject({ updated: [], failed: [id] });
+  });
+  it("حزمة مثبّتة ملفها ضاع تُعدّ غير مثبّتة فتُنزَّل من جديد", async () => {
+    expect(await verifyInstalled({ a: 3, b: 4 }, async (x) => x === "a")).toEqual({ a: 3 });
+    expect(await verifyInstalled({ a: 3 }, async () => { throw new Error("fs"); })).toEqual({});
+    const { deps, written } = await run(b + 1, { installedRevisions: () => verifyInstalled({ [id]: b + 1 }, async () => false) });
+    expect((await syncPacks(deps)).updated).toEqual([id]);
+    expect(written).toEqual([id]);
+  });
+  it("تراجع المانيفست إلى إصدار أحدث من المدمج وأقدم من المثبّت: ينزّل ما في المانيفست", async () => {
+    const { deps, written } = await run(b + 1, { installedRevisions: async () => ({ [id]: b + 5 }) });
+    expect((await syncPacks(deps)).updated).toEqual([id]);
+    expect(written).toEqual([id]);
+  });
+  it("تراجع المانيفست إلى المدمج: تُحذف الحزمة المثبّتة ويُستعمل المدمج", async () => {
+    const removed: string[] = [];
+    const { deps, written } = await run(b, { installedRevisions: async () => ({ [id]: b + 2 }), removePack: async (x) => { removed.push(x); } });
+    const r = await syncPacks(deps);
+    expect(removed).toEqual([id]);
+    expect(r.removed).toEqual([id]);
+    expect(written).toEqual([]);
+  });
+  it("فشل الحذف لا يوقف المزامنة", async () => {
+    const { deps } = await run(b, { installedRevisions: async () => ({ [id]: b + 2 }), removePack: async () => { throw new Error("fs"); } });
+    expect((await syncPacks(deps)).failed).toEqual([id]);
+  });
+  it("حزمة data لمعرّف لا يعرفه هذا الإصدار تُتجاهل ولا تُنزَّل أبدًا", () => {
+    const m = { schema: PACK_SCHEMA, packs: [{ ...entry({ id: "future-thing", kind: "data", revision: 3 }), builtin: true }] };
+    expect(planDownloads(m, {}, { "future-thing": 1 }, 5000, "wifi", false)).toEqual([]);
+  });
+  it("نسخة التطبيق أقدم من الحد الأدنى للحزمة: لا تنزيل", async () => {
+    const out = mk(b + 1);
+    out.manifest.packs[0].minAppVersionCode = 99999;
+    const { deps, written } = fakeDeps({}, { "manifest.json": JSON.stringify(out.manifest), ...out.files });
+    expect((await syncPacks(deps)).updated).toEqual([]);
+    expect(written).toEqual([]);
+  });
+  it("مخطط مانيفست مختلف يُرفض كله", async () => {
+    const out = mk(b + 1);
+    const { deps } = fakeDeps({}, { "manifest.json": JSON.stringify({ ...out.manifest, schema: 99 }) });
+    expect((await syncPacks(deps)).reason).toBe("manifest-invalid");
+  });
+  it("الحزمة التالفة على الجهاز لا تُستعمل: المدمج يبقى", async () => {
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    const { packSectionsSync } = await import("../lib/content-packs/registry");
+    clearLoadedPacks();
+    const builtin = [{ id: "x" }];
+    expect(packSectionsSync("adab", builtin)).toBe(builtin);
+    setLoadedPack("adab", { schema: PACK_SCHEMA, id: "adab", kind: "sections", revision: b, data: [{ id: "y" }] }); // مساوية للمدمج: تُهمل
+    expect(packSectionsSync("adab", builtin)).toBe(builtin);
+    clearLoadedPacks();
   });
 });

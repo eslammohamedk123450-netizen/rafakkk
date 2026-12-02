@@ -1,4 +1,6 @@
 import { HadithSharhButton } from "@/components/hadith-sharh";
+import { activeHadiths } from "@/lib/content/hadith-active";
+import { usePackData } from "@/lib/content-packs/loader";
 import { useEffect, useMemo, useState } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { Pressable, Text, View } from "react-native";
@@ -205,20 +207,21 @@ export default function HadithScreen() {
   const [shown, setShown] = useState(HADITH_PAGE_SIZE);
   useEffect(() => { setShown(HADITH_PAGE_SIZE); }, [activeCategory, query, focusId]);
 
+  const hadithPack = usePackData("hadith", null as unknown);
   const visibleHadiths = useMemo(() => {
     const base = activeCategory === FEATURED
-      ? HADITHS.filter((hadith) => FEATURED_IDS.has(hadith.id))
-      : filterHadithsByCategory(activeCategory);
+      ? activeHadiths().filter((hadith) => FEATURED_IDS.has(hadith.id))
+      : filterHadithsByCategory(activeCategory, activeHadiths());
     const words = normalizeArabic(query).split(" ").filter(Boolean);
     // قادم من البحث: يظهر الحديث المطلوب أولًا ثم بقية الأحاديث.
-    const focused = focusId ? HADITHS.find((hadith) => hadith.id === focusId) : undefined;
+    const focused = focusId ? activeHadiths().find((hadith) => hadith.id === focusId) : undefined;
     const ordered = focused && words.length === 0 ? [focused, ...base.filter((hadith) => hadith.id !== focused.id)] : base;
     if (words.length === 0) return ordered;
     return base.filter((hadith) => {
       const searchable = searchableText(hadith);
       return words.every((word) => searchable.includes(word));
     });
-  }, [activeCategory, query, focusId]);
+  }, [activeCategory, query, focusId, hadithPack]);
 
   const toggleFavorite = (hadith: Hadith) => {
     const key = FAVORITE_PREFIX + hadith.id;
@@ -256,7 +259,7 @@ export default function HadithScreen() {
           {pick("المتون معروضة بالتشكيل، مع الراوي واسم الكتاب ورقم الحديث، وما اختلف في درجته عليه علامة.", "Texts are shown with full vowel marks, with the narrator, book name and hadith number. Hadiths whose grading is disputed are marked.")}
         </Text>
         <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>
-          {pick(`${String(HADITHS.length).replace(/[0-9]/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)])} حديثًا`, `${HADITHS.length} hadiths`)}
+          {pick(`${String(activeHadiths().length).replace(/[0-9]/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)])} حديثًا`, `${activeHadiths().length} hadiths`)}
         </Text>
       </SulyCard>
 
