@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BUILTIN_PACK_REVISIONS, isActiveOn, type PackEntry, type PackFile, type StoriesData } from "./core";
+import { clearLoadedPacks, setLoadedPack } from "./registry";
 import { packsSupported, readIndex, readPack } from "./store";
 
 const cache = new Map<string, PackFile | null>();
@@ -8,26 +9,18 @@ const listeners = new Set<() => void>();
 let libraries: PackEntry[] = [];
 let librariesLoaded = false;
 
-let version = 0;
-const emit = () => { version += 1; listeners.forEach((l) => l()); };
-/** يزيد كلما تغيّرت الحزم المحمّلة، لتعيد الفهارس المخزّنة بناء نفسها. */
-export const packsVersion = () => version;
+const emit = () => listeners.forEach((l) => l());
+export { packsVersion, packDataSync } from "./registry";
 
 /** يحمّل الحزم مسبقًا ليقرأها الكود غير المرتبط بالواجهة (بحث، درس اليوم، معلومات). */
 export async function preloadPacks(ids: string[]) {
   await Promise.all(ids.map((id) => ensureLoaded(id)));
 }
 
-/** قراءة متزامنة: الحزمة المحمّلة إن كانت أحدث من المدمج، وإلا المدمج. */
-export function packDataSync<T>(id: string, builtin: T): T {
-  const pack = cache.get(id) ?? null;
-  return pack && pack.kind === "data" && pack.revision > (BUILTIN_PACK_REVISIONS[id] ?? 0) ? (pack.data as T) : builtin;
-}
-
 async function ensureLoaded(id: string) {
   if (cache.has(id) || !packsSupported()) return;
   if (!loading.has(id)) {
-    loading.set(id, readPack(id).then((p) => { cache.set(id, p); loading.delete(id); emit(); }));
+    loading.set(id, readPack(id).then((p) => { cache.set(id, p); setLoadedPack(id, p); loading.delete(id); emit(); }));
   }
   await loading.get(id);
 }
@@ -35,6 +28,7 @@ async function ensureLoaded(id: string) {
 /** بعد مزامنة ناجحة: نمسح الذاكرة المؤقتة ليعاد قراءة الحزم الجديدة. */
 export function invalidatePacks() {
   cache.clear();
+  clearLoadedPacks();
   librariesLoaded = false;
   emit();
 }

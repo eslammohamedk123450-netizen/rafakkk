@@ -182,6 +182,13 @@ export const DATA_VALIDATORS: Record<string, (data: unknown) => boolean> = {
     Array.isArray(c.evidence) && (c.evidence as unknown[]).every((e) => isObj(e) && (e.kind === "quran" || e.kind === "hadith") && typeof e.text === "string" && typeof e.reference === "string")),
 };
 
+const FACT_CATS = ["quran-verses", "quran-pages", "quran-totals", "adhkar-counts", "arkan", "salah", "sawm", "zakat", "akhlaq"];
+DATA_VALIDATORS.facts = (d) => arrOf(d, (f) =>
+  isStr(f.id) && isStr(f.question) && isStr(f.answer) && isStr(f.source) && FACT_CATS.includes(f.category as string));
+
+/** معرّفات حزم data التي تُحمَّل مسبقًا عند التشغيل لأن كودها غير مرتبط بالواجهة. */
+export const DATA_PACK_IDS = Object.keys(DATA_VALIDATORS);
+
 export type PackFile = { schema: number; id: string; kind: PackKind; revision: number; data: unknown };
 
 export function validatePackFile(raw: unknown): PackFile | null {

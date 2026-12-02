@@ -3,6 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import { IconChipGrid, type IconChip } from "@/components/icon-chip-grid";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { FACT_CATEGORIES, FACT_CATEGORY_EN, EN_FACT_CATEGORIES, factsIn, type FactCategoryId } from "@/lib/content/facts-data";
+import { usePackData } from "@/lib/content-packs/loader";
 import { buildQuiz } from "@/lib/content/facts-quiz";
 import { ad } from "@/lib/arabic-digits";
 import { rowDir, startAlign } from "@/lib/i18n";
@@ -28,8 +29,9 @@ export default function FactsScreen() {
   const [chosen, setChosen] = useState<number | null>(null);
   const [score, setScore] = useState(0);
 
+  const factsPack = usePackData("facts", null as unknown);
   const facts = factsIn(category);
-  const quiz = useMemo(() => buildQuiz(category, 10, seed), [category, seed]);
+  const quiz = useMemo(() => buildQuiz(category, 10, seed), [category, seed, factsPack]);
   const note = category === "all" ? pick("كل معلومة معها مصدرها", "Every fact comes with its source") : getLang() === "en" ? FACT_CATEGORY_EN[category].sourceNote : FACT_CATEGORIES.find((c) => c.id === category)?.sourceNote;
   const restart = (next?: FactCategoryId | "all") => {
     if (next) setCategory(next);

@@ -182,3 +182,20 @@ describe("data packs", () => {
     expect(validatePackFile({ schema: PACK_SCHEMA, id: "unknown-thing", kind: "data", revision: 2, data: [1] })).toBeNull();
   });
 });
+
+describe("facts pack", () => {
+  it("builtin facts validate, and a newer loaded pack overrides factsIn", async () => {
+    const { validatePackFile, BUILTIN_PACK_REVISIONS } = await import("../lib/content-packs/core");
+    const { FACTS, factsIn } = await import("../lib/content/facts-data");
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    expect(validatePackFile({ schema: PACK_SCHEMA, id: "facts", kind: "data", revision: 2, data: FACTS })).not.toBeNull();
+    const one = [{ ...FACTS[0], answer: "اختبار" }];
+    const rev = BUILTIN_PACK_REVISIONS.facts;
+    setLoadedPack("facts", { schema: PACK_SCHEMA, id: "facts", kind: "data", revision: rev, data: one });
+    expect(factsIn("all").length).toBe(FACTS.length); // not newer than builtin: ignored
+    setLoadedPack("facts", { schema: PACK_SCHEMA, id: "facts", kind: "data", revision: rev + 1, data: one });
+    expect(factsIn("all")).toEqual(one);
+    clearLoadedPacks();
+    expect(factsIn("all").length).toBe(FACTS.length);
+  });
+});

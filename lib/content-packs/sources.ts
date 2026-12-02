@@ -68,9 +68,11 @@ import { ZAKAT_SECTIONS as S62 } from "../content/zakat-sections";
 
 export type PackSource = { id: string; kind: "sections" | "stories" | "data"; data: () => unknown };
 
+import { FACTS } from "../content/facts-data";
 import { CHALLENGES } from "../content/challenges-data";
 
 export const PACK_SOURCES: PackSource[] = [
+  { id: "facts", kind: "data", data: () => FACTS },
   { id: "challenges", kind: "data", data: () => CHALLENGES },
   { id: "islamic-stories", kind: "stories", data: () => ({ groups: STORY_GROUPS, stories: STORIES }) },
   { id: "adab", kind: "sections", data: () => S0 },
