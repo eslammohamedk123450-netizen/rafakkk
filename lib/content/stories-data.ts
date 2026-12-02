@@ -1,4 +1,5 @@
 import { SIRA_CHAPTERS } from "./story-sira";
+import { PROPHETS_STORIES } from "./prophets-stories-data";
 
 export type StoryGroupId = "sira" | "prophets" | "quran" | "companions" | "imams";
 
@@ -46,6 +47,7 @@ export const STORY_GROUPS: StoryGroup[] = [
 
 export const STORIES: QuranStory[] = [
   ...SIRA_CHAPTERS,
+  ...PROPHETS_STORIES,
   {
     id: "yusuf",
     title: "يوسف عليه السلام",
