@@ -11,6 +11,7 @@ import { cleanName } from "@/lib/growth/state";
 import { getLang, rowDir, startAlign } from "@/lib/i18n";
 import { pick } from "@/lib/i18n/localize";
 import { ad } from "@/lib/arabic-digits";
+import { safeIcon } from "@/lib/safe-icon";
 
 const L = (ar: string, en: string) => pick(ar, en);
 
@@ -58,7 +59,7 @@ export default function ProfileScreen() {
             const on = b.id in g.badges;
             return (
               <View key={b.id} style={{ width: "47%", flexGrow: 1, padding: 12, borderRadius: 16, backgroundColor: colors.surface, opacity: on ? 1 : 0.55, gap: 4, alignItems: "center" }}>
-                <MaterialCommunityIcons name={b.icon as never} size={28} color={on ? colors.gold : colors.muted} />
+                <MaterialCommunityIcons name={safeIcon(b.icon)} size={28} color={on ? colors.gold : colors.muted} />
                 <Text style={{ color: colors.text, fontWeight: "700", textAlign: "center" }}>{L(b.ar, b.en)}</Text>
                 <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center" }}>{on ? g.badges[b.id] : L(b.hintAr, b.hintEn)}</Text>
               </View>

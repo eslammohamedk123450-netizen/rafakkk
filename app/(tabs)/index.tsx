@@ -20,6 +20,7 @@ import { QURAN_TOTAL_PAGES } from "@/lib/quran/khatma";
 import { khatmaStatus } from "@/lib/quran/khatma-plan";
 import { NameOfTheDayCard } from "@/components/name-of-the-day-card";
 import { pick } from "@/lib/i18n/localize";
+import { safeIcon } from "@/lib/safe-icon";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -154,7 +155,7 @@ export default function HomeScreen() {
       >
         <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 10 }}>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
-            <MaterialCommunityIcons name={(dailyLesson.icon || "book-open-variant") as IconName} size={22} color={colors.gold} />
+            <MaterialCommunityIcons name={safeIcon(dailyLesson.icon)} size={22} color={colors.gold} />
             <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "800" }}>{t("daily.title")}</Text>
           </View>
           <Text style={{ color: colors.muted, fontSize: 11 }}>{t("daily.time")}</Text>

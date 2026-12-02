@@ -6,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { BEFORE_ACT_SITUATIONS, resolveBeforeActLink } from "@/lib/content/before-act-data";
 import { FloatingBackButton, ScreenHeading, SulyCard, useFloatingBack, useSulyTheme, contentColumn } from "@/components/suly-ui";
 import { rowDir, startAlign } from "@/lib/i18n";
+import { safeIcon } from "@/lib/safe-icon";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -21,7 +22,7 @@ export default function BeforeActScreen() {
         {BEFORE_ACT_SITUATIONS.map((situation) => (
           <SulyCard key={situation.id} style={{ backgroundColor: colors.card, gap: 6 }}>
             <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10 }}>
-              <MaterialCommunityIcons name={situation.icon as IconName} size={22} color={colors.gold} />
+              <MaterialCommunityIcons name={safeIcon(situation.icon)} size={22} color={colors.gold} />
               <View style={{ flex: 1, alignItems: "flex-end" }}>
                 <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800" }}>{situation.title}</Text>
                 <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{situation.intro}</Text>
