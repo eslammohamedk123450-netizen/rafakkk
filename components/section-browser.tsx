@@ -13,7 +13,7 @@ import { KidsArt } from "@/components/kids-art";
 import { HadithSharhButton } from "@/components/hadith-sharh";
 import { TaharaArt } from "@/components/tahara-art";
 import { LectureArt } from "@/components/lecture-art";
-import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
+import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme, contentColumn } from "@/components/suly-ui";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -265,7 +265,7 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
         keyboardShouldPersistTaps="handled"
         onScroll={floating.onScroll}
         scrollEventThrottle={16}
-        contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 10, paddingBottom: 18, gap: 14 }}
+        contentContainerStyle={{ ...contentColumn, paddingHorizontal: 18, paddingTop: 10, paddingBottom: 18, gap: 14 }}
       >
         <ScreenHeading
           title={activeTopic?.title ?? (soleSection ? title : activeSection?.title) ?? title}
