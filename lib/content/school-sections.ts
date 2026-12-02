@@ -12,5 +12,5 @@ export const SCHOOL_SECTIONS: FamilySection[] = [
   { id: "sch-money", title: "المعاملات والمال", description: "البيع والشراء والربا والقروض والإجارة والشراكة والعمل والكسب وزكاة المال، من فتاوى دار الإفتاء المصرية.", topics: [...byId(["trade"]), ...MONEY_TOPICS] },
   { id: "sch-health", title: "الصحة", description: "التداوي مشروع والشفاء من الله، وفضل عيادة المريض.", topics: byId(["healing", "iyadat"]) },
   { id: "sch-funeral", title: "الجنائز والآخرة", description: "فضل شهود الجنازة والتحذير من الشماتة في المصائب.", topics: byId(["funeral", "shamata"]) },
-  { id: "sch-knowledge", title: "العلم", description: "فضل تعلم القرآن وتعليمه وحفظه، والحث على طلب العلم ومكانته، وطريق العلم إلى الجنة وتبليغه وأمانته.", topics: byId(["learn-quran", "taallum-hifz", "talab-ilm", "sabil-ilm", "baleegho"]) },
+  { id: "sch-knowledge", title: "العلم", description: "فضل تعلم القرآن وتعليمه وحفظه، والحث على طلب العلم ومكانته، وطريق العلم إلى الجنة وتبليغه وأمانته، والفقه في الدين والدلالة على الخير وفضل حملة القرآن.", topics: byId(["learn-quran", "taallum-hifz", "talab-ilm", "sabil-ilm", "baleegho", "fiqh-khayr", "dall-khayr", "mahir-quran"]) },
 ];
