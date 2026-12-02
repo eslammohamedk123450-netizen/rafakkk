@@ -76,7 +76,7 @@ describe("محتوى قسم الأسرة", () => {
     const children = FAMILY_SECTIONS.find((section) => section.id === "children");
     expect(spouses?.topics).toBe(SPOUSES_TOPICS);
     expect(children?.topics).toBe(CHILDREN_TOPICS);
-    expect(SPOUSES_TOPICS).toHaveLength(5);
+    expect(SPOUSES_TOPICS).toHaveLength(6);
     expect(CHILDREN_TOPICS).toHaveLength(5);
     const ids = [...SPOUSES_TOPICS, ...CHILDREN_TOPICS].map((topic) => topic.id);
     expect(new Set(ids).size).toBe(ids.length);
