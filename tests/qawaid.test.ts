@@ -13,10 +13,10 @@ const archiveValues = Object.values(ARCHIVE.items).map(strip);
 const archiveKeys = Object.keys(ARCHIVE.items);
 
 describe("القواعد الفقهية والأصول الميسرة", () => {
-  it("القسم مسجل وفيه موضوعاه الأولان", () => {
+  it("القسم مسجل وموضوعاته مرتبة", () => {
     expect(QAWAID_SECTIONS[0].id).toBe("qawaid");
     expect(QAWAID_SECTIONS[0].topics?.length).toBe(QAWAID_TOPICS.length);
-    expect(QAWAID_TOPICS.map((t) => t.id)).toEqual(["umur-maqasidiha", "yaqin-shakk"]);
+    expect(QAWAID_TOPICS.map((t) => t.id)).toEqual(["umur-maqasidiha", "yaqin-shakk", "mashaqqa-taysir", "la-darar"]);
   });
 
   it("كل موضوع درس كامل لا تقل فصوله عن ثلاثة، ومصادره في الأسفل، ولا إسناد ولا روابط ولا لاتيني", () => {
