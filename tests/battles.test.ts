@@ -22,6 +22,8 @@ const TOPICS: { id: string; file: string; chapters: number }[] = [
   { id: "yarmuk-battle", file: "battles-yarmuk", chapters: 6 },
   { id: "misr-conquest", file: "battles-misr", chapters: 5 },
   { id: "andalus-conquest", file: "battles-andalus", chapters: 5 },
+  { id: "hattin-battle", file: "battles-hattin", chapters: 6 },
+  { id: "jalut-battle", file: "battles-jalut", chapters: 6 },
 ];
 
 for (const { id, file, chapters } of TOPICS) {
