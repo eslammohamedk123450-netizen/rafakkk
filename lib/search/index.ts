@@ -28,6 +28,7 @@ import { RUQYA_SECTIONS } from "../content/ruqya-sections";
 import { QURAN_SCIENCES_SECTIONS } from "../content/quran-sciences-sections";
 import { SURAH_INTROS_SECTIONS } from "../content/surah-intros-sections";
 import { PEOPLE_SECTIONS } from "../content/people-sections";
+import { KIDS_WORSHIP_SECTIONS } from "../content/kids-worship-sections";
 import { AFTERLIFE_SECTIONS } from "../content/afterlife-sections";
 import { AKHIRA_SECTIONS } from "../content/akhira-sections";
 import { ARBAEEN_SECTIONS } from "../content/arbaeen-sections";
@@ -80,6 +81,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/wasaya", sections: WASAYA_SECTIONS },
   { route: "/prophets-duas", sections: PROPHETS_DUAS_SECTIONS },
   { route: "/people", sections: PEOPLE_SECTIONS },
+  { route: "/kids-worship", sections: KIDS_WORSHIP_SECTIONS },
   { route: "/school", sections: SCHOOL_SECTIONS },
   { route: "/adab", sections: ADAB_SECTIONS },
   { route: "/situations", sections: SITUATIONS_SECTIONS },
