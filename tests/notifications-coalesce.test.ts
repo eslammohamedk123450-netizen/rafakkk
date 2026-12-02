@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { scheduleCoalesced } from "@/lib/notifications/coalesce";
+import { scheduleCoalesced } from "../lib/notifications/coalesce";
 
 afterEach(() => vi.useRealTimers());
 
