@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Platform, Text, View } from "react-native";
+import { Linking, Platform, Text, View } from "react-native";
 import * as Location from "expo-location";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
@@ -36,6 +36,7 @@ export default function QiblaScreen() {
   const [headingSource, setHeadingSource] = useState<"true" | "magnetic" | null>(null);
   const [sensorMessage, setSensorMessage] = useState(pick("جاري تشغيل مستشعر البوصلة...", "Starting the compass sensor..."));
   const [permissionReady, setPermissionReady] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   const bearing = useMemo(
     () => store.location ? getQiblaBearing(store.location.latitude, store.location.longitude) : null,
@@ -105,7 +106,7 @@ export default function QiblaScreen() {
       active = false;
       subscription?.remove();
     };
-  }, []);
+  }, [attempt]);
 
   return (
     <AppScreen floatingBackOnPress={null}>
@@ -164,7 +165,10 @@ export default function QiblaScreen() {
         </SulyCard>
       ) : null}
       {!permissionReady && Platform.OS !== "web" && bearing !== null ? (
-        <SulyButton title={pick("فتح إعدادات الموقع", "Open location settings")} secondary onPress={() => router.push("/settings")} />
+        <View style={{ gap: 10 }}>
+          <SulyButton title={pick("إعادة تشغيل البوصلة", "Restart the compass")} onPress={() => { setSensorMessage(pick("جاري تشغيل مستشعر البوصلة...", "Starting the compass sensor...")); setAttempt((n) => n + 1); }} />
+          <SulyButton title={pick("فتح إعدادات الهاتف", "Open phone settings")} secondary onPress={() => { Linking.openSettings().catch(() => router.push("/settings")); }} />
+        </View>
       ) : null}
     </AppScreen>
   );

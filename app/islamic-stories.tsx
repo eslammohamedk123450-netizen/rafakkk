@@ -13,6 +13,7 @@ import { clipLine } from "@/lib/share-card";
 import { pick, localize } from "@/lib/i18n/localize";
 import { STORIES_EN } from "@/lib/content/stories-en";
 import { getLang } from "@/lib/i18n/core";
+import { safeIcon } from "@/lib/safe-icon";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -77,7 +78,7 @@ function GroupCard({
     >
       <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 14, gap: 9, minHeight: 126 }}>
         <View style={{ width: 44, height: 44, borderRadius: 15, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
-          <MaterialCommunityIcons name={icon as IconName} size={23} color={colors.gold} />
+          <MaterialCommunityIcons name={safeIcon(icon)} size={23} color={colors.gold} />
         </View>
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: startAlign(), lineHeight: 25, fontFamily: "Amiri-Bold" }}>{title}</Text>
         <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: startAlign() }}>
@@ -100,7 +101,7 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
       <SulyCard>
         <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 12 }}>
           <View style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
-            <MaterialCommunityIcons name={(story.icon ?? "book-open-page-variant") as IconName} size={24} color={colors.gold} />
+            <MaterialCommunityIcons name={safeIcon(story.icon, "book-open-page-variant")} size={24} color={colors.gold} />
           </View>
           <View style={{ flex: 1, alignItems: "flex-end", gap: 5 }}>
             <Text style={{ color: colors.text, fontSize: 18, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{story.title}</Text>
@@ -153,6 +154,11 @@ export default function IslamicStoriesScreen() {
   };
 
   const closeStory = () => {
+    // قصة ذات صفحات (غير السيرة): الرجوع يعود صفحة واحدة قبل مغادرة القصة.
+    if (activeStory && activeStory.group !== "sira" && pageIndex > 0) {
+      setPageIndex((current) => Math.max(0, current - 1));
+      return;
+    }
     if (openedFromLink.current && router.canGoBack()) {
       openedFromLink.current = false;
       router.back();

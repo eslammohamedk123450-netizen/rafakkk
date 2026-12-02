@@ -64,6 +64,10 @@ export default function SettingsScreen() {
   const [notice, setNotice] = useState("");
   const [advancedOpen, setAdvancedOpen] = useState(false);
 
+  const openLink = (url: string) => {
+    Linking.openURL(url).catch(() => setNotice(pick("تعذر فتح الرابط على هذا الجهاز.", "Could not open the link on this device.")));
+  };
+
   const saveLocation = () => {
     const lat = Number(latitude);
     const lon = Number(longitude);
@@ -345,18 +349,18 @@ export default function SettingsScreen() {
         <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("الدعم والتواصل", "Support and contact")}</Text>
         <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("تطبيق Rafeeq Suly من تطوير شركة سولي تكنولوجي.", "Rafeeq Suly is developed by Suly Technology.")}</Text>
         {CONTACTS.map((c) => (
-          <Pressable key={c.address} accessibilityRole="link" onPress={() => Linking.openURL("mailto:" + c.address)} style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 2 }}>
+          <Pressable key={c.address} accessibilityRole="link" onPress={() => openLink("mailto:" + c.address)} style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 2 }}>
             <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>{pick(c.label, c.en)}</Text>
             <Text style={{ color: colors.gold, textAlign: startAlign() }}>{c.address}</Text>
           </Pressable>
         ))}
-        <SulyButton title={pick("زيارة موقع الشركة", "Visit the company website")} secondary onPress={() => Linking.openURL(COMPANY_SITE)} />
-        <SulyButton title={pick("الشروط والأحكام", "Terms and conditions")} secondary onPress={() => Linking.openURL(TERMS_URL)} />
-        <SulyButton title={pick("سياسة الخصوصية", "Privacy policy")} secondary onPress={() => Linking.openURL(PRIVACY_URL)} />
+        <SulyButton title={pick("زيارة موقع الشركة", "Visit the company website")} secondary onPress={() => openLink(COMPANY_SITE)} />
+        <SulyButton title={pick("الشروط والأحكام", "Terms and conditions")} secondary onPress={() => openLink(TERMS_URL)} />
+        <SulyButton title={pick("سياسة الخصوصية", "Privacy policy")} secondary onPress={() => openLink(PRIVACY_URL)} />
       </SulyCard>
 
       <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>{pick("رقم الإصدار", "Version")}: {appVersion}</Text>
-      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>رقم النسخة: {buildSha || pick("غير متاح", "Not available")}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>{pick("رقم النسخة", "Build")}: {buildSha || pick("غير متاح", "Not available")}</Text>
     </AppScreen>
   );
 }

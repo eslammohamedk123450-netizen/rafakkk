@@ -15,6 +15,7 @@ export default function LibraryBookScreen() {
   const { colors } = useSulyTheme();
   const [query, setQuery] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyFailedId, setCopyFailedId] = useState<string | null>(null);
 
   const entries = useMemo(() => pack ? searchEntries(pack, query) : [], [pack, query]);
 
@@ -56,13 +57,19 @@ export default function LibraryBookScreen() {
             <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{item.reference}</Text>
             <Pressable
               onPress={async () => {
-                const copied = await Clipboard.setStringAsync([item.text, item.narrator ? pick("الراوي: ", "Narrator: ") + item.narrator : "", item.reference].filter(Boolean).join("\n"));
-                setCopiedId(copied ? item.id : null);
+                try {
+                  const copied = await Clipboard.setStringAsync([item.text, item.narrator ? pick("الراوي: ", "Narrator: ") + item.narrator : "", item.reference].filter(Boolean).join("\n"));
+                  setCopiedId(copied ? item.id : null);
+                  setCopyFailedId(copied ? null : item.id);
+                } catch {
+                  setCopiedId(null);
+                  setCopyFailedId(item.id);
+                }
               }}
               accessibilityRole="button"
               style={{ alignSelf: "flex-start", borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingVertical: 9, paddingHorizontal: 14 }}
             >
-              <Text style={{ color: colors.text, fontWeight: "700" }}>{copiedId === item.id ? pick("تم النسخ", "Copied") : pick("نسخ", "Copy")}</Text>
+              <Text style={{ color: colors.text, fontWeight: "700" }}>{copiedId === item.id ? pick("تم النسخ", "Copied") : copyFailedId === item.id ? pick("تعذر النسخ", "Copy failed") : pick("نسخ", "Copy")}</Text>
             </Pressable>
             <HadithSharhButton reference={item.reference} />
           </SulyCard>

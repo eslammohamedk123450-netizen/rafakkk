@@ -15,10 +15,10 @@ export function UpdateCheck() {
           r.latest.versionName ? `الإصدار ${r.latest.versionName} متاح الآن.` : "إصدار جديد متاح الآن.",
           [
             { text: "لاحقًا", style: "cancel" },
-            { text: "تحميل التحديث", onPress: () => void Linking.openURL(url) },
+            { text: "تحميل التحديث", onPress: () => { Linking.openURL(url).catch(() => undefined); } },
           ],
         );
-      });
+      }).catch(() => undefined);
     }, 3000);
     return () => clearTimeout(timer);
   }, []);

@@ -43,10 +43,21 @@ export default function BackupScreen() {
     }
   };
   const copy = async () => {
-    await Clipboard.setStringAsync(createBackup(store));
-    say("نُسخت النسخة الاحتياطية. الصقها في ملاحظاتك أو أرسلها لنفسك.", "Backup copied. Paste it into your notes or send it to yourself.");
+    try {
+      await Clipboard.setStringAsync(createBackup(store));
+      say("نُسخت النسخة الاحتياطية. الصقها في ملاحظاتك أو أرسلها لنفسك.", "Backup copied. Paste it into your notes or send it to yourself.");
+    } catch {
+      say("تعذّر النسخ إلى الحافظة. جرّب مشاركة النسخة بدلًا من ذلك.", "Could not copy to the clipboard. Try sharing the backup instead.");
+    }
   };
-  const pasteFromClipboard = async () => setText(await Clipboard.getStringAsync());
+  const pasteFromClipboard = async () => {
+    try {
+      setText(await Clipboard.getStringAsync());
+      setPending(null);
+    } catch {
+      say("تعذّر اللصق من الحافظة. اضغط مطولًا في الحقل والصق النص يدويًا.", "Could not paste from the clipboard. Long-press the field and paste the text by hand.");
+    }
+  };
   const readFileOnWeb = () => {
     const input = document.createElement("input");
     input.type = "file";

@@ -20,6 +20,7 @@ import { QURAN_TOTAL_PAGES } from "@/lib/quran/khatma";
 import { khatmaStatus } from "@/lib/quran/khatma-plan";
 import { NameOfTheDayCard } from "@/components/name-of-the-day-card";
 import { pick } from "@/lib/i18n/localize";
+import { safeIcon } from "@/lib/safe-icon";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -114,7 +115,7 @@ export default function HomeScreen() {
               <MaterialCommunityIcons name={nextPrayerIcon} size={28} color={colors.gold} />
               <Text style={{ color: colors.text, fontSize: 26, fontWeight: "900" }}>{nextPrayerLabel}</Text>
               <Text style={{ color: colors.text, fontSize: 32, fontWeight: "900" }}>{nextPrayer ? formatPrayerTime(nextPrayer.time, store.location?.timeZone) : "--:--"}</Text>
-              <Text style={{ color: colors.gold, fontSize: 15, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{remainingTimeLabel ? `متبقي ${remainingTimeLabel}` : pick("جارٍ تحديث الصلاة القادمة", "Updating the next prayer")}</Text>
+              <Text style={{ color: colors.gold, fontSize: 15, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{remainingTimeLabel ? `${pick("متبقي", "Remaining")} ${remainingTimeLabel}` : pick("جارٍ تحديث الصلاة القادمة", "Updating the next prayer")}</Text>
               <Text style={{ color: colors.muted, fontSize: 11 }}>{store.location?.name}</Text>
             </View>
             <View style={{ flexDirection: rowDir(), gap: 5 }}>
@@ -154,7 +155,7 @@ export default function HomeScreen() {
       >
         <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 10 }}>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
-            <MaterialCommunityIcons name={(dailyLesson.icon || "book-open-variant") as IconName} size={22} color={colors.gold} />
+            <MaterialCommunityIcons name={safeIcon(dailyLesson.icon)} size={22} color={colors.gold} />
             <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "800" }}>{t("daily.title")}</Text>
           </View>
           <Text style={{ color: colors.muted, fontSize: 11 }}>{t("daily.time")}</Text>
@@ -195,7 +196,7 @@ export default function HomeScreen() {
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><MaterialCommunityIcons name="book-open-page-variant-outline" size={22} color={colors.gold} /><Text style={{ color: colors.text, fontWeight: "700" }}>{pick("الورد اليومي", "Daily wird")}</Text></View>
         <Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: startAlign() }}>{ad(quranDone)} / {ad(store.quranPlan.target)} {store.quranPlan.mode === "pages" ? pick("صفحة", "page") : store.quranPlan.mode === "juz" ? pick("جزء", "juz") : store.quranPlan.mode === "minutes" ? pick("دقيقة", "minute") : pick("مقطع", "passage")}</Text>
         <ProgressBar value={quranDone} max={store.quranPlan.target} />
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("متبقي", "Remaining")} {Math.max(0, store.quranPlan.target - quranDone)}</Text>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("متبقي", "Remaining")} {num(Math.max(0, store.quranPlan.target - quranDone))}</Text>
         <SulyButton title={pick("متابعة الورد", "Continue your wird")} secondary onPress={() => router.push("/(tabs)/quran")} />
       </SulyCard>
 

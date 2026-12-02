@@ -71,6 +71,8 @@ export default function AdhkarScreen() {
   const [showComposer, setShowComposer] = useState(false);
   const [customTitle, setCustomTitle] = useState("");
   const [customBody, setCustomBody] = useState("");
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [confirmResetTasbeeh, setConfirmResetTasbeeh] = useState(false);
 
   const refresh = useCallback(() => {
     let active = true;
@@ -113,6 +115,28 @@ export default function AdhkarScreen() {
     return { ...current, dhikrCounts: { ...current.dhikrCounts, [today]: { ...counts, [id]: (counts[id] ?? 0) + 1 } } };
   });
   const toggleFavorite = (id: string) => updateStore((current) => ({ ...current, favorites: current.favorites.includes(id) ? current.favorites.filter((value) => value !== id) : [...current.favorites, id] }));
+  const undoTasbeeh = () => {
+    setConfirmResetTasbeeh(false);
+    updateStore((current) => ({ ...current, tasbeehCounts: { ...current.tasbeehCounts, [today]: Math.max(0, (current.tasbeehCounts[today] ?? 0) - 1) } }));
+  };
+  const resetTasbeeh = () => {
+    if (!confirmResetTasbeeh) { setConfirmResetTasbeeh(true); return; }
+    setConfirmResetTasbeeh(false);
+    updateStore((current) => ({ ...current, tasbeehCounts: { ...current.tasbeehCounts, [today]: 0 } }));
+  };
+  const undoCount = (id: string) => updateStore((current) => {
+    const counts = current.dhikrCounts[today] ?? {};
+    return { ...current, dhikrCounts: { ...current.dhikrCounts, [today]: { ...counts, [id]: Math.max(0, (counts[id] ?? 0) - 1) } } };
+  });
+  const deleteCustom = (id: string) => {
+    if (confirmDeleteId !== id) { setConfirmDeleteId(id); return; }
+    setConfirmDeleteId(null);
+    updateStore((current) => ({
+      ...current,
+      customDhikr: current.customDhikr.filter((item) => item.id !== id),
+      favorites: current.favorites.filter((value) => value !== id),
+    }));
+  };
   const addCustom = () => {
     if (!customTitle.trim() || !customBody.trim()) return;
     const item = { id: `custom-${Date.now()}`, title: customTitle.trim(), body: customBody.trim(), target: 1, category: "custom" };
@@ -148,11 +172,15 @@ export default function AdhkarScreen() {
         <>
       <SulyCard style={{ backgroundColor: colors.card }}>
         <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign(), fontSize: 17 }}>{pick("عداد التسبيح", "Tasbih counter")}</Text>
-        <Text style={{ color: colors.gold, fontSize: 34, fontWeight: "800", textAlign: "center" }}>{store.tasbeehCounts[today] ?? 0}</Text>
-        {store.tasbeehGoal ? <><ProgressBar value={store.tasbeehCounts[today] ?? 0} max={store.tasbeehGoal} color={colors.gold} /><Text style={{ color: colors.muted, textAlign: "center" }}>هدفك الاختياري: {store.tasbeehGoal}</Text></> : <Text style={{ color: colors.muted, textAlign: "center" }}>{pick("لا يوجد هدف يومي محدد", "No daily goal set")}</Text>}
+        <Text style={{ color: colors.gold, fontSize: 34, fontWeight: "800", textAlign: "center" }}>{ad(store.tasbeehCounts[today] ?? 0)}</Text>
+        {store.tasbeehGoal ? <><ProgressBar value={store.tasbeehCounts[today] ?? 0} max={store.tasbeehGoal} color={colors.gold} /><Text style={{ color: colors.muted, textAlign: "center" }}>{pick("هدفك الاختياري", "Your optional goal")}: {ad(store.tasbeehGoal)}</Text></> : <Text style={{ color: colors.muted, textAlign: "center" }}>{pick("لا يوجد هدف يومي محدد", "No daily goal set")}</Text>}
         <View style={{ flexDirection: "row", gap: 10 }}>
           <SulyButton title={pick("تسبيحة", "Tasbih")} onPress={() => updateStore((current) => ({ ...current, tasbeehCounts: { ...current.tasbeehCounts, [today]: (current.tasbeehCounts[today] ?? 0) + 1 } }))} />
           <SulyButton title={store.tasbeehGoal ? pick(`الهدف ${ad(store.tasbeehGoal)}`, `Goal ${store.tasbeehGoal}`) : pick("هدف اختياري", "Optional goal")} secondary onPress={() => updateStore((current) => ({ ...current, tasbeehGoal: current.tasbeehGoal ? null : 33 }))} />
+        </View>
+        <View style={{ flexDirection: "row", gap: 10 }}>
+          <SulyButton title={pick("تراجع عن تسبيحة", "Undo one")} secondary onPress={undoTasbeeh} disabled={(store.tasbeehCounts[today] ?? 0) === 0} />
+          <SulyButton title={confirmResetTasbeeh ? pick("اضغط للتأكيد", "Tap to confirm") : pick("تصفير العدّاد", "Reset counter")} secondary onPress={resetTasbeeh} disabled={(store.tasbeehCounts[today] ?? 0) === 0} />
         </View>
       </SulyCard>
 
@@ -173,9 +201,11 @@ export default function AdhkarScreen() {
             <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 38, textAlign: startAlign(), fontFamily: "Amiri" }}>{entry.body}</Text>
             <View style={{ padding: 11, borderRadius: 13, backgroundColor: colors.card, gap: 4 }}>
               <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{entry.sourceReference}</Text>
-              {entry.authenticity && entry.authenticity !== pick("مخصص", "Custom") ? (gradeRepeated ? null : <Text style={{ color: colors.accent, fontSize: 12, textAlign: startAlign() }}>الحكم المنقول: {entry.authenticity}</Text>) : <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("نص مخصص؛ لم تتم مراجعته كمصدر ديني.", "Custom text; not reviewed as a religious source.")}</Text>}
+              {entry.authenticity && entry.authenticity !== pick("مخصص", "Custom") ? (gradeRepeated ? null : <Text style={{ color: colors.accent, fontSize: 12, textAlign: startAlign() }}>{pick("الحكم المنقول", "Reported grading")}: {entry.authenticity}</Text>) : <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("نص مخصص؛ لم تتم مراجعته كمصدر ديني.", "Custom text; not reviewed as a religious source.")}</Text>}
             </View>
             <SulyButton title={pick(`سجّل الذكر · ${ad(count)} اليوم`, `Log dhikr · ${count} today`)} secondary onPress={() => addCount(entry.id)} />
+            {count > 0 ? <SulyButton title={pick("تراجع عن تسجيل واحد", "Undo one")} secondary onPress={() => undoCount(entry.id)} /> : null}
+            {entry.custom ? <SulyButton title={confirmDeleteId === entry.id ? pick("اضغط مرة أخرى لتأكيد الحذف", "Tap again to confirm delete") : pick("حذف هذا الذكر", "Delete this dhikr")} secondary onPress={() => deleteCustom(entry.id)} /> : null}
           </SulyCard>
         );
       })}
