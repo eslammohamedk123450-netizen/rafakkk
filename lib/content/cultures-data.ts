@@ -5,6 +5,7 @@ import { MAMLUK_TOPIC } from "./cultures-mamluk";
 import { ISTANBUL_TOPIC } from "./cultures-istanbul";
 import { UMAYYAD_TOPIC } from "./cultures-umayyad";
 import { ABBASID_TOPIC } from "./cultures-abbasid";
+import { AYYUBID_TOPIC } from "./cultures-ayyubid";
 import { DAMASCUS_TOPIC } from "./cultures-damascus";
 import { SAMARKAND_BUKHARA_TOPIC } from "./cultures-samarkand-bukhara";
 import { FEZ_MARRAKESH_TOPIC } from "./cultures-fez-marrakesh";
@@ -33,6 +34,7 @@ export const CULTURES_TOPICS: FamilyTopic[] = [
   ISTANBUL_TOPIC,
   UMAYYAD_TOPIC,
   ABBASID_TOPIC,
+  AYYUBID_TOPIC,
   {
     id: "persians-romans",
     title: "الفرس والروم: أكثر من عني بالعلوم قبل الإسلام",
