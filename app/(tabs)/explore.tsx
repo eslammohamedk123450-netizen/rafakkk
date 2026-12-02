@@ -23,7 +23,7 @@ const items: ExploreItem[] = [
   { title: "احفظ وتعلّم", subtitle: "خطة حفظ أحاديث وأذكار وآيات بمراجعة وتذكير", icon: "brain", route: "/memorize" },
   { title: "أذكار ودعاء المواقف", subtitle: "أذكار وأدعية لمواقف اليوم من حصن المسلم والأحاديث الصحيحة", icon: "hands-pray", route: "/situations" },
   { title: "حفظ اللسان", subtitle: "الصدق والكذب والغيبة والنميمة والإصلاح بين الناس", icon: "message-alert-outline", route: "/tongue" },
-  { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء في القرآن مع معناها من تفسير ابن كثير", icon: "hands-pray", route: "/prophets-duas" },
+  { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء وأدعية المؤمنين في القرآن مع معناها من تفسير ابن كثير", icon: "hands-pray", route: "/prophets-duas" },
   { title: "العلوم", subtitle: "أقسام العلوم الشرعية والعقلية والكونية من مقدمة ابن خلدون", icon: "atom", route: "/science" },
   { title: "الدول الإسلامية عبر التاريخ", subtitle: "الأمويون والعباسيون والفاطميون والسلاجقة والأيوبيون والمغول والعثمانيون والحروب الصليبية", icon: "castle", route: "/states" },
   { title: "الثقافات والحضارات", subtitle: "مراكز العلم وعلماء الأمم ومقارنات بين الثقافات", icon: "earth", route: "/cultures" },
