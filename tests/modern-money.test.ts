@@ -45,7 +45,7 @@ const SOURCE_KEY: Record<string, string[]> = {
 
 describe("المال الحديث", () => {
   it("القسم مسجل وفيه موضوعاته الاثنا عشر بمعرفاتها", () => {
-    expect(MODERN_MONEY_SECTIONS.length).toBe(1);
+    expect(MODERN_MONEY_SECTIONS.length).toBe(2);
     expect(MODERN_MONEY_SECTIONS[0].topics).toBe(MODERN_MONEY_TOPICS);
     expect(MODERN_MONEY_TOPICS.map((t) => t.id)).toEqual(["bank-profit", "funds", "insurance-kinds", "insurance-life", "salary-work", "stocks", "forex", "installments", "loans", "freelance", "ewallets", "zakat-modern"]);
     expect(new Set(MODERN_MONEY_TOPICS.map((t) => t.id)).size).toBe(MODERN_MONEY_TOPICS.length);
