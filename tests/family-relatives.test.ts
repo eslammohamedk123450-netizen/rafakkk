@@ -20,7 +20,7 @@ describe("قسم علاقات أسرية خاصة", () => {
   const section = FAMILY_SECTIONS.find((s) => s.id === "relatives");
   it("مسجل في قسم الأسرة بموضوعاته", () => {
     expect(section?.topics).toBe(RELATIVES_TOPICS);
-    expect(RELATIVES_TOPICS.map((t) => t.id)).toEqual(["rel-inlaws", "rel-qudwa", "rel-visit", "rel-nafaqa"]);
+    expect(RELATIVES_TOPICS.map((t) => t.id)).toEqual(["rel-inlaws", "rel-qudwa", "rel-visit", "rel-nafaqa", "rel-sakan"]);
   });
   it("الدرس مقاطع حرفية من المقال المحفوظ وبلا لاتينية", () => {
     for (const t of RELATIVES_TOPICS) {
@@ -39,6 +39,7 @@ describe("قسم علاقات أسرية خاصة", () => {
       "rel-qudwa": [[66, 6], [25, 74]],
       "rel-visit": [[30, 21], [2, 228], [4, 36]],
       "rel-nafaqa": [[2, 233], [2, 83]],
+      "rel-sakan": [[4, 19], [30, 21]],
     };
     for (const t of RELATIVES_TOPICS) {
       const verses = t.items.filter((i) => i.type === "quran");
