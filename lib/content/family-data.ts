@@ -3,6 +3,8 @@ import { INHERITANCE_TOPICS } from "./family-society-data";
 import { SOCIAL_TOPICS } from "./social-data";
 import { SOCIAL2_TOPICS } from "./social2-data";
 import { KIDSMONEY_TOPICS } from "./kidsmoney-data";
+import { WORK_TOPICS } from "./work-data";
+import { ELDERS_TOPICS } from "./elders-data";
 import { PARENT_TOPICS, type FamilyTopic } from "./family-parents-data";
 
 export type FamilySection = {
@@ -48,5 +50,17 @@ export const FAMILY_SECTIONS: FamilySection[] = [
     title: "مصروفي وأنا صغير",
     description: "التصدق من المصروف، والصرف بحساب والحوش، والكسب من شغل اليد، ورد الدين لأصحابه.",
     topics: KIDSMONEY_TOPICS,
+  },
+  {
+    id: "work-ethics",
+    title: "أخلاقيات العمل والمهن",
+    description: "الأمانة وعدم الإهمال، والعلاقة بين العامل وصاحب العمل، والصدق في الحضور، والرشوة والهدية، والغش، وطلب الرزق الحلال.",
+    topics: WORK_TOPICS,
+  },
+  {
+    id: "elderly",
+    title: "كبار السن ورعاية الوالدين",
+    description: "بر الوالدين في الكبر، ورعايتهما وحدود الطاعة، وضابط العقوق، ودور رعاية المسنين.",
+    topics: ELDERS_TOPICS,
   },
 ];
