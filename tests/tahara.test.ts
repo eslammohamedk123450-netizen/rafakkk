@@ -26,12 +26,12 @@ function anchors(text: string, size = 3): Set<string> {
 const sentences = (t: string) => t.split(/[.!؟?\n:]+/).map((s) => s.trim()).filter((s) => s.length > 0);
 const ATTRIBUTION = /(قال الله|قال تعالى|قال النبي|قال رسول|روي|رواه|أمر الله|نهى الله|حرم الله|أوجب الله|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه)/;
 const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال النبي|قال رسول|رواه|روي عن|حرم الله|أوجب الله|حلال|حرام|واجب شرعًا|فرض عليك|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|تفسير)/;
-const SOURCE_KEY: Record<string, string[]> = { "wudu-steps": ["5:6"], "wudu-breakers": ["5:6"], ghusl: ["dar-17950", "dar-17919"], tayammum: ["4:43"], "khuff-winter": ["dar-22291"], "najasa-ghasl": ["dar-20187"] };
+const SOURCE_KEY: Record<string, string[]> = { "wudu-steps": ["5:6"], "wudu-breakers": ["5:6"], ghusl: ["dar-17950", "dar-17919"], tayammum: ["4:43"], "khuff-winter": ["dar-22291"], "najasa-ghasl": ["dar-20187"], "adab-khalaa": ["dar-11334"], "kallam-hammam": ["dar-17867"], "bawl-tifl": ["dar-14535"] };
 const ART = ["hands", "rinse", "face", "arms", "head", "ears", "feet", "pour", "wash", "earth", "pray", "intention", "sides"];
 
 describe("قسم الطهارة", () => {
-  it("القسم مسجل وفيه ستة مواضيع، والخطوات نصوص حرفية من الأحاديث المؤرشفة ولها رسوم معروفة", () => {
-    expect(TAHARA_SECTIONS[0].topics?.length).toBe(6);
+  it("القسم مسجل وفيه تسعة مواضيع، والخطوات نصوص حرفية من الأحاديث المؤرشفة ولها رسوم معروفة", () => {
+    expect(TAHARA_SECTIONS[0].topics?.length).toBe(9);
     for (const topic of TAHARA_TOPICS) {
       for (const step of topic.steps ?? []) {
         expect(ART, step.title).toContain(step.art);
