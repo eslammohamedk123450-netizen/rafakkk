@@ -11,7 +11,7 @@ const squash = (v: string) => v.replace(/\s+/g, " ");
 describe("أسئلة الشباب", () => {
   it("القسم مسجل وكل موضوع بثلاثة فصول ومصدر مسمى", () => {
     expect(YOUTH_SECTIONS.length).toBe(1);
-    expect(YOUTH_TOPICS.length).toBeGreaterThanOrEqual(7);
+    expect(YOUTH_TOPICS.length).toBeGreaterThanOrEqual(10);
     for (const t of YOUTH_TOPICS) {
       expect(t.lecture!.chapters.length, t.id).toBeGreaterThanOrEqual(3);
       expect(t.lecture!.sources.length, t.id).toBeGreaterThan(0);
