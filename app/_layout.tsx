@@ -21,6 +21,7 @@ import type { EdgeInsets, Metrics, Rect } from "react-native-safe-area-context";
 import { trpc, createTRPCClient } from "@/lib/trpc";
 import { initManusRuntime, subscribeSafeAreaInsets } from "@/lib/_core/manus-runtime";
 import { AppStoreProvider } from "@/lib/app-store";
+import { GrowthSync } from "@/components/growth-sync";
 import { LanguageProvider } from "@/lib/i18n";
 import { NotificationReconciler } from "@/lib/notifications/reconciler";
 import { AutomaticLocationSetup } from "@/lib/location/auto-location";
@@ -108,6 +109,7 @@ export default function RootLayout() {
           <AppStoreProvider>
             <AutomaticLocationSetup />
             <NotificationReconciler />
+            <GrowthSync />
             <Stack screenOptions={{ headerShown: false }}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="settings" />

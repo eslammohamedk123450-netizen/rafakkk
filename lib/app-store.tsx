@@ -11,6 +11,7 @@ import { LEARNING_PATHS } from "./paths/data";
 const PATH_LENGTHS_BY_ID: Record<string, number> = Object.fromEntries(LEARNING_PATHS.map((p) => [p.id, p.steps.length]));
 import type { KhatmaPlan } from "@/lib/quran/khatma-plan";
 import { DEFAULT_JOURNAL, type JournalState } from "@/lib/journal/journal";
+import { EMPTY_GROWTH, sanitizeGrowth, type GrowthState } from "@/lib/growth/state";
 
 export type ThemeChoice = "system" | "light" | "dark";
 export type PrayerId = "fajr" | "dhuhr" | "asr" | "maghrib" | "isha";
@@ -78,6 +79,7 @@ export type AppStore = {
   khatmaPlan: KhatmaPlan | null;
   /** دفتر الشكر والدعاء: على الجهاز فقط. */
   journal: JournalState;
+  growth: GrowthState;
 }
 
 const defaultStore: AppStore = {
@@ -130,6 +132,7 @@ const defaultStore: AppStore = {
   paths: DEFAULT_PATHS_STATE,
   khatmaPlan: null,
   journal: DEFAULT_JOURNAL,
+  growth: EMPTY_GROWTH,
 };
 
 const StoreContext = createContext<{
@@ -161,6 +164,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
           paths: sanitizePaths(saved.paths, PATH_LENGTHS_BY_ID),
           khatmaPlan: saved.khatmaPlan ?? null,
           journal: { entries: Array.isArray(saved.journal?.entries) ? saved.journal.entries : [], reminder: { ...DEFAULT_JOURNAL.reminder, ...saved.journal?.reminder } },
+          growth: sanitizeGrowth(saved.growth),
           notificationPrefsVersion: saved.notificationPrefsVersion ?? 0,
           notificationPrefs: {
             ...defaultStore.notificationPrefs,
