@@ -8,6 +8,6 @@ export const SAHABIYAT_SECTIONS: FamilySection[] = [
     id: "sahabiyat-sec",
     title: "سير الصحابيات",
     description: "سير نساء الصحابة رضي الله عنهن من صحيحي البخاري ومسلم والبداية والنهاية لابن كثير.",
-    topics: byId(["s-umm-atiyya", "s-asma-umays", "s-umm-haram"]),
+    topics: byId(["s-umm-atiyya", "s-asma-umays", "s-umm-haram", "s-sumayya", "s-umm-ayman", "s-umm-sulaym", "s-rabee", "s-khawla", "s-umm-ammara", "s-fatima-qays"]),
   },
 ];

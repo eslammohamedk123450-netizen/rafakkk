@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS, SHAM_TOPICS, MISR_TOPICS, MADINA_TOPICS, SHUHADA_TOPICS, AALBAYT_TOPICS, NAHW_TOPICS, MALIKIYYA_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS, SHAM_TOPICS, MISR_TOPICS, MADINA_TOPICS, SHUHADA_TOPICS, AALBAYT_TOPICS, NAHW_TOPICS, MALIKIYYA_TOPICS, HADITH2_TOPICS, TABIUN2_TOPICS, KUFA2_TOPICS, ANSAR_TOPICS, MIX_TOPICS, SAH3_TOPICS, SAH4_TOPICS, SAH5_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -205,5 +205,53 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "فقهاء المغرب وأصحاب مالك",
     description: "سير عبد الله بن وهب وعبد الرحمن بن القاسم وأشهب وأسد بن الفرات وعبد الله بن نافع الصائغ وابن الماجشون رحمهم الله: أصحاب الإمام مالك ونوابغ فقهاء مصر والمغرب والمدينة، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
     topics: MALIKIYYA_TOPICS,
+  },
+  {
+    id: "nuqqad",
+    title: "نقاد الحديث وأئمة الجرح والتعديل",
+    description: "سير شعبة بن الحجاج وعبد الرحمن بن مهدي ووكيع بن الجراح وحماد بن سلمة رحمهم الله: أئمة الحديث ونقاد الرجال، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: HADITH2_TOPICS,
+  },
+  {
+    id: "tabiun-zuhhad",
+    title: "كبار التابعين: زهاد وعلماء",
+    description: "سير أويس القرني والربيع بن خثيم وأبي العالية وأبي قلابة وأبي عثمان النهدي والأحنف بن قيس رحمهم الله: علماء التابعين وزهادهم وحلمائهم، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: TABIUN2_TOPICS,
+  },
+  {
+    id: "kufa-fuqaha-quda",
+    title: "فقهاء الكوفة وقضاتها بعد التابعين",
+    description: "سير حماد بن أبي سليمان وابن أبي ليلى وزفر بن الهذيل وحفص بن غياث وشريك بن عبد الله رحمهم الله: فقهاء الكوفة وقضاتها، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: KUFA2_TOPICS,
+  },
+  {
+    id: "ansar-fursan",
+    title: "فرسان الأنصار",
+    description: "سير أبي أيوب الأنصاري وأبي طلحة وأسيد بن الحضير وأبي دجانة وعباد بن بشر وثابت بن قيس رضي الله عنهم: من أنصار رسول الله صلى الله عليه وسلم وفرسانه، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: ANSAR_TOPICS,
+  },
+  {
+    id: "sahaba-muhaddithun",
+    title: "أعلام من الصحابة والمحدثين",
+    description: "سير المغيرة بن شعبة وحكيم بن حزام وأبي برزة الأسلمي من الصحابة، وحماد بن زيد وأبي مسهر الدمشقي من أئمة الحديث، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: MIX_TOPICS,
+  },
+  {
+    id: "sahaba-qurra-duhat",
+    title: "من أعلام الصحابة: القراء والدهاة والسادة",
+    description: "سير عمرو بن العاص وأبي بن كعب وسعد بن عبادة وعبادة بن الصامت وعدي بن حاتم رضي الله عنهم، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: SAH3_TOPICS,
+  },
+  {
+    id: "sahaba-ammar-jarir",
+    title: "صحابة بين السبق والجود والجمال",
+    description: "سير عمار بن ياسر وعبد الله بن سلام وجرير بن عبد الله وقيس بن سعد رضي الله عنهم، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: SAH4_TOPICS,
+  },
+  {
+    id: "sahaba-abid-faris",
+    title: "صحابة بين العلم والعبادة والفروسية",
+    description: "سير عبد الله بن عمرو بن العاص وأبي قتادة الأنصاري وعمران بن حصين وأبي أمامة الباهلي وعوف بن مالك الأشجعي رضي الله عنهم، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: SAH5_TOPICS,
   },
 ];

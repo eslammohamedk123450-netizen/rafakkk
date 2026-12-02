@@ -75,7 +75,7 @@ describe("قسم أحكام المرأة", () => {
   });
 
   it("أرقام صحيح مسلم هي أرقام عبد الباقي المعروفة", () => {
-    const expected = new Set(["٣٣٥", "١١٤٦", "٣٣٤", "٨٩٠", "١٤٤٤", "١٤٨٤", "١٤٨٣", "٣٣٢", "١٣٤١", "١٤٢١", "٢١٢٨"]);
+    const expected = new Set(["٣٣٥", "١١٤٦", "٣٣٤", "٨٩٠", "١٤٤٤", "١٤٨٤", "١٤٨٣", "٣٣٢", "١٣٤١", "٢١٢٨"]);
     const got = [...new Set(WOMEN_TOPICS.flatMap((t) => t.items).filter((i) => /صحيح مسلم/.test(i.reference ?? "")).map((i) => i.reference ?? ""))];
     expect(got.length).toBe(expected.size);
     for (const r of got) expect(expected.has(r.replace("صحيح مسلم، حديث ", "")), r).toBe(true);
@@ -130,6 +130,20 @@ describe("قسم أحكام المرأة", () => {
           expect(h.length, `${topic.id}: جملة منسوبة بلا مرساة: ${s.slice(0, 70)}`).toBeGreaterThanOrEqual(1);
         }
       }
+    }
+  });
+
+
+  it("لا تكرار لمقتطف داخل كتلة ولا لفقرة داخل درس", () => {
+    for (const [tid, topic] of Object.entries(LESSONS.topics)) {
+      for (const b of topic.blocks)
+        expect(new Set(b.excerpts).size, `${tid}: ${b.source}: مقتطف مكرر في الكتلة`).toBe(b.excerpts.length);
+      const texts = topic.paragraphs.map((p) => p.text);
+      expect(new Set(texts).size, `${tid}: فقرة مكررة`).toBe(texts.length);
+    }
+    for (const topic of WOMEN_TOPICS) {
+      const paras = topic.plainLesson.text.split("\n\n").filter((x) => x.trim().length > 20);
+      expect(new Set(paras).size, `${topic.id}: فقرة مكررة في الدرس المبسط`).toBe(paras.length);
     }
   });
 

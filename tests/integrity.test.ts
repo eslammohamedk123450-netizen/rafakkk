@@ -1,0 +1,176 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { SCREENS } from "../lib/search";
+import { BEFORE_ACT_SITUATIONS, resolveBeforeActLink } from "../lib/content/before-act-data";
+import { buildDailyLessonCatalog } from "../lib/daily-lesson";
+
+// مسح السلامة العام لكل التطبيق: يربط السجلات بعضها ببعض ويثبت أنه لا روابط ميتة
+// ولا معرفات مكررة ولا درسًا بلا مصدر ولا عناوين غير عربية. أي إضافة جديدة تكسر
+// أحد هذه الثوابت تُوقف هنا قبل أن تصل إلى المستخدم.
+
+const NO_LATIN = /[A-Za-z]|https?:|www\./;
+
+function exploreRoutes(): string[] {
+  const source = readFileSync(new URL("../app/(tabs)/explore.tsx", import.meta.url), "utf8");
+  return [...source.matchAll(/route: "(\/[^"]+)"/g)].map((m) => m[1]);
+}
+
+function routeHasScreenFile(route: string): boolean {
+  const name = route.slice(1);
+  return ["app/" + name + ".tsx", "app/(tabs)/" + name + ".tsx", "app/" + name + "/index.tsx"].some((p) =>
+    existsSync(new URL("../" + p, import.meta.url))
+  );
+}
+
+function topicHasContent(topic: { lesson?: { text?: string }; lecture?: { chapters?: { paragraphs?: string[] }[] } }): boolean {
+  if (topic.lesson?.text?.trim()) return true;
+  return (topic.lecture?.chapters ?? []).some((chapter) => (chapter.paragraphs ?? []).some((p) => p.trim()));
+}
+
+function topicHasSource(topic: { lesson?: { reference?: string }; lecture?: { sources?: string[] } }): boolean {
+  if (topic.lesson?.reference?.trim()) return true;
+  return (topic.lecture?.sources ?? []).some((s) => s.trim());
+}
+
+describe("توافق المنصات: حزمة أندرويد والويب وPWA من مصدر واحد", () => {
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  const read = (p: string) => readFileSync(join(root, p), "utf8");
+
+  function walk(dir: string): string[] {
+    const out: string[] = [];
+    for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+      const rel = dir + "/" + entry.name;
+      if (entry.isDirectory()) {
+        if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
+        out.push(...walk(rel));
+      } else out.push(rel);
+    }
+    return out;
+  }
+
+  it("عامل الخدمة (PWA) لا يخبئ شاشات بأسمائها: لا رابط من سجل الشاشات أو المزيد داخله، وقائمته الثابتة موجودة فعلًا، ونسخة الكاش مرقمة", () => {
+    const sw = read("public/sw.js");
+    expect(sw).toMatch(/const CACHE = "rafeeq-pwa-v\d+"/);
+    const assetsBlock = sw.slice(sw.indexOf("STATIC_ASSETS"), sw.indexOf("].map"));
+    const assets = [...assetsBlock.matchAll(/"([\w./-]+\.(?:webmanifest|ico|png))"/g)].map((m) => m[1]);
+    expect(assets.length).toBeGreaterThan(0);
+    for (const asset of assets) {
+      expect(existsSync(join(root, "public", asset)), "ملف يخبئه عامل الخدمة وغير موجود: " + asset).toBe(true);
+    }
+    for (const route of [...exploreRoutes(), ...SCREENS.map((s) => s.route)]) {
+      expect(sw.includes('"' + route + '"'), "عامل الخدمة يخبئ شاشة باسمها: " + route).toBe(false);
+    }
+  });
+
+  it("بيان الويب (manifest) متزامن مع إعدادات التطبيق: الاسم والاتجاه والألوان والأيقونات", () => {
+    const manifest = JSON.parse(read("public/manifest.webmanifest")) as {
+      name: string; short_name: string; lang: string; dir: string;
+      theme_color: string; background_color: string; icons: { src: string }[];
+    };
+    const appConfig = read("app.config.ts");
+    expect(manifest.name).toBe("رفيق");
+    expect(manifest.short_name).toBe("رفيق");
+    expect(appConfig).toContain('appName: "رفيق"');
+    expect(manifest.lang).toBe("ar");
+    expect(manifest.dir).toBe("rtl");
+    expect(appConfig).toContain('"' + manifest.theme_color + '"');
+    expect(appConfig).toContain('"' + manifest.background_color + '"');
+    for (const icon of manifest.icons) {
+      expect(existsSync(join(root, "public", icon.src)), "أيقونة في البيان بلا ملف: " + icon.src).toBe(true);
+    }
+  });
+
+  it("لا ملفات خاصة بمنصة دون قائمة السماح: أي تفريع web/ios/android جديد يُراجع قبل أن يتباين المحتوى بين المنصات", () => {
+    const allowlist = new Set([
+      "app/admin.web.tsx", // أداة مراجعة داخلية للمشرف على الويب فقط، لا محتوى فيها.
+      "components/ui/icon-symbol.ios.tsx", // بديل أيقونات iOS القياسي من قالب إكسبو، شكل لا محتوى.
+    ]);
+    const variants = [...walk("app"), ...walk("components")].filter((p) => /\.(ios|android|native|web)\.(tsx|ts)$/.test(p));
+    for (const variant of variants) {
+      expect(allowlist.has(variant), "ملف خاص بمنصة خارج قائمة السماح: " + variant).toBe(true);
+    }
+  });
+
+  it("المحتوى مصدر واحد لكل المنصات: لا جلب شبكي ولا تفريع منصة داخل lib/content", () => {
+    for (const file of walk("lib/content").filter((p) => p.endsWith(".ts"))) {
+      const source = read(file);
+      expect(source.includes("fetch("), "جلب شبكي في " + file).toBe(false);
+      expect(source.includes("Platform."), "تفريع منصة في " + file).toBe(false);
+    }
+  });
+});
+
+describe("مسح السلامة العام", () => {
+  it("سجل المزيد: لا روابط مكررة، وكل رابط له شاشة موجودة، وكل قسم في سجل الشاشات مسجل في المزيد (بيت واحد لكل موضوع)", () => {
+    const routes = exploreRoutes();
+    expect(routes.length).toBeGreaterThan(0);
+    expect(new Set(routes).size).toBe(routes.length);
+    for (const route of routes) {
+      expect(routeHasScreenFile(route), "رابط المزيد بلا شاشة: " + route).toBe(true);
+    }
+    const inExplore = new Set(routes);
+    for (const screen of SCREENS) {
+      expect(inExplore.has(screen.route), "قسم غير مسجل في المزيد: " + screen.route).toBe(true);
+      expect(routeHasScreenFile(screen.route), "سجل الشاشات بلا ملف: " + screen.route).toBe(true);
+    }
+  });
+
+  it("لا معرفات مكررة: القسم داخل شاشته، والموضوع داخل قسمه (فالرابط العميق ثلاثي: شاشة+قسم+موضوع)", () => {
+    for (const screen of SCREENS) {
+      const sectionIds = screen.sections.map((s) => s.id);
+      expect(new Set(sectionIds).size, "أقسام مكررة في " + screen.route).toBe(sectionIds.length);
+      for (const section of screen.sections) {
+        const topicIds = (section.topics ?? []).map((t) => t.id);
+        expect(new Set(topicIds).size, "مواضيع مكررة في " + screen.route + "|" + section.id).toBe(topicIds.length);
+      }
+    }
+  });
+
+  it("كل العناوين عربية خالصة: بلا إنجليزية ولا روابط ولا عناوين فارغة", () => {
+    for (const screen of SCREENS) {
+      for (const section of screen.sections) {
+        expect(section.title.trim().length, screen.route + "|" + section.id).toBeGreaterThan(0);
+        expect(section.title, screen.route + "|" + section.id).not.toMatch(NO_LATIN);
+        for (const topic of section.topics ?? []) {
+          expect(topic.title.trim().length, topic.id).toBeGreaterThan(0);
+          expect(topic.title, topic.id).not.toMatch(NO_LATIN);
+        }
+      }
+    }
+  });
+
+  it("لا درس بلا محتوى ولا درس بلا سطر مصدر", () => {
+    let topics = 0;
+    for (const screen of SCREENS) {
+      for (const section of screen.sections) {
+        for (const topic of section.topics ?? []) {
+          topics += 1;
+          const key = screen.route + "|" + section.id + "|" + topic.id;
+          expect(topic.plainLesson?.text?.trim().length, "بلا درس مبسط: " + key).toBeGreaterThan(0);
+          expect(topicHasContent(topic), "بلا محتوى: " + key).toBe(true);
+          expect(topicHasSource(topic), "بلا مصدر: " + key).toBe(true);
+          for (const chapter of topic.lecture?.chapters ?? []) {
+            expect(chapter.title.trim().length, "فصل بلا عنوان: " + key).toBeGreaterThan(0);
+          }
+        }
+      }
+    }
+    expect(topics).toBeGreaterThan(1000);
+  });
+
+  it("الفهارس العابرة لا تحمل روابط ميتة: درس اليوم وقبل أن تقدم", () => {
+    for (const lesson of buildDailyLessonCatalog()) {
+      const screen = SCREENS.find((s) => s.route === lesson.route);
+      const section = screen?.sections.find((s) => s.id === lesson.sectionId);
+      const topic = section?.topics?.find((t) => t.id === lesson.topicId);
+      expect(topic, "درس اليوم: " + lesson.route + "|" + lesson.sectionId + "|" + lesson.topicId).toBeTruthy();
+    }
+    for (const situation of BEFORE_ACT_SITUATIONS) {
+      for (const link of situation.links) {
+        expect(resolveBeforeActLink(link), situation.id + " -> " + link.topicId).toBeTruthy();
+      }
+    }
+  });
+});
