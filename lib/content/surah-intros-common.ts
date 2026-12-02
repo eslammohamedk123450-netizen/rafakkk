@@ -20,6 +20,8 @@ export type SurahIntroSpec = {
   theme: string[];
   // فضل ثابت بحديث صحيح من الصحيحين فقط.
   merit?: { paragraphs: string[]; source: string };
+  // فصل إضافي من أخبار النزول أو معنى الفاتحة، من مطلع تفسير ابن كثير المؤرشف.
+  extra?: { title: string; paragraphs: string[] };
 };
 
 export const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
@@ -47,6 +49,9 @@ export function surahTopic(n: number, spec: SurahIntroSpec): FamilyTopic {
     { title: "موضوع السورة", icon: "lightbulb-on-outline", art: "lamp", paragraphs: [spec.theme[0]] },
     { title: "ومما تضمنته", icon: "format-list-bulleted", paragraphs: spec.theme.slice(1) },
   ];
+  if (spec.extra) {
+    chapters.push({ title: spec.extra.title, icon: "book-open-page-variant-outline", art: "scroll", paragraphs: spec.extra.paragraphs });
+  }
   const sources = [IBN_KATHIR, ITQAN];
   if (spec.merit) {
     chapters.push({ title: "من فضلها", icon: "star-outline", art: "scroll", paragraphs: spec.merit.paragraphs });
