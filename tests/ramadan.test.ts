@@ -63,14 +63,14 @@ const SOURCE_KEY: Record<string, string[]> = {
   "bakhakh": ["dar-18348"],
   "madmada": ["dar-18354"],
   "baqaya": ["dar-21748"],
-  "balal": ["dar-20170"],
+  "imsak-time": ["dar-18374", "dar-15916"], "fadl-sawm": ["dar-16798", "dar-20370"], "yaum-shakk": ["dar-16796", "dar-12667"], "shaaban-sawm": ["dar-22462"], "balal": ["dar-20170"],
 };
 
 describe("رمضان والصيام والأعياد", () => {
   it("القسم مسجل وفيه اثنان وثلاثون موضوعًا في خمسة مجالات", () => {
     expect(RAMADAN_SECTIONS.length).toBe(5);
-    expect(RAMADAN_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(37);
-    expect(RAMADAN_TOPICS.map((t) => t.id)).toEqual(["niyyah", "mufattirat", "sick-traveler", "qada-fidya", "intentional", "suhoor", "taraweeh", "qiyam-khatm", "qadr", "itikaf", "zakat-fitr", "eid-prayer", "takbeer", "eid-adab", "udhiya-hukm", "udhiya-shurut", "shawwal", "arafah", "traveler", "traveler-start", "ashura", "white-days", "nafl-qada", "siwak-fursha", "huqan", "tabarrud", "hayd", "hamil-murdi", "qay-balgham", "qatra-ayn", "jumua-sawm", "hijama-dam", "dukhan", "bakhakh", "madmada", "baqaya", "balal"]);
+    expect(RAMADAN_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(41);
+    expect(RAMADAN_TOPICS.map((t) => t.id)).toEqual(["niyyah", "mufattirat", "sick-traveler", "qada-fidya", "intentional", "suhoor", "taraweeh", "qiyam-khatm", "qadr", "itikaf", "zakat-fitr", "eid-prayer", "takbeer", "eid-adab", "udhiya-hukm", "udhiya-shurut", "shawwal", "arafah", "traveler", "traveler-start", "ashura", "white-days", "nafl-qada", "siwak-fursha", "huqan", "tabarrud", "hayd", "hamil-murdi", "qay-balgham", "qatra-ayn", "jumua-sawm", "hijama-dam", "dukhan", "bakhakh", "madmada", "baqaya", "balal", "imsak-time", "fadl-sawm", "yaum-shakk", "shaaban-sawm"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
