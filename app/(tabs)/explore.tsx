@@ -32,6 +32,7 @@ const buildGroups = (t: TranslateFn): ExploreGroup[] => [
     { title: "أسماء الله الحسنى", subtitle: "الأسماء التسعة والتسعون، لكل اسم تأمل", icon: "star-crescent", route: "/asma" },
     { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء وأدعية المؤمنين في القرآن مع معناها من تفسير ابن كثير", icon: "message-star-outline", route: "/prophets-duas" },
     { title: "قصص القرآن من غير الأنبياء", subtitle: "قصص ليست للأنبياء: صاحب الجنتين وأصحاب الفيل وغيرهم", icon: "book-open-page-variant", route: "/qisas-quran" },
+    { title: "مسار الأطفال", subtitle: "أدعية وآداب وقصص في تبويبات للصغار", icon: "human-child", route: "/kids-track" },
     { title: "قصص للأطفال", subtitle: "قصص قصيرة بلغة بسيطة يقرؤها الأب أو الأم لأطفالهم، من القرآن والسنة", icon: "teddy-bear", route: "/kids-stories" },
     { title: "وصايا القرآن", subtitle: "وصايا لقمان والأنعام والإسراء وآداب الحجرات مع معناها من تفسير ابن كثير", icon: "script-text-outline", route: "/wasaya" },
     { title: "أذكار ودعاء المواقف", subtitle: "أذكار وأدعية لمواقف اليوم من حصن المسلم والأحاديث الصحيحة", icon: "hands-pray", route: "/situations" },
