@@ -12,6 +12,9 @@ import {
 import { getAyahTafsir, TAFSIR_SOURCE_LABEL } from "@/lib/quran/tafsir";
 import { khatmaStatus } from "@/lib/quran/khatma-plan";
 import { rowDir, startAlign, useLanguage, writingDir } from "@/lib/i18n";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { MushafImagesModal } from "@/components/mushaf-images-modal";
+import { QuranListenBar } from "@/components/quran-listen-bar";
 import { ShareCardModal } from "@/components/share-card-modal";
 import { canShareAsCard, type ShareCardData } from "@/lib/share-card";
 import { getQuranVerse } from "@/lib/quran";
@@ -38,6 +41,8 @@ export default function QuranReaderScreen() {
   const [surahPickerVisible, setSurahPickerVisible] = useState(false);
   const [fontSize, setFontSize] = useState(27);
   const [notice, setNotice] = useState("");
+  const [imagesOpen, setImagesOpen] = useState(false);
+  const [listenOpen, setListenOpen] = useState(false);
   const [shareCard, setShareCard] = useState<ShareCardData | null>(null);
   const [searchText, setSearchText] = useState("");
   const [foundAyah, setFoundAyah] = useState<{ surah: number; ayah: number } | null>(null);
@@ -166,28 +171,27 @@ export default function QuranReaderScreen() {
         showBack
       />
 
-      <SulyCard>
-        <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center" }}>
-          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 18 }}>{currentSurah?.name ?? "سورة"}</Text>
-          <Text style={{ color: colors.muted }}>الصفحة {arabicNumber(page)} من {arabicNumber(QURAN_PAGE_COUNT)}</Text>
-        </View>
-        <View style={{ flexDirection: rowDir(), gap: 8 }}>
-          <View style={{ flex: 1 }}><SulyButton title="السورة" secondary onPress={() => setSurahPickerVisible(true)} /></View>
-        </View>
-        <View style={{ flexDirection: rowDir(), alignItems: "flex-end", gap: 8 }}>
-          <View style={{ flex: 1 }}><SulyInput label="اذهب إلى صفحة" value={pageDraft ?? `${page}`} onChangeText={setPageDraft} keyboardType="number-pad" returnKeyType="go" onSubmitEditing={submitPage} /></View>
-          <View style={{ width: 105 }}><SulyButton title="انتقل" onPress={submitPage} /></View>
-        </View>
-        <View style={{ flexDirection: rowDir(), gap: 8 }}>
-          <View style={{ flex: 1 }}><SulyButton title={pageIsRead ? "إلغاء تسجيل الصفحة" : "سجّل الصفحة مقروءة"} secondary onPress={togglePageRead} /></View>
-          <View style={{ flex: 1 }}><SulyButton title={pageIsBookmarked ? "إزالة العلامة" : "احفظ علامة"} secondary onPress={toggleBookmark} /></View>
-        </View>
-        {store.quranReader.bookmarkPage !== null ? <SulyButton title={`العودة إلى العلامة · الصفحة ${arabicNumber(store.quranReader.bookmarkPage)}`} secondary onPress={() => goToPage(store.quranReader.bookmarkPage!)} /> : null}
-        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>
-          قرأت {arabicNumber(pagesReadToday.length)} صفحة اليوم. {store.quranReader.bookmarkPage ? `علامتك عند الصفحة ${arabicNumber(store.quranReader.bookmarkPage)}.` : "يمكنك وضع علامة للعودة إلى موضع تختاره."}
-        </Text>
-        {notice ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{notice}</Text> : null}
-      </SulyCard>
+      <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 8, paddingVertical: 2 }}>
+        <Pressable onPress={() => setSurahPickerVisible(true)} accessibilityRole="button" accessibilityLabel={t("reader.nav")} style={{ flex: 1 }}>
+          <Text numberOfLines={1} style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: startAlign() }}>{currentSurah?.name ?? ""}</Text>
+          <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{t("reader.pageOf", { page: arabicNumber(page), total: arabicNumber(QURAN_PAGE_COUNT) })}</Text>
+        </Pressable>
+        {([
+          { icon: "image-multiple-outline", label: t("reader.images"), on: false, press: () => setImagesOpen(true) },
+          { icon: pageIsBookmarked ? "bookmark" : "bookmark-outline", label: pageIsBookmarked ? t("reader.bookmark.remove") : t("reader.bookmark.save"), on: pageIsBookmarked, press: toggleBookmark },
+          { icon: "headphones", label: t("quranListen.title"), on: listenOpen, press: () => setListenOpen((open) => !open) },
+          { icon: pageIsRead ? "check-circle" : "check-circle-outline", label: pageIsRead ? t("reader.read.undo") : t("reader.read.mark"), on: pageIsRead, press: togglePageRead },
+        ] as const).map((item) => (
+          <Pressable key={item.icon} onPress={item.press} accessibilityRole="button" accessibilityLabel={item.label} style={{ width: 42, height: 42, borderRadius: 13, borderWidth: 1, borderColor: item.on ? colors.gold : colors.border, backgroundColor: item.on ? colors.gold + "22" : colors.card, alignItems: "center", justifyContent: "center" }}>
+            <MaterialCommunityIcons name={item.icon} size={22} color={item.on ? colors.gold : colors.text} />
+          </Pressable>
+        ))}
+      </View>
+      {notice ? <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 13 }}>{notice}</Text> : null}
+      {store.quranReader.bookmarkPage !== null && store.quranReader.bookmarkPage !== page ? (
+        <Pressable onPress={() => goToPage(store.quranReader.bookmarkPage!)} accessibilityRole="button"><Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 13, fontWeight: "700" }}>{`العودة إلى العلامة · الصفحة ${arabicNumber(store.quranReader.bookmarkPage)}`}</Text></Pressable>
+      ) : null}
+      {listenOpen ? <QuranListenBar page={page} onPage={goToPage} onAyah={setFoundAyah} /> : null}
 
       {khatmaPortion ? (
         <SulyCard style={{ gap: 6 }}>
@@ -354,6 +358,10 @@ export default function QuranReaderScreen() {
               <Text style={{ color: colors.text, fontWeight: "800", fontSize: 18 }}>اختر سورة</Text>
               <Pressable onPress={() => setSurahPickerVisible(false)}><Text style={{ color: colors.gold, fontWeight: "700" }}>إغلاق</Text></Pressable>
             </View>
+            <View style={{ flexDirection: rowDir(), alignItems: "flex-end", gap: 8, padding: 12, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+              <View style={{ flex: 1 }}><SulyInput label="اذهب إلى صفحة" value={pageDraft ?? `${page}`} onChangeText={setPageDraft} keyboardType="number-pad" returnKeyType="go" onSubmitEditing={() => { setSurahPickerVisible(false); submitPage(); }} /></View>
+              <View style={{ width: 105 }}><SulyButton title="انتقل" onPress={() => { setSurahPickerVisible(false); submitPage(); }} /></View>
+            </View>
             <ScrollView keyboardShouldPersistTaps="handled">
               {QURAN_SURAHS.map((surah) => (
                 <Pressable
@@ -369,6 +377,7 @@ export default function QuranReaderScreen() {
           </View>
         </View>
       </Modal>
+      <MushafImagesModal visible={imagesOpen} page={page} onClose={() => setImagesOpen(false)} onPage={goToPage} />
       <ShareCardModal card={shareCard} onClose={() => setShareCard(null)} />
     </AppScreen>
   );
