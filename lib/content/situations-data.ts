@@ -561,6 +561,26 @@ export const SITUATIONS_TOPICS: FamilyTopic[] = [
       { type: "hadith", text: "تُطْعِمُ الطَّعَامَ، وَتَقْرَأُ السَّلاَمَ عَلَى مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ", reference: "صحيح البخاري، حديث ١٢", grade: "صحيح", gradeBy: "صحيح البخاري" },
     ],
   },
+  {
+    id: "hasbuna",
+    title: "حسبنا الله ونعم الوكيل",
+    icon: "shield-check-outline",
+    plainLesson: { text: "الموقف: عند الشدة وتخويف الناس.\n\nالذكر:\nحَسْبُنا اللَّهُ وَنِعْمَ الْوَكِيلُ\n\nإرشاد عام: قلها بيقين عند الشدة، واعمل بما تستطيع من الأسباب. وفي أي حالة خاصة اسأل عالمًا." },
+    lesson: { text: "حَسْبُنا اللَّهُ وَنِعْمَ الْوَكِيلُ", reference: "حصن المسلم، رقم ١٢٨" },
+    items: [
+      { type: "hadith", text: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", reference: "صحيح البخاري، حديث ٤٥٦٣", grade: "صحيح", gradeBy: "صحيح البخاري" },
+    ],
+  },
+  {
+    id: "fear-people",
+    title: "عند الخوف من قوم",
+    icon: "account-alert-outline",
+    plainLesson: { text: "الموقف: عند الخوف من قوم.\n\nالذكر:\nاللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ\n\nإرشاد عام: اطلب من الله الكفاية، وابتعد عن مواضع الأذى، وأبلغ من يلزم إذا كان في الأمر خطر. وفي أي حالة خاصة اسأل عالمًا." },
+    lesson: { text: "اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ", reference: "حصن المسلم، رقم ١٣٢" },
+    items: [
+      { type: "hadith", text: "اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ", reference: "صحيح مسلم، حديث ٣٠٠٥", grade: "صحيح", gradeBy: "صحيح مسلم" },
+    ],
+  },
 ];
 
 const byId = (ids: string[]) => ids.map((id) => SITUATIONS_TOPICS.find((topic) => topic.id === id)!);
@@ -568,7 +588,7 @@ const byId = (ids: string[]) => ids.map((id) => SITUATIONS_TOPICS.find((topic) =
 export const SITUATIONS_SECTIONS: FamilySection[] = [
   { id: "s-home", title: "الطهارة واللباس", description: "ذكر الخلاء ولبس الثوب الجديد.", topics: byId(["khala", "newclothes", "home-enter"]) },
   { id: "s-sleep", title: "النوم والرؤى", description: "الفزع في النوم، والرؤيا والحلم.", topics: byId(["fright-sleep", "dreams"]) },
-  { id: "s-hardship", title: "الهموم والذنوب والغضب", description: "الهم والكرب والدين والذنب والغضب والوسوسة.", topics: byId(["grief", "distress", "debt", "sin", "qadar", "anger", "waswasa"]) },
+  { id: "s-hardship", title: "الهموم والذنوب والغضب", description: "الهم والكرب والدين والذنب والغضب والوسوسة.", topics: byId(["grief", "distress", "debt", "sin", "qadar", "anger", "waswasa", "hasbuna", "fear-people"]) },
   { id: "s-sick", title: "المرض والمصيبة والموت", description: "زيارة المريض، والوجع، والمصيبة، وصلاة الجنازة.", topics: byId(["visit-sick", "pain", "calamity", "dead"]) },
   { id: "s-ill", title: "المريض والمحتضر", description: "الدعاء للمريض، وعند الاحتضار، وتلقين الشهادة.", topics: byId(["sick-dua", "dying", "talqin"]) },
   { id: "s-funeral", title: "الجنائز والقبور", description: "إغماض الميت، والدعاء له، والتعزية، والدفن، وزيارة القبور.", topics: byId(["close-eyes", "janaza-more", "condolence", "burial", "graves"]) },
