@@ -36,8 +36,8 @@ export const MARRIAGE_SECTIONS: FamilySection[] = [
   },
   {
     id: "marriage-rulings",
-    title: "أحكام العقد والنفقة والعدة",
-    description: "الإشهاد في عقد الزواج، ونفقة الزوجة وما تشمله، وعدة المطلقة التي تحيض.",
-    topics: pick(["m-witness", "m-nafaqa", "m-idda"]),
+    title: "أحكام العقد والنفقة",
+    description: "الإشهاد في عقد الزواج، ونفقة الزوجة وما تشمله. ولعدة المطلقة دروس في قسم الطلاق والخلع والعدة.",
+    topics: pick(["m-witness", "m-nafaqa"]),
   },
 ];
