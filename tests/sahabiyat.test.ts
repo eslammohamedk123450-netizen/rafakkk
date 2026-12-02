@@ -8,10 +8,11 @@ import { getQuranVerse } from "../lib/quran";
 // ولا إسناد ولا روابط ولا حروف لاتينية، والمصادر في أسفل الدرس، وكل فصل يبدأ بالشرح المبسط.
 const strip = (v: string) => v.replace(/[ً-ْٰـ‎‏]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[،,.؛"]/g, "").replace(/\s+/g, " ").trim();
 const archive = Object.values(JSON.parse(readFileSync(new URL("../data/source/sahabiyat-hadith.json", import.meta.url), "utf8")).items as Record<string, string>).map(strip);
+archive.push(...Object.values(JSON.parse(readFileSync(new URL("../data/source/sahabiyat-siyar.json", import.meta.url), "utf8")).items as Record<string, string>).map(strip));
 
 describe("دروس الصحابيات", () => {
-  it("ثلاثة دروس مسجلة في قسمها", () => {
-    expect(SAHABIYAT_TOPICS.length).toBe(3);
+  it("ستة دروس مسجلة في قسمها", () => {
+    expect(SAHABIYAT_TOPICS.length).toBe(6);
     const ids = SAHABIYAT_SECTIONS.flatMap((s) => s.topics ?? []).map((t) => t.id);
     for (const t of SAHABIYAT_TOPICS) expect(ids, t.id).toContain(t.id);
   });
@@ -52,7 +53,7 @@ describe("دروس الصحابيات", () => {
         }
       }
     }
-    expect(quotes).toBeGreaterThan(10);
-    expect(verses).toBeGreaterThan(0);
+    expect(quotes).toBeGreaterThan(20);
+    expect(verses).toBeGreaterThan(2);
   });
 });
