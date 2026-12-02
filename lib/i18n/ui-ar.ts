@@ -296,5 +296,10 @@ export const uiAr = {
   "quiz.level.3": "مجتهد",
   "quiz.level.4": "متقن",
   "quiz.level.5": "عالم صغير",
+  "arbaeen.hadithTitle": "نص الحديث {n}",
+  "arbaeen.narrator": "الراوي: {name}",
+  "arbaeen.saveA11y": "حفظ الحديث في المفضلة",
+  "arbaeen.unsaveA11y": "إزالة الحديث من المفضلة",
+  "arbaeen.openLesson": "الدرس المبسط",
 } as const;
 export type UiKey = keyof typeof uiAr;

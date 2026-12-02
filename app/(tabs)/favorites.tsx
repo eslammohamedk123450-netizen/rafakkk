@@ -8,7 +8,8 @@ import { useAppStore } from "@/lib/app-store";
 import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
 import { HADITHS, formatHadithReference } from "@/lib/content/hadith-data";
 import { ad } from "@/lib/arabic-digits";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, t } from "@/lib/i18n";
+import { arbaeenLessonRoute } from "@/lib/content/arbaeen-hadith";
 
 type FavoriteEntry = StoredContentRecord & { custom?: boolean };
 
@@ -90,6 +91,9 @@ export default function FavoritesScreen() {
               <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>الراوي: {hadith.narrator}</Text>
               <Text style={{ color: colors.gold, fontSize: 12, textAlign: startAlign() }}>{formatHadithReference(hadith)}</Text>
               <HadithSharhButton book={hadith.book} number={hadith.number} />
+              {arbaeenLessonRoute(hadith.nawawi) ? (
+                <SulyButton title={t("arbaeen.openLesson")} secondary onPress={() => router.push(arbaeenLessonRoute(hadith.nawawi) as never)} />
+              ) : null}
               <SulyButton title="إزالة من المفضلة" secondary onPress={() => removeFavorite("حديث-" + hadith.id)} />
             </SulyCard>
           ))}

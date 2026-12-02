@@ -224,7 +224,7 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
   );
 }
 
-export function SectionBrowser({ sections, title, subtitle, footer, topActions }: { sections: FamilySection[]; title: string; subtitle: string; footer?: string; topActions?: { label: string; hint: string; route: string; icon?: IconName }[] }) {
+export function SectionBrowser({ sections, title, subtitle, footer, topActions, renderTopicHeader }: { renderTopicHeader?: (topic: FamilyTopic) => React.ReactNode; sections: FamilySection[]; title: string; subtitle: string; footer?: string; topActions?: { label: string; hint: string; route: string; icon?: IconName }[] }) {
   const { colors } = useSulyTheme();
   const { t } = useLanguage();
   const router = useRouter();
@@ -274,7 +274,10 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
           onBack={canGoBack ? goBack : undefined}
         />
         {activeTopic?.lecture ? (
-          <LectureView lecture={activeTopic.lecture} topicTitle={activeTopic.title} />
+          <>
+            {renderTopicHeader ? renderTopicHeader(activeTopic) : null}
+            <LectureView lecture={activeTopic.lecture} topicTitle={activeTopic.title} />
+          </>
         ) : activeTopic ? (
           <>
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
