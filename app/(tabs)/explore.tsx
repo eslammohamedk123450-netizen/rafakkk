@@ -13,47 +13,92 @@ type ExploreItem = {
   comingSoon?: boolean;
 };
 
-const items: ExploreItem[] = [
-  { title: "مكتبة الأحاديث", subtitle: "أحاديث موثقة حسب الموضوع مع البحث", icon: "book-open-page-variant", route: "/hadith" },
-  { title: "القصص الإسلامية", subtitle: "قصص قرآنية مختصرة مع مراجع الآيات", icon: "book-heart-outline", route: "/islamic-stories" },
-  { title: "الطهارة والصلاة", subtitle: "الوضوء والغسل والتيمم خطوة بخطوة برسومات", icon: "water-outline", route: "/tahara" },
-  { title: "الأسرة والمجتمع", subtitle: "حسن العشرة وتربية الأبناء وبر الوالدين والتعامل مع الناس", icon: "account-group-outline", route: "/family" },
-  { title: "الخطوبة والزواج", subtitle: "المهر والقائمة ورضا البنت والولي", icon: "ring", route: "/marriage" },
-  { title: "معلومات سريعة", subtitle: "أرقام وحقائق من المصحف والأذكار مع اختبار قصير", icon: "lightbulb-on-outline", route: "/facts" },
-  { title: "احفظ وتعلّم", subtitle: "خطة حفظ أحاديث وأذكار وآيات بمراجعة وتذكير", icon: "brain", route: "/memorize" },
-  { title: "أذكار ودعاء المواقف", subtitle: "أذكار وأدعية لمواقف اليوم من حصن المسلم والأحاديث الصحيحة", icon: "hands-pray", route: "/situations" },
-  { title: "حفظ اللسان", subtitle: "الصدق والكذب والغيبة والنميمة والإصلاح بين الناس", icon: "message-alert-outline", route: "/tongue" },
-  { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء وأدعية المؤمنين في القرآن مع معناها من تفسير ابن كثير", icon: "hands-pray", route: "/prophets-duas" },
-  { title: "العلوم", subtitle: "أقسام العلوم الشرعية والعقلية والكونية من مقدمة ابن خلدون", icon: "atom", route: "/science" },
-  { title: "الدول الإسلامية عبر التاريخ", subtitle: "الأمويون والعباسيون والفاطميون والسلاجقة والأيوبيون والمغول والعثمانيون والحروب الصليبية", icon: "castle", route: "/states" },
-  { title: "الثقافات والحضارات", subtitle: "مراكز العلم وعلماء الأمم ومقارنات بين الثقافات", icon: "earth", route: "/cultures" },
-  { title: "بيت الأخلاق والمودة", subtitle: "الرفق والسلام والتعاون والكرم وضبط الغضب", icon: "home-heart", route: "/home-ethics" },
-  { title: "سلوكيات الفرد والمجتمع", subtitle: "عبر وقصص من الواقع من صحيح البخاري: التوبة والأمانة والرحمة والكرم", icon: "book-heart", route: "/stories-real" },
-  { title: "الأديان والملل", subtitle: "تعريفات ثقافية محايدة من تفسير ابن كثير وفهرست ابن النديم", icon: "book-open-variant", route: "/religions" },
-  { title: "مشكلتك", subtitle: "اختر مشكلتك ويظهر لك الجواب", icon: "lifebuoy", route: "/problems" },
-  { title: "أحكام الأعذار", subtitle: "الحيض والنفاس والاستحاضة وقضاء الصوم", icon: "hand-wash-outline", route: "/excuses" },
-  { title: "الصحة والإسعافات", subtitle: "الحروق والغصة والغرق ونوبة الصرع وإصابات الرأس", icon: "medical-bag", route: "/health" },
-  { title: "أسماء الله الحسنى", subtitle: "معنى كل اسم مع دليله من القرآن والسنة", icon: "star-crescent", route: "/asma" },
-  { title: "رعاية الطفل", subtitle: "حقوق الطفل والرضاعة والتسمية والعقيقة وتعليمه العبادة", icon: "baby-carriage", route: "/childcare" },
-  { title: "الحج والعمرة والمناسك", subtitle: "الإحرام والطواف والسعي وعرفة والرمي والهدي والفدية", icon: "airplane-takeoff", route: "/hajj" },
-  { title: "الرقية الشرعية", subtitle: "الرقية والتحصين بنصوص القرآن وصحيح البخاري ومسلم وفتاوى دار الإفتاء", icon: "shield-check-outline", route: "/ruqya" },
-  { title: "التعامل مع الناس وحل المشكلات", subtitle: "الديون والحسد والخصام وسوء الظن والأمانة والعهد من فتاوى دار الإفتاء", icon: "account-multiple-outline", route: "/people" },
-  { title: "دليل الزكاة", subtitle: "على من تجب والزروع والمصارف، مع حاسبة بسيطة وروابط لدروس الزكاة في المدرسة", icon: "hand-heart-outline", route: "/zakat" },
-  { title: "شرح المواريث", subtitle: "آيات المواريث وموانع الإرث وما يخرج من التركة والخلاف بين العلماء", icon: "scale-balance", route: "/mawarith" },
-  { title: "سير الأعلام والشخصيات", subtitle: "دروس مقسمة إلى فصول في سير الخلفاء الراشدين وكبار الصحابة والأئمة", icon: "account-star-outline", route: "/personalities" },
-  { title: "الآداب", subtitle: "آداب الطعام والشراب والنوم والسلام والبيت والمسجد والسفر وعيادة المريض والجار", icon: "hand-heart-outline", route: "/adab" },
-  { title: "المدرسة الدينية", subtitle: "العبادات والقلب والمعاملات والصحة والجنائز والعلم من القرآن والسنة", icon: "school", route: "/school" },
-  { title: "العلماء المسلمون", subtitle: "الخوارزمي وابن الهيثم والرازي وابن سينا والبيروني وجابر بن حيان", icon: "flask-outline", route: "/scientists" },
-  { title: "الدول والحضارات", subtitle: "محاضرات تاريخية في فصول: اليونان وغيرها", icon: "bank", route: "/civilizations" },
-  { title: "رمضان والصيام والأعياد", subtitle: "الصيام والتراويح وليلة القدر وزكاة الفطر والعيد والأضحية", icon: "weather-night", route: "/ramadan" },
-  { title: "الصلاة تفصيليًا", subtitle: "السهو والسفر والمرض والجمعة والجماعة والسنن من فتاوى دار الإفتاء", icon: "mosque-outline", route: "/prayer-detail" },
-  { title: "الجنائز والآخرة وأحوال القلب", subtitle: "الغسل والصلاة والدفن والتعزية والقبر والميزان والتوبة والتوكل والشكر", icon: "grave-stone", route: "/afterlife" },
-  { title: "علامات الساعة", subtitle: "العلامات الصغرى والكبرى بالترتيب من أحاديث البخاري ومسلم", icon: "timer-sand", route: "/signs" },
-  { title: "أدوات الصلاة", subtitle: "المواقيت والقبلة والتقويم في مكان واحد", icon: "clock-time-four-outline", route: "/(tabs)/prayer" },
-  { title: "المساجد القريبة", subtitle: "افتح البحث عن المساجد حول موقعك", icon: "mosque", action: "mosques" },
-  { title: "المفضلة", subtitle: "الأذكار والأحاديث التي احتفظت بها", icon: "heart-outline", route: "/(tabs)/favorites" },
-  { title: "إنجازاتي", subtitle: "راجع تقدمك وسجلاتك", icon: "chart-box-outline", route: "/(tabs)/achievements" },
-  { title: "الإعدادات", subtitle: "إدارة الموقع والمواقيت والتنبيهات", icon: "cog-outline", route: "/settings" },
+type ExploreGroup = { title: string; subtitle: string; icon: ExploreItem["icon"]; items: ExploreItem[] };
+
+// أقسام المزيد مجمعة تحت عناوين صغيرة ليسهل الوصول، والبحث يغطي كل الأقسام.
+const groups: ExploreGroup[] = [
+  {
+    title: "القرآن والحديث والأذكار",
+    subtitle: "الأحاديث والقصص والأسماء والأدعية",
+    icon: "book-cross",
+    items: [
+    { title: "مكتبة الأحاديث", subtitle: "أحاديث موثقة حسب الموضوع مع البحث", icon: "book-open-page-variant", route: "/hadith" },
+    { title: "القصص الإسلامية", subtitle: "قصص قرآنية مختصرة مع مراجع الآيات", icon: "book-heart-outline", route: "/islamic-stories" },
+    { title: "أسماء الله الحسنى", subtitle: "معنى كل اسم مع دليله من القرآن والسنة", icon: "star-crescent", route: "/asma" },
+    { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء وأدعية المؤمنين في القرآن مع معناها من تفسير ابن كثير", icon: "message-star-outline", route: "/prophets-duas" },
+    { title: "أذكار ودعاء المواقف", subtitle: "أذكار وأدعية لمواقف اليوم من حصن المسلم والأحاديث الصحيحة", icon: "hands-pray", route: "/situations" },
+    { title: "احفظ وتعلّم", subtitle: "خطة حفظ أحاديث وأذكار وآيات بمراجعة وتذكير", icon: "brain", route: "/memorize" },
+    { title: "معلومات سريعة", subtitle: "أرقام وحقائق من المصحف والأذكار مع اختبار قصير", icon: "lightbulb-on-outline", route: "/facts" },
+    ],
+  },
+  {
+    title: "العبادات",
+    subtitle: "الصلاة والطهارة والصيام والزكاة والحج والرقية",
+    icon: "hands-pray",
+    items: [
+    { title: "الطهارة والصلاة", subtitle: "الوضوء والغسل والتيمم خطوة بخطوة برسومات", icon: "water-outline", route: "/tahara" },
+    { title: "الصلاة تفصيليًا", subtitle: "السهو والسفر والمرض والجمعة والجماعة والسنن من فتاوى دار الإفتاء", icon: "mosque-outline", route: "/prayer-detail" },
+    { title: "أحكام الأعذار", subtitle: "الحيض والنفاس والاستحاضة وقضاء الصوم", icon: "hand-wash-outline", route: "/excuses" },
+    { title: "رمضان والصيام والأعياد", subtitle: "الصيام والتراويح وليلة القدر وزكاة الفطر والعيد والأضحية", icon: "weather-night", route: "/ramadan" },
+    { title: "دليل الزكاة", subtitle: "على من تجب والزروع والمصارف، مع حاسبة بسيطة وروابط لدروس الزكاة في المدرسة", icon: "hand-heart-outline", route: "/zakat" },
+    { title: "الحج والعمرة والمناسك", subtitle: "الإحرام والطواف والسعي وعرفة والرمي والهدي والفدية", icon: "airplane-takeoff", route: "/hajj" },
+    { title: "الرقية الشرعية", subtitle: "الرقية والتحصين بنصوص القرآن وصحيح البخاري ومسلم وفتاوى دار الإفتاء", icon: "shield-check-outline", route: "/ruqya" },
+    ],
+  },
+  {
+    title: "الآخرة والقلب",
+    subtitle: "الجنائز والموت وعلامات الساعة وأحوال القلب",
+    icon: "weather-sunset",
+    items: [
+    { title: "الجنائز والآخرة وأحوال القلب", subtitle: "الغسل والصلاة والدفن والتعزية والقبر والميزان والتوبة والتوكل والشكر", icon: "grave-stone", route: "/afterlife" },
+    { title: "علامات الساعة", subtitle: "العلامات الصغرى والكبرى بالترتيب من أحاديث البخاري ومسلم", icon: "timer-sand", route: "/signs" },
+    ],
+  },
+  {
+    title: "الأسرة والحياة اليومية",
+    subtitle: "البيت والزواج والأولاد والآداب والتعامل مع الناس",
+    icon: "account-group",
+    items: [
+    { title: "الأسرة والمجتمع", subtitle: "حسن العشرة وتربية الأبناء وبر الوالدين والتعامل مع الناس", icon: "account-group-outline", route: "/family" },
+    { title: "الخطوبة والزواج", subtitle: "المهر والقائمة ورضا البنت والولي", icon: "ring", route: "/marriage" },
+    { title: "رعاية الطفل", subtitle: "حقوق الطفل والرضاعة والتسمية والعقيقة وتعليمه العبادة", icon: "baby-carriage", route: "/childcare" },
+    { title: "بيت الأخلاق والمودة", subtitle: "الرفق والسلام والتعاون والكرم وضبط الغضب", icon: "home-heart", route: "/home-ethics" },
+    { title: "الآداب", subtitle: "آداب الطعام والشراب والنوم والسلام والبيت والمسجد والسفر وعيادة المريض والجار", icon: "human-greeting-variant", route: "/adab" },
+    { title: "حفظ اللسان", subtitle: "الصدق والكذب والغيبة والنميمة والإصلاح بين الناس", icon: "message-alert-outline", route: "/tongue" },
+    { title: "سلوكيات الفرد والمجتمع", subtitle: "عبر وقصص من الواقع من صحيح البخاري: التوبة والأمانة والرحمة والكرم", icon: "book-heart", route: "/stories-real" },
+    { title: "التعامل مع الناس وحل المشكلات", subtitle: "الديون والحسد والخصام وسوء الظن والأمانة والعهد من فتاوى دار الإفتاء", icon: "account-multiple-outline", route: "/people" },
+    { title: "شرح المواريث", subtitle: "آيات المواريث وموانع الإرث وما يخرج من التركة والخلاف بين العلماء", icon: "scale-balance", route: "/mawarith" },
+    { title: "الصحة والإسعافات", subtitle: "الحروق والغصة والغرق ونوبة الصرع وإصابات الرأس", icon: "medical-bag", route: "/health" },
+    { title: "مشكلتك", subtitle: "اختر مشكلتك ويظهر لك الجواب", icon: "lifebuoy", route: "/problems" },
+    ],
+  },
+  {
+    title: "العلم والتاريخ",
+    subtitle: "المدرسة الدينية والعلوم والسير والحضارات والأديان",
+    icon: "compass-outline",
+    items: [
+    { title: "المدرسة الدينية", subtitle: "العبادات والقلب والمعاملات والصحة والجنائز والعلم من القرآن والسنة", icon: "school", route: "/school" },
+    { title: "العلوم", subtitle: "أقسام العلوم الشرعية والعقلية والكونية من مقدمة ابن خلدون", icon: "atom", route: "/science" },
+    { title: "العلماء المسلمون", subtitle: "الخوارزمي وابن الهيثم والرازي وابن سينا والبيروني وجابر بن حيان", icon: "flask-outline", route: "/scientists" },
+    { title: "سير الأعلام والشخصيات", subtitle: "دروس مقسمة إلى فصول في سير الخلفاء الراشدين وكبار الصحابة والأئمة", icon: "account-star-outline", route: "/personalities" },
+    { title: "الدول الإسلامية عبر التاريخ", subtitle: "الأمويون والعباسيون والفاطميون والسلاجقة والأيوبيون والمغول والعثمانيون والحروب الصليبية", icon: "castle", route: "/states" },
+    { title: "الثقافات والحضارات", subtitle: "مراكز العلم وعلماء الأمم ومقارنات بين الثقافات", icon: "earth", route: "/cultures" },
+    { title: "الدول والحضارات", subtitle: "محاضرات تاريخية في فصول: اليونان وغيرها", icon: "bank", route: "/civilizations" },
+    { title: "الأديان والملل", subtitle: "تعريفات ثقافية محايدة من تفسير ابن كثير وفهرست ابن النديم", icon: "book-open-variant", route: "/religions" },
+    ],
+  },
+  {
+    title: "أدواتي",
+    subtitle: "الصلاة والمساجد والمفضلة والإنجازات والإعدادات",
+    icon: "tools",
+    items: [
+    { title: "أدوات الصلاة", subtitle: "المواقيت والقبلة والتقويم في مكان واحد", icon: "clock-time-four-outline", route: "/(tabs)/prayer" },
+    { title: "المساجد القريبة", subtitle: "افتح البحث عن المساجد حول موقعك", icon: "mosque", action: "mosques" },
+    { title: "المفضلة", subtitle: "الأذكار والأحاديث التي احتفظت بها", icon: "heart-outline", route: "/(tabs)/favorites" },
+    { title: "إنجازاتي", subtitle: "راجع تقدمك وسجلاتك", icon: "chart-box-outline", route: "/(tabs)/achievements" },
+    { title: "الإعدادات", subtitle: "إدارة الموقع والمواقيت والتنبيهات", icon: "cog-outline", route: "/settings" },
+    ],
+  },
 ];
 
 export default function ExploreScreen() {
@@ -88,36 +133,46 @@ export default function ExploreScreen() {
         <MaterialCommunityIcons name="magnify" size={24} color={colors.gold} />
         <Text style={{ color: colors.muted, fontSize: 14, textAlign: "right", flex: 1 }}>ابحث في الأقسام والأحاديث والقصص</Text>
       </Pressable>
-      <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 10 }}>
-        {items.map((item) => (
-          <Pressable
-            key={item.title}
-            disabled={!!item.comingSoon}
-            onPress={() => void openItem(item)}
-            accessibilityRole={item.comingSoon ? "text" : "button"}
-            style={({ pressed }) => ({
-              width: "48%",
-              minHeight: 126,
-              flexGrow: 1,
-              borderRadius: 19,
-              borderWidth: 1,
-              borderColor: item.comingSoon ? colors.border : colors.gold + "66",
-              backgroundColor: colors.surface,
-              padding: 13,
-              justifyContent: "space-between",
-              opacity: item.comingSoon ? 0.62 : pressed ? 0.75 : 1,
-            })}
-          >
-            <View style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
-              <MaterialCommunityIcons name={item.icon} size={23} color={colors.gold} />
+      {groups.map((group) => (
+        <View key={group.title} style={{ gap: 10 }}>
+          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 10, marginTop: 8 }}>
+            <MaterialCommunityIcons name={group.icon} size={22} color={colors.gold} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: "right", fontFamily: "Amiri-Bold" }}>{group.title}</Text>
+              <Text style={{ color: colors.muted, fontSize: 11.5, textAlign: "right" }}>{group.subtitle}</Text>
             </View>
-            <View style={{ alignItems: "flex-end", gap: 4 }}>
-              <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800", textAlign: "right" }}>{item.title}</Text>
-              <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 17, textAlign: "right" }}>{item.comingSoon ? "قريبًا" : item.subtitle}</Text>
-            </View>
-          </Pressable>
-        ))}
-      </View>
+          </View>
+        <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 10 }}>
+          {group.items.map((item) => (
+            <Pressable
+              key={item.title}
+              disabled={!!item.comingSoon}
+              onPress={() => void openItem(item)}
+              accessibilityRole={item.comingSoon ? "text" : "button"}
+              style={({ pressed }) => ({
+                width: "48%",
+                minHeight: 126,
+                borderRadius: 19,
+                borderWidth: 1,
+                borderColor: item.comingSoon ? colors.border : colors.gold + "66",
+                backgroundColor: colors.surface,
+                padding: 13,
+                justifyContent: "space-between",
+                opacity: item.comingSoon ? 0.62 : pressed ? 0.75 : 1,
+              })}
+            >
+              <View style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
+                <MaterialCommunityIcons name={item.icon} size={23} color={colors.gold} />
+              </View>
+              <View style={{ alignItems: "flex-end", gap: 4 }}>
+                <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800", textAlign: "right" }}>{item.title}</Text>
+                <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 17, textAlign: "right" }}>{item.comingSoon ? "قريبًا" : item.subtitle}</Text>
+              </View>
+            </Pressable>
+          ))}
+        </View>
+        </View>
+      ))}
     </AppScreen>
   );
 }
