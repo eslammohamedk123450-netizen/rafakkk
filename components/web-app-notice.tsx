@@ -41,7 +41,7 @@ export function WebAppNotice() {
         <Pressable
           accessibilityRole="link"
           accessibilityLabel={tr(APK_BUTTON_LABEL)}
-          onPress={() => void Linking.openURL(APK_DOWNLOAD_URL)}
+          onPress={() => { Linking.openURL(APK_DOWNLOAD_URL).catch(() => undefined); }}
           style={({ pressed }) => ({ flexDirection: rowDir(), alignItems: "center", justifyContent: "center", gap: 8, borderColor: colors.gold, borderWidth: 1, borderRadius: 14, paddingVertical: 11, opacity: pressed ? 0.8 : 1 })}
         >
           <MaterialCommunityIcons name="android" size={20} color={colors.gold} />

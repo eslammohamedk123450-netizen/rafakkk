@@ -40,7 +40,11 @@ export default function ProfileScreen() {
       if (result.action === Share.sharedAction) countShare();
     } catch { setNote(L("تعذّرت المشاركة.", "Sharing failed.")); }
   };
-  const copy = async () => { await Clipboard.setStringAsync(url); setNote(L("نُسخ الرابط.", "Link copied.")); };
+  const copy = async () => {
+    if (!url) return;
+    try { await Clipboard.setStringAsync(url); setNote(L("نُسخ الرابط.", "Link copied.")); }
+    catch { setNote(L("تعذّر نسخ الرابط. اضغط مطولًا على الرابط أعلاه لنسخه.", "Could not copy the link. Long-press the link above to copy it.")); }
+  };
 
   return (
     <AppScreen>
