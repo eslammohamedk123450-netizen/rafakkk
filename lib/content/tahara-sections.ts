@@ -6,7 +6,7 @@ export const TAHARA_SECTIONS: FamilySection[] = [
   {
     id: "tahara",
     title: "الطهارة",
-    description: "الوضوء خطوة بخطوة برسومات، ما يبطله، الغسل، والتيمم.",
+    description: "الوضوء خطوة بخطوة برسومات، ما يبطله، الغسل، والتيمم، والمسح على الخفين وقت البرد، وإزالة النجاسة عن الثوب والبدن.",
     topics: TAHARA_TOPICS,
   },
   {
