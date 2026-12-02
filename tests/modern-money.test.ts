@@ -33,13 +33,17 @@ const SOURCE_KEY: Record<string, string[]> = {
   funds: ["dar-17171", "dar-17568"],
   "insurance-kinds": ["dar-12166", "dar-22171"],
   "insurance-life": ["dar-20758"],
+  "salary-work": ["dar-22156"],
+  stocks: ["dar-11428", "dar-12288"],
+  forex: ["dar-13136"],
+  installments: ["dar-11924", "dar-11442"],
 };
 
 describe("المال الحديث", () => {
   it("القسم مسجل وفيه موضوعاته الأربعة بمعرفاتها", () => {
     expect(MODERN_MONEY_SECTIONS.length).toBe(1);
     expect(MODERN_MONEY_SECTIONS[0].topics).toBe(MODERN_MONEY_TOPICS);
-    expect(MODERN_MONEY_TOPICS.map((t) => t.id)).toEqual(["bank-profit", "funds", "insurance-kinds", "insurance-life"]);
+    expect(MODERN_MONEY_TOPICS.map((t) => t.id)).toEqual(["bank-profit", "funds", "insurance-kinds", "insurance-life", "salary-work", "stocks", "forex", "installments"]);
     expect(new Set(MODERN_MONEY_TOPICS.map((t) => t.id)).size).toBe(MODERN_MONEY_TOPICS.length);
   });
 
