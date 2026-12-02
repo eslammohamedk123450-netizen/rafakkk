@@ -48,6 +48,8 @@ const groups: ExploreGroup[] = [
       { title: "الطهارة والصلاة", subtitle: "الوضوء والغسل والتيمم خطوة بخطوة برسومات", icon: "water-outline", route: "/tahara" },
       { title: "الصلاة تفصيليًا", subtitle: "السهو والسفر والمرض والجمعة والجماعة والسنن من فتاوى دار الإفتاء", icon: "mosque-outline", route: "/prayer-detail" },
       { title: "أحكام الأعذار", subtitle: "الحيض والنفاس والاستحاضة وقضاء الصوم", icon: "hand-wash-outline", route: "/excuses" },
+      { title: "متتبع الصيام", subtitle: "الاثنين والخميس والأيام البيض وعرفة وعاشوراء وست شوال، مع تذكير وعدّ للأيام التي صمتها", icon: "calendar-check", route: "/fasting-tracker" },
+      { title: "عداد قضاء الصلوات", subtitle: "أدخل عدد الفوائت، وأنقص عند كل قضاء، وتابع المتبقي والتاريخ المتوقع للانتهاء", icon: "counter", route: "/qada-prayers" },
       { title: "الصيام وشهر رمضان", subtitle: "آيات الصيام وأحكامه وفضل رمضان وليلة القدر، من القرآن وتفسير ابن كثير", icon: "moon-waning-crescent", route: "/siyam" },
       { title: "رمضان والصيام والأعياد", subtitle: "الصيام والتراويح وليلة القدر وزكاة الفطر والعيد والأضحية", icon: "weather-night", route: "/ramadan" },
       { title: "شهور الهجرة ومواسم الطاعة", subtitle: "المحرم ورجب وشعبان والعشر الأواخر وعشر ذي الحجة وست شوال والأيام البيض", icon: "calendar-star", route: "/seasons" },
