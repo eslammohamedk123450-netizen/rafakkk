@@ -3,6 +3,7 @@ import { getQuranVerse } from "../quran";
 import type { FamilyEvidence, FamilyTopic } from "./family-parents-data";
 import { MAMLUK_TOPIC } from "./cultures-mamluk";
 import { ISTANBUL_TOPIC } from "./cultures-istanbul";
+import { UMAYYAD_TOPIC } from "./cultures-umayyad";
 import { DAMASCUS_TOPIC } from "./cultures-damascus";
 import { SAMARKAND_BUKHARA_TOPIC } from "./cultures-samarkand-bukhara";
 import { FEZ_MARRAKESH_TOPIC } from "./cultures-fez-marrakesh";
@@ -29,6 +30,7 @@ export const CULTURES_TOPICS: FamilyTopic[] = [
   FEZ_MARRAKESH_TOPIC,
   MAKKAH_MADINAH_TOPIC,
   ISTANBUL_TOPIC,
+  UMAYYAD_TOPIC,
   {
     id: "persians-romans",
     title: "الفرس والروم: أكثر من عني بالعلوم قبل الإسلام",
