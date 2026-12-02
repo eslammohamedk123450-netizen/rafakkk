@@ -23,7 +23,7 @@ const QUOTE = /«([^»]+)»/g;
 describe("السيرة النبوية", () => {
   it("قسم العهد المكي مسجل وفيه درساه", () => {
     expect(SEERAH_SECTIONS.map((s) => s.id)).toContain("seerah-makki");
-    expect(SEERAH_MAKKI_TOPICS.map((t) => t.id)).toEqual(["seerah-mawlid", "seerah-dawah", "seerah-hisab"]);
+    expect(SEERAH_MAKKI_TOPICS.map((t) => t.id)).toEqual(["seerah-jahiliyyah", "seerah-mawlid", "seerah-dawah", "seerah-hisab"]);
     for (const t of SEERAH_MAKKI_TOPICS) expect(t.lecture, t.id).toBeDefined();
   });
 
