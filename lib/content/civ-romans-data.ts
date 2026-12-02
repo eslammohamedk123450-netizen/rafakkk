@@ -186,7 +186,7 @@ export const CIV_ROMANS_TOPICS: FamilyTopic[] = [
     title: "الروم والفرس في القرآن",
     icon: "book-open-variant",
     plainLesson: { text: "غلبت الفرس الروم في أدنى الأرض، فأنزل الله أنهم سيغلبون في بضع سنين، وفرح المؤمنون بنصر الله. واختلف المفسرون هل كان النصر يوم بدر أم عام الحديبية." },
-    lesson: { text: "الروم والفرس في القرآن", reference: "تفسير القرآن العظيم لابن كثير، سورة الروم" },
+    lesson: { text: "الروم والفرس في القرآن", reference: "تفسير ابن كثير، سورة الروم" },
     items: [],
     lecture: ROMANS_QURAN_LECTURE,
   },
