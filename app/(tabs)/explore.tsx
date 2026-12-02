@@ -276,7 +276,7 @@ const ITEMS_EN: Record<string, [string, string]> = {
  ],
  "الصحابيات": [
   "Women of the Companions",
-  "Umm Atiyyah al-Ansariyyah, Asma bint Umays and Umm Haram bint Milhan: lives of the Companions' women from the Sahihayn and Al-Bidayah wa'l-Nihayah"
+  "Umm Atiyyah, Asma bint Umays, Umm Haram, Sumayyah, Umm Ayman, Umm Sulaym, Al-Rubayyi bint Mu'awwidh, Nusaybah and others: lives of the women of the Companions"
  ],
  "القادة والأبطال": [
   "Leaders and heroes",
@@ -309,6 +309,10 @@ const ITEMS_EN: Record<string, [string, string]> = {
  "أدوات الصلاة": [
   "Prayer tools",
   "Prayer times, qibla and calendar in one place"
+ ],
+ "روتين المسلم اليومي": [
+  "Daily Muslim routine",
+  "Ten daily habits from the Quran and Sunnah, checked off each day"
  ],
  "عدّاد الأذكار اليومي": [
   "Daily dhikr counter",
@@ -475,7 +479,7 @@ const buildGroups = (t: TranslateFn): ExploreGroup[] => [
       { title: "السيرة النبوية", subtitle: "دروس مقسمة إلى فصول في سيرة النبي صلى الله عليه وسلم من المولد إلى الوفاة", icon: "book-open-page-variant-outline", route: "/seerah" },
       { title: "شمائل النبي ﷺ وأخلاقه", subtitle: "كرمه وحلمه وتواضعه ووفاؤه ومعاملته لأهله وللأطفال", icon: "heart-pulse", route: "/shamail" },
       { title: "سير الأعلام والشخصيات", subtitle: "دروس مقسمة إلى فصول في سير الخلفاء الراشدين وكبار الصحابة والأئمة", icon: "account-star-outline", route: "/personalities" },
-      { title: "الصحابيات", subtitle: "أم عطية الأنصارية وأسماء بنت عميس وأم حرام بنت ملحان: سير نساء الصحابة من الصحيحين والبداية والنهاية", icon: "account-heart-outline", route: "/sahabiyat" },
+      { title: "الصحابيات", subtitle: "أم عطية وأسماء بنت عميس وأم حرام وسمية وأم أيمن وأم سليم والربيع بنت معوذ ونسيبة وغيرهن: سير نساء الصحابة", icon: "account-heart-outline", route: "/sahabiyat" },
       { title: "القادة والأبطال", subtitle: "صلاح الدين وقطز وطارق بن زياد وابن بطوطة وسعد بن أبي وقاص وخالد بن الوليد وفتح المدائن", icon: "shield-sword-outline", route: "/figures" },
       { title: "العلماء المسلمون", subtitle: "الخوارزمي وابن الهيثم والرازي وابن سينا والبيروني وجابر بن حيان", icon: "flask-outline", route: "/scientists" },
       { title: "الدول الإسلامية عبر التاريخ", subtitle: "الأمويون والعباسيون والفاطميون والسلاجقة والأيوبيون والمغول والعثمانيون والحروب الصليبية", icon: "castle", route: "/states" },
@@ -491,6 +495,7 @@ const buildGroups = (t: TranslateFn): ExploreGroup[] => [
     icon: "tools",
     items: [
       { title: "أدوات الصلاة", subtitle: "المواقيت والقبلة والتقويم في مكان واحد", icon: "clock-time-four-outline", route: "/(tabs)/prayer" },
+      { title: "روتين المسلم اليومي", subtitle: "عشر عادات يومية من الكتاب والسنة، تعلّم ما أنجزته منها كل يوم", icon: "calendar-check-outline", route: "/daily-routine" },
       { title: "عدّاد الأذكار اليومي", subtitle: "أهداف يومية من السنة بعدّاد يلمسه إصبعك", icon: "counter", route: "/adhkar-counter" },
       { title: "خطة ختم رمضان", subtitle: "وزّع ما بقي من المصحف على أيام الشهر الباقية", icon: "book-open-page-variant-outline", route: "/ramadan-khatma" },
       { title: "حاسبة المواريث المبسطة", subtitle: "تقدير استرشادي لأنصبة الورثة الأقربين", icon: "scale-balance", route: "/mawarith-calc" },
