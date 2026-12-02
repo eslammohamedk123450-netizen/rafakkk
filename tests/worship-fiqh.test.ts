@@ -47,6 +47,12 @@ const SOURCE_KEY: Record<string, string[]> = {
   ],
   "tayammum-cold": [
     "dar-16524"
+  ],
+  "tayammum-dust": [
+    "dar-12814"
+  ],
+  "masah-jawrab": [
+    "dar-15037"
   ]
 };
 
@@ -54,7 +60,7 @@ describe("مسائل الطهارة والصلاة", () => {
   it("القسم مسجل وفيه موضوعاته بمعرفاتها",() => {
     const sec = TAHARA_SECTIONS.find((s) => s.id === "worship-fiqh")!;
     expect(sec.topics).toBe(WORSHIP_FIQH_TOPICS);
-    expect(WORSHIP_FIQH_TOPICS.map((t) => t.id)).toEqual(["tayammum-farida", "masah-khuffain", "eid-home", "eid-imam-takbir", "kusuf-qada", "tayammum-cold"]);
+    expect(WORSHIP_FIQH_TOPICS.map((t) => t.id)).toEqual(["tayammum-farida", "masah-khuffain", "eid-home", "eid-imam-takbir", "kusuf-qada", "tayammum-cold", "tayammum-dust", "masah-jawrab"]);
     expect(new Set(WORSHIP_FIQH_TOPICS.map((t) => t.id)).size).toBe(WORSHIP_FIQH_TOPICS.length);
   });
 

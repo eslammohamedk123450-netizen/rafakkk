@@ -19,7 +19,7 @@ const hadithCorpus = Object.values(ARCHIVE.items).map((h) => letters(h.fullText)
 const quranCorpus = QURAN.pages.flat().map((v) => letters(v[2]));
 
 const QUOTE = /«([^»]+)»/g;
-const IDS = ["seerah-raji-bir-mauna", "seerah-dhat-riqa", "seerah-dumat-jandal"];
+const IDS = ["seerah-raji-bir-mauna", "seerah-dhat-riqa", "seerah-dumat-jandal", "seerah-dhat-salasil", "seerah-badr-mawid", "seerah-ghazawat-count"];
 const topics = IDS.map((id) => SEERAH_MADANI_TOPICS.find((t) => t.id === id)!);
 
 describe("ذات الرقاع ودومة الجندل وحمراء الأسد", () => {
