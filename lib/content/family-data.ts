@@ -74,7 +74,7 @@ export const FAMILY_SECTIONS: FamilySection[] = [
   {
     id: "women-fiqh",
     title: "أحكام تخص المرأة",
-    description: "أساسيات أحكام الحيض وقضاء الصوم، والحجاب، والنفاس ومدته وأحكامه.",
+    description: "أساسيات أحكام الحيض وقضاء الصوم، والحجاب، والنفاس ومدته وأحكامه، وصلاة المرأة في بيتها والمسجد وذهابها إليه.",
     topics: WOMEN_TOPICS,
   },
 ];
