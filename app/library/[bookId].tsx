@@ -1,3 +1,4 @@
+import { HadithSharhButton } from "@/components/hadith-sharh";
 import { useMemo, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
@@ -61,6 +62,7 @@ export default function LibraryBookScreen() {
             >
               <Text style={{ color: colors.text, fontWeight: "700" }}>{copiedId === item.id ? "تم النسخ" : "نسخ"}</Text>
             </Pressable>
+            <HadithSharhButton reference={item.reference} />
           </SulyCard>
         )}
       />

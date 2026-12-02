@@ -1,3 +1,4 @@
+import { HadithSharhButton } from "@/components/hadith-sharh";
 import { useMemo, useState } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { Pressable, Text, View } from "react-native";
@@ -74,17 +75,17 @@ function HadithAction({
         flexDirection: "row-reverse",
         alignItems: "center",
         justifyContent: "center",
-        gap: 7,
+        gap: 5,
         borderRadius: 13,
         borderWidth: 1,
         borderColor: selected ? colors.gold : colors.border,
         backgroundColor: selected ? colors.card : "transparent",
-        paddingHorizontal: 9,
+        paddingHorizontal: 4,
         opacity: pressed ? 0.72 : 1,
       })}
     >
-      <MaterialCommunityIcons name={icon} size={18} color={selected ? colors.gold : colors.muted} />
-      <Text style={{ color: selected ? colors.gold : colors.text, fontSize: 12, fontWeight: "800" }}>{title}</Text>
+      <MaterialCommunityIcons name={icon} size={16} color={selected ? colors.gold : colors.muted} />
+      <Text numberOfLines={1} style={{ color: selected ? colors.gold : colors.text, fontSize: 11, fontWeight: "800" }}>{title}</Text>
     </Pressable>
   );
 }
@@ -154,6 +155,7 @@ function HadithCard({
           onPress={onFavorite}
           selected={favorite}
         />
+        <HadithSharhButton book={hadith.book} number={hadith.number} variant="action" />
       </View>
       {copyError ? (
         <Text style={{ color: colors.muted, fontSize: 11, textAlign: "right" }}>
