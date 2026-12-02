@@ -25,6 +25,10 @@ export const DISPUTED_HADITH = new Set<string>([
   "سنن الترمذي، حديث ٢٥٠٦",
   "سنن الترمذي، حديث ١٩١٦",
   "سنن أبي داود، حديث ٣٦٤١",
+  "سنن الترمذي، حديث ٢٣١٨",
+  "سنن الترمذي، حديث ٢٣٣٣",
+  "سنن أبي داود، حديث ١٤١٩",
+  "سنن الترمذي، حديث ١٨٥٤",
 ]);
 
 export function isDisputedHadith(reference: string): boolean {
