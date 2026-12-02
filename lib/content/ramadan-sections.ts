@@ -4,7 +4,7 @@ import { RAMADAN_TOPICS } from "./ramadan-data";
 const byId = (ids: string[]) => ids.map((id) => RAMADAN_TOPICS.find((topic) => topic.id === id)!);
 
 export const RAMADAN_SECTIONS: FamilySection[] = [
-  { id: "ram-sawm", title: "الصيام وأحكامه", description: "كيف تنوي وتصوم، وما يفطر، والمرض، وفطر المسافر، والقضاء والفدية، والسحور ودخان السجائر غير المقصود.", topics: byId(["niyyah", "mufattirat", "sick-traveler", "traveler", "traveler-start", "qada-fidya", "intentional", "suhoor", "siwak-fursha", "huqan", "tabarrud", "hayd", "hamil-murdi", "qay-balgham", "qatra-ayn", "hijama-dam", "dukhan"]) },
+  { id: "ram-sawm", title: "الصيام وأحكامه", description: "كيف تنوي وتصوم، وما يفطر، والمرض، وفطر المسافر، والقضاء والفدية، والسحور، وبخاخة الربو، والمضمضة، وذوق الطعام.", topics: byId(["niyyah", "mufattirat", "sick-traveler", "traveler", "traveler-start", "qada-fidya", "intentional", "suhoor", "siwak-fursha", "huqan", "tabarrud", "hayd", "hamil-murdi", "qay-balgham", "qatra-ayn", "hijama-dam", "dukhan", "bakhakh", "madmada"]) },
   { id: "ram-qiyam", title: "القيام وليلة القدر والاعتكاف", description: "التراويح، وختم القرآن، وليلة القدر، والاعتكاف.", topics: byId(["taraweeh", "qiyam-khatm", "qadr", "itikaf"]) },
   { id: "ram-eid", title: "زكاة الفطر والعيد", description: "زكاة الفطر، وصلاة العيد، وتكبير العيد، وسنن العيد.", topics: byId(["zakat-fitr", "eid-prayer", "takbeer", "eid-adab"]) },
   { id: "ram-adha", title: "الأضحية", description: "حكم الأضحية وشروطها ووقتها.", topics: byId(["udhiya-hukm", "udhiya-shurut"]) },
