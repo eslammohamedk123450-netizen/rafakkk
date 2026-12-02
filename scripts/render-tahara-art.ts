@@ -1,11 +1,12 @@
 // مراجعة بصرية لرسوم الطهارة: يصدّر كل مشهد إلى HTML ثم PNG بنفس هندسة التطبيق تمامًا.
 // تشغيل: pnpm exec tsx scripts/render-tahara-art.ts [kind ...]
 import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import * as mod from "../lib/tahara-art-scenes";
 import * as smod from "../lib/salah-art-scenes";
 const TAHARA_SCENES = { ...(mod as any).TAHARA_SCENES, ...(smod as any).SALAH_SCENES };
 
-const font = readFileSync(new URL("../assets/fonts/Amiri-Bold.ttf", import.meta.url)).toString("base64");
+const font = readFileSync(fileURLToPath(new URL("../assets/fonts/Amiri-Bold.ttf", import.meta.url) as unknown as import("node:url").URL)).toString("base64");
 
 function esc(v: unknown) { return String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;"); }
 
