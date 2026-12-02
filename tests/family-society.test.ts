@@ -26,12 +26,12 @@ function anchors(text: string, size = 3): Set<string> {
 const sentences = (t: string) => t.split(/[.!؟?\n:]+/).map((s) => s.trim()).filter((s) => s.length > 0);
 const ATTRIBUTION = /(قال الله|قال تعالى|قال النبي|قال رسول|روي|رواه|أمر الله|نهى الله|حرم الله|أوجب الله|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه)/;
 const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال النبي|قال رسول|رواه|روي عن|حرم الله|أوجب الله|حلال|حرام|واجب شرعًا|فرض عليك|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|تفسير)/;
-const SOURCE_KEY: Record<string, string[]> = { "inh-women": ["4:7", "4:11"], "inh-orphans": ["4:10"], "inh-limits": ["4:13"] };
+const SOURCE_KEY: Record<string, string[]> = { "inh-women": ["4:7", "4:11"], "inh-orphans": ["4:10"], "inh-limits": ["4:13"], wasiyya: ["dar-17869", "dar-17562"] };
 
 describe("قسم المواريث", () => {
-  it("القسم مسجل في الأسرة والمجتمع وفيه ثلاثة مواضيع", () => {
+  it("القسم مسجل في الأسرة والمجتمع وفيه أربعة مواضيع", () => {
     const section = FAMILY_SECTIONS.find((s) => s.id === "inheritance");
-    expect(section?.topics?.length).toBe(3);
+    expect(section?.topics?.length).toBe(4);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نص ابن كثير المؤرشف", () => {
