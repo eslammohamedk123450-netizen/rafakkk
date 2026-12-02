@@ -1,6 +1,6 @@
 // نسخة الويب: نرسم البطاقة على canvas مباشرة (يتولى المتصفح تشكيل الحروف العربية)،
 // ثم نشاركها كملف عبر نافذة المشاركة إن توفرت، وإلا نحفظها صورة PNG.
-import { CARD_H, CARD_LAYOUT as L, CARD_W, cardFontSize, getShareCardTheme, lineFontSize, SHARE_CARD_FOOTER, starPolygons, wrapWords, type ShareCardData } from "./share-card";
+import { CARD_H, CARD_LAYOUT as L, CARD_W, cardFontSize, getShareCardTheme, lineFontSize, SHARE_CARD_DOMAIN, SHARE_CARD_FOOTER, starPolygons, wrapWords, type ShareCardData } from "./share-card";
 
 export type ShareResult = "shared" | "saved" | "cancelled" | "failed";
 
@@ -77,6 +77,9 @@ export function drawShareCard(canvas: HTMLCanvasElement, card: ShareCardData, th
   ctx.fillStyle = theme.muted;
   ctx.font = "38px Amiri, serif";
   ctx.fillText(SHARE_CARD_FOOTER, mid, L.footerY);
+  ctx.fillStyle = theme.gold;
+  ctx.font = "bold 32px sans-serif";
+  ctx.fillText(SHARE_CARD_DOMAIN, mid, L.domainY);
 }
 
 export async function shareCardImage(card: ShareCardData, themeId: string, _viewRef?: unknown): Promise<ShareResult> {

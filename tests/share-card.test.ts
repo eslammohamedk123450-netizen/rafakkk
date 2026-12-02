@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canShareAsCard, CARD_H, CARD_LAYOUT as L, CARD_MAX_CHARS, cardFontSize, getShareCardTheme, SHARE_CARD_THEMES, wrapWords } from "../lib/share-card";
+import { canShareAsCard, CARD_H, CARD_LAYOUT as L, CARD_MAX_CHARS, cardFontSize, getShareCardTheme, SHARE_CARD_DOMAIN, SHARE_CARD_THEMES, wrapWords } from "../lib/share-card";
 
 describe("بطاقة المشاركة", () => {
   it("لا تُعرض البطاقة لنص فارغ أو أطول من الحد", () => {
@@ -24,7 +24,7 @@ describe("بطاقة المشاركة", () => {
     expect(lines * size * 1.8).toBeLessThanOrEqual(L.textBottom - L.textTop);
   });
   it("المواضع مرتبة من أعلى إلى أسفل داخل البطاقة", () => {
-    const order = [L.inner, L.headingY, L.dividerY, L.textTop, L.textBottom, L.refY, L.sublineY, L.footerLineY, L.footerY, CARD_H - L.inner];
+    const order = [L.inner, L.headingY, L.dividerY, L.textTop, L.textBottom, L.refY, L.sublineY, L.footerLineY, L.footerY, L.domainY, CARD_H - L.inner];
     for (let i = 1; i < order.length; i++) expect(order[i]).toBeGreaterThan(order[i - 1]);
   });
   it("الألوان كاملة والمجهول يرجع للأخضر", () => {
@@ -36,6 +36,11 @@ describe("بطاقة المشاركة", () => {
     const lines = wrapWords(text, 100, (s) => s.length * 10);
     expect(lines.join(" ")).toBe(text);
     for (const l of lines) expect(l.length * 10).toBeLessThanOrEqual(100);
+  });
+  it("البطاقة تطبع النطاق rafeeq.suly.cloud تحت اسم التطبيق", () => {
+    expect(SHARE_CARD_DOMAIN).toBe("rafeeq.suly.cloud");
+    expect(L.domainY).toBeGreaterThan(L.footerY);
+    expect(L.domainY).toBeLessThan(CARD_H - L.inner);
   });
 });
 

@@ -9,6 +9,7 @@ import {
   getShareCardTheme,
   lineFontSize,
   pointsAttr,
+  SHARE_CARD_DOMAIN,
   SHARE_CARD_FOOTER,
   starPolygons,
   type ShareCardData,
@@ -45,6 +46,7 @@ export const ShareCardView = forwardRef<View, { card: ShareCardData; themeId: st
       <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.refY - 36) * k, color: theme.gold, fontSize: lineFontSize(44, card.reference) * k, fontWeight: "700" }}>{card.reference}</Text>
       {card.subline ? <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.sublineY - 30) * k, color: theme.muted, fontSize: lineFontSize(36, card.subline) * k }}>{card.subline}</Text> : null}
       <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.footerY - 32) * k, color: theme.muted, fontSize: 38 * k }}>{SHARE_CARD_FOOTER}</Text>
+      <Text style={{ position: "absolute", left: 0, right: 0, top: (L.domainY - 28) * k, textAlign: "center", writingDirection: "ltr", color: theme.gold, fontSize: 32 * k, fontWeight: "700", letterSpacing: 1 * k }}>{SHARE_CARD_DOMAIN}</Text>
     </View>
   );
 });
