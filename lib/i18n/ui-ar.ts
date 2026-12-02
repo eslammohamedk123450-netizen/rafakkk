@@ -5,7 +5,7 @@ export const uiAr = {
   "tab.quran": "القرآن",
   "tab.adhkar": "الأذكار",
   "tab.prayer": "الصلاة",
-  "tab.more": "المزيد",
+  "tab.more": "استكشف",
   "common.back": "رجوع",
   "quranSearch.label": "ابحث في القرآن عن كلمة",
   "quranSearch.placeholder": "اكتب كلمة أو أكثر، مثل: الصابرين",
