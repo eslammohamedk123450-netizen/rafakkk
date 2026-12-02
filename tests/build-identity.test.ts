@@ -76,7 +76,7 @@ describe("هوية بناء Rafeeq Suly", () => {
     expect(appConfig.scheme).toBe("rafeeq");
     expect(appConfig.android?.package).toBe("cloud.suly.rafeeq");
     expect(appConfig.ios?.bundleIdentifier).toBe("cloud.suly.rafeeq");
-    expect(appConfig.name).not.toMatch(/[A-Za-z]/);
+    expect(appConfig.name).toBe("Rafeeq Suly");
     expect(appConfig.android?.package).toMatch(/^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+$/);
   });
 

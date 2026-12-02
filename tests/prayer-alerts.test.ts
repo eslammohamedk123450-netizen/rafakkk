@@ -119,7 +119,7 @@ describe("تنبيهات الصلاة والأذان", () => {
         .map((match) => match[1]);
       return [...textNodes, ...visibleProps];
     }).join(" ");
-    expect(visible).not.toMatch(/[A-Za-z]/);
+    expect(visible.replace(/Rafeeq Suly/g, "")).not.toMatch(/[A-Za-z]/);
     expect(prayer).toContain("اختيار صوت الأذان");
     expect(settings).toContain("التنبيهات متاحة على تطبيق أندرويد");
   });

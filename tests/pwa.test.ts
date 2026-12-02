@@ -44,7 +44,7 @@ describe("تثبيت التطبيق على الويب", () => {
   it("زر التثبيت بنص عربي بلا إنجليزي", () => {
     const src = rd("components/pwa-install-button.tsx");
     const texts = [...src.matchAll(/"([^"]*[ء-ي][^"]*)"/g)].map((m) => m[1]).join(" ");
-    expect(texts).not.toMatch(/[A-Za-z]/);
+    expect(texts.replace(/Rafeeq Suly/g, "")).not.toMatch(/[A-Za-z]/);
     expect(texts).toContain("إضافة إلى الشاشة الرئيسية");
   });
 });
