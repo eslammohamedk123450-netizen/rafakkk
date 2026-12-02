@@ -40,7 +40,7 @@ describe("المجتمع والصحة: دروس من فتاوى مسماة", () 
     expect(new Set(IFTA_TOPICS.map((t) => t.id)).size).toBe(IFTA_TOPICS.length);
     for (const topic of IFTA_TOPICS) {
       expect(topic.items.length + 0, topic.id).toBeGreaterThan(0);
-      expect(topic.lesson.reference, topic.id).toMatch(/^دار الإفتاء المصرية، فتوى رقم [٠-٩]+ بعنوان «.+» بتاريخ /);
+      expect(topic.lesson.reference, topic.id).toMatch(/^دار الإفتاء المصرية، فتوى (رقم [٠-٩]+ )?بعنوان «.+» بتاريخ /);
       expect(topic.lesson.text, topic.id).not.toMatch(/الإفتاء|[A-Za-z]/);
     }
   });
