@@ -7,8 +7,8 @@ import { SIGNS_SECTIONS } from "../lib/content/signs-sections";
 const strip = (v: string) => v.replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/\s+/g, " ").trim();
 
 describe("علامات الساعة", () => {
-  it("قسم واحد بموضوع واحد يفتح مباشرة", () => {
-    expect(SIGNS_SECTIONS.length).toBe(1);
+  it("القسم الأول فيه الدرس الأساسي، وبعده قسمان للدروس التفصيلية", () => {
+    expect(SIGNS_SECTIONS.length).toBe(3);
     expect(SIGNS_SECTIONS[0].topics?.length).toBe(1);
   });
 
