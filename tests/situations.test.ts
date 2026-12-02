@@ -19,10 +19,10 @@ const arDigits = (s: string) => s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤�
 const LABEL = /^(عند الدخول|عند الخروج|عند نزول المطر|بعد نزول المطر): /;
 
 describe("أذكار ودعاء المواقف", () => {
-  it("القسم مسجل بتسعة أقسام وأربعة وثلاثين موضوعًا بلا تكرار في المعرّفات", () => {
-    expect(SITUATIONS_SECTIONS.length).toBe(9);
-    expect(SITUATIONS_TOPICS.length).toBe(34);
-    expect(new Set(SITUATIONS_TOPICS.map((t) => t.id)).size).toBe(34);
+  it("القسم مسجل بعشرة أقسام واثنين وأربعين موضوعًا بلا تكرار في المعرّفات", () => {
+    expect(SITUATIONS_SECTIONS.length).toBe(10);
+    expect(SITUATIONS_TOPICS.length).toBe(42);
+    expect(new Set(SITUATIONS_TOPICS.map((t) => t.id)).size).toBe(42);
     const placed = SITUATIONS_SECTIONS.flatMap((s) => s.topics!.map((t) => t.id));
     expect([...placed].sort()).toEqual(SITUATIONS_TOPICS.map((t) => t.id).sort());
   });
