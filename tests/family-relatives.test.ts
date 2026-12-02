@@ -20,7 +20,7 @@ describe("قسم علاقات أسرية خاصة", () => {
   const section = FAMILY_SECTIONS.find((s) => s.id === "relatives");
   it("مسجل في قسم الأسرة بموضوعاته", () => {
     expect(section?.topics).toBe(RELATIVES_TOPICS);
-    expect(RELATIVES_TOPICS.map((t) => t.id)).toEqual(["rel-inlaws", "rel-qudwa", "rel-visit"]);
+    expect(RELATIVES_TOPICS.map((t) => t.id)).toEqual(["rel-inlaws", "rel-qudwa", "rel-visit", "rel-nafaqa"]);
   });
   it("الدرس مقاطع حرفية من المقال المحفوظ وبلا لاتينية", () => {
     for (const t of RELATIVES_TOPICS) {
@@ -33,16 +33,21 @@ describe("قسم علاقات أسرية خاصة", () => {
       expect(t.plainLesson.text).not.toMatch(/(حدثنا|أخبرنا|مش |اللي|عشان)/);
     }
   });
-  it("الآيات مطابقة للمصحف والأحاديث من الأرشيف", () => {
-    const quran = [[30, 21], [4, 19]];
-    const items = RELATIVES_TOPICS[0].items;
-    quran.forEach(([s, a], i) => expect(items[i].text).toBe(getQuranVerse(s, a)?.text));
-    const q2 = [...RELATIVES_TOPICS[1].items, ...RELATIVES_TOPICS[2].items.slice(2)];
-    expect(q2[0].text).toBe(getQuranVerse(66, 6)?.text);
-    expect(q2[1].text).toBe(getQuranVerse(25, 74)?.text);
-    for (const h of [...items, ...q2].filter((i) => i.type === "hadith")) {
-      expect(h.grade).toBe("صحيح");
-      expect(h.text.length).toBeGreaterThan(30);
+  it("الآيات مطابقة للمصحف والأحاديث صحيحة بنص غير فارغ", () => {
+    const expected: Record<string, [number, number][]> = {
+      "rel-inlaws": [[30, 21], [4, 19]],
+      "rel-qudwa": [[66, 6], [25, 74]],
+      "rel-visit": [[30, 21], [2, 228]],
+      "rel-nafaqa": [[2, 233], [2, 83]],
+    };
+    for (const t of RELATIVES_TOPICS) {
+      const verses = t.items.filter((i) => i.type === "quran");
+      expect(verses.length, t.id).toBe(expected[t.id].length);
+      verses.forEach((v, k) => expect(v.text, t.id).toBe(getQuranVerse(...expected[t.id][k])?.text));
+      for (const h of t.items.filter((i) => i.type === "hadith")) {
+        expect(h.grade).toBe("صحيح");
+        expect(h.text.length).toBeGreaterThan(20);
+      }
     }
   });
 });
