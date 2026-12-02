@@ -48,8 +48,8 @@
     "key": "5c562c2194385f97325d1b2e760f20041642cc9cae72b33a75b1d1fa28b2fe8a"
   },
   "cultures": {
-    "revision": 1,
-    "key": "4876bed6ba2760a67569d1570fc27b84d0ae79fe3a94ba0683c3fc8da5bb1e07"
+    "revision": 2,
+    "key": "2b29c6afff1242a6ffc982f96a653659f1366182c56f319ed8e6254b3fea543d"
   },
   "divorce": {
     "revision": 3,
@@ -164,8 +164,8 @@
     "key": "ce43c137e242d7504727a007d058ef5791d5c75d85d300cded3da28e9d86ca0b"
   },
   "personalities": {
-    "revision": 1,
-    "key": "3e80a6abb98467a92ef129d4d8a23f907a04c794db648d361cf80c37871a328c"
+    "revision": 2,
+    "key": "e5bb0bf71b96ce0bd1670602163c39887a4878a1d5a7b28a0b90e5395b094ea3"
   },
   "prayer-detail": {
     "revision": 3,
@@ -260,8 +260,8 @@
     "key": "4c8cc2ac064f0bc74e025fbb3fd55508892fd837bd91a48e18fb0c836bb44bb4"
   },
   "surah-intros": {
-    "revision": 4,
-    "key": "08d7a80f9aa2c5a65a9dc4da8b06b3b195be6bbdfc4fc6199e345d9dc8287776"
+    "revision": 5,
+    "key": "60d63eb1da92faf84cacf56f82ea4250d321d12b11b3b7596aceea824642477b"
   },
   "tahara": {
     "revision": 2,
