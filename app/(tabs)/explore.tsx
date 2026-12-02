@@ -76,6 +76,7 @@ const groups: ExploreGroup[] = [
     { title: "الخطوبة والزواج", subtitle: "المهر والقائمة ورضا البنت والولي", icon: "ring", route: "/marriage" },
     { title: "رعاية الطفل", subtitle: "حقوق الطفل والرضاعة والتسمية والعقيقة وتعليمه العبادة", icon: "baby-carriage", route: "/childcare" },
     { title: "أحكام المولود", subtitle: "الأذان والتحنيك والتسمية والعقيقة والختان والرضاعة والدعاء للمولود", icon: "baby", route: "/newborn" },
+    { title: "عبادات الأطفال", subtitle: "نتعلم الصلاة والصيام والذكر: الوضوء خطوة خطوة والصلاة والصيام التدريجي والأذكار وآداب المسجد", icon: "hands-pray", route: "/kids-worship" },
     { title: "بيت الأخلاق والمودة", subtitle: "الرفق والسلام والتعاون والكرم وضبط الغضب", icon: "home-heart", route: "/home-ethics" },
     { title: "الآداب", subtitle: "آداب الطعام والشراب والنوم والسلام والبيت والمسجد والسفر وعيادة المريض والجار", icon: "human-greeting-variant", route: "/adab" },
     { title: "حفظ اللسان", subtitle: "الصدق والكذب والغيبة والنميمة والإصلاح بين الناس", icon: "message-alert-outline", route: "/tongue" },
