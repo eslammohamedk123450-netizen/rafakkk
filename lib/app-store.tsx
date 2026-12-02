@@ -1,7 +1,9 @@
 import { applyAutomaticPrayerAlerts } from "@/lib/notifications/enable-all";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { initializeLocalDatabase, installBuiltinContent, readLocalState, writeLocalState } from "@/lib/local-db";
-import { BUILTIN_CONTENT, BUILTIN_CONTENT_VERSION } from "@/lib/content/seed";
+import { BUILTIN_CONTENT_VERSION } from "@/lib/content/seed";
+import { effectiveAdhkar } from "@/lib/content/adhkar-pack";
+import { preloadPacks } from "@/lib/content-packs/loader";
 import type { QuranPlanMode } from "@/lib/quran/progress";
 import { DEFAULT_MEMORIZE_STATE, type MemorizeState } from "@/lib/memorize/plan";
 import { DEFAULT_FASTING_STATE, sanitizeFasting, type FastingState } from "@/lib/fasting/plan";
@@ -158,7 +160,8 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     initializeLocalDatabase()
-      .then(() => installBuiltinContent(BUILTIN_CONTENT, BUILTIN_CONTENT_VERSION))
+      .then(() => preloadPacks(["adhkar"]).catch(() => undefined))
+      .then(() => installBuiltinContent(effectiveAdhkar(), BUILTIN_CONTENT_VERSION))
       .then(() => readLocalState<AppStore>("app", defaultStore))
       .then((saved) => {
         if (!active) return;

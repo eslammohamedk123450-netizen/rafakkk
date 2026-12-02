@@ -195,6 +195,11 @@ DATA_VALIDATORS["hijri-occasions"] = (d) => arrOf(d, (o) =>
   (o.endDay === undefined || o.endDay === "end" || (Number.isInteger(o.endDay) && (o.endDay as number) >= (o.day as number) && (o.endDay as number) <= 30)) &&
   isStr(o.ar) && isStr(o.en));
 
+DATA_VALIDATORS.adhkar = (d) => arrOf(d, (r) =>
+  isStr(r.id) && isStr(r.category) && isStr(r.title) && isStr(r.body) && isStr(r.sourceName) && isStr(r.sourceReference) && typeof r.sourceUrl === "string" &&
+  (r.repetition === undefined || r.repetition === null || typeof r.repetition === "string") &&
+  (r.authenticity === undefined || r.authenticity === null || typeof r.authenticity === "string"));
+
 /** معرّفات حزم data التي تُحمَّل مسبقًا عند التشغيل لأن كودها غير مرتبط بالواجهة. */
 export const DATA_PACK_IDS = Object.keys(DATA_VALIDATORS);
 

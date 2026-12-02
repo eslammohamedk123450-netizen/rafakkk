@@ -237,3 +237,23 @@ describe("motivation and hijri occasion packs", () => {
     expect(monthOccasions(HIJRI_OCCASIONS, 9, 29, "en")[0].title).toBe("First of Ramadan");
   });
 });
+
+describe("adhkar pack", () => {
+  it("accepts only a superset of the built-in records", async () => {
+    const { validatePackFile, BUILTIN_PACK_REVISIONS } = await import("../lib/content-packs/core");
+    const { BUILTIN_CONTENT } = await import("../lib/content/seed");
+    const { effectiveAdhkar, isSafeAdhkarPack } = await import("../lib/content/adhkar-pack");
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    expect(validatePackFile({ schema: PACK_SCHEMA, id: "adhkar", kind: "data", revision: 2, data: BUILTIN_CONTENT })).not.toBeNull();
+    const added = { ...BUILTIN_CONTENT[0], id: "pack-new-1", title: "ذكر جديد" };
+    expect(isSafeAdhkarPack([...BUILTIN_CONTENT, added])).toBe(true);
+    expect(isSafeAdhkarPack(BUILTIN_CONTENT.slice(1))).toBe(false);
+    const load = (data: unknown) => setLoadedPack("adhkar", { schema: PACK_SCHEMA, id: "adhkar", kind: "data", revision: BUILTIN_PACK_REVISIONS.adhkar + 1, data });
+    load([...BUILTIN_CONTENT, added]);
+    expect(effectiveAdhkar()).toHaveLength(BUILTIN_CONTENT.length + 1);
+    load(BUILTIN_CONTENT.slice(1)); // would delete records: refused
+    expect(effectiveAdhkar()).toBe(BUILTIN_CONTENT);
+    clearLoadedPacks();
+    expect(effectiveAdhkar()).toBe(BUILTIN_CONTENT);
+  });
+});
