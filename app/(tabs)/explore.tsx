@@ -48,6 +48,7 @@ const groups: ExploreGroup[] = [
     { title: "الصلاة تفصيليًا", subtitle: "السهو والسفر والمرض والجمعة والجماعة والسنن من فتاوى دار الإفتاء", icon: "mosque-outline", route: "/prayer-detail" },
     { title: "أحكام الأعذار", subtitle: "الحيض والنفاس والاستحاضة وقضاء الصوم", icon: "hand-wash-outline", route: "/excuses" },
     { title: "رمضان والصيام والأعياد", subtitle: "الصيام والتراويح وليلة القدر وزكاة الفطر والعيد والأضحية", icon: "weather-night", route: "/ramadan" },
+    { title: "شهور الهجرة ومواسم الطاعة", subtitle: "المحرم ورجب وشعبان والعشر الأواخر وعشر ذي الحجة وست شوال والأيام البيض", icon: "calendar-star", route: "/seasons" },
     { title: "دليل الزكاة", subtitle: "على من تجب والزروع والمصارف، مع حاسبة بسيطة وروابط لدروس الزكاة في المدرسة", icon: "hand-heart-outline", route: "/zakat" },
     { title: "الحج والعمرة والمناسك", subtitle: "الإحرام والطواف والسعي وعرفة والرمي والهدي والفدية", icon: "airplane-takeoff", route: "/hajj" },
     { title: "الحلال والحرام في الطعام واللباس", subtitle: "الذبائح واللحوم والبحريات والمضافات والعطور والذهب والحرير", icon: "silverware-fork-knife", route: "/halal" },
