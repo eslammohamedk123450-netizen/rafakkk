@@ -72,6 +72,7 @@ export type SearchEntry = {
   id: string;
   kind: SearchKind;
   title: string;
+  sectionTitle?: string;
   snippet: string;
   route: string;
   params?: Record<string, string>;
@@ -164,6 +165,7 @@ export function buildSearchEntries(): SearchEntry[] {
           id: "topic:" + section.id + ":" + topic.id,
           kind: "topic",
           title: topic.title,
+          sectionTitle: section.title,
           snippet: firstSentences(topic.plainLesson.text),
           route: screen.route,
           params: { section: section.id, topic: topic.id },
@@ -180,6 +182,7 @@ export function buildSearchEntries(): SearchEntry[] {
         id: "topic:prayer-guide:" + section.id + ":" + (index + 1),
         kind: "topic",
         title: item.title,
+        sectionTitle: section.title,
         snippet: firstSentences(item.body),
         route: "/prayer-guide",
         params: { section: section.id, topic: String(index + 1) },

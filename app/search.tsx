@@ -44,7 +44,7 @@ export default function SearchScreen() {
             <MaterialCommunityIcons name={KIND_ICON[entry.kind]} size={22} color={colors.gold} />
           </View>
           <View style={{ flex: 1, gap: 4, alignItems: "flex-end" }}>
-            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{KIND_LABEL[entry.kind]}</Text>
+            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{KIND_LABEL[entry.kind]}{entry.sectionTitle ? " · " + entry.sectionTitle : ""}</Text>
             <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: "right", fontFamily: "Amiri-Bold" }}>{entry.title}</Text>
             <Text numberOfLines={3} style={{ color: colors.muted, fontSize: 13, lineHeight: 22, textAlign: "right", fontFamily: "Amiri" }}>{entry.snippet}</Text>
           </View>

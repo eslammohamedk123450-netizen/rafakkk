@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { SCREENS } from "../lib/search";
+import { SCREENS, buildSearchEntries, searchAll } from "../lib/search";
 import { BEFORE_ACT_SITUATIONS, resolveBeforeActLink } from "../lib/content/before-act-data";
 import { buildDailyLessonCatalog } from "../lib/daily-lesson";
 
@@ -178,6 +178,73 @@ describe("مسح السلامة العام", () => {
       for (const link of situation.links) {
         expect(resolveBeforeActLink(link), situation.id + " -> " + link.topicId).toBeTruthy();
       }
+    }
+  });
+});
+
+describe("تفرد نتائج البحث", () => {
+  it("كل موضوع يظهر مرة واحدة: لا معرف مكرر ولا رابط عميق مكرر في فهرس البحث", () => {
+    const entries = buildSearchEntries();
+    const ids = entries.map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const topicLinks = entries.filter((e) => e.kind === "topic").map((e) => e.route + "|" + e.params?.section + "|" + e.params?.topic);
+    expect(new Set(topicLinks).size).toBe(topicLinks.length);
+  });
+
+  it("لا عنوان مكرر داخل القسم الواحد، والعنوان المشترك بين قسمين موثق بقائمة سماح لسياقين مختلفي المحتوى", () => {
+    for (const screen of SCREENS) {
+      for (const section of screen.sections) {
+        const titles = (section.topics ?? []).map((topic) => topic.title);
+        expect(new Set(titles).size, screen.route + " / " + section.id).toBe(titles.length);
+      }
+    }
+    // أزواج موثقة: العنوان نفسه لكن المحتوى مختلف (سياقان منفصلان). الحذف منها لا يكسر الفحص،
+    // وأي زوج جديد خارجها يُوقف هنا ليقرر: بيت واحد أو تمييز عنوان.
+    const ALLOWED: string[][] = [
+      ["social:s2-needs", "people:qada-haja"],
+      ["women-fiqh:w-hijab", "youth-questions:yq-hijab"],
+      ["tongue:tongue-guarding", "sch-heart:hifdh-lisan"],
+      ["kids-worship:mosque-adab", "adab-mosque:adab-mosque"],
+      ["sch-sawm:itikaf", "ram-qiyam:itikaf"],
+      ["sch-sawm:laylat-qadr", "ram-qiyam:qadr"],
+      ["sch-hajj:talbiya", "s-hajj:talbiya"],
+      ["sch-heart:shukr", "hearts:shukr"],
+      ["s-funeral:graves", "janaiz:grave-visit"],
+      ["s-people:salam", "home-ethics:salam"],
+      ["tabiin:said-musayyib", "fuqaha-sabaa:said-musayyib"],
+      ["tabiin:al-zuhri", "madina:zuhri"],
+      ["tabiin:ata", "makkah:ata"],
+      ["idris-affan-luhaya:abdullah-bin-luhaya", "misr:ibn-lahia"],
+      ["huffaz-wahb-humaydi:abdullah-bin-wahb", "malikiyya:abdullah-wahb"],
+      ["huffaz-ibn-mahdi:abdurrahman-mahdi", "nuqqad:abdurrahman-mahdi"],
+      ["people:qada-haja", "social:s2-needs"],
+    ];
+    const allowed = new Set(ALLOWED.map((pair) => pair.slice().sort().join("|")));
+    const byTitle = new Map<string, string[]>();
+    for (const entry of buildSearchEntries()) {
+      if (entry.kind !== "topic" || !entry.ownTitleKey) continue;
+      const key = entry.params?.section + ":" + entry.params?.topic;
+      byTitle.set(entry.ownTitleKey, [...(byTitle.get(entry.ownTitleKey) ?? []), key]);
+    }
+    for (const [title, keys] of byTitle) {
+      const sections = new Set(keys.map((k) => k.split(":")[0]));
+      if (sections.size < 2) continue;
+      for (let i = 0; i < keys.length; i++) {
+        for (let j = i + 1; j < keys.length; j++) {
+          const pair = [keys[i], keys[j]].sort().join("|");
+          expect(allowed.has(pair), title + ": " + pair).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("الحالة المبلغ عنها: البحث عن «الصبر» يعيد نتيجة واحدة بهذا العنوان، وبيتها قسم أخلاق القلوب", () => {
+    const matches = searchAll("الصبر").filter((e) => e.ownTitleKey === "الصبر");
+    expect(matches.length).toBe(1);
+    expect(matches[0].id).toBe("topic:heart:sabr");
+    // وكل نتيجة موضوع تحمل اسم قسمها لتتميز النتائج المتشابهة العنوان
+    for (const entry of searchAll("الحج").filter((e) => e.kind === "topic")) {
+      expect(entry.sectionTitle, entry.id).toBeTruthy();
     }
   });
 });
