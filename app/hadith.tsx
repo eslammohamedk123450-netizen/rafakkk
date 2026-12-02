@@ -20,6 +20,7 @@ import {
   type Hadith,
   type HadithCategory,
 } from "@/lib/content/hadith-data";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 const FEATURED = "أحاديث مختارة";
 const FAVORITE_PREFIX = "حديث-";
@@ -72,7 +73,7 @@ function HadithAction({
       style={({ pressed }) => ({
         minHeight: 42,
         flex: 1,
-        flexDirection: "row-reverse",
+        flexDirection: rowDir(),
         alignItems: "center",
         justifyContent: "center",
         gap: 5,
@@ -108,14 +109,14 @@ function HadithCard({
   const { colors } = useSulyTheme();
   return (
     <SulyCard style={{ gap: 13 }}>
-      <View style={{ flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between" }}>
+      <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between" }}>
         <View style={{ backgroundColor: colors.card, borderRadius: 99, paddingHorizontal: 11, paddingVertical: 6 }}>
           <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>
             {hadith.nawawi ? `${NAWAWI_CATEGORY} · الحديث ${formatHadithNumber(hadith.nawawi)}` : hadith.category}
           </Text>
         </View>
         {hadith.source && isDisputedHadith(hadith.source) ? (
-          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 5, borderColor: colors.gold, borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 5, borderColor: colors.gold, borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
             <MaterialCommunityIcons name="alert-circle-outline" size={14} color={colors.gold} />
             <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{DISPUTED_HADITH_LABEL}</Text>
           </View>
@@ -131,18 +132,18 @@ function HadithCard({
         </Pressable>
       </View>
 
-      <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 38, textAlign: "right", fontFamily: "Amiri" }}>
+      <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 38, textAlign: startAlign(), fontFamily: "Amiri" }}>
         {hadith.text}
       </Text>
 
       <View style={{ gap: 5, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>الراوي: {hadith.narrator}</Text>
-        <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: "right" }}>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>الراوي: {hadith.narrator}</Text>
+        <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>
           {formatHadithReference(hadith)}
         </Text>
       </View>
 
-      <View style={{ flexDirection: "row-reverse", gap: 8 }}>
+      <View style={{ flexDirection: rowDir(), gap: 8 }}>
         <HadithAction
           title={copied ? "تم النسخ" : "نسخ الحديث"}
           icon={copied ? "check" : "content-copy"}
@@ -158,7 +159,7 @@ function HadithCard({
         <HadithSharhButton book={hadith.book} number={hadith.number} variant="action" />
       </View>
       {copyError ? (
-        <Text style={{ color: colors.muted, fontSize: 11, textAlign: "right" }}>
+        <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>
           تعذّر النسخ؛ حاول مرة أخرى
         </Text>
       ) : null}
@@ -217,16 +218,16 @@ export default function HadithScreen() {
     <AppScreen floatingBackOnPress={null}>
       <ScreenHeading title="مكتبة الأحاديث" subtitle="الأربعون النووية وأحاديث الموضوعات من الكتب الستة" showBack />
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 8 }}>
+        <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
           <MaterialCommunityIcons name="book-check-outline" size={21} color={colors.gold} />
-          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: "right", flex: 1 }}>
+          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: startAlign(), flex: 1 }}>
             كل الأحاديث في مكان واحد
           </Text>
         </View>
-        <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 21, textAlign: "right" }}>
+        <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 21, textAlign: startAlign() }}>
           المتون معروضة بالتشكيل، مع الراوي واسم الكتاب ورقم الحديث، وما اختلف في درجته عليه علامة.
         </Text>
-        <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: "right" }}>
+        <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>
           {String(HADITHS.length).replace(/[0-9]/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)])} حديثًا
         </Text>
       </SulyCard>
@@ -245,7 +246,7 @@ export default function HadithScreen() {
 
       {visibleHadiths.length === 0 ? (
         <SulyCard>
-          <Text style={{ color: colors.muted, textAlign: "right" }}>لا توجد نتائج</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign() }}>لا توجد نتائج</Text>
         </SulyCard>
       ) : null}
       <View style={{ gap: 12 }}>

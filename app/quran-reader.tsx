@@ -9,6 +9,7 @@ import {
   QURAN_SURAHS,
 } from "@/lib/quran";
 import { getAyahTafsir, TAFSIR_SOURCE_LABEL } from "@/lib/quran/tafsir";
+import { rowDir, startAlign, writingDir } from "@/lib/i18n";
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
@@ -101,26 +102,26 @@ export default function QuranReaderScreen() {
       />
 
       <SulyCard>
-        <View style={{ flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center" }}>
+        <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center" }}>
           <Text style={{ color: colors.text, fontWeight: "800", fontSize: 18 }}>{currentSurah?.name ?? "سورة"}</Text>
           <Text style={{ color: colors.muted }}>الصفحة {arabicNumber(page)} من {arabicNumber(QURAN_PAGE_COUNT)}</Text>
         </View>
-        <View style={{ flexDirection: "row-reverse", gap: 8 }}>
+        <View style={{ flexDirection: rowDir(), gap: 8 }}>
           <View style={{ flex: 1 }}><SulyButton title="السورة" secondary onPress={() => setSurahPickerVisible(true)} /></View>
         </View>
-        <View style={{ flexDirection: "row-reverse", alignItems: "flex-end", gap: 8 }}>
+        <View style={{ flexDirection: rowDir(), alignItems: "flex-end", gap: 8 }}>
           <View style={{ flex: 1 }}><SulyInput label="اذهب إلى صفحة" value={pageDraft ?? `${page}`} onChangeText={setPageDraft} keyboardType="number-pad" returnKeyType="go" onSubmitEditing={submitPage} /></View>
           <View style={{ width: 105 }}><SulyButton title="انتقل" onPress={submitPage} /></View>
         </View>
-        <View style={{ flexDirection: "row-reverse", gap: 8 }}>
+        <View style={{ flexDirection: rowDir(), gap: 8 }}>
           <View style={{ flex: 1 }}><SulyButton title={pageIsRead ? "إلغاء تسجيل الصفحة" : "سجّل الصفحة مقروءة"} secondary onPress={togglePageRead} /></View>
           <View style={{ flex: 1 }}><SulyButton title={pageIsBookmarked ? "إزالة العلامة" : "احفظ علامة"} secondary onPress={toggleBookmark} /></View>
         </View>
         {store.quranReader.bookmarkPage !== null ? <SulyButton title={`العودة إلى العلامة · الصفحة ${arabicNumber(store.quranReader.bookmarkPage)}`} secondary onPress={() => goToPage(store.quranReader.bookmarkPage!)} /> : null}
-        <Text style={{ color: colors.muted, textAlign: "right", fontSize: 13 }}>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>
           قرأت {arabicNumber(pagesReadToday.length)} صفحة اليوم. {store.quranReader.bookmarkPage ? `علامتك عند الصفحة ${arabicNumber(store.quranReader.bookmarkPage)}.` : "يمكنك وضع علامة للعودة إلى موضع تختاره."}
         </Text>
-        {notice ? <Text style={{ color: colors.gold, textAlign: "right" }}>{notice}</Text> : null}
+        {notice ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{notice}</Text> : null}
       </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card, paddingHorizontal: 18, paddingVertical: 24 }}>
@@ -138,7 +139,7 @@ export default function QuranReaderScreen() {
             fontSize,
             lineHeight: Math.round(fontSize * 2.05),
             textAlign: "justify",
-            writingDirection: "rtl",
+            writingDirection: writingDir(),
           }}
         >
           {verses.map((verse) => (
@@ -156,27 +157,27 @@ export default function QuranReaderScreen() {
         </Text>
         {selectedAyah ? (
           <View style={{ marginTop: 16, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.border, gap: 8 }}>
-            <Text style={{ color: colors.gold, fontWeight: "700", textAlign: "right" }}>
+            <Text style={{ color: colors.gold, fontWeight: "700", textAlign: startAlign() }}>
               تفسير الآية {arabicNumber(selectedAyah.ayah)} من سورة {QURAN_SURAHS.find((surah) => surah.id === selectedAyah.surah)?.name ?? ""}
             </Text>
-            <Text style={{ color: colors.text, textAlign: "right", writingDirection: "rtl", fontSize: 17, lineHeight: 30 }}>
+            <Text style={{ color: colors.text, textAlign: startAlign(), writingDirection: writingDir(), fontSize: 17, lineHeight: 30 }}>
               {getAyahTafsir(selectedAyah.surah, selectedAyah.ayah) ?? "لا يتوفر تفسير لهذه الآية."}
             </Text>
-            <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>المصدر: {TAFSIR_SOURCE_LABEL}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>المصدر: {TAFSIR_SOURCE_LABEL}</Text>
             <Pressable onPress={() => setSelectedAyah(null)} accessibilityRole="button" style={{ alignSelf: "flex-start", padding: 6 }}>
               <Text style={{ color: colors.gold, fontWeight: "700" }}>إغلاق</Text>
             </Pressable>
           </View>
         ) : null}
         {verses.length === 0 ? <Text style={{ color: colors.muted, textAlign: "center" }}>تعذر تحميل هذه الصفحة من البيانات المحلية.</Text> : null}
-        <View style={{ flexDirection: "row-reverse", justifyContent: "center", alignItems: "center", gap: 12, marginTop: 18 }}>
+        <View style={{ flexDirection: rowDir(), justifyContent: "center", alignItems: "center", gap: 12, marginTop: 18 }}>
           <Pressable onPress={() => setFontSize((size) => Math.max(20, size - 2))} accessibilityRole="button" style={{ padding: 8 }}><Text style={{ color: colors.gold, fontWeight: "700" }}>أصغر</Text></Pressable>
           <Text style={{ color: colors.muted }}>حجم الخط</Text>
           <Pressable onPress={() => setFontSize((size) => Math.min(36, size + 2))} accessibilityRole="button" style={{ padding: 8 }}><Text style={{ color: colors.gold, fontWeight: "700" }}>أكبر</Text></Pressable>
         </View>
       </SulyCard>
 
-      <View style={{ flexDirection: "row-reverse", gap: 8 }}>
+      <View style={{ flexDirection: rowDir(), gap: 8 }}>
         <View style={{ flex: 1 }}><SulyButton title="السابقة" secondary disabled={page <= 1} onPress={() => goToPage(page - 1)} /></View>
         <View style={{ flex: 1 }}><SulyButton title="التالية" disabled={page >= QURAN_PAGE_COUNT} onPress={() => goToPage(page + 1)} /></View>
       </View>
@@ -184,7 +185,7 @@ export default function QuranReaderScreen() {
       <Modal visible={surahPickerVisible} transparent animationType="slide" onRequestClose={() => setSurahPickerVisible(false)}>
         <View style={{ flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0,0,0,0.55)", padding: 12 }}>
           <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 22, maxHeight: "84%", overflow: "hidden" }}>
-            <View style={{ padding: 16, borderBottomWidth: 1, borderBottomColor: colors.border, flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center" }}>
+            <View style={{ padding: 16, borderBottomWidth: 1, borderBottomColor: colors.border, flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center" }}>
               <Text style={{ color: colors.text, fontWeight: "800", fontSize: 18 }}>اختر سورة</Text>
               <Pressable onPress={() => setSurahPickerVisible(false)}><Text style={{ color: colors.gold, fontWeight: "700" }}>إغلاق</Text></Pressable>
             </View>
@@ -193,7 +194,7 @@ export default function QuranReaderScreen() {
                 <Pressable
                   key={surah.id}
                   onPress={() => openSurah(surah.id)}
-                  style={{ paddingHorizontal: 18, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border, flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center" }}
+                  style={{ paddingHorizontal: 18, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border, flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center" }}
                 >
                   <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700" }}>{arabicNumber(surah.id)}. {surah.name}</Text>
                   <Text style={{ color: colors.muted, fontSize: 12 }}>{arabicNumber(surah.verseCount)} آية · صفحة {arabicNumber(surah.startPage)}</Text>

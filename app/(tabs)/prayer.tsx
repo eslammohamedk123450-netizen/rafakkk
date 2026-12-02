@@ -8,6 +8,7 @@ import { activatePrayerNotifications, localDateKey, useAppStore, type AdhanSound
 import { calculatePrayerTimes, formatPrayerTime, PRAYER_LABELS, CALCULATION_METHODS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { requestNotificationPermission } from "@/lib/notifications";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 const NAFILAH = [
   { id: "rawatib", label: "السنن الرواتب" },
@@ -160,10 +161,10 @@ export default function PrayerScreen() {
 
       {nextPrayer && store.location ? (
         <View style={{ backgroundColor: "#1D654B", borderRadius: 22, padding: 20, gap: 7 }}>
-          <Text style={{ color: "#D7EBDD", textAlign: "right", fontSize: 13, fontWeight: "600" }}>الصلاة القادمة</Text>
-          <Text style={{ color: "#FFFFFF", textAlign: "right", fontSize: 25, fontWeight: "800" }}>{PRAYER_LABELS[nextPrayer.id]}</Text>
-          <Text style={{ color: "#FFFFFF", textAlign: "right", fontSize: 17, fontWeight: "700" }}>{formatPrayerTime(nextPrayer.time, store.location.timeZone)}</Text>
-          <Text style={{ color: "#F0DFAE", textAlign: "right", fontSize: 27, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{formatCountdown(nextPrayer.time, now)}</Text>
+          <Text style={{ color: "#D7EBDD", textAlign: startAlign(), fontSize: 13, fontWeight: "600" }}>الصلاة القادمة</Text>
+          <Text style={{ color: "#FFFFFF", textAlign: startAlign(), fontSize: 25, fontWeight: "800" }}>{PRAYER_LABELS[nextPrayer.id]}</Text>
+          <Text style={{ color: "#FFFFFF", textAlign: startAlign(), fontSize: 17, fontWeight: "700" }}>{formatPrayerTime(nextPrayer.time, store.location.timeZone)}</Text>
+          <Text style={{ color: "#F0DFAE", textAlign: startAlign(), fontSize: 27, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{formatCountdown(nextPrayer.time, now)}</Text>
           <View style={{ height: 1, backgroundColor: "rgba(255,255,255,0.24)", marginVertical: 3 }} />
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 7 }}>
             <Text style={{ color: "#FFFFFF", fontSize: 13 }}>{store.location.name}</Text>
@@ -198,7 +199,7 @@ export default function PrayerScreen() {
         }) : null}
       </SulyCard>
 
-      {alertNotice ? <Text style={{ color: colors.gold, textAlign: "right", lineHeight: 21 }}>{alertNotice}</Text> : null}
+      {alertNotice ? <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: 21 }}>{alertNotice}</Text> : null}
 
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
@@ -244,27 +245,27 @@ export default function PrayerScreen() {
               </View>
             );
           })}
-          {Platform.OS === "web" ? <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>التنبيهات متاحة على تطبيق أندرويد.</Text> : null}
+          {Platform.OS === "web" ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>التنبيهات متاحة على تطبيق أندرويد.</Text> : null}
         </SulyCard>
       ) : (
         <SulyCard>
-          <Text style={{ color: colors.text, fontWeight: "700", fontSize: 17, textAlign: "right" }}>أضف مدينتك لحساب المواقيت</Text>
-          <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>يمكنك السماح باستخدام موقعك أو اختيار مدينة يدويًا. يعمل الحساب على الجهاز ولا يحتاج إلى اتصال.</Text>
+          <Text style={{ color: colors.text, fontWeight: "700", fontSize: 17, textAlign: startAlign() }}>أضف مدينتك لحساب المواقيت</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>يمكنك السماح باستخدام موقعك أو اختيار مدينة يدويًا. يعمل الحساب على الجهاز ولا يحتاج إلى اتصال.</Text>
           <SulyButton title="إعداد الموقع وطريقة الحساب" onPress={() => router.push("/settings")} />
         </SulyCard>
       )}
 
-      <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: "right", marginTop: 2 }}>أدوات الصلاة</Text>
-      <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>
+      <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: startAlign(), marginTop: 2 }}>أدوات الصلاة</Text>
+      <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
         {PRAYER_TOOLS.map((item) => (
           <Pressable key={item.route} onPress={() => router.push(item.route)} accessibilityRole="button" style={{ flex: 1, minWidth: "30%", minHeight: 100, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 12, justifyContent: "center", alignItems: "flex-end", gap: 8 }}>
             <MaterialCommunityIcons name={item.icon} size={23} color={colors.gold} />
-            <Text style={{ color: colors.text, fontSize: 13, fontWeight: "700", textAlign: "right" }}>{item.title}</Text>
+            <Text style={{ color: colors.text, fontSize: 13, fontWeight: "700", textAlign: startAlign() }}>{item.title}</Text>
           </Pressable>
         ))}
       </View>
 
-      <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: "right", marginTop: 2 }}>النوافل (اختياري)</Text>
+      <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: startAlign(), marginTop: 2 }}>النوافل (اختياري)</Text>
       <SulyCard>
         {NAFILAH.map((item) => {
           const selected = (store.naflLogs[selectedDay] ?? []).includes(item.id);

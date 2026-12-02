@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { BEFORE_ACT_SITUATIONS, resolveBeforeActLink } from "@/lib/content/before-act-data";
 import { FloatingBackButton, ScreenHeading, SulyCard, useFloatingBack, useSulyTheme, contentColumn } from "@/components/suly-ui";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -19,11 +20,11 @@ export default function BeforeActScreen() {
         <ScreenHeading title="قبل أن تقدم" subtitle="موقف أنت مقبل عليه؟ راجع هذه الدروس أولًا، فكل رابط يفتح درسًا موثقًا في قسمه." showBack />
         {BEFORE_ACT_SITUATIONS.map((situation) => (
           <SulyCard key={situation.id} style={{ backgroundColor: colors.card, gap: 6 }}>
-            <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 10 }}>
+            <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10 }}>
               <MaterialCommunityIcons name={situation.icon as IconName} size={22} color={colors.gold} />
               <View style={{ flex: 1, alignItems: "flex-end" }}>
                 <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800" }}>{situation.title}</Text>
-                <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{situation.intro}</Text>
+                <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{situation.intro}</Text>
               </View>
             </View>
             {situation.links.map((link) => {
@@ -35,10 +36,10 @@ export default function BeforeActScreen() {
                   onPress={() => router.push({ pathname: resolved.route, params: { section: resolved.sectionId, topic: resolved.topicId } } as never)}
                   accessibilityRole="button"
                   accessibilityLabel={`${resolved.title}، من قسم ${resolved.sectionTitle}`}
-                  style={{ flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between", gap: 8, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8, minHeight: 40 }}
+                  style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 8, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8, minHeight: 40 }}
                 >
                   <View style={{ flex: 1, alignItems: "flex-end" }}>
-                    <Text style={{ color: colors.text, fontSize: 14, fontWeight: "700", textAlign: "right" }}>{resolved.title}</Text>
+                    <Text style={{ color: colors.text, fontSize: 14, fontWeight: "700", textAlign: startAlign() }}>{resolved.title}</Text>
                     <Text style={{ color: colors.muted, fontSize: 11 }}>{resolved.sectionTitle}</Text>
                   </View>
                   <MaterialCommunityIcons name="chevron-left" size={20} color={colors.gold} />
@@ -47,7 +48,7 @@ export default function BeforeActScreen() {
             })}
           </SulyCard>
         ))}
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right", lineHeight: 20 }}>هذه ترشيحات للدروس الموجودة في التطبيق، وليست فتوى في حالتك الخاصة؛ وفي الحالات الخاصة اسأل عالمًا.</Text>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), lineHeight: 20 }}>هذه ترشيحات للدروس الموجودة في التطبيق، وليست فتوى في حالتك الخاصة؛ وفي الحالات الخاصة اسأل عالمًا.</Text>
       </ScrollView>
       <FloatingBackButton visible={floating.visible} />
     </SafeAreaView>

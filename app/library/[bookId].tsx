@@ -6,6 +6,7 @@ import * as Clipboard from "expo-clipboard";
 import { AppScreen, ScreenHeading, SulyCard, SulyInput, useSulyTheme, contentColumn } from "@/components/suly-ui";
 import { getPack } from "@/lib/library/registry";
 import { searchEntries } from "@/lib/library/search";
+import { startAlign } from "@/lib/i18n";
 
 export default function LibraryBookScreen() {
   const { bookId } = useLocalSearchParams<{ bookId: string }>();
@@ -21,7 +22,7 @@ export default function LibraryBookScreen() {
       <AppScreen>
         <ScreenHeading title="المكتبة" showBack />
         <SulyCard>
-          <Text style={{ color: colors.text, fontSize: 16, textAlign: "right" }}>الكتاب غير موجود</Text>
+          <Text style={{ color: colors.text, fontSize: 16, textAlign: startAlign() }}>الكتاب غير موجود</Text>
         </SulyCard>
       </AppScreen>
     );
@@ -38,7 +39,7 @@ export default function LibraryBookScreen() {
         contentContainerStyle={{ ...contentColumn, gap: 12, paddingBottom: 24 }}
         ListEmptyComponent={
           <SulyCard>
-            <Text style={{ color: colors.muted, textAlign: "right" }}>لا توجد نتائج</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign() }}>لا توجد نتائج</Text>
           </SulyCard>
         }
         renderItem={({ item }) => (
@@ -48,10 +49,10 @@ export default function LibraryBookScreen() {
                 <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800" }}>{item.chapter}</Text>
               </View>
             ) : null}
-            {item.title ? <Text style={{ color: colors.text, fontWeight: "800", textAlign: "right" }}>{item.title}</Text> : null}
-            <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 38, textAlign: "right", fontFamily: "Amiri" }}>{item.text}</Text>
-            {item.narrator ? <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>الراوي: {item.narrator}</Text> : null}
-            <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: "right" }}>{item.reference}</Text>
+            {item.title ? <Text style={{ color: colors.text, fontWeight: "800", textAlign: startAlign() }}>{item.title}</Text> : null}
+            <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 38, textAlign: startAlign(), fontFamily: "Amiri" }}>{item.text}</Text>
+            {item.narrator ? <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>الراوي: {item.narrator}</Text> : null}
+            <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{item.reference}</Text>
             <Pressable
               onPress={async () => {
                 const copied = await Clipboard.setStringAsync([item.text, item.narrator ? "الراوي: " + item.narrator : "", item.reference].filter(Boolean).join("\n"));

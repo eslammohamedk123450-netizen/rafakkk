@@ -7,6 +7,7 @@ import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, useSulyTheme
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
 import { ad } from "@/lib/arabic-digits";
+import { startAlign } from "@/lib/i18n";
 
 const categories = [
   { id: "morning", label: "الصباح" },
@@ -127,7 +128,7 @@ export default function AdhkarScreen() {
         }
       />
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <Text style={{ color: colors.text, fontWeight: "700", textAlign: "right", fontSize: 17 }}>عداد التسبيح</Text>
+        <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign(), fontSize: 17 }}>عداد التسبيح</Text>
         <Text style={{ color: colors.gold, fontSize: 34, fontWeight: "800", textAlign: "center" }}>{store.tasbeehCounts[today] ?? 0}</Text>
         {store.tasbeehGoal ? <><ProgressBar value={store.tasbeehCounts[today] ?? 0} max={store.tasbeehGoal} color={colors.gold} /><Text style={{ color: colors.muted, textAlign: "center" }}>هدفك الاختياري: {store.tasbeehGoal}</Text></> : <Text style={{ color: colors.muted, textAlign: "center" }}>لا يوجد هدف يومي محدد</Text>}
         <View style={{ flexDirection: "row", gap: 10 }}>
@@ -139,7 +140,7 @@ export default function AdhkarScreen() {
       <IconChipGrid items={categories.map((item) => ({ ...item, icon: CATEGORY_ICONS[item.id] ?? "star-outline" }))} selected={category} onSelect={setCategory} />
 
       {visibleEntries.length === 0 ? (
-        <SulyCard><Text style={{ color: colors.text, fontWeight: "700", textAlign: "right" }}>{category === "favorites" ? "لا توجد أذكار مفضلة بعد" : category === "custom" ? "لم تضف أذكارًا مخصصة بعد" : "لا يوجد محتوى في هذا القسم حاليًا"}</Text><Text style={{ color: colors.muted, textAlign: "right", lineHeight: 21 }}>يمكنك إضافة نصوصك الخاصة أو تحديث المكتبة عند توفر حزمة منشورة. المحتوى الأساسي المتوفر يعمل دون اتصال.</Text></SulyCard>
+        <SulyCard><Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>{category === "favorites" ? "لا توجد أذكار مفضلة بعد" : category === "custom" ? "لم تضف أذكارًا مخصصة بعد" : "لا يوجد محتوى في هذا القسم حاليًا"}</Text><Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>يمكنك إضافة نصوصك الخاصة أو تحديث المكتبة عند توفر حزمة منشورة. المحتوى الأساسي المتوفر يعمل دون اتصال.</Text></SulyCard>
       ) : visibleEntries.map((entry) => {
         const count = todayCounts[entry.id] ?? 0;
         const favorite = store.favorites.includes(entry.id);
@@ -147,12 +148,12 @@ export default function AdhkarScreen() {
           <SulyCard key={entry.id}>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
               <Pressable onPress={() => toggleFavorite(entry.id)} accessibilityLabel={favorite ? "إزالة من المفضلة" : "إضافة إلى المفضلة"} style={{ padding: 5 }}><MaterialCommunityIcons name={favorite ? "heart" : "heart-outline"} size={22} color={favorite ? colors.gold : colors.muted} /></Pressable>
-              <View style={{ flex: 1, alignItems: "flex-end", marginRight: 8 }}><Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: "right" }}>{entry.title}</Text>{entry.repetition ? <Text style={{ color: colors.gold, fontSize: 12, marginTop: 3 }}>{entry.repetition}</Text> : null}</View>
+              <View style={{ flex: 1, alignItems: "flex-end", marginRight: 8 }}><Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: startAlign() }}>{entry.title}</Text>{entry.repetition ? <Text style={{ color: colors.gold, fontSize: 12, marginTop: 3 }}>{entry.repetition}</Text> : null}</View>
             </View>
-            <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 38, textAlign: "right", fontFamily: "Amiri" }}>{entry.body}</Text>
+            <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 38, textAlign: startAlign(), fontFamily: "Amiri" }}>{entry.body}</Text>
             <View style={{ padding: 11, borderRadius: 13, backgroundColor: colors.card, gap: 4 }}>
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceReference}</Text>
-              {entry.authenticity && entry.authenticity !== "مخصص" ? <Text style={{ color: colors.accent, fontSize: 12, textAlign: "right" }}>الحكم المنقول: {entry.authenticity}</Text> : <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>نص مخصص؛ لم تتم مراجعته كمصدر ديني.</Text>}
+              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{entry.sourceReference}</Text>
+              {entry.authenticity && entry.authenticity !== "مخصص" ? <Text style={{ color: colors.accent, fontSize: 12, textAlign: startAlign() }}>الحكم المنقول: {entry.authenticity}</Text> : <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>نص مخصص؛ لم تتم مراجعته كمصدر ديني.</Text>}
             </View>
             <SulyButton title={`سجّل الذكر · ${ad(count)} اليوم`} secondary onPress={() => addCount(entry.id)} />
           </SulyCard>
@@ -162,8 +163,8 @@ export default function AdhkarScreen() {
       <Modal visible={showComposer} transparent animationType="fade" onRequestClose={() => setShowComposer(false)}>
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.55)", justifyContent: "center", padding: 20 }}>
           <SulyCard>
-            <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: "right" }}>ذكر مخصص</Text>
-            <Text style={{ color: colors.muted, textAlign: "right" }}>يُحفظ هذا النص على جهازك ويُعرض بوضوح على أنه مخصص ولم يُراجع كمصدر ديني.</Text>
+            <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: startAlign() }}>ذكر مخصص</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign() }}>يُحفظ هذا النص على جهازك ويُعرض بوضوح على أنه مخصص ولم يُراجع كمصدر ديني.</Text>
             <SulyInput label="العنوان" value={customTitle} onChangeText={setCustomTitle} placeholder="عنوان الذكر" />
             <SulyInput label="النص" value={customBody} onChangeText={setCustomBody} placeholder="اكتب النص الذي تريد حفظه" multiline />
             <SulyButton title="حفظ على هذا الجهاز" onPress={addCustom} disabled={!customTitle.trim() || !customBody.trim()} />

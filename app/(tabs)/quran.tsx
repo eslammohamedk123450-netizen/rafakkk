@@ -7,6 +7,7 @@ import { localDateKey, useAppStore } from "@/lib/app-store";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
 import { ad } from "@/lib/arabic-digits";
 import { summarizeKhatma } from "@/lib/quran/khatma";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 const modes = [
   { id: "pages", label: "صفحات", unit: "صفحة" },
@@ -79,57 +80,57 @@ export default function QuranScreen() {
   return (
     <AppScreen>
       <ScreenHeading title="القرآن" subtitle="وردك اليومي وخيارات القراءة والاستماع" action={<Pressable onPress={() => router.push("/settings")}><Text style={{ color: colors.gold, fontWeight: "700" }}>الإعدادات</Text></Pressable>} />
-      <View style={{ flexDirection: "row-reverse", gap: 10 }}>
+      <View style={{ flexDirection: rowDir(), gap: 10 }}>
         <Pressable onPress={() => router.push("/quran-reader" as Href)} accessibilityRole="button" style={{ flex: 1, minHeight: 104, borderRadius: 18, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, padding: 14, justifyContent: "center", gap: 8 }}>
           <MaterialCommunityIcons name="book-open-variant" size={24} color={colors.gold} />
-          <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: "right" }}>افتح المصحف</Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>آخر صفحة: {lastPage}</Text>
+          <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: startAlign() }}>افتح المصحف</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>آخر صفحة: {lastPage}</Text>
         </Pressable>
         <Pressable onPress={() => router.push("/audio")} accessibilityRole="button" style={{ flex: 1, minHeight: 104, borderRadius: 18, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, padding: 14, justifyContent: "center", alignItems: "flex-end", gap: 8 }}>
           <MaterialCommunityIcons name="headphones" size={24} color={colors.gold} />
-          <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: "right" }}>التلاوات والإذاعة</Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>القراء والمحطات</Text>
+          <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: startAlign() }}>التلاوات والإذاعة</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>القراء والمحطات</Text>
         </Pressable>
       </View>
       <SulyCard style={{ backgroundColor: colors.card, gap: 14 }}>
-        <Text style={{ color: colors.muted, textAlign: "right" }}>ورد اليوم</Text>
-        <Text style={{ color: colors.text, textAlign: "right", fontSize: 19, fontWeight: "700" }}>{goalCaption}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign() }}>ورد اليوم</Text>
+        <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 19, fontWeight: "700" }}>{goalCaption}</Text>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Text style={{ color: colors.muted }}>متبقي {ad(remaining)} {selectedMode.unit}</Text><Text style={{ color: colors.text, fontSize: 27, fontWeight: "800" }}>{ad(progress)} / {ad(store.quranPlan.target)}</Text></View>
         <ProgressBar value={progress} max={store.quranPlan.target} color={colors.gold} />
-        <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>الصفحات التي سجّلت قراءتها اليوم: {ad(pagesReadToday)}</Text>
-        {store.quranPlan.targetEndDate ? <Text style={{ color: colors.muted, textAlign: "right" }}>موعد هدف الختم: {store.quranPlan.targetEndDate}{endDateDays !== null ? endDateDays >= 0 ? ` · متبقٍ ${ad(endDateDays)} يومًا` : " · تجاوز الموعد المحدد" : ""}</Text> : null}
-        {store.quranPlan.mode === "pages" ? <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>يُحدّث تقدم الصفحات تلقائيًا عند تسجيل قراءة الصفحة في المصحف.</Text> : <View style={{ flexDirection: "row", gap: 10 }}><SulyButton title={`أتممت ${store.quranPlan.mode === "minutes" ? "١٠ دقائق" : "وحدة واحدة"}`} onPress={() => addProgress(store.quranPlan.mode === "minutes" ? 10 : 1)} /><View style={{ width: 92 }}><SulyButton title="تراجع" secondary onPress={() => addProgress(store.quranPlan.mode === "minutes" ? -10 : -1)} /></View></View>}
-        <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>التقدم محفوظ على هذا الجهاز، ويمكن تعديله في أي وقت.</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>الصفحات التي سجّلت قراءتها اليوم: {ad(pagesReadToday)}</Text>
+        {store.quranPlan.targetEndDate ? <Text style={{ color: colors.muted, textAlign: startAlign() }}>موعد هدف الختم: {store.quranPlan.targetEndDate}{endDateDays !== null ? endDateDays >= 0 ? ` · متبقٍ ${ad(endDateDays)} يومًا` : " · تجاوز الموعد المحدد" : ""}</Text> : null}
+        {store.quranPlan.mode === "pages" ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>يُحدّث تقدم الصفحات تلقائيًا عند تسجيل قراءة الصفحة في المصحف.</Text> : <View style={{ flexDirection: "row", gap: 10 }}><SulyButton title={`أتممت ${store.quranPlan.mode === "minutes" ? "١٠ دقائق" : "وحدة واحدة"}`} onPress={() => addProgress(store.quranPlan.mode === "minutes" ? 10 : 1)} /><View style={{ width: 92 }}><SulyButton title="تراجع" secondary onPress={() => addProgress(store.quranPlan.mode === "minutes" ? -10 : -1)} /></View></View>}
+        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>التقدم محفوظ على هذا الجهاز، ويمكن تعديله في أي وقت.</Text>
       </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card, gap: 12 }}>
-        <Text style={{ color: colors.text, textAlign: "right", fontWeight: "700", fontSize: 18 }}>ختمتك</Text>
+        <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700", fontSize: 18 }}>ختمتك</Text>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Text style={{ color: colors.muted }}>متبقي {ad(khatma.pagesRemaining)} صفحة</Text><Text style={{ color: colors.text, fontSize: 24, fontWeight: "800" }}>{ad(khatma.pagesRead)} / ٦٠٤</Text></View>
         <ProgressBar value={khatma.pagesRead} max={604} color={colors.gold} />
-        <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>أنجزت {ad(khatma.percent)} بالمئة من المصحف. تُحسب الصفحات التي تسجّل قراءتها في المصحف دون تكرار.</Text>
-        {khatma.completed ? <Text style={{ color: colors.gold, textAlign: "right", fontWeight: "700" }}>تمت الختمة، تقبّل الله منك. يمكنك أن تبدأ ختمة جديدة.</Text> : khatma.daysToFinish !== null ? <Text style={{ color: colors.muted, textAlign: "right" }}>بوردك الحالي تختم بعد نحو {ad(khatma.daysToFinish)} يومًا.</Text> : <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>اختر الصفحات أو الأجزاء وحدةً للورد ليُقدَّر موعد الختم.</Text>}
-        {khatma.pagesPerDayNeeded !== null ? <Text style={{ color: colors.muted, textAlign: "right" }}>لتختم في موعدك تحتاج نحو {ad(khatma.pagesPerDayNeeded)} صفحة يوميًا.</Text> : null}
-        {(store.quranPlan.khatmasCompleted ?? 0) > 0 ? <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>الختمات المكتملة: {ad(store.quranPlan.khatmasCompleted ?? 0)}</Text> : null}
+        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>أنجزت {ad(khatma.percent)} بالمئة من المصحف. تُحسب الصفحات التي تسجّل قراءتها في المصحف دون تكرار.</Text>
+        {khatma.completed ? <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "700" }}>تمت الختمة، تقبّل الله منك. يمكنك أن تبدأ ختمة جديدة.</Text> : khatma.daysToFinish !== null ? <Text style={{ color: colors.muted, textAlign: startAlign() }}>بوردك الحالي تختم بعد نحو {ad(khatma.daysToFinish)} يومًا.</Text> : <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>اختر الصفحات أو الأجزاء وحدةً للورد ليُقدَّر موعد الختم.</Text>}
+        {khatma.pagesPerDayNeeded !== null ? <Text style={{ color: colors.muted, textAlign: startAlign() }}>لتختم في موعدك تحتاج نحو {ad(khatma.pagesPerDayNeeded)} صفحة يوميًا.</Text> : null}
+        {(store.quranPlan.khatmasCompleted ?? 0) > 0 ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>الختمات المكتملة: {ad(store.quranPlan.khatmasCompleted ?? 0)}</Text> : null}
         {khatma.completed || khatma.pagesRead > 0 ? <SulyButton title={khatma.completed ? "ابدأ ختمة جديدة" : "ابدأ الختمة من جديد"} secondary={!khatma.completed} onPress={startNewKhatma} /> : null}
       </SulyCard>
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontWeight: "700", fontSize: 18, textAlign: "right" }}>خطة الورد</Text>
-        <Text style={{ color: colors.muted, textAlign: "right" }}>اختر ما يناسبك من صفحات أو أجزاء أو وقت قراءة أو مقاطع محددة.</Text>
-        <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>{modes.map((item) => <TinyTag key={item.id} title={item.label} selected={mode === item.id} onPress={() => setMode(item.id)} />)}</View>
+        <Text style={{ color: colors.text, fontWeight: "700", fontSize: 18, textAlign: startAlign() }}>خطة الورد</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign() }}>اختر ما يناسبك من صفحات أو أجزاء أو وقت قراءة أو مقاطع محددة.</Text>
+        <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>{modes.map((item) => <TinyTag key={item.id} title={item.label} selected={mode === item.id} onPress={() => setMode(item.id)} />)}</View>
         <SulyInput label={mode === "surah" ? "عدد المقاطع/السور المستهدف يوميًا" : `الهدف اليومي (${selectedMode.unit})`} value={target} onChangeText={setTarget} keyboardType="number-pad" />
         {mode === "surah" ? <><SulyInput label="اسم السورة أو مجموعة السور" value={surahName} onChangeText={setSurahName} placeholder="مثال: سورة الملك" /><SulyInput label="المقطع أو حدود القراءة" value={passage} onChangeText={setPassage} placeholder="مثال: من الآية ... إلى ..." /></> : null}
         <SulyInput label="عدد جلسات القراءة يوميًا" value={sessions} onChangeText={setSessions} keyboardType="number-pad" />
         <SulyInput label="مواعيد الجلسات (افصل بينها بفاصلة)" value={times} onChangeText={setTimes} placeholder="08:00، 18:00" />
         <SulyInput label="موعد هدف الختم (اختياري)" value={endDate} onChangeText={setEndDate} placeholder="2026-12-31" />
         <SulyButton title="حفظ الخطة" onPress={savePlan} />
-        {notice ? <Text style={{ color: colors.gold, textAlign: "right" }}>{notice}</Text> : null}
+        {notice ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{notice}</Text> : null}
       </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <Text style={{ color: colors.text, textAlign: "right", fontWeight: "700" }}>جلساتك لهذا اليوم</Text>
-        <Text style={{ color: colors.muted, textAlign: "right" }}>عدد الجلسات: {store.quranPlan.sessionsPerDay}</Text>
-        {store.quranPlan.sessionTimes.length ? <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 8 }}>{store.quranPlan.sessionTimes.map((time, index) => <View key={`${time}-${index}`} style={{ paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, backgroundColor: colors.surface }}><Text style={{ color: colors.text }}>{time}</Text></View>)}</View> : <Text style={{ color: colors.muted, textAlign: "right" }}>لم تُحدد مواعيد للجلسات.</Text>}
+        <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700" }}>جلساتك لهذا اليوم</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign() }}>عدد الجلسات: {store.quranPlan.sessionsPerDay}</Text>
+        {store.quranPlan.sessionTimes.length ? <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>{store.quranPlan.sessionTimes.map((time, index) => <View key={`${time}-${index}`} style={{ paddingVertical: 8, paddingHorizontal: 12, borderRadius: 999, backgroundColor: colors.surface }}><Text style={{ color: colors.text }}>{time}</Text></View>)}</View> : <Text style={{ color: colors.muted, textAlign: startAlign() }}>لم تُحدد مواعيد للجلسات.</Text>}
       </SulyCard>
     </AppScreen>
   );

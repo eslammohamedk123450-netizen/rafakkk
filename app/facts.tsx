@@ -5,6 +5,7 @@ import { AppScreen, ScreenHeading, SulyButton, SulyCard, TinyTag, useSulyTheme }
 import { FACT_CATEGORIES, factsIn, type FactCategoryId } from "@/lib/content/facts-data";
 import { buildQuiz } from "@/lib/content/facts-quiz";
 import { ad } from "@/lib/arabic-digits";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 const CHIPS: IconChip[] = [
   { id: "all", label: "الكل", icon: "view-grid-outline" },
@@ -37,32 +38,32 @@ export default function FactsScreen() {
       <ScreenHeading showBack title="معلومات سريعة" subtitle="أرقام وحقائق من المصحف وحصن المسلم، ثم اختبر نفسك." />
       <View style={{ gap: 12 }}>
         <IconChipGrid items={CHIPS} selected={category} onSelect={(id) => restart(id as FactCategoryId | "all")} />
-        <View style={{ flexDirection: "row-reverse", gap: 8 }}>
+        <View style={{ flexDirection: rowDir(), gap: 8 }}>
           <TinyTag title="تصفح" selected={mode === "browse"} onPress={() => setMode("browse")} />
           <TinyTag title="اختبر نفسك" selected={mode === "quiz"} onPress={() => { setMode("quiz"); restart(); }} />
         </View>
-        <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>{note}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{note}</Text>
 
         {mode === "browse" ? (
           <View style={{ gap: 10 }}>
             {facts.slice(0, shown).map((fact) => (
               <SulyCard key={fact.id}>
-                <Text style={{ color: colors.text, textAlign: "right", fontSize: 16, lineHeight: 28, fontFamily: "Amiri" }}>{fact.question}</Text>
-                <Text style={{ color: colors.gold, textAlign: "right", fontSize: 20, fontWeight: "800", marginTop: 4 }}>{fact.answer}</Text>
-                <Text style={{ color: colors.muted, textAlign: "right", fontSize: 11, marginTop: 4 }}>{fact.source}</Text>
+                <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 16, lineHeight: 28, fontFamily: "Amiri" }}>{fact.question}</Text>
+                <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 20, fontWeight: "800", marginTop: 4 }}>{fact.answer}</Text>
+                <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11, marginTop: 4 }}>{fact.source}</Text>
               </SulyCard>
             ))}
             {shown < facts.length ? <SulyButton title={`عرض المزيد (${facts.length - shown})`} secondary onPress={() => setShown((n) => n + PAGE)} /> : null}
           </View>
         ) : done ? (
           <SulyCard>
-            <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, fontWeight: "800" }}>نتيجتك: {ad(score)} من {ad(quiz.length)}</Text>
+            <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 18, fontWeight: "800" }}>نتيجتك: {ad(score)} من {ad(quiz.length)}</Text>
             <View style={{ marginTop: 10 }}><SulyButton title="اختبار جديد" onPress={() => restart()} /></View>
           </SulyCard>
         ) : (
           <SulyCard>
-            <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>السؤال {ad(index + 1)} من {ad(quiz.length)}</Text>
-            <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, lineHeight: 30, fontFamily: "Amiri", marginTop: 6 }}>{q.fact.question}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>السؤال {ad(index + 1)} من {ad(quiz.length)}</Text>
+            <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 18, lineHeight: 30, fontFamily: "Amiri", marginTop: 6 }}>{q.fact.question}</Text>
             <View style={{ gap: 8, marginTop: 10 }}>
               {q.options.map((option, i) => {
                 const right = chosen !== null && i === q.correctIndex;
@@ -75,14 +76,14 @@ export default function FactsScreen() {
                     onPress={() => { setChosen(i); if (i === q.correctIndex) setScore((s) => s + 1); }}
                     style={{ borderWidth: 1, borderRadius: 14, padding: 12, borderColor: right ? colors.gold : wrong ? "#b3261e" : colors.border, backgroundColor: right ? colors.card : "transparent" }}
                   >
-                    <Text style={{ color: colors.text, textAlign: "right", fontSize: 15 }}>{option}</Text>
+                    <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 15 }}>{option}</Text>
                   </Pressable>
                 );
               })}
             </View>
             {chosen !== null ? (
               <View style={{ marginTop: 10 }}>
-                <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>{q.fact.source}</Text>
+                <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{q.fact.source}</Text>
                 <View style={{ marginTop: 8 }}><SulyButton title={index + 1 < quiz.length ? "التالي" : "النتيجة"} onPress={() => { setIndex((n) => n + 1); setChosen(null); }} /></View>
               </View>
             ) : null}

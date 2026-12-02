@@ -10,6 +10,7 @@ import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
 import { HadithSharhButton } from "@/components/hadith-sharh";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme, contentColumn } from "@/components/suly-ui";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -103,9 +104,9 @@ function SectionCard({ section, onPress }: { section: FamilySection; onPress: ()
         <View style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
           <MaterialCommunityIcons name={SECTION_ICONS[section.id] ?? "bookmark-outline"} size={25} color={colors.gold} />
         </View>
-        <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: "right", lineHeight: 27, fontFamily: "Amiri-Bold" }}>{section.title}</Text>
-        <Text numberOfLines={4} style={{ color: colors.muted, fontSize: 12.5, textAlign: "right", lineHeight: 22, fontFamily: "Amiri" }}>{section.description}</Text>
-        <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: "right" }}>
+        <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: startAlign(), lineHeight: 27, fontFamily: "Amiri-Bold" }}>{section.title}</Text>
+        <Text numberOfLines={4} style={{ color: colors.muted, fontSize: 12.5, textAlign: startAlign(), lineHeight: 22, fontFamily: "Amiri" }}>{section.description}</Text>
+        <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>
           {sectionCountLabel(section)}
         </Text>
       </View>
@@ -126,8 +127,8 @@ function TopicCard({ topic, onPress }: { topic: FamilyTopic; onPress: () => void
         <View style={{ width: 44, height: 44, borderRadius: 15, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
           <MaterialCommunityIcons name={topic.icon as IconName} size={23} color={colors.gold} />
         </View>
-        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: "right", lineHeight: 26, fontFamily: "Amiri-Bold" }}>{topic.title}</Text>
-        <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: "right" }}>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: startAlign(), lineHeight: 26, fontFamily: "Amiri-Bold" }}>{topic.title}</Text>
+        <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: startAlign() }}>
           {topic.lecture ? arabicCount(topic.lecture.chapters.length, { one: "فصل واحد", two: "فصلان", few: "فصول", many: "فصلًا" }) : arabicCount(topic.items.length, { one: "نص واحد", two: "نصّان", few: "نصوص", many: "نصًّا" })}
         </Text>
       </View>
@@ -139,14 +140,14 @@ function StepCard({ step, index }: { step: FamilyStep; index: number }) {
   const { colors } = useSulyTheme();
   return (
     <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
-      <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 9 }}>
+      <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 9 }}>
         <View style={{ width: 28, height: 28, borderRadius: 10, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
           <Text style={{ color: colors.gold, fontWeight: "900", fontSize: 12 }}>{toArabicDigits(index + 1)}</Text>
         </View>
-        <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: "right", flex: 1, fontFamily: "Amiri-Bold" }}>{step.title}</Text>
+        <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: startAlign(), flex: 1, fontFamily: "Amiri-Bold" }}>{step.title}</Text>
       </View>
-      <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{step.text}</Text>
-      <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>{step.reference}</Text>
+      <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{step.text}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, fontWeight: "700" }}>{step.reference}</Text>
     </View>
   );
 }
@@ -159,30 +160,30 @@ function LectureView({ lecture }: { lecture: FamilyLecture }) {
     <>
       {lecture.intro ? (
         <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16 }}>
-          <Text style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{lecture.intro}</Text>
+          <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{lecture.intro}</Text>
         </View>
       ) : null}
       {lecture.chapters.map((chapter, index) => (
         <View key={index} style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 12 }}>
-          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 12 }}>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 12 }}>
             <View style={{ width: 46, height: 46, borderRadius: 16, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
               <MaterialCommunityIcons name={chapter.icon as IconName} size={24} color={colors.gold} />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: "right" }}>{"الفصل " + (CHAPTER_ORDINALS[index] ?? toArabicDigits(index + 1))}</Text>
-              <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: "right", lineHeight: 30, fontFamily: "Amiri-Bold" }}>{chapter.title}</Text>
+              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: startAlign() }}>{"الفصل " + (CHAPTER_ORDINALS[index] ?? toArabicDigits(index + 1))}</Text>
+              <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: startAlign(), lineHeight: 30, fontFamily: "Amiri-Bold" }}>{chapter.title}</Text>
             </View>
           </View>
           {chapter.paragraphs.map((paragraph, i) => (
-            <Text key={i} style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
+            <Text key={i} style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
           ))}
         </View>
       ))}
       {lecture.sources.length > 0 ? (
         <View style={{ paddingHorizontal: 6, gap: 2 }}>
-          <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "800", textAlign: "right" }}>المصادر</Text>
+          <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "800", textAlign: startAlign() }}>المصادر</Text>
           {lecture.sources.map((source, i) => (
-            <Text key={i} style={{ color: colors.muted, fontSize: 11, lineHeight: 18, textAlign: "right" }}>{source}</Text>
+            <Text key={i} style={{ color: colors.muted, fontSize: 11, lineHeight: 18, textAlign: startAlign() }}>{source}</Text>
           ))}
         </View>
       ) : null}
@@ -194,20 +195,20 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
   const { colors } = useSulyTheme();
   return (
     <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
-      <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 9 }}>
+      <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 9 }}>
         <View style={{ width: 28, height: 28, borderRadius: 10, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
           <Text style={{ color: colors.gold, fontWeight: "900", fontSize: 12 }}>{toArabicDigits(index + 1)}</Text>
         </View>
         <View style={{ flex: 1, height: 1, backgroundColor: colors.border }} />
         {item.type === "hadith" && isDisputedHadith(item.reference) ? (
-          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 5, backgroundColor: colors.card, borderColor: colors.gold, borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 5, backgroundColor: colors.card, borderColor: colors.gold, borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
             <MaterialCommunityIcons name="alert-circle-outline" size={14} color={colors.gold} />
             <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{DISPUTED_HADITH_LABEL}</Text>
           </View>
         ) : null}
       </View>
-      <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{item.text}</Text>
-      <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>{item.reference}</Text>
+      <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{item.text}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, fontWeight: "700" }}>{item.reference}</Text>
       {item.type === "hadith" ? <HadithSharhButton reference={item.reference} /> : null}
     </View>
   );
@@ -266,27 +267,27 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
         ) : activeTopic ? (
           <>
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
-              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الدرس</Text>
+              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>الدرس</Text>
               {activeTopic.plainLesson.text.split("\n\n").map((paragraph, index) => (
-                <Text key={index} style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
+                <Text key={index} style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
               ))}
             </View>
             {activeTopic.steps && activeTopic.steps.length > 0 ? (
               <>
-                <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: "right" }}>الخطوات</Text>
+                <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>الخطوات</Text>
                 {activeTopic.steps.map((step, index) => (
                   <StepCard key={activeTopic.id + "-step-" + index} step={step} index={index} />
                 ))}
               </>
             ) : null}
-            <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: "right" }}>الأدلة</Text>
+            <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>الأدلة</Text>
             {activeTopic.items.map((item, index) => (
               <EvidenceCard key={activeTopic.id + "-" + index} item={item} index={index} />
             ))}
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
-              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الشرح</Text>
-              <Text style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.lesson.text}</Text>
-              <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>
+              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>الشرح</Text>
+              <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.lesson.text}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, fontWeight: "700" }}>
                 {activeTopic.lesson.reference}
               </Text>
             </View>
@@ -301,11 +302,11 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
                 onPress={() => router.push(action.route as never)}
                 style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1, backgroundColor: colors.card, borderColor: colors.gold, borderWidth: 1, borderRadius: 20, padding: 14 })}
               >
-                <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 10 }}>
+                <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10 }}>
                   <MaterialCommunityIcons name={action.icon ?? "calculator-variant-outline"} size={26} color={colors.gold} />
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: "right", fontFamily: "Amiri-Bold" }}>{action.label}</Text>
-                    <Text style={{ color: colors.muted, fontSize: 12.5, textAlign: "right", fontFamily: "Amiri" }}>{action.hint}</Text>
+                    <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{action.label}</Text>
+                    <Text style={{ color: colors.muted, fontSize: 12.5, textAlign: startAlign(), fontFamily: "Amiri" }}>{action.hint}</Text>
                   </View>
                 </View>
               </Pressable>
@@ -314,7 +315,7 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
               const slice = activeSection.topics!.slice(row * 2, row * 2 + 2);
               if (slice.length === 0) return null;
               return (
-                <View key={row} style={{ flexDirection: "row-reverse", gap: 12 }}>
+                <View key={row} style={{ flexDirection: rowDir(), gap: 12 }}>
                   {slice.map((topic) => (
                     <TopicCard key={topic.id} topic={topic} onPress={() => setActiveTopicId(topic.id)} />
                   ))}
@@ -328,7 +329,7 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
             {Array.from({ length: Math.ceil(sections.length / 2) }, (_, row) => row).map((row) => {
               const slice = sections.slice(row * 2, row * 2 + 2);
               return (
-                <View key={row} style={{ flexDirection: "row-reverse", gap: 12 }}>
+                <View key={row} style={{ flexDirection: rowDir(), gap: 12 }}>
                   {slice.map((section) => (
                     <SectionCard key={section.id} section={section} onPress={() => setActiveSectionId(section.id)} />
                   ))}

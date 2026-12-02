@@ -3,6 +3,7 @@ import { AppState, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSulyTheme } from "@/components/suly-ui";
 import { clockParts } from "@/lib/clock";
+import { rowDir } from "@/lib/i18n";
 
 export const CLOCK_LABEL = "الساعة الآن";
 
@@ -26,10 +27,10 @@ export function LiveClock({ timeZone, placeName }: { timeZone?: string; placeNam
     <View
       accessibilityRole="timer"
       accessibilityLabel={`${CLOCK_LABEL} ${parts.text} ${parts.period === "ص" ? "صباحًا" : "مساءً"}`}
-      style={{ backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.gold + "66", paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between" }}
+      style={{ backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.gold + "66", paddingVertical: 12, paddingHorizontal: 16, flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between" }}
     >
       <View style={{ alignItems: "flex-end", gap: 2 }}>
-        <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 6 }}>
+        <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 6 }}>
           <MaterialCommunityIcons name="clock-outline" size={18} color={colors.gold} />
           <Text style={{ color: colors.muted, fontSize: 13 }}>{CLOCK_LABEL}</Text>
         </View>
