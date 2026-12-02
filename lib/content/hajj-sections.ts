@@ -5,7 +5,7 @@ const byId = (ids: string[]) => ids.map((id) => HAJJ_TOPICS.find((topic) => topi
 
 export const HAJJ_SECTIONS: FamilySection[] = [
   { id: "hajj-days", title: "خطوات الحج يومًا بيوم", description: "أنواع الحج، ثم أعمال أيام التروية وعرفة ومزدلفة والنحر والتشريق مرتبة.", topics: byId(["types", "tarwiya", "arafa-day", "muzdalifa-steps", "nahr-day", "tashreeq"]) },
-  { id: "hajj-umra", title: "العمرة", description: "حكم العمرة وسننها.", topics: byId(["umra-hukm", "umra-sunan", "fadl-makka"]) },
+  { id: "hajj-umra", title: "العمرة", description: "حكم العمرة وسننها وأوقاتها وأركانها، وفضل مكة.", topics: byId(["umra-hukm", "umra-sunan", "umra-awqat", "umra-arkan", "fadl-makka"]) },
   { id: "hajj-ihram", title: "الإحرام والتلبية", description: "لباس الإحرام للرجل والمرأة، وصيغة التلبية، ومحظورات الإحرام.", topics: byId(["ihram-clothes", "ghusl-ihram", "miqat-madina", "talbiya", "mahzurat"]) },
   { id: "hajj-tawaf-sai", title: "الطواف والسعي", description: "كيفية الطواف وواجباته، والسعي بين الصفا والمروة، والزحام والاستراحة.", topics: byId(["tawaf", "rakataa-tawaf", "tawaf-adwar", "qudum-arafa", "tawaf-wajibat", "sai", "crowd"]) },
   { id: "hajj-arafa-muz", title: "عرفة ومزدلفة", description: "وقت الوقوف بعرفة وحال النائم والمغمى عليه، وحكم المبيت بمزدلفة.", topics: byId(["wuquf", "mabit"]) },
