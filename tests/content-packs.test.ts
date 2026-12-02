@@ -199,3 +199,61 @@ describe("facts pack", () => {
     expect(factsIn("all").length).toBe(FACTS.length);
   });
 });
+
+describe("pack-aware screens, search and daily lesson", () => {
+  it("a newer sections pack replaces the built-in screen in search and daily lesson; clearing restores it", async () => {
+    const { BUILTIN_PACK_REVISIONS, PACK_SCHEMA: SCH } = await import("../lib/content-packs/core");
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    const { SCREENS, effectiveScreens, searchAll, buildSearchEntries } = await import("../lib/search");
+    const { buildDailyLessonCatalog } = await import("../lib/daily-lesson");
+    const base = buildSearchEntries().length;
+    const baseLessons = buildDailyLessonCatalog().length;
+    const target = SCREENS.find((s) => s.route === "/adab")!;
+    const id = "adab";
+    const section = { id: "s-test", title: "قسم تجريبي", description: "وصف", topics: [{ id: "t-test", title: "موضوع زنجبيلي فريد", icon: "star", plainLesson: { text: "نص مبسط" }, lesson: { text: "نص", reference: "مرجع" }, items: [] }] };
+    setLoadedPack(id, { schema: SCH, id, kind: "sections", revision: BUILTIN_PACK_REVISIONS[id] + 1, data: [section] });
+    expect(effectiveScreens().find((s) => s.route === "/adab")!.sections).toHaveLength(1);
+    expect(searchAll("زنجبيلي فريد").length).toBeGreaterThan(0);
+    expect(buildDailyLessonCatalog().some((l) => l.topicId === "t-test")).toBe(true);
+    clearLoadedPacks();
+    expect(effectiveScreens().find((s) => s.route === "/adab")!.sections).toBe(target.sections);
+    expect(searchAll("زنجبيلي فريد")).toHaveLength(0);
+    expect(buildSearchEntries().length).toBe(base);
+    expect(buildDailyLessonCatalog().length).toBe(baseLessons);
+  });
+});
+
+describe("motivation and hijri occasion packs", () => {
+  it("builtin data validates; bad shapes are rejected", async () => {
+    const { validatePackFile } = await import("../lib/content-packs/core");
+    const { MOTIVATION_MESSAGES } = await import("../lib/content/motivation-messages");
+    const { HIJRI_OCCASIONS, monthOccasions } = await import("../lib/content/hijri-occasions");
+    const f = (id: string, data: unknown) => validatePackFile({ schema: PACK_SCHEMA, id, kind: "data", revision: 2, data });
+    expect(f("motivation", MOTIVATION_MESSAGES)).not.toBeNull();
+    expect(f("motivation", { prayer: ["x"] })).toBeNull();
+    expect(f("hijri-occasions", HIJRI_OCCASIONS)).not.toBeNull();
+    expect(f("hijri-occasions", [{ month: 13, day: 1, ar: "a", en: "b" }])).toBeNull();
+    expect(monthOccasions(HIJRI_OCCASIONS, 9, 30, "ar").find((o) => o.endDay)).toMatchObject({ day: 21, endDay: 30 });
+    expect(monthOccasions(HIJRI_OCCASIONS, 9, 29, "en")[0].title).toBe("First of Ramadan");
+  });
+});
+
+describe("adhkar pack", () => {
+  it("accepts only a superset of the built-in records", async () => {
+    const { validatePackFile, BUILTIN_PACK_REVISIONS } = await import("../lib/content-packs/core");
+    const { BUILTIN_CONTENT } = await import("../lib/content/seed");
+    const { effectiveAdhkar, isSafeAdhkarPack } = await import("../lib/content/adhkar-pack");
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    expect(validatePackFile({ schema: PACK_SCHEMA, id: "adhkar", kind: "data", revision: 2, data: BUILTIN_CONTENT })).not.toBeNull();
+    const added = { ...BUILTIN_CONTENT[0], id: "pack-new-1", title: "ذكر جديد" };
+    expect(isSafeAdhkarPack([...BUILTIN_CONTENT, added])).toBe(true);
+    expect(isSafeAdhkarPack(BUILTIN_CONTENT.slice(1))).toBe(false);
+    const load = (data: unknown) => setLoadedPack("adhkar", { schema: PACK_SCHEMA, id: "adhkar", kind: "data", revision: BUILTIN_PACK_REVISIONS.adhkar + 1, data });
+    load([...BUILTIN_CONTENT, added]);
+    expect(effectiveAdhkar()).toHaveLength(BUILTIN_CONTENT.length + 1);
+    load(BUILTIN_CONTENT.slice(1)); // would delete records: refused
+    expect(effectiveAdhkar()).toBe(BUILTIN_CONTENT);
+    clearLoadedPacks();
+    expect(effectiveAdhkar()).toBe(BUILTIN_CONTENT);
+  });
+});

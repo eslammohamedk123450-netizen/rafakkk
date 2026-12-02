@@ -14,44 +14,12 @@ import {
 } from "@/lib/hijri/umalqura";
 import { getLang, rowDir, startAlign } from "@/lib/i18n";
 import { pick } from "@/lib/i18n/localize";
+import { usePackData } from "@/lib/content-packs/loader";
+import { HIJRI_OCCASIONS, monthOccasions } from "@/lib/content/hijri-occasions";
 
 const WEEK_DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
 const WEEK_DAYS_EN = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
 const DAY_MS = 86_400_000;
-
-type Occasion = {
-  day: number;
-  endDay?: number;
-  title: string;
-};
-
-function getMonthOccasions(month: number, daysInMonth: number): Occasion[] {
-  switch (month) {
-    case 1:
-      return [
-        { day: 1, title: pick("رأس السنة الهجرية", "Islamic New Year") },
-        { day: 10, title: pick("عاشوراء", "Ashura") },
-      ];
-    case 3:
-      return [{ day: 12, title: pick("المولد النبوي", "The Prophet's birthday") }];
-    case 7:
-      return [{ day: 27, title: pick("الإسراء والمعراج", "Isra and Miraj") }];
-    case 9:
-      return [
-        { day: 1, title: pick("أول رمضان", "First of Ramadan") },
-        { day: 21, endDay: daysInMonth, title: pick("ليلة القدر في العشر الأواخر", "Laylat al-Qadr in the last ten nights") },
-      ];
-    case 10:
-      return [{ day: 1, title: pick("عيد الفطر", "Eid al-Fitr") }];
-    case 12:
-      return [
-        { day: 9, title: pick("يوم عرفة", "Day of Arafah") },
-        { day: 10, title: pick("عيد الأضحى", "Eid al-Adha") },
-      ];
-    default:
-      return [];
-  }
-}
 
 function gregorianShortDate(dateKey: string): string {
   const [, month, day] = dateKey.split("-");
@@ -81,7 +49,8 @@ export default function HijriCalendarScreen() {
     : -1;
   const canGoPrevious = monthIndex > 0;
   const canGoNext = monthIndex >= 0 && monthIndex < UMM_AL_QURA_MONTHS.length - 1;
-  const occasions = month ? getMonthOccasions(month.month, month.days) : [];
+  const occasionRecords = usePackData("hijri-occasions", HIJRI_OCCASIONS);
+  const occasions = month ? monthOccasions(occasionRecords, month.month, month.days, getLang() === "en" ? "en" : "ar") : [];
 
   const calendarWeeks = useMemo(() => {
     if (!month) return [];

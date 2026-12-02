@@ -17,6 +17,13 @@ export async function preloadPacks(ids: string[]) {
   await Promise.all(ids.map((id) => ensureLoaded(id)));
 }
 
+/** يحمّل كل الحزم التي نزلت فعلًا على الجهاز (وحدها)، ليقرأها البحث ودرس اليوم. */
+export async function preloadInstalled() {
+  if (!packsSupported()) return;
+  const index = await readIndex();
+  await preloadPacks(Object.keys(index.packs));
+}
+
 async function ensureLoaded(id: string) {
   if (cache.has(id) || !packsSupported()) return;
   if (!loading.has(id)) {
@@ -32,6 +39,9 @@ export function invalidatePacks() {
   librariesLoaded = false;
   emit();
 }
+
+/** يعيد رسم الشاشة كلما تغيّرت الحزم المحمّلة. */
+export function usePacksTick() { useTick(); }
 
 function useTick() {
   const [, setTick] = useState(0);

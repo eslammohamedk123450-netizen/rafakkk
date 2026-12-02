@@ -31,8 +31,8 @@ export const MARRIAGE_SECTIONS: FamilySection[] = [
   {
     id: "married-life",
     title: "الحياة الزوجية",
-    description: "الحقوق المتبادلة بين الزوجين، وعلاج الخلاف والنشوز، وأحكام الطلاق.",
-    topics: pick(["spouses-rights", "nushuz-shiqaq", "talaq-rules"]),
+    description: "الحقوق المتبادلة بين الزوجين، وعلاج الخلاف والنشوز. وللطلاق وأحكامه قسم مفصل مستقل.",
+    topics: pick(["spouses-rights", "nushuz-shiqaq"]),
   },
   {
     id: "marriage-rulings",

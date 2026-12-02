@@ -21,3 +21,15 @@ export function packDataSync<T>(id: string, builtin: T): T {
   const pack = loaded.get(id);
   return pack && pack.kind === "data" && pack.revision > (BUILTIN_PACK_REVISIONS[id] ?? 0) ? (pack.data as T) : builtin;
 }
+
+/** أقسام شاشة من حزمة مثبّتة أحدث من المدمج، وإلا المدمج. */
+export function packSectionsSync<T>(id: string, builtin: T[]): T[] {
+  const pack = loaded.get(id);
+  return pack && pack.kind === "sections" && pack.revision > (BUILTIN_PACK_REVISIONS[id] ?? 0) ? (pack.data as T[]) : builtin;
+}
+
+/** قصص من حزمة مثبّتة أحدث من المدمج، وإلا المدمج. */
+export function packStoriesSync<S>(id: string, builtin: S[]): S[] {
+  const pack = loaded.get(id);
+  return pack && pack.kind === "stories" && pack.revision > (BUILTIN_PACK_REVISIONS[id] ?? 0) ? ((pack.data as { stories: S[] }).stories) : builtin;
+}

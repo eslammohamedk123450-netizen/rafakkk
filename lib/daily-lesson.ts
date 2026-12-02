@@ -1,7 +1,8 @@
 // درس اليوم: يختار درسًا واحدًا من كل محتوى التطبيق بشكل ثابت لكل يوم؛
 // نفس اليوم (بمفتاح التاريخ المحلي) يعطي نفس الدرس دائمًا، ويتغير الدرس مع تغير اليوم.
 // الفهرس مبني على سجل الشاشات نفسه الذي يستخدمه البحث، حتى يفتح الدرس من مكانه الأصلي.
-import { SCREENS } from "./search";
+import { effectiveScreens } from "./search";
+import { packsVersion } from "./content-packs/registry";
 
 export type DailyLesson = {
   route: string;
@@ -49,11 +50,12 @@ function snippetOf(text: string, limit = 170): string {
 }
 
 let cache: DailyLesson[] | null = null;
+let cacheVersion = -1;
 
 export function buildDailyLessonCatalog(): DailyLesson[] {
-  if (cache) return cache;
+  if (cache && cacheVersion === packsVersion()) return cache;
   const list: DailyLesson[] = [];
-  for (const screen of SCREENS) {
+  for (const screen of effectiveScreens()) {
     for (const section of screen.sections) {
       for (const topic of section.topics ?? []) {
         list.push({
@@ -70,6 +72,7 @@ export function buildDailyLessonCatalog(): DailyLesson[] {
     }
   }
   cache = list;
+  cacheVersion = packsVersion();
   return list;
 }
 

@@ -3,6 +3,10 @@
     "revision": 1,
     "key": "edbc661c5935295297e6fc8aaab79e55bd9c419ec7d180c74905277f9489c62d"
   },
+  "adhkar": {
+    "revision": 1,
+    "key": "c0b79a0a90c2c6db7c0fa654fa4056b074c1539ad415ac157114ffb320e5268c"
+  },
   "afterlife": {
     "revision": 1,
     "key": "9ab269652ca2fac39b4a8b5c4bcd937ac1ee04dee7b78e6988e7105af8b8cc28"
@@ -44,8 +48,8 @@
     "key": "4876bed6ba2760a67569d1570fc27b84d0ae79fe3a94ba0683c3fc8da5bb1e07"
   },
   "divorce": {
-    "revision": 1,
-    "key": "d2157962e7a4528f59587413c6dc560642cb27a06b218f9ad9561054e88ab29c"
+    "revision": 2,
+    "key": "e14656901f4c712ac89de69fb1f735869366cfbeaf15ac0f45e29da0189dc60e"
   },
   "excuses": {
     "revision": 1,
@@ -83,6 +87,10 @@
     "revision": 1,
     "key": "089b5634f69950c27e4cf28d4ed7a49e7dd5db9b0aa5fc8e6da412de6c4e56ce"
   },
+  "hijri-occasions": {
+    "revision": 1,
+    "key": "c9fd7488f664927eeaeef3c8576d45e93cb635e032f741d7debbfa2244ae1de6"
+  },
   "home-ethics": {
     "revision": 1,
     "key": "849f42178116a7b4fc395c33d4dce7a5ee5f2b240c07293e5d24d3c71947c252"
@@ -100,8 +108,8 @@
     "key": "4ce6c0e8d30d243adc5d72083c43105c9028316dcdcd291b682164d17c360347"
   },
   "marriage": {
-    "revision": 1,
-    "key": "a1924b7c818d84aa24a174541a70a2e4515b30de0eb7c12c024905cd95351f4b"
+    "revision": 2,
+    "key": "724fac83b7acf0780f3a82a76dba061c0376001964d87cf3656067fb0d57a51f"
   },
   "mawarith": {
     "revision": 1,
@@ -114,6 +122,10 @@
   "modern-money": {
     "revision": 1,
     "key": "72ad77deaf4c9b677e76b32f42895fa09df8e8aa42b18936c8de19d7a5fefc76"
+  },
+  "motivation": {
+    "revision": 1,
+    "key": "b29f3e13d802ea5120fdb1ded8403bd68055f193cd32c04f51ba3c81d1558715"
   },
   "muasara": {
     "revision": 1,

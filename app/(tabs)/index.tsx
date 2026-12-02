@@ -13,6 +13,7 @@ import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
 import { formatHijriDate, gregorianToHijri } from "@/lib/hijri/umalqura";
 import { ad } from "@/lib/arabic-digits";
+import { usePacksTick } from "@/lib/content-packs/loader";
 import { currentDailyStreak, dailyLessonDone, getDailyLesson, markDailyLessonRead } from "@/lib/daily-lesson";
 import { forwardChevron, getLang, rowDir, startAlign, useLanguage } from "@/lib/i18n";
 import { QURAN_TOTAL_PAGES } from "@/lib/quran/khatma";
@@ -33,6 +34,7 @@ export default function HomeScreen() {
     () => (store.khatmaPlan ? khatmaStatus(store.khatmaPlan, today, store.quranReader.pagesReadByDate) : null),
     [store.khatmaPlan, today, store.quranReader.pagesReadByDate],
   );
+  usePacksTick();
   const dailyLesson = getDailyLesson(today);
   const lessonStreak = currentDailyStreak(store.dailyLesson, today);
   const lessonDone = dailyLessonDone(store.dailyLesson, today);
