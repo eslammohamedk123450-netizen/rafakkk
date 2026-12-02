@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Constants from "expo-constants";
+import { useRouter } from "expo-router";
 import { Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
@@ -10,6 +11,7 @@ import { CALCULATION_METHODS, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { requestNotificationPermission } from "@/lib/notifications";
 import { ad } from "@/lib/arabic-digits";
 import { rowDir, startAlign, t, useLanguage } from "@/lib/i18n";
+import { pick } from "@/lib/i18n/localize";
 
 const CITIES = [
   { name: "القاهرة", latitude: "30.0444", longitude: "31.2357", timeZone: "Africa/Cairo" },
@@ -44,6 +46,7 @@ const CONTACTS = [
 export default function SettingsScreen() {
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
+  const router = useRouter();
   const { lang, setLang } = useLanguage();
   const appVersion = String(Constants.expoConfig?.version ?? "");
   const buildSha = String(Constants.expoConfig?.extra?.buildSha ?? "").slice(0, 7);
@@ -317,6 +320,12 @@ export default function SettingsScreen() {
             </View>
           </>
         ) : null}
+      </SulyCard>
+
+      <SulyCard>
+        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("نسخ احتياطي واستعادة", "Backup and restore")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("احفظ تقدمك قبل حذف التطبيق واسترجعه بعد التثبيت.", "Save your progress before uninstalling and restore it after reinstalling.")}</Text>
+        <SulyButton title={pick("فتح النسخ الاحتياطي", "Open backup")} secondary onPress={() => router.push("/backup")} />
       </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card }}>
