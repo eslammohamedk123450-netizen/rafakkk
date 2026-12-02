@@ -11,11 +11,11 @@ const archive = Object.values(JSON.parse(readFileSync(new URL("../data/source/me
 
 describe("دروس الصحة النفسية الموسعة", () => {
   it("ثمانية مواضيع جديدة مسجلة في قسم الصحة النفسية، وكل موضوع فيه عبارة استشارة المختص", () => {
-    expect(MENTAL2_TOPICS.length).toBe(9);
+    expect(MENTAL2_TOPICS.length).toBe(10);
     const section = HEALTH_SECTIONS.find((s) => s.id === "mental-health")!;
     const ids = (section.topics ?? []).map((x) => x.id);
-    expect(ids.length).toBe(16);
-    expect(new Set(ids).size).toBe(16);
+    expect(ids.length).toBe(17);
+    expect(new Set(ids).size).toBe(17);
     for (const t of MENTAL2_TOPICS) {
       expect(ids, t.id).toContain(t.id);
       const all = [t.plainLesson.text, ...t.lecture!.chapters.flatMap((c) => c.paragraphs)].join(" ");
