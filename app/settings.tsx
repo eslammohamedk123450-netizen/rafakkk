@@ -8,6 +8,8 @@ import { WebAppNotice } from "@/components/web-app-notice";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { activatePrayerNotifications, useAppStore, type PrayerId } from "@/lib/app-store";
 import { CALCULATION_METHODS, PRAYER_LABELS } from "@/lib/prayer/calculations";
+import { requestLocationWithExplainer } from "@/lib/permissions/guide";
+import { AdhanGuaranteeCard } from "@/components/adhan-guarantee-card";
 import { requestNotificationPermission } from "@/lib/notifications";
 import { ad } from "@/lib/arabic-digits";
 import { rowDir, startAlign, t, useLanguage } from "@/lib/i18n";
@@ -90,8 +92,8 @@ export default function SettingsScreen() {
   const useCurrentLocation = async () => {
     setNotice("");
     try {
-      const permission = await Location.requestForegroundPermissionsAsync();
-      if (!permission.granted) {
+      const granted = await requestLocationWithExplainer({ title: t("perm.location.dialog.title"), message: t("perm.location.dialog.body"), cancel: t("perm.later"), go: t("perm.continue") });
+      if (!granted) {
         setNotice("لم يُمنح إذن الموقع. يمكنك اختيار مدينة يدويًا أدناه؛ لن يتوقف استخدام التطبيق.");
         return;
       }
@@ -228,6 +230,8 @@ export default function SettingsScreen() {
         <Text style={{ color: colors.muted, fontSize: 13, textAlign: startAlign(), marginTop: 4 }}>مدن شائعة</Text>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 7 }}>{CITIES.map((city) => <TinyTag key={city.name} title={city.name} selected={store.location?.name === city.name} onPress={() => chooseCity(city)} />)}</View>
       </SulyCard>
+
+      <AdhanGuaranteeCard />
 
       <Pressable
         onPress={() => setAdvancedOpen((open) => !open)}

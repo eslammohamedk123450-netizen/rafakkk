@@ -24,6 +24,7 @@ import { AppStoreProvider } from "@/lib/app-store";
 import { GrowthSync } from "@/components/growth-sync";
 import { LanguageProvider } from "@/lib/i18n";
 import { NotificationReconciler } from "@/lib/notifications/reconciler";
+import { FirstRunPermissionsGate } from "@/lib/permissions/first-run";
 import { AutomaticLocationSetup } from "@/lib/location/auto-location";
 
 const DEFAULT_WEB_INSETS: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
@@ -110,11 +111,13 @@ export default function RootLayout() {
             <AutomaticLocationSetup />
             <NotificationReconciler />
             <GrowthSync />
+            <FirstRunPermissionsGate />
             <Stack screenOptions={{ headerShown: false }}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="settings" />
               <Stack.Screen name="quran-reader" />
               <Stack.Screen name="audio" />
+              <Stack.Screen name="permissions" />
               <Stack.Screen name="admin" />
               <Stack.Screen name="oauth/callback" />
             </Stack>
