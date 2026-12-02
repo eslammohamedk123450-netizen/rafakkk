@@ -257,3 +257,20 @@ describe("adhkar pack", () => {
     expect(effectiveAdhkar()).toBe(BUILTIN_CONTENT);
   });
 });
+
+describe("quiz pack", () => {
+  it("builtin questions validate; duplicate or bad options rejected; override feeds buildSession", async () => {
+    const { validatePackFile, BUILTIN_PACK_REVISIONS } = await import("../lib/content-packs/core");
+    const { QUIZ_QUESTIONS } = await import("../lib/content/quiz-data");
+    const { buildSession } = await import("../lib/quiz/logic");
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    const f = (data: unknown) => validatePackFile({ schema: PACK_SCHEMA, id: "quiz", kind: "data", revision: 2, data });
+    expect(f(QUIZ_QUESTIONS)).not.toBeNull();
+    expect(f([{ ...QUIZ_QUESTIONS[0], wrong: [QUIZ_QUESTIONS[0].answer, "ب", "ج"] }])).toBeNull();
+    const one = [QUIZ_QUESTIONS[0]];
+    setLoadedPack("quiz", { schema: PACK_SCHEMA, id: "quiz", kind: "data", revision: BUILTIN_PACK_REVISIONS.quiz + 1, data: one });
+    expect(buildSession("all", 50, 1)).toHaveLength(1);
+    clearLoadedPacks();
+    expect(buildSession("all", 50, 1).length).toBeGreaterThan(1);
+  });
+});

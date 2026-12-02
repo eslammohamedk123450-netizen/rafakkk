@@ -1,4 +1,5 @@
 // منطق اختبار العائلة: جلسة بأسئلة مرتبة بالبذرة، ونقاط ومستويات، ولاعبون يتناوبون على الجهاز.
+import { packDataSync } from "../content-packs/registry";
 import { QUIZ_QUESTIONS, type QuizCategory, type QuizQuestion } from "../content/quiz-data";
 
 export type QuizFilter = QuizCategory | "all";
@@ -42,7 +43,7 @@ function shuffle<T>(items: T[], next: () => number): T[] {
 
 export function buildSession(filter: QuizFilter, count: number, seed: number): PreparedQuestion[] {
   const next = rng(seed);
-  const pool = QUIZ_QUESTIONS.filter((q) => filter === "all" || q.category === filter);
+  const pool = packDataSync<QuizQuestion[]>("quiz", QUIZ_QUESTIONS).filter((q) => filter === "all" || q.category === filter);
   return shuffle(pool, next).slice(0, Math.min(count, pool.length)).map((question) => {
     const options = shuffle([question.answer, ...question.wrong], next);
     return { question, options, correctIndex: options.indexOf(question.answer) };

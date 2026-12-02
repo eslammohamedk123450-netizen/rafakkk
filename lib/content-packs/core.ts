@@ -200,6 +200,11 @@ DATA_VALIDATORS.adhkar = (d) => arrOf(d, (r) =>
   (r.repetition === undefined || r.repetition === null || typeof r.repetition === "string") &&
   (r.authenticity === undefined || r.authenticity === null || typeof r.authenticity === "string"));
 
+DATA_VALIDATORS.quiz = (d) => arrOf(d, (q) =>
+  isStr(q.id) && ["quran", "seerah", "fiqh"].includes(q.category as string) && isStr(q.question) && isStr(q.answer) && isStr(q.source) &&
+  Array.isArray(q.wrong) && q.wrong.length === 3 && strArr(q.wrong) && (q.wrong as string[]).every((w) => w.trim().length > 0 && w !== q.answer) &&
+  new Set([q.answer, ...(q.wrong as string[])]).size === 4);
+
 /** معرّفات حزم data التي تُحمَّل مسبقًا عند التشغيل لأن كودها غير مرتبط بالواجهة. */
 export const DATA_PACK_IDS = Object.keys(DATA_VALIDATORS);
 

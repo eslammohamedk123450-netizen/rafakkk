@@ -72,12 +72,14 @@ import { FACTS } from "../content/facts-data";
 import { HIJRI_OCCASIONS } from "../content/hijri-occasions";
 import { MOTIVATION_MESSAGES } from "../content/motivation-messages";
 import { BUILTIN_CONTENT } from "../content/seed";
+import { QUIZ_QUESTIONS } from "../content/quiz-data";
 import { CHALLENGES } from "../content/challenges-data";
 
 export const PACK_SOURCES: PackSource[] = [
   { id: "motivation", kind: "data", data: () => MOTIVATION_MESSAGES },
   { id: "hijri-occasions", kind: "data", data: () => HIJRI_OCCASIONS },
   { id: "adhkar", kind: "data", data: () => BUILTIN_CONTENT },
+  { id: "quiz", kind: "data", data: () => QUIZ_QUESTIONS },
   { id: "facts", kind: "data", data: () => FACTS },
   { id: "challenges", kind: "data", data: () => CHALLENGES },
   { id: "islamic-stories", kind: "stories", data: () => ({ groups: STORY_GROUPS, stories: STORIES }) },
