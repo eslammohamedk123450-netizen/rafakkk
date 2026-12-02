@@ -8,7 +8,7 @@ import type { DeepPartial } from "@/lib/i18n/localize";
 // - Qur'an meanings: Marmaduke Pickthall, "The Meaning of the Glorious Koran" (1930, public domain),
 //   read from the Quran.com edition (translation id 19). Where the Arabic quotes part of a verse, only that part is given.
 // - Hadith: English from Sunnah.com (Sahih al-Bukhari, Muhsin Khan translation; Sahih Muslim, Abdul Hamid Siddiqui
-//   translation), followed word for word, except that Sunnah.com's bracketed explanatory glosses are left out in some quotations (checked against the pages on 2 Dec 2026). The hadith of Gabriel and the faith-branches hadith (Muslim 8, 35)
+//   translation), followed word for word, including its bracketed explanatory glosses where they change or clarify the meaning (checked against the pages on 2 Dec 2026). The hadith of Gabriel and the faith-branches hadith (Muslim 8, 35)
 //   are quoted from Sunnah.com as well (Muslim 8 and 35, Siddiqui translation).
 export const EN: Record<string, DeepPartial<FamilyTopic>> = {
   "arkan-sitta": {
@@ -38,7 +38,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "Islam and faith",
           paragraphs: [
             "In the hadith, Islam is outward deeds we perform with our bodies and tongues, and faith is foundations we hold in our hearts. Each completes the other: a believing heart whose effect shows in prayer, zakat, fasting and hajj, and righteous deeds that strengthen faith in the heart.",
-            "The Prophet, peace be upon him, likened Islam to a building standing on pillars, saying: “Islam is based on (the following) five (principles): 1. To testify that none has the right to be worshipped but Allah and Muhammad is Allah's Messenger. 2. To offer the prayers dutifully and perfectly. 3. To pay zakat. 4. To perform hajj. 5. To observe fast during the month of Ramadan.”",
+            "The Prophet, peace be upon him, likened Islam to a building standing on pillars, saying: “Islam is based on (the following) five (principles): 1. To testify that none has the right to be worshipped but Allah and Muhammad is Allah's Messenger. 2. To offer the (compulsory congregational) prayers dutifully and perfectly. 3. To pay Zakat (i.e. obligatory charity). 4. To perform Hajj (i.e. Pilgrimage to Mecca). 5. To observe fast during the month of Ramadan.”",
           ],
         },
         {
@@ -138,7 +138,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "Angels among us",
           paragraphs: [
             "Among Allah's favours is that angels take turns with us, a group by night and a group by day, and they meet at two great prayers, Fajr and Asr. Then those who spent the night with you go up and their Lord asks them about us, though He knows best, and they give the best answer: we left them praying and we came to them praying.",
-            "The Prophet, peace be upon him, said: “Angels come to you in succession by night and day, and all of them get together at the time of the Fajr and Asr prayers. Those who have passed the night with you ascend to the Heaven, and Allah asks them, though He knows everything about you: In what state did you leave My slaves? The angels reply: When we left them they were praying, and when we reached them, they were praying.”",
+            "The Prophet, peace be upon him, said: “Angels come to you in succession by night and day, and all of them get together at the time of the Fajr and Asr prayers. Those who have passed the night with you (or stayed with you) ascend (to the Heaven) and Allah asks them, though He knows everything about you, well, \"In what state did you leave my slaves?\" The angels reply: \"When we left them they were praying and when we reached them, they were praying.\"”",
             "This makes us keen on Fajr and Asr in particular.",
           ],
         },
@@ -221,7 +221,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           paragraphs: [
             "We believe that the Torah, the Gospel and the Psalms are books Allah sent down to His messengers, and we hold that what is in the hands of their people today is not as it was sent down. The Qur'an is the guardian over the books before it, and it is the Book we refer to for judgment. On the verses that mention the Jews' tampering with their book, the commentators have two views: Ibn Abbas and Ibn Ishaq took it to mean that they interpreted the words of Allah wrongly, while As-Suddi and Qatadah held that they altered the Torah itself. Both are recorded in Ibn Kathir's commentary.",
             "Allah says: “And unto thee have We revealed the Scripture with the truth, confirming whatever Scripture was before it, and a watcher over it.” [Al-Ma'idah: 48]",
-            "The Prophet, peace be upon him, said: “Convey (my teachings) to the people even if it were a single sentence, and tell others the stories of Bani Israel, for it is not sinful to do so.”",
+            "The Prophet, peace be upon him, said: “Convey (my teachings) to the people even if it were a single sentence, and tell others the stories of Bani Israel (which have been taught to you), for it is not sinful to do so.”",
             "And he, peace be upon him, said: “Do not believe the people of the Scripture or disbelieve them.”",
             "So we neither believe everything they report nor deny it, we reject what contradicts the Qur'an, and we do not affirm what is not established.",
           ],
@@ -369,14 +369,14 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "Act, for everyone is made ready",
           paragraphs: [
             "The companions asked the Prophet, peace be upon him: if everything is written, why do we act? He told them to act and explained that every person finds easy the path for which he was created. So it is not right to leave prayer or study on the excuse that it is written.",
-            "The Prophet, peace be upon him, said: “Carry on doing deeds, for everybody will find it easy to do such deeds as will lead him to his destined place for which he has been created. So he who is destined to be among the happy will find it easy to do the deeds characteristic of such people, while he who is destined to be among the miserable ones will find it easy to do the deeds characteristic of such people.”",
+            "The Prophet, peace be upon him, said: “Carry on doing (good) deeds, for everybody will find easy to do such deeds as will lead him to his destined place for which he has been created. So he who is destined to be among the happy (in the Hereafter), will find it easy to do the deeds characteristic of such people, while he who is destined to be among the miserable ones will find it easy to do the deeds characteristic of such people.”",
           ],
         },
         {
           title: "The angel writes provision and lifespan",
           paragraphs: [
             "The Prophet, peace be upon him, mentioned that after the stages of the unborn child's growth, Allah sends an angel who is ordered to write four things: his deeds, his provision, his lifespan, and whether he is wretched or blessed. This is part of Allah's knowledge that we do not know, so we ask Allah for a good end.",
-            "The Prophet, peace be upon him, said: “Then Allah sends an angel who is ordered to write four things. He is ordered to write down his deeds, his livelihood, his date of death, and whether he will be blessed or wretched.”",
+            "The Prophet, peace be upon him, said: “Then Allah sends an angel who is ordered to write four things. He is ordered to write down his (i.e. the new creature's) deeds, his livelihood, his (date of) death, and whether he will be blessed or wretched (in religion).”",
           ],
         },
         {
@@ -469,7 +469,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           title: "Who created Allah?",
           paragraphs: [
             "This is the best-known question. The answer is that Allah is not created. He is the First, with nothing before Him, and one does not ask who created Him, just as one does not ask about the son of someone who has no child. The Prophet, peace be upon him, taught us that when this question comes as a whisper, we seek refuge in Allah and turn away from it.",
-            "The Prophet, peace be upon him, said: “Satan comes to one of you and says: Who created so-and-so? Who created so-and-so? until he says: Who created your Lord? When he reaches that point, let him seek refuge in Allah and stop.”",
+            "The Prophet, peace be upon him, said: “Satan comes to one of you and says, 'Who created so-and-so?' till he says, 'Who has created your Lord?' So, when he inspires such a question, one should seek refuge with Allah and give up such thoughts.”",
             "And Allah says: “He begetteth not nor was begotten. And there is none comparable unto Him.” [Al-Ikhlas: 3-4]",
           ],
         },
