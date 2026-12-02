@@ -32,6 +32,17 @@ const SOURCE_KEY: Record<string, string[]> = {
   "rahn": [
     "dar-24169",
     "dar-22259"
+  ],
+  "wadia": [
+    "dar-21638",
+    "dar-15590"
+  ],
+  "luqata": [
+    "dar-14840"
+  ],
+  "ghasb": [
+    "dar-21870",
+    "dar-15436"
   ]
 };
 
@@ -39,7 +50,7 @@ describe("فقه المعاملات", () => {
   it("القسم مسجل وفيه موضوعاته بمعرفاتها",() => {
     const sec = MODERN_MONEY_SECTIONS.find((s) => s.id === "muamalat-fiqh")!;
     expect(sec.topics).toBe(MUAMALAT_FIQH_TOPICS);
-    expect(MUAMALAT_FIQH_TOPICS.map((t) => t.id)).toEqual(["rahn"]);
+    expect(MUAMALAT_FIQH_TOPICS.map((t) => t.id)).toEqual(["rahn", "wadia", "luqata", "ghasb"]);
     expect(new Set(MUAMALAT_FIQH_TOPICS.map((t) => t.id)).size).toBe(MUAMALAT_FIQH_TOPICS.length);
   });
 
