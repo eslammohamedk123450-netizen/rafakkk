@@ -4,6 +4,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { useFocusEffect } from "expo-router";
 import { IconChipGrid, type IconChip } from "@/components/icon-chip-grid";
+import { AyahRepeatCoach, HideTextTest } from "@/components/memorize-coach";
 import { AppScreen, ProgressBar, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
@@ -16,11 +17,11 @@ import {
   RECITERS, ayahAudioUrl, basmalaText, dhikrCandidate, hadithCandidates, quranCandidate, surahVerses, unitContent, type Candidate,
 } from "@/lib/memorize/content";
 import {
-  AUTO_REMINDER_TIMES, CHUNK_CHOICES, MAX_QURAN_VERSES, MAX_REMINDER_TIMES, STEP_CHOICES, arabicDigits, createPlan, dueToday, hasPlanFor,
-  isDone, isValidClock, markDone, nextUnitIndex, progress, reminderTimes, removePlan, setChunk, setStepDays, unitDate,
-  unitsOf, upsertPlan, type MemorizeKind, type Plan,
+  AUTO_REMINDER_TIMES, CHUNK_CHOICES, MAX_QURAN_VERSES, MAX_REMINDER_TIMES, SPACED_REVIEW_STEPS, STEP_CHOICES, advanceSpacedReview,
+  arabicDigits, createPlan, dueToday, hasPlanFor, isComplete, isDone, isSpacedReviewDue, isValidClock, markDone, nextUnitIndex, progress,
+  reminderTimes, removePlan, setChunk, setStepDays, startSpacedReview, unitDate, unitsOf, upsertPlan, type MemorizeKind, type Plan,
 } from "@/lib/memorize/plan";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
 
 function dateLabel(key: string): string {
   const h = gregorianToHijri(key);
@@ -140,6 +141,7 @@ function UnitGrid({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => voi
 export default function MemorizeScreen() {
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
+  const { lang, t: tr } = useLanguage();
   const today = localDateKey(new Date(), store.location?.timeZone);
   const state = store.memorize;
   const [tab, setTab] = useState("today");
@@ -190,6 +192,7 @@ export default function MemorizeScreen() {
     const content = plan && unit ? unitContent(plan, unit, textOf) : null;
     if (!plan || !unit) return <AppScreen>{header("الوحدة", undefined, () => go({ name: "tabs" }))}<Text style={{ color: colors.muted, textAlign: startAlign() }}>الخطة غير موجودة.</Text></AppScreen>;
     const units = unitsOf(plan);
+    const spacedSession = isComplete(plan) && isSpacedReviewDue(plan, today);
     const last = view.index >= units.length - 1;
     const urls = content?.audio.map((a) => ayahAudioUrl(plan.reciter, a.surah, a.ayah)) ?? [];
     return (
@@ -202,6 +205,7 @@ export default function MemorizeScreen() {
             <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 26, lineHeight: 50, fontFamily: "Amiri" }}>{content?.text ?? "تعذر عرض نص هذه الوحدة."}</Text>
             <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 8 }}>{content?.source}</Text>
           </SulyCard>
+          {spacedSession ? <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "700" }}>{tr("coach.spaced.due")}</Text> : null}
           {plan.kind === "quran" ? (
             <SulyCard>
               <SulyButton title={audio.playing ? "إيقاف الاستماع" : "استمع إلى التلاوة"} onPress={() => (audio.playing ? audio.stop() : audio.play(urls))} />
@@ -213,10 +217,19 @@ export default function MemorizeScreen() {
               <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11, marginTop: 8 }}>الصوت يحتاج إنترنت، والتلاوة آية آية من موقع «إيفري آية» المجاني.</Text>
             </SulyCard>
           ) : null}
+          {plan.kind === "quran" ? <AyahRepeatCoach plan={plan} unit={unit} /> : null}
+          {content?.text ? <HideTextTest text={content.text} /> : null}
           <SulyButton
-            title={last ? "أتممت، العودة للخطة" : "أتممت، الوحدة التالية"}
+            title={spacedSession ? tr("coach.spaced.complete") : last ? "أتممت، العودة للخطة" : "أتممت، الوحدة التالية"}
             onPress={() => {
-              savePlan(markDone(plan, unit.index));
+              if (spacedSession) {
+                savePlan(advanceSpacedReview(plan, today));
+                go({ name: "plan", id: plan.id });
+                return;
+              }
+              let next = markDone(plan, unit.index);
+              if (isComplete(next) && !next.spaced && !next.spacedFinished) next = { ...next, spaced: startSpacedReview(today) };
+              savePlan(next);
               go(last ? { name: "plan", id: plan.id } : { name: "unit", id: plan.id, index: view.index + 1 });
             }}
           />
@@ -255,6 +268,23 @@ export default function MemorizeScreen() {
               {STEP_CHOICES.map((n) => <TinyTag key={n} title={n === 1 ? "يوم" : n === 2 ? "يومين" : n === 3 ? "٣ أيام" : "أسبوع"} selected={plan.stepDays === n} onPress={() => savePlan(setStepDays(plan, n))} />)}
             </View>
           </SulyCard>
+          {plan.spaced || plan.spacedFinished ? (
+            <SulyCard>
+              <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>{tr("coach.spaced.title")}</Text>
+              {plan.spacedFinished ? (
+                <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 13, lineHeight: 22 }}>{tr("coach.spaced.finished")}</Text>
+              ) : plan.spaced ? (
+                <>
+                  <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, lineHeight: 22 }}>
+                    {tr("coach.spaced.step", { done: lang === "ar" ? arabicDigits(plan.spaced.step) : plan.spaced.step, total: lang === "ar" ? arabicDigits(SPACED_REVIEW_STEPS.length) : SPACED_REVIEW_STEPS.length })}
+                  </Text>
+                  <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>
+                    {tr("coach.spaced.next", { date: lang === "ar" ? dateLabel(plan.spaced.nextDate) : plan.spaced.nextDate })}
+                  </Text>
+                </>
+              ) : null}
+            </SulyCard>
+          ) : null}
           <Pressable accessibilityRole="button" onPress={() => { if (confirmDelete) { setMem((s) => ({ ...s, plans: removePlan(s.plans, plan.id) })); go({ name: "tabs" }); } else setConfirmDelete(true); }}>
             <Text style={{ color: confirmDelete ? "#b3261e" : colors.muted, textAlign: "center", fontSize: 13, paddingVertical: 14 }}>{confirmDelete ? "اضغط مرة أخرى لتأكيد حذف الخطة" : "حذف هذه الخطة"}</Text>
           </Pressable>
@@ -306,7 +336,7 @@ export default function MemorizeScreen() {
           <View style={{ gap: 10 }}>
             {state.plans.length === 0 ? <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 24 }}>لا توجد خطط بعد. افتح «أضف مادة» لتبدأ.</Text> : due.length === 0 ? <Text style={{ color: colors.muted, textAlign: startAlign() }}>لا شيء مستحق اليوم. أحسنت.</Text> : null}
             {due.map(({ plan, unit }) => (
-              <Row key={plan.id} icon={KIND_ICON[plan.kind]} title={plan.title} subtitle={unit.title} onPress={() => go({ name: "unit", id: plan.id, index: unit.index })} />
+              <Row key={plan.id} icon={KIND_ICON[plan.kind]} title={plan.title} subtitle={isComplete(plan) ? tr("coach.spaced.due") : unit.title} onPress={() => go({ name: "unit", id: plan.id, index: unit.index })} />
             ))}
           </View>
         ) : null}

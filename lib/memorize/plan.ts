@@ -1,6 +1,18 @@
 // خطط الحفظ: كل مادة تُحوَّل تلقائيًا إلى سلسلة وحدات (اليوم الأول، الثاني...) ثم مراجعة كاملة. دوال نقية بلا واجهة.
 export type MemorizeKind = "hadith" | "dhikr" | "quran";
 
+// المراجعة المتباعدة: بعد إتمام الخطة ومراجعتها الكاملة تُبرمج مراجعات على فترات متزايدة لتثبيت الحفظ.
+export const SPACED_REVIEW_STEPS = [1, 3, 7, 14, 30] as const;
+
+export type SpacedReviewState = {
+  /** رقم المراجعة القادمة (٠ = أول مراجعة متباعدة). */
+  step: number;
+  /** تاريخ المراجعة القادمة بصيغة السنة-الشهر-اليوم. */
+  nextDate: string;
+  /** تواريخ المراجعات المتباعدة المنجزة. */
+  doneDates: string[];
+};
+
 export type Plan = {
   id: string;
   kind: MemorizeKind;
@@ -12,6 +24,10 @@ export type Plan = {
   total: number;
   done: number[];
   reciter: string;
+  /** مراجعات متباعدة مبرمجة بعد إتمام الخطة، أو null بعد انتهائها كلها. */
+  spaced?: SpacedReviewState | null;
+  /** صحيح إذا أتم المستخدم دورة المراجعات المتباعدة كاملة. */
+  spacedFinished?: boolean;
 };
 
 export type MemorizeReminders = { enabled: boolean; mode: "auto" | "manual"; times: string[] };
@@ -160,12 +176,41 @@ export function hasPlanFor(plans: Plan[], kind: MemorizeKind, ref: string): bool
   return plans.some((p) => p.kind === kind && p.ref === ref && !isComplete(p));
 }
 
-// ما يستحق اليوم: وحدة كل خطة غير مكتملة تاريخها اليوم أو قبله.
+/** تبدأ المراجعات المتباعدة بعد إتمام الخطة: أول مراجعة بعد يوم واحد. */
+export function startSpacedReview(today: string): SpacedReviewState {
+  return { step: 0, nextDate: addDays(today, SPACED_REVIEW_STEPS[0]), doneDates: [] };
+}
+
+/** تستحق المراجعة المتباعدة في تاريخها أو بعده إذا فاتت. */
+export function isSpacedReviewDue(plan: Plan, today: string): boolean {
+  return Boolean(plan.spaced && plan.spaced.nextDate <= today);
+}
+
+/** تسجيل مراجعة متباعدة: ينقل الخطة إلى الفترة التالية، وينهي الدورة بعد آخر فترة. */
+export function advanceSpacedReview(plan: Plan, today: string): Plan {
+  if (!plan.spaced) return plan;
+  const step = plan.spaced.step + 1;
+  const doneDates = [...plan.spaced.doneDates, today];
+  if (step >= SPACED_REVIEW_STEPS.length) return { ...plan, spaced: null, spacedFinished: true };
+  return { ...plan, spaced: { step, nextDate: addDays(today, SPACED_REVIEW_STEPS[step]), doneDates } };
+}
+
+/** وحدة المراجعة الكاملة (آخر وحدة) حين تستحق مراجعة متباعدة. */
+export function spacedReviewUnit(plan: Plan): Unit {
+  const units = unitsOf(plan);
+  return units[units.length - 1];
+}
+
+// ما يستحق اليوم: وحدة كل خطة غير مكتملة تاريخها اليوم أو قبله، وكل مراجعة متباعدة حان وقتها.
 export function dueToday(plans: Plan[], today: string): { plan: Plan; unit: Unit }[] {
   const out: { plan: Plan; unit: Unit }[] = [];
   for (const plan of plans) {
     const i = nextUnitIndex(plan);
-    if (i === null || unitDate(plan, i) > today) continue;
+    if (i === null) {
+      if (isSpacedReviewDue(plan, today)) out.push({ plan, unit: spacedReviewUnit(plan) });
+      continue;
+    }
+    if (unitDate(plan, i) > today) continue;
     out.push({ plan, unit: unitsOf(plan)[i] });
   }
   return out;
@@ -175,7 +220,10 @@ export function dueCountOn(plans: Plan[], dateKey: string, today: string): numbe
   let count = 0;
   for (const plan of plans) {
     const next = nextUnitIndex(plan);
-    if (next === null) continue;
+    if (next === null) {
+      if (plan.spaced && plan.spaced.nextDate === dateKey) count++;
+      continue;
+    }
     const units = unitsOf(plan);
     const hit = units.some((u) => {
       if (plan.done.includes(u.index)) return false;

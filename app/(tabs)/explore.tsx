@@ -39,6 +39,7 @@ const buildGroups = (t: TranslateFn): ExploreGroup[] => [
     { title: "تعريف بسور القرآن", subtitle: "نزول كل سورة وموضوعها وفضلها مما ثبت في الصحيحين", icon: "book-open-page-variant-outline", route: "/surah-intros" },
     { title: t("explore.tadabbur.title"), subtitle: t("explore.tadabbur.subtitle"), icon: "thought-bubble-outline", route: "/tadabbur" },
     { title: "احفظ وتعلّم", subtitle: "خطة حفظ أحاديث وأذكار وآيات بمراجعة وتذكير", icon: "brain", route: "/memorize" },
+    { title: "خطة الختم والورد", subtitle: "اختم المصحف على ٣٠ أو ٦٠ أو ٩٠ يومًا بورد يومي متابع من المصحف", icon: "book-check-outline", route: "/khatma" },
     { title: "معلومات سريعة", subtitle: "أرقام وحقائق من المصحف والأذكار مع اختبار قصير", icon: "lightbulb-on-outline", route: "/facts" },
     ],
   },

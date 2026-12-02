@@ -9,6 +9,7 @@ import { DEFAULT_PATHS_STATE, sanitizePaths, type PathsState } from "./paths/pro
 import { LEARNING_PATHS } from "./paths/data";
 
 const PATH_LENGTHS_BY_ID: Record<string, number> = Object.fromEntries(LEARNING_PATHS.map((p) => [p.id, p.steps.length]));
+import type { KhatmaPlan } from "@/lib/quran/khatma-plan";
 
 export type ThemeChoice = "system" | "light" | "dark";
 export type PrayerId = "fajr" | "dhuhr" | "asr" | "maghrib" | "isha";
@@ -73,6 +74,7 @@ export type AppStore = {
   fasting: FastingState;
   qada: QadaState;
   paths: PathsState;
+  khatmaPlan: KhatmaPlan | null;
 }
 
 const defaultStore: AppStore = {
@@ -123,6 +125,7 @@ const defaultStore: AppStore = {
   fasting: DEFAULT_FASTING_STATE,
   qada: DEFAULT_QADA_STATE,
   paths: DEFAULT_PATHS_STATE,
+  khatmaPlan: null,
 };
 
 const StoreContext = createContext<{
@@ -152,6 +155,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
           fasting: sanitizeFasting(saved.fasting),
           qada: sanitizeQada(saved.qada),
           paths: sanitizePaths(saved.paths, PATH_LENGTHS_BY_ID),
+          khatmaPlan: saved.khatmaPlan ?? null,
           notificationPrefsVersion: saved.notificationPrefsVersion ?? 0,
           notificationPrefs: {
             ...defaultStore.notificationPrefs,

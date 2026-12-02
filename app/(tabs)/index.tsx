@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AppState, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { LiveClock } from "@/components/live-clock";
 import { WebAppNotice } from "@/components/web-app-notice";
 import { AppScreen, ScreenHeading, SectionTitle, SulyButton, SulyCard, useSulyTheme, ProgressBar } from "@/components/suly-ui";
+import { ProgressRing } from "@/components/progress-ring";
 import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
 import { calculatePrayerTimes, formatPrayerCountdown, formatPrayerTime, getNextPrayer, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
@@ -13,6 +14,8 @@ import { formatHijriDate, gregorianToHijri } from "@/lib/hijri/umalqura";
 import { ad } from "@/lib/arabic-digits";
 import { currentDailyStreak, dailyLessonDone, getDailyLesson, markDailyLessonRead } from "@/lib/daily-lesson";
 import { forwardChevron, getLang, rowDir, startAlign, useLanguage } from "@/lib/i18n";
+import { QURAN_TOTAL_PAGES } from "@/lib/quran/khatma";
+import { khatmaStatus } from "@/lib/quran/khatma-plan";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -20,8 +23,13 @@ export default function HomeScreen() {
   const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
+  const { lang, t } = useLanguage();
+  const num = (n: number) => (lang === "ar" ? ad(n) : String(n));
   const today = localDateKey(new Date(), store.location?.timeZone);
-  const { t } = useLanguage();
+  const khatmaInfo = useMemo(
+    () => (store.khatmaPlan ? khatmaStatus(store.khatmaPlan, today, store.quranReader.pagesReadByDate) : null),
+    [store.khatmaPlan, today, store.quranReader.pagesReadByDate],
+  );
   const dailyLesson = getDailyLesson(today);
   const lessonStreak = currentDailyStreak(store.dailyLesson, today);
   const lessonDone = dailyLessonDone(store.dailyLesson, today);
@@ -181,6 +189,29 @@ export default function HomeScreen() {
         <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>متبقي {Math.max(0, store.quranPlan.target - quranDone)}</Text>
         <SulyButton title="متابعة الورد" secondary onPress={() => router.push("/(tabs)/quran")} />
       </SulyCard>
+
+      <Pressable onPress={() => router.push("/khatma")} accessibilityRole="button" accessibilityLabel={t("home.khatma.title")}>
+        <SulyCard style={{ backgroundColor: colors.card }}>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 14 }}>
+            <ProgressRing size={64} strokeWidth={7} progress={khatmaInfo ? khatmaInfo.read / QURAN_TOTAL_PAGES : 0} color={colors.gold} trackColor={colors.border}>
+              <Text style={{ color: colors.text, fontWeight: "900", fontSize: 13 }}>{khatmaInfo ? `${num(khatmaInfo.percent)}${lang === "ar" ? "٪" : "%"}` : ""}</Text>
+            </ProgressRing>
+            <View style={{ flex: 1, gap: 3 }}>
+              <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15, textAlign: startAlign() }}>{t("home.khatma.title")}</Text>
+              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+                {!khatmaInfo
+                  ? t("home.khatma.cta")
+                  : khatmaInfo.completed
+                    ? t("home.khatma.completed")
+                    : khatmaInfo.portion
+                      ? t("home.khatma.portion", { from: num(khatmaInfo.portion.fromPage), to: num(khatmaInfo.portion.toPage) })
+                      : t("home.khatma.cta")}
+              </Text>
+            </View>
+            <MaterialCommunityIcons name={forwardChevron()} size={22} color={colors.gold} />
+          </View>
+        </SulyCard>
+      </Pressable>
 
       <SulyCard style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <Pressable onPress={() => updateStore((current) => ({ ...current, tasbeehCounts: { ...current.tasbeehCounts, [today]: (current.tasbeehCounts[today] ?? 0) + 1 } }))} accessibilityRole="button" accessibilityLabel="زيادة عداد التسبيح" style={{ width: 58, height: 58, borderRadius: 20, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center" }}>
