@@ -32,7 +32,7 @@ const groups: ExploreGroup[] = [
     { title: "الصيام وشهر رمضان", subtitle: "آيات الصيام وأحكامه وفضل رمضان وليلة القدر، من القرآن وتفسير ابن كثير", icon: "moon-waning-crescent", route: "/siyam" },
     { title: "وصايا القرآن", subtitle: "وصايا لقمان والأنعام والإسراء وآداب الحجرات مع معناها من تفسير ابن كثير", icon: "script-text-outline", route: "/wasaya" },
     { title: "أذكار ودعاء المواقف", subtitle: "أذكار وأدعية لمواقف اليوم من حصن المسلم والأحاديث الصحيحة", icon: "hands-pray", route: "/situations" },
-    { title: "علوم القرآن والتجويد", subtitle: "نزول القرآن وجمعه والمكي والمدني وأسباب النزول وأحكام التجويد وآداب التلاوة", icon: "book-open-variant", route: "/quran-sciences" },
+    { title: "علوم القرآن والتجويد", subtitle: "نزول القرآن وجمعه والمكي والمدني وأسباب النزول وأحكام التجويد وآداب التلاوة وفضل السور", icon: "book-open-variant", route: "/quran-sciences" },
     { title: "تعريف بسور القرآن", subtitle: "نزول كل سورة وموضوعها وفضلها مما ثبت في الصحيحين", icon: "book-open-page-variant-outline", route: "/surah-intros" },
     { title: "احفظ وتعلّم", subtitle: "خطة حفظ أحاديث وأذكار وآيات بمراجعة وتذكير", icon: "brain", route: "/memorize" },
     { title: "معلومات سريعة", subtitle: "أرقام وحقائق من المصحف والأذكار مع اختبار قصير", icon: "lightbulb-on-outline", route: "/facts" },
