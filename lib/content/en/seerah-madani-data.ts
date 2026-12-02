@@ -276,5 +276,114 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
         "Ibn Kathir, al-Fusul fi Sirat al-Rasul"
       ]
     }
+  },
+  "seerah-ahl-bayt": {
+    "title": "The Prophet's Household (peace be upon him)",
+    "plainLesson": { "text": "The Prophet (peace be upon him) married Khadija and took no other wife while she lived, until she died three years before the Hijra. He married after her, and nine of his wives, the Mothers of the Believers, survived him. He had seven children, all by Khadija except Ibrahim, whose mother was Mariya the Copt, and all of them died in his lifetime except Fatima (may Allah be pleased with her)." },
+    "lesson": { "text": "The household of the Prophet (peace be upon him): his wives, the Mothers of the Believers, and their order; his seven children; his four daughters and their husbands; and the story of his son Ibrahim and the eclipse of the sun on the day he died.", "reference": "Sources are listed at the end of the lesson" },
+    "lecture": {
+      "intro": "The house of prophethood was not a house of grandeur and palaces, but of faith, patience and trial. This lesson is about his wives, the Mothers of the Believers (peace be upon him), and his children, who died before him except Fatima (may Allah be pleased with her).",
+      "chapters": [
+        {
+          "title": "Khadija, the mother of the house",
+          "paragraphs": [
+            "The first of his wives (peace be upon him) was Khadija bint Khuwaylid (may Allah be pleased with her). He married her before prophethood and took no other wife while she lived, and all his children were hers except Ibrahim, who was by Mariya the Copt.",
+            "Khadija (may Allah be pleased with her) died three years before the Messenger of Allah (peace be upon him) migrated. Her death came in the same year as the death of his uncle Abu Talib, so losing the two of them was among the hardest things that befell him before the Hijra."
+          ]
+        },
+        {
+          "title": "The Mothers of the Believers",
+          "paragraphs": [
+            "After Khadija he (peace be upon him) married Sawda bint Zam'a, then Aisha bint Abi Bakr, and he married no other virgin, then Hafsa bint Umar, then Zaynab bint Khuzayma, the mother of the poor, who died in his lifetime, then Umm Habiba bint Abi Sufyan, then Umm Salama Hind bint Abi Umayya, then Zaynab bint Jahsh, then Juwayriya bint al-Harith, then Safiyya bint Huyayy ibn Akhtab, then Maymuna bint al-Harith (may Allah be pleased with them all).",
+            "Nine of them remained in his marriage until he died and left them, and they are the Mothers of the Believers by the text of the Qur'an: “The Prophet is closer to the believers than their selves, and his wives are (as) their mothers. And the owners of kinship are closer one to another in the ordinance of Allah than (other) believers and the fugitives (who fled from Mecca), except that ye should do kindness to your friends. This is written in the Book (of nature).” [Al-Ahzab: 6] By consensus, they were made forbidden to the nation after him.",
+            "Mariya the Copt, the mother of Ibrahim, was given to him as a gift by al-Muqawqis, the ruler of Alexandria, and she was from a village in Egypt. She died in the year 15 after the Hijra, and some say 16, and was buried at al-Baqi (may Allah have mercy on her)."
+          ]
+        },
+        {
+          "title": "His children by Khadija",
+          "paragraphs": [
+            "His eldest son was al-Qasim, for whom he was called Abu al-Qasim. He died in Makkah and was the first of his children to die. Then his brother Abdullah died. He was called at-Tayyib, and some say at-Tahir, and he was born after prophethood and died young. The scholars differ about the number of his sons and their names, a difference the biographers recorded.",
+            "When his two sons died in Makkah, al-As ibn Wa'il said: His line has been cut off, he is without posterity. So Allah revealed: “Lo! We have given thee Abundance; So pray unto thy Lord, and sacrifice. Lo! it is thy insulter (and not thou) who is without posterity.” [Al-Kawthar: 1-3] That is, the one who hates you is the one cut off from every good, and so his mention (peace be upon him) and the descendants of his daughters remain until the Day of Judgment."
+          ]
+        },
+        {
+          "title": "His four daughters",
+          "paragraphs": [
+            "His eldest daughter was Zaynab (may Allah be pleased with her). She married Abu al-As ibn ar-Rabi', her maternal cousin, and bore Ali and Umama. She is the one he (peace be upon him) used to carry in prayer: when he prostrated he put her down and when he stood he carried her. On the day she migrated to Madinah she suffered an injury that troubled her until she died in the year 8.",
+            "Uthman ibn Affan (may Allah be pleased with him) married Ruqayya. When she died on the day of Badr, having stayed to nurse her at his order (peace be upon him), and being given a share of the spoils and the reward with those at Badr, he married him to her sister Umm Kulthum, so he was called Dhu an-Nurayn. Umm Kulthum died with him in Sha'ban of the year 9 and bore him no children. He (peace be upon him) said of Uthman: If I had a third daughter I would marry her to Uthman.",
+            "Fatima was his youngest daughter and the dearest of them to him (may Allah be pleased with her). His cousin Ali ibn Abi Talib married her in Safar of the year 2 after the Hijra, and she bore al-Hasan, al-Husayn, Zaynab and Umm Kulthum. She died about six months after her father."
+          ]
+        },
+        {
+          "title": "Ibrahim and the eclipse of the sun",
+          "paragraphs": [
+            "Mariya the Copt bore Ibrahim in Dhul-Hijja of the year 8 after the Hijra, and he (peace be upon him) rejoiced at him. He used to go to his wet nurse in the uplands of Madinah, take him, kiss him and come back.",
+            "Then Ibrahim died at eighteen months, and some say sixteen months. He (peace be upon him) wept for him and said: The eye sheds tears and the heart grieves, and we say only what pleases the Lord, and we are grieved for you, Ibrahim. He was buried at al-Baqi.",
+            "The sun was eclipsed on the day he died, and people said: It was eclipsed for the death of Ibrahim. So he (peace be upon him) went up and gave a sermon, and said: The sun and the moon are two signs among the signs of Allah. They are not eclipsed for the death of anyone nor for anyone's life."
+          ]
+        },
+        {
+          "title": "Lessons from his household",
+          "paragraphs": [
+            "He (peace be upon him) was tried in his children as others are tried. His six children died before him, one after another, and his heart was tender and his eye shed tears, and his tongue said only what pleases the Lord.",
+            "In his refusing to attribute the eclipse of the sun to the death of his son, at the hardest moment of his grief, is a great lesson: religion is not built on superstition even when emotion is intense, and the truth is spoken in contentment and in pain alike."
+          ]
+        }
+      ],
+      "sources": [
+        "Ibn Kathir, al-Bidaya wa'n-Nihaya"
+      ]
+    }
+  },
+  "seerah-kutub": {
+    "title": "His Letters to the Kings",
+    "plainLesson": { "text": "After the Treaty of Hudaybiyya the Prophet (peace be upon him) sent messengers with letters to the rulers of the earth, calling them to Islam. Heraclius, emperor of Rome, honoured the letter; Khosrow, king of Persia, tore it up and Allah tore up his kingdom; al-Muqawqis, ruler of Alexandria, answered with a gift; and the call reached the Arab governors in Syria, Yamama, Oman and Bahrain." },
+    "lesson": { "text": "The messengers carried the Prophet's letters (peace be upon him) to Heraclius, emperor of Rome, and his story with Abu Sufyan; to Khosrow, king of Persia, and how he tore up the letter and was killed; to al-Muqawqis, ruler of Alexandria, and his gift; and to the other Arab kings and governors.", "reference": "Sources are listed at the end of the lesson" },
+    "lecture": {
+      "intro": "When the Treaty of Hudaybiyya was made and people were safe from one another, the call turned beyond the Peninsula, and he (peace be upon him) sent his letters to the rulers and governors of the earth, calling them to Allah. This lesson is about those letters and what became of those they reached.",
+      "chapters": [
+        {
+          "title": "When the letters were sent",
+          "paragraphs": [
+            "The biographers mention that he (peace be upon him) sent his messengers with the letters after the Treaty of Hudaybiyya. Al-Waqidi said: at the end of the year 6, in Dhul-Hijja, after the Hudaybiyya Umra. Others mention that it was after the Battle of Mu'ta, and Ibn Ishaq said: it was between Hudaybiyya and his death (peace be upon him). They do not differ that it began after Hudaybiyya and before the conquest of Makkah.",
+            "He wrote to Khosrow and Caesar, to the Negus, and to every tyrant, calling them to Allah. The Negus he wrote to was not the first Negus to whom the Muslims migrated and for whom the Prophet (peace be upon him) prayed."
+          ]
+        },
+        {
+          "title": "Heraclius, emperor of Rome",
+          "paragraphs": [
+            "He (peace be upon him) sent Dihya ibn Khalifa al-Kalbi (may Allah be pleased with him) with his letter to Heraclius, emperor of Rome. It said: In the name of Allah, the Most Gracious, the Most Merciful. From Muhammad, the Messenger of Allah, to Heraclius, the emperor of Rome. Peace be upon whoever follows guidance. To proceed: I call you with the call of Islam. Accept Islam and you will be safe, and Allah will give you your reward twice. But if you turn away, then upon you is the sin of the Arisiyyin.",
+            "Abu Sufyan ibn Harb was then trading in Syria during the truce, and Heraclius summoned him and those with him from Quraysh and asked them about the Prophet (peace be upon him): about his lineage, about who followed him, and whether he betrays. Abu Sufyan said: He does not betray, and we are in a period with him in which we do not know what he will do in it. When Heraclius heard his answers he said: If what you say is true, he will soon rule the place under my two feet.",
+            "Heraclius honoured the letter and sent a kind reply to his messenger, but he did not enter Islam."
+          ]
+        },
+        {
+          "title": "Khosrow, king of Persia",
+          "paragraphs": [
+            "He (peace be upon him) sent Abdullah ibn Hudhafa as-Sahmi (may Allah be pleased with him) to Khosrow, king of Persia, with a letter calling him to Islam. When Khosrow read the letter he tore it up. When that reached the Prophet (peace be upon him) he said: Allah has torn up his kingdom.",
+            "Khosrow wrote to his governor in Yemen, Badhan, ordering him to send two men to bring him the Prophet (peace be upon him). The two men came to Madinah, and he (peace be upon him) told them that Allah had set Khosrow's son Shiruya over him and he had killed him on a night he named for them. They returned and found it as he had said.",
+            "What happened to Khosrow was as he (peace be upon him) said: his son killed him, then his sons fought over the kingdom until Persia grew weak, and in that was a glad tiding of what Allah would later open for the Muslims of their lands."
+          ]
+        },
+        {
+          "title": "Al-Muqawqis and the other rulers",
+          "paragraphs": [
+            "He (peace be upon him) sent Hatib ibn Abi Balta'a (may Allah be pleased with him) to al-Muqawqis, ruler of Alexandria, whose name was Juraij ibn Mina. He accepted the letter, honoured Hatib, treated him well as a guest and answered with a gift, among which was the mule Duldul and Mariya the Copt and her sister. Mariya became the mother of Ibrahim, the son of the Prophet (peace be upon him).",
+            "He sent Shuja' ibn Wahb (may Allah be pleased with him) to al-Mundhir ibn al-Harith al-Ghassani, ruler of Syria on behalf of Caesar. When he read the letter he said: Who will take my kingdom from me? And he did not accept.",
+            "Ibn Ishaq mentions that he sent Sulayt ibn Amr to Hawdha ibn Ali, ruler of Yamama, and al-Ala ibn al-Hadrami to the two rulers of Oman, and some say that al-Ala was sent to al-Mundhir ibn Sawa, king of Bahrain, and Amr ibn al-As was sent to the two rulers of Oman, so the call reached the edges of the whole Peninsula."
+          ]
+        },
+        {
+          "title": "Lessons from the letters",
+          "paragraphs": [
+            "The call of Islam did not remain in the Arabian Peninsula, but reached the world of its day: Rome, Persia, Egypt and Abyssinia. The Treaty of Hudaybiyya, which some people saw as a concession, was the door through which the call went out to the horizons.",
+            "In the rulers' replies is a lasting lesson: whoever honours the word of truth and treats its people fairly keeps some good, and whoever is arrogant toward it and tears it up loses his kingdom as he tore it."
+          ]
+        }
+      ],
+      "sources": [
+        "Ibn Kathir, al-Bidaya wa'n-Nihaya"
+      ]
+    }
   }
 };
