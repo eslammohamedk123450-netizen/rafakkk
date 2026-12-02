@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, usePathname, useRouter } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -14,6 +14,7 @@ import { getLang, rowDir, startAlign, t, useLanguage } from "@/lib/i18n";
 import { ShareExcerptButton } from "@/components/share-excerpt-button";
 import { clipLine } from "@/lib/share-card";
 import { localize, type DeepPartial } from "@/lib/i18n/localize";
+import { packIdFromRoute, usePackSections } from "@/lib/content-packs/loader";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -230,10 +231,13 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
 
 export type SectionEn = Record<string, { title?: string; description?: string }>;
 
-export function SectionBrowser({ sections: arabicSections, en, sectionEn, title, subtitle, footer, topActions, renderTopicHeader }: { sections: FamilySection[]; en?: Record<string, DeepPartial<FamilyTopic>>; sectionEn?: SectionEn; title: string; subtitle: string; footer?: string; renderTopicHeader?: (topic: FamilyTopic) => React.ReactNode; topActions?: { label: string; hint: string; route: string; icon?: IconName }[] }) {
+export function SectionBrowser({ sections: builtinSections, packId: packIdProp, en, sectionEn, title, subtitle, footer, topActions, renderTopicHeader }: { sections: FamilySection[]; packId?: string; en?: Record<string, DeepPartial<FamilyTopic>>; sectionEn?: SectionEn; title: string; subtitle: string; footer?: string; renderTopicHeader?: (topic: FamilyTopic) => React.ReactNode; topActions?: { label: string; hint: string; route: string; icon?: IconName }[] }) {
   const { colors } = useSulyTheme();
   const { lang, t } = useLanguage();
   const router = useRouter();
+  // حزم المحتوى: معرّف الحزمة هو اسم مسار الشاشة (مثل stories-real)؛ إن نُشرت نسخة أحدث تُعرض بدل المدمجة.
+  const pathname = usePathname();
+  const arabicSections = usePackSections(packIdProp ?? packIdFromRoute(pathname), builtinSections);
   // English overlay (lib/content/en/*): topics by id, sections by id; anything missing stays Arabic.
   const sections = useMemo(
     () => (lang === "en" && (en || sectionEn)

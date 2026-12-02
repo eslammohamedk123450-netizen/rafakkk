@@ -1,0 +1,174 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  BUILTIN_PACK_REVISIONS, MAX_PACK_BYTES, PACK_SCHEMA, UNKNOWN_NET_MAX_BYTES, isActiveOn, netAllows, parseManifest, planDownloads,
+  syncPacks, validatePackFile, validateSectionsData, validateStoriesData, type Manifest, type PackEntry, type SyncDeps,
+} from "../lib/content-packs/core";
+import { emitPacks, nextLock, sha256, type Lock, type NewLibrary } from "../lib/content-packs/build";
+import { PACK_SOURCES } from "../lib/content-packs/sources";
+import { STORIES, STORY_GROUPS } from "../lib/content/stories-data";
+
+const lock = JSON.parse(readFileSync("lib/content-packs/lock.json", "utf8")) as Lock;
+const libsDir = "content-packs-new";
+const libs: NewLibrary[] = existsSync(libsDir)
+  ? readdirSync(libsDir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(join(libsDir, f), "utf8")))
+  : [];
+const sha = "a".repeat(64);
+const entry = (o: Partial<PackEntry> = {}): PackEntry => ({ id: "x", kind: "sections", revision: 2, file: "x.json", sha256: sha, size: 1000, minAppVersionCode: 0, schema: PACK_SCHEMA, builtin: true, ...o });
+const man = (...packs: PackEntry[]): Manifest => ({ schema: PACK_SCHEMA, packs });
+
+describe("حزم المحتوى: بوابة الجودة", () => {
+  it("القفل مطابق للمحتوى الحالي (إن تغيّر المحتوى شغّل: npx tsx scripts/build-content-packs.ts)", () => {
+    expect(nextLock(PACK_SOURCES, lock, libs)).toEqual(lock);
+  });
+  it("كل حزمة مدمجة تجتاز التحقق من البنية وحجمها ضمن الحد", () => {
+    const { manifest, files } = emitPacks(PACK_SOURCES, lock, libs);
+    expect(manifest.packs.length).toBe(PACK_SOURCES.length + libs.length);
+    for (const p of manifest.packs) {
+      const text = files[p.file];
+      expect(Buffer.byteLength(text)).toBeLessThanOrEqual(MAX_PACK_BYTES);
+      expect(sha256(text)).toBe(p.sha256);
+      expect(validatePackFile(JSON.parse(text)), p.id).not.toBeNull();
+    }
+    expect(parseManifest(manifest)?.packs.length).toBe(manifest.packs.length);
+  });
+  it("أرقام الإصدارات المدمجة تأتي من القفل ولا تشمل المكتبات الجديدة", () => {
+    expect(Object.keys(BUILTIN_PACK_REVISIONS).sort()).toEqual(PACK_SOURCES.map((s) => s.id).sort());
+  });
+  it("معرّف المكتبة الجديدة لا يطابق حزمة مدمجة، وكل نصوصها عربية", () => {
+    const builtinIds = new Set(PACK_SOURCES.map((s) => s.id));
+    const latin = (v: unknown, key = ""): string[] =>
+      typeof v === "string" ? (["id", "icon", "art", "type", "kind"].includes(key) || !/[A-Za-z]/.test(v) ? [] : [v])
+        : Array.isArray(v) ? v.flatMap((x) => latin(x, key))
+        : v && typeof v === "object" ? Object.entries(v).flatMap(([k, x]) => latin(x, k)) : [];
+    for (const l of libs) {
+      expect(builtinIds.has(l.id), l.id).toBe(false);
+      expect(latin([l.title, l.subtitle, l.footer, l.data]), l.id).toEqual([]);
+    }
+  });
+});
+
+describe("حزم المحتوى: المنطق", () => {
+  it("المانيفست: يهمل الإدخالات غير السليمة ويرفض مخططًا مختلفًا", () => {
+    expect(parseManifest({ schema: 99, packs: [] })).toBeNull();
+    expect(parseManifest(man(entry(), entry({ file: "../evil.json" }), entry({ sha256: "zz" }), entry({ size: MAX_PACK_BYTES + 1 })))?.packs).toHaveLength(1);
+  });
+  it("لا تنزيل إلا لما هو أحدث من المدمج والمثبّت", () => {
+    const m = man(entry({ id: "a", revision: 3 }), entry({ id: "b", revision: 2 }), entry({ id: "c", revision: 5 }));
+    const plan = planDownloads(m, { a: 3, b: 1 }, { a: 1, b: 2, c: 1 }, 100, "wifi", false);
+    expect(plan.map((p) => p.id)).toEqual(["c"]);
+  });
+  it("حزمة مدمجة غير معروفة لهذا التطبيق تُهمل، والمكتبة الجديدة مقبولة", () => {
+    const m = man(entry({ id: "zzz", revision: 1 }), entry({ id: "newlib", revision: 1, builtin: false }));
+    expect(planDownloads(m, {}, { a: 1 }, 100, "wifi", false).map((p) => p.id)).toEqual(["newlib"]);
+  });
+  it("لا تنزيل إن كانت نسخة التطبيق أقل من المطلوب", () => {
+    expect(planDownloads(man(entry({ minAppVersionCode: 2000 })), {}, { x: 1 }, 1500, "wifi", false)).toHaveLength(0);
+  });
+  it("قواعد الشبكة: واي فاي فقط افتراضيًا، والمجهول للصغير فقط", () => {
+    expect(netAllows("wifi", false, 5e6)).toBe(true);
+    expect(netAllows("cellular", false, 10)).toBe(false);
+    expect(netAllows("cellular", true, 5e6)).toBe(true);
+    expect(netAllows("offline", true, 10)).toBe(false);
+    expect(netAllows("unknown", false, UNKNOWN_NET_MAX_BYTES)).toBe(true);
+    expect(netAllows("unknown", false, UNKNOWN_NET_MAX_BYTES + 1)).toBe(false);
+  });
+  it("الحزم الموسمية", () => {
+    const e = { activeFrom: "2027-03-01", activeUntil: "2027-03-31" };
+    expect(isActiveOn(e, "2027-02-28")).toBe(false);
+    expect(isActiveOn(e, "2027-03-15")).toBe(true);
+    expect(isActiveOn(e, "2027-04-01")).toBe(false);
+    expect(isActiveOn({}, "2030-01-01")).toBe(true);
+  });
+  it("المدققات ترفض البيانات الناقصة", () => {
+    expect(validateStoriesData({ groups: [], stories: [] })).toBeNull();
+    expect(validateStoriesData({ groups: STORY_GROUPS, stories: [{ ...STORIES[0], group: "nope" }] })).toBeNull();
+    expect(validateStoriesData({ groups: STORY_GROUPS, stories: STORIES })).not.toBeNull();
+    expect(validateSectionsData([{ id: "s", title: "t", description: "d", topics: [{ id: "t" }] }])).toBeNull();
+    expect(validateSectionsData([])).toBeNull();
+  });
+});
+
+function fakeDeps(over: Partial<SyncDeps>, files: Record<string, string>) {
+  const written: string[] = [];
+  const deps: SyncDeps = {
+    baseUrl: "https://h/content",
+    fetchText: async (url) => { const k = url.replace("https://h/content/", ""); if (!(k in files)) throw new Error("404"); return files[k]; },
+    sha256: async (t) => sha256(t),
+    installedRevisions: async () => ({}),
+    builtinRevisions: { ...BUILTIN_PACK_REVISIONS },
+    writePack: async (e) => { written.push(e.id); },
+    appVersionCode: 5000,
+    net: "wifi",
+    allowCellular: false,
+    ...over,
+  };
+  return { deps, written };
+}
+
+describe("حزم المحتوى: المزامنة", () => {
+  const id = Object.keys(BUILTIN_PACK_REVISIONS)[0];
+  const newer = { ...lock, [id]: { revision: lock[id].revision + 1, key: "k" } };
+  const src = PACK_SOURCES.find((s) => s.id === id)!;
+  const { manifest, files } = emitPacks([src], newer, []);
+
+  it("ينزّل الحزمة الأحدث فقط ويتحقق من البصمة ثم يكتبها", async () => {
+    const { deps, written } = fakeDeps({}, { "manifest.json": JSON.stringify(manifest), ...files });
+    const r = await syncPacks(deps);
+    expect(r).toMatchObject({ checked: true, updated: [id], failed: [] });
+    expect(written).toEqual([id]);
+  });
+  it("لا شيء يُنزَّل إن كان المثبّت أو المدمج مساويًا", async () => {
+    const { deps, written } = fakeDeps({ installedRevisions: async () => ({ [id]: lock[id].revision + 1 }) }, { "manifest.json": JSON.stringify(manifest), ...files });
+    expect((await syncPacks(deps)).updated).toEqual([]);
+    expect(written).toEqual([]);
+  });
+  it("بصمة غير مطابقة: لا كتابة ويبقى المحتوى الحالي", async () => {
+    const bad = { ...files, [manifest.packs[0].file]: files[manifest.packs[0].file] + " " };
+    const { deps, written } = fakeDeps({}, { "manifest.json": JSON.stringify(manifest), ...bad });
+    const r = await syncPacks(deps);
+    expect(r.failed).toEqual([id]);
+    expect(written).toEqual([]);
+  });
+  it("حزمة سليمة البصمة لكن ببنية فاسدة تُرفض", async () => {
+    const text = JSON.stringify({ schema: PACK_SCHEMA, id, kind: "sections", revision: newer[id].revision, data: [{ id: 1 }] });
+    const m = { schema: PACK_SCHEMA, packs: [{ ...manifest.packs[0], file: "bad.json", sha256: sha256(text), size: text.length }] };
+    const { deps, written } = fakeDeps({}, { "manifest.json": JSON.stringify(m), "bad.json": text });
+    expect((await syncPacks(deps)).failed).toEqual([id]);
+    expect(written).toEqual([]);
+  });
+  it("بلا اتصال أو مانيفست غير متاح: لا يحدث شيء", async () => {
+    expect((await syncPacks(fakeDeps({ net: "offline" }, {}).deps)).reason).toBe("offline");
+    expect((await syncPacks(fakeDeps({}, {}).deps)).reason).toBe("manifest-unreachable");
+    expect((await syncPacks(fakeDeps({}, { "manifest.json": "<html>" }).deps)).reason).toBe("manifest-unreachable");
+  });
+  it("بيانات الجوال: لا تنزيل افتراضيًا", async () => {
+    const { deps, written } = fakeDeps({ net: "cellular" }, { "manifest.json": JSON.stringify(manifest), ...files });
+    expect((await syncPacks(deps)).updated).toEqual([]);
+    expect(written).toEqual([]);
+  });
+  it("مكتبة جديدة تُنزَّل ويُحفظ فهرسها", async () => {
+    const lib: NewLibrary = { id: "demo-lib", kind: "sections", title: "تجربة", data: [{ id: "s1", title: "قسم", description: "وصف", topics: [{ id: "t1", title: "موضوع", icon: "star", plainLesson: { text: "نص" }, lesson: { text: "نص", reference: "مرجع" }, items: [] }] }] };
+    const lk = nextLock([], {}, [lib]);
+    const out = emitPacks([], lk, [lib]);
+    let saved: PackEntry[] = [];
+    const { deps, written } = fakeDeps({ saveIndex: async (e) => { saved = e; } }, { "manifest.json": JSON.stringify(out.manifest), ...out.files });
+    expect((await syncPacks(deps)).updated).toEqual(["demo-lib"]);
+    expect(written).toEqual(["demo-lib"]);
+    expect(saved.map((e) => e.id)).toEqual(["demo-lib"]);
+  });
+});
+
+describe("حزم المحتوى: ربط التطبيق", () => {
+  const read = (p: string) => readFileSync(p, "utf8");
+  it("SectionBrowser وشاشة القصص تقرآن من الحزمة وتعودان للمدمج", () => {
+    expect(read("components/section-browser.tsx")).toContain("usePackSections(");
+    expect(read("app/islamic-stories.tsx")).toContain("useStoriesContent(");
+  });
+  it("المزامنة تعمل صامتة عند التشغيل وتحترم واي فاي فقط", () => {
+    expect(read("app/_layout.tsx")).toContain("<ContentPackSync />");
+    expect(read("lib/content-packs/run.ts")).toContain("allowCellular");
+    expect(read("modules/suly-net/android/src/main/java/expo/modules/sulynet/SulyNetModule.kt")).toContain("NET_CAPABILITY_NOT_METERED");
+  });
+});

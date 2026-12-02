@@ -23,6 +23,7 @@ import { initManusRuntime, subscribeSafeAreaInsets } from "@/lib/_core/manus-run
 import { AppStoreProvider } from "@/lib/app-store";
 import { GrowthSync } from "@/components/growth-sync";
 import { UpdateCheck } from "@/components/update-check";
+import { ContentPackSync } from "@/components/content-pack-sync";
 import { LanguageProvider } from "@/lib/i18n";
 import { NotificationReconciler } from "@/lib/notifications/reconciler";
 import { FirstRunPermissionsGate } from "@/lib/permissions/first-run";
@@ -113,6 +114,7 @@ export default function RootLayout() {
             <NotificationReconciler />
             <GrowthSync />
             <UpdateCheck />
+            <ContentPackSync />
             <FirstRunPermissionsGate />
             <Stack screenOptions={{ headerShown: false }}>
               <Stack.Screen name="(tabs)" />

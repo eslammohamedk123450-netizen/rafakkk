@@ -10,6 +10,7 @@ import { activatePrayerNotifications, useAppStore, type PrayerId } from "@/lib/a
 import { CALCULATION_METHODS, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { requestLocationWithExplainer } from "@/lib/permissions/guide";
 import { AdhanGuaranteeCard } from "@/components/adhan-guarantee-card";
+import { ContentPackCard } from "@/components/content-pack-card";
 import { requestNotificationPermission } from "@/lib/notifications";
 import { ad } from "@/lib/arabic-digits";
 import { rowDir, startAlign, t, useLanguage } from "@/lib/i18n";
@@ -232,6 +233,7 @@ export default function SettingsScreen() {
       </SulyCard>
 
       <AdhanGuaranteeCard />
+      <ContentPackCard />
 
       <Pressable
         onPress={() => setAdvancedOpen((open) => !open)}
