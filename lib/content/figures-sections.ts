@@ -6,7 +6,7 @@ export const FIGURES_SECTIONS: FamilySection[] = [
   {
     id: "figures",
     title: "القادة والأبطال",
-    description: "صلاح الدين وقطز وطارق بن زياد وابن بطوطة، من مصادر مسماة.",
+    description: "صلاح الدين وقطز وطارق بن زياد وابن بطوطة وسعد بن أبي وقاص، من مصادر مسماة.",
     topics: FIGURES_TOPICS,
   },
 ];
