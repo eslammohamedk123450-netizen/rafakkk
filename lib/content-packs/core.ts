@@ -91,9 +91,30 @@ export function planDownloads(
 ): PackEntry[] {
   return manifest.packs.filter((p) =>
     (p.builtin ? p.id in builtin : true) &&
-    p.revision > Math.max(have[p.id] ?? 0, builtin[p.id] ?? 0) &&
+    // نوع data لمعرّف لا يعرفه هذا الإصدار (تطبيق أقدم من الحزمة): لا فائدة من تنزيله، يُتجاهل بصمت.
+    (p.kind !== "data" || (p.builtin && !!DATA_VALIDATORS[p.id])) &&
+    // المانيفست هو المرجع: إن عاد إلى إصدار أقدم من المثبّت (تراجع عن نشر) ننزّل ما فيه، لا نبقى على المعطوب.
+    p.revision > (builtin[p.id] ?? 0) && p.revision !== (have[p.id] ?? 0) &&
     p.minAppVersionCode <= appVersionCode &&
     netAllows(net, allowCellular, p.size));
+}
+
+/** حزم مثبّتة صار المدمج في التطبيق بمستواها أو أحدث (أو تراجع المانيفست إلى المدمج): تُحذف فيُستعمل المدمج. */
+export function planRemovals(manifest: Manifest, have: Record<string, number>, builtin: Record<string, number>): string[] {
+  return manifest.packs
+    .filter((p) => p.builtin && (have[p.id] ?? 0) > 0 && p.revision <= (builtin[p.id] ?? 0))
+    .map((p) => p.id);
+}
+
+/** الفهرس قد يدّعي حزمة ملفها ضاع (انقطاع أثناء الكتابة أو مسح تخزين). نعدّها غير مثبّتة فتُنزَّل من جديد. */
+export async function verifyInstalled(have: Record<string, number>, fileOk: (id: string) => Promise<boolean>): Promise<Record<string, number>> {
+  const out: Record<string, number> = {};
+  for (const [id, rev] of Object.entries(have)) {
+    let ok = false;
+    try { ok = await fileOk(id); } catch { ok = false; }
+    if (ok) out[id] = rev;
+  }
+  return out;
 }
 
 /** هل الحزمة الموسمية فعّالة اليوم؟ (dateKey بصيغة YYYY-MM-DD). */
@@ -240,13 +261,14 @@ export type SyncDeps = {
   installedRevisions: () => Promise<Record<string, number>>;
   builtinRevisions: Record<string, number>;
   writePack: (entry: PackEntry, text: string) => Promise<void>;
+  removePack?: (id: string) => Promise<void>;
   appVersionCode: number;
   net: NetState;
   allowCellular: boolean;
   /** يُحفظ فهرس المكتبات الجديدة (وصفها) ليعرضها التطبيق دون اتصال. */
   saveIndex?: (entries: PackEntry[]) => Promise<void>;
 };
-export type SyncReport = { checked: boolean; updated: string[]; failed: string[]; reason?: string };
+export type SyncReport = { checked: boolean; updated: string[]; failed: string[]; removed?: string[]; reason?: string };
 
 export async function syncPacks(deps: SyncDeps): Promise<SyncReport> {
   const report: SyncReport = { checked: false, updated: [], failed: [] };
@@ -262,6 +284,11 @@ export async function syncPacks(deps: SyncDeps): Promise<SyncReport> {
   const have = await deps.installedRevisions();
   const todo = planDownloads(manifest, have, deps.builtinRevisions, deps.appVersionCode, deps.net, deps.allowCellular);
   const installedNow = new Set<string>();
+  if (deps.removePack) {
+    for (const id of planRemovals(manifest, have, deps.builtinRevisions)) {
+      try { await deps.removePack(id); (report.removed ??= []).push(id); } catch { report.failed.push(id); }
+    }
+  }
   for (const entry of todo) {
     try {
       const text = await deps.fetchText(`${deps.baseUrl}/${entry.file}`);

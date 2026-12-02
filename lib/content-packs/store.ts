@@ -32,9 +32,15 @@ async function writeIndex(index: InstalledIndex) {
 export async function writePack(entry: PackEntry, text: string) {
   await FileSystem.makeDirectoryAsync(dir(), { intermediates: true }).catch(() => undefined);
   const tmp = `${packPath(entry.id)}.tmp`;
-  await FileSystem.writeAsStringAsync(tmp, text);
-  await FileSystem.deleteAsync(packPath(entry.id), { idempotent: true });
-  await FileSystem.moveAsync({ from: tmp, to: packPath(entry.id) });
+  try {
+    await FileSystem.writeAsStringAsync(tmp, text);
+    await FileSystem.deleteAsync(packPath(entry.id), { idempotent: true });
+    await FileSystem.moveAsync({ from: tmp, to: packPath(entry.id) });
+  } catch (error) {
+    // التخزين ممتلئ أو انقطعت الكتابة: لا نترك ملفًا مؤقتًا نصف مكتوب، والفهرس لم يتغيّر.
+    await FileSystem.deleteAsync(tmp, { idempotent: true }).catch(() => undefined);
+    throw error;
+  }
   const index = await readIndex();
   index.packs[entry.id] = { revision: entry.revision };
   await writeIndex(index);
@@ -47,13 +53,36 @@ export async function saveLibraries(entries: PackEntry[]) {
   await writeIndex(index);
 }
 
-/** يقرأ الحزمة المثبّتة ويتحقق منها؛ التالف يُتجاهل ويبقى المدمج. */
+/** يقرأ الحزمة المثبّتة ويتحقق منها؛ التالف يُتجاهل ويبقى المدمج، ويُحذف ليُنزَّل من جديد في المزامنة القادمة. */
 export async function readPack(id: string): Promise<PackFile | null> {
   if (!packsSupported()) return null;
+  let text: string;
   try {
-    const parsed = validatePackFile(JSON.parse(await FileSystem.readAsStringAsync(packPath(id))));
-    return parsed && parsed.id === id ? parsed : null;
+    text = await FileSystem.readAsStringAsync(packPath(id));
   } catch {
     return null;
+  }
+  try {
+    const parsed = validatePackFile(JSON.parse(text));
+    if (parsed && parsed.id === id) return parsed;
+  } catch { /* تالف */ }
+  await removePack(id).catch(() => undefined);
+  return null;
+}
+
+export async function packFileExists(id: string): Promise<boolean> {
+  if (!packsSupported()) return false;
+  const info = await FileSystem.getInfoAsync(packPath(id));
+  return info.exists;
+}
+
+/** يحذف الحزمة وسطرها في الفهرس: للتالف أو لما صار المدمج أحدث منه. */
+export async function removePack(id: string) {
+  if (!packsSupported()) return;
+  await FileSystem.deleteAsync(packPath(id), { idempotent: true });
+  const index = await readIndex();
+  if (id in index.packs) {
+    delete index.packs[id];
+    await writeIndex(index);
   }
 }

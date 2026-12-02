@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   BUILTIN_PACK_REVISIONS, MAX_PACK_BYTES, PACK_SCHEMA, UNKNOWN_NET_MAX_BYTES, isActiveOn, netAllows, parseManifest, planDownloads,
-  syncPacks, validatePackFile, validateSectionsData, validateStoriesData, type Manifest, type PackEntry, type SyncDeps,
+  syncPacks, validatePackFile, verifyInstalled, validateSectionsData, validateStoriesData, type Manifest, type PackEntry, type SyncDeps,
 } from "../lib/content-packs/core";
 import { emitPacks, nextLock, sha256, type Lock, type NewLibrary } from "../lib/content-packs/build";
 import { PACK_SOURCES } from "../lib/content-packs/sources";
@@ -310,5 +310,79 @@ describe("asma and kids-track packs", () => {
     expect(kt.sections.length).toBeGreaterThan(1);
     clearLoadedPacks();
     expect(effectiveScreens().find((s) => s.route === "/kids-track")).toBe(SCREENS.find((s) => s.route === "/kids-track"));
+  });
+});
+
+describe("حزم المحتوى: أعطال وتراجع", () => {
+  const id = Object.keys(BUILTIN_PACK_REVISIONS)[0];
+  const b = BUILTIN_PACK_REVISIONS[id];
+  const mk = (rev: number) => {
+    const lk = { ...lock, [id]: { revision: rev, key: "k" + rev } };
+    return emitPacks([PACK_SOURCES.find((s) => s.id === id)!], lk, []);
+  };
+  const run = async (rev: number, over: Partial<SyncDeps>) => {
+    const out = mk(rev);
+    return fakeDeps(over, { "manifest.json": JSON.stringify(out.manifest), ...out.files });
+  };
+
+  it("انقطاع التنزيل: فشل الجلب لا يكتب شيئًا ولا يكسر بقية الحزم", async () => {
+    const out = mk(b + 1);
+    const { deps, written } = fakeDeps({ fetchText: async (u) => { if (u.endsWith("manifest.json")) return JSON.stringify(out.manifest); throw new Error("network dropped"); } }, {});
+    expect(await syncPacks(deps)).toMatchObject({ checked: true, updated: [], failed: [id] });
+    expect(written).toEqual([]);
+  });
+  it("التخزين ممتلئ: الكتابة تفشل فتُسجَّل فشلًا دون استثناء", async () => {
+    const { deps } = await run(b + 1, { writePack: async () => { throw new Error("ENOSPC"); } });
+    expect(await syncPacks(deps)).toMatchObject({ updated: [], failed: [id] });
+  });
+  it("حزمة مثبّتة ملفها ضاع تُعدّ غير مثبّتة فتُنزَّل من جديد", async () => {
+    expect(await verifyInstalled({ a: 3, b: 4 }, async (x) => x === "a")).toEqual({ a: 3 });
+    expect(await verifyInstalled({ a: 3 }, async () => { throw new Error("fs"); })).toEqual({});
+    const { deps, written } = await run(b + 1, { installedRevisions: () => verifyInstalled({ [id]: b + 1 }, async () => false) });
+    expect((await syncPacks(deps)).updated).toEqual([id]);
+    expect(written).toEqual([id]);
+  });
+  it("تراجع المانيفست إلى إصدار أحدث من المدمج وأقدم من المثبّت: ينزّل ما في المانيفست", async () => {
+    const { deps, written } = await run(b + 1, { installedRevisions: async () => ({ [id]: b + 5 }) });
+    expect((await syncPacks(deps)).updated).toEqual([id]);
+    expect(written).toEqual([id]);
+  });
+  it("تراجع المانيفست إلى المدمج: تُحذف الحزمة المثبّتة ويُستعمل المدمج", async () => {
+    const removed: string[] = [];
+    const { deps, written } = await run(b, { installedRevisions: async () => ({ [id]: b + 2 }), removePack: async (x) => { removed.push(x); } });
+    const r = await syncPacks(deps);
+    expect(removed).toEqual([id]);
+    expect(r.removed).toEqual([id]);
+    expect(written).toEqual([]);
+  });
+  it("فشل الحذف لا يوقف المزامنة", async () => {
+    const { deps } = await run(b, { installedRevisions: async () => ({ [id]: b + 2 }), removePack: async () => { throw new Error("fs"); } });
+    expect((await syncPacks(deps)).failed).toEqual([id]);
+  });
+  it("حزمة data لمعرّف لا يعرفه هذا الإصدار تُتجاهل ولا تُنزَّل أبدًا", () => {
+    const m = { schema: PACK_SCHEMA, packs: [{ ...entry({ id: "future-thing", kind: "data", revision: 3 }), builtin: true }] };
+    expect(planDownloads(m, {}, { "future-thing": 1 }, 5000, "wifi", false)).toEqual([]);
+  });
+  it("نسخة التطبيق أقدم من الحد الأدنى للحزمة: لا تنزيل", async () => {
+    const out = mk(b + 1);
+    out.manifest.packs[0].minAppVersionCode = 99999;
+    const { deps, written } = fakeDeps({}, { "manifest.json": JSON.stringify(out.manifest), ...out.files });
+    expect((await syncPacks(deps)).updated).toEqual([]);
+    expect(written).toEqual([]);
+  });
+  it("مخطط مانيفست مختلف يُرفض كله", async () => {
+    const out = mk(b + 1);
+    const { deps } = fakeDeps({}, { "manifest.json": JSON.stringify({ ...out.manifest, schema: 99 }) });
+    expect((await syncPacks(deps)).reason).toBe("manifest-invalid");
+  });
+  it("الحزمة التالفة على الجهاز لا تُستعمل: المدمج يبقى", async () => {
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    const { packSectionsSync } = await import("../lib/content-packs/registry");
+    clearLoadedPacks();
+    const builtin = [{ id: "x" }];
+    expect(packSectionsSync("adab", builtin)).toBe(builtin);
+    setLoadedPack("adab", { schema: PACK_SCHEMA, id: "adab", kind: "sections", revision: b, data: [{ id: "y" }] }); // مساوية للمدمج: تُهمل
+    expect(packSectionsSync("adab", builtin)).toBe(builtin);
+    clearLoadedPacks();
   });
 });
