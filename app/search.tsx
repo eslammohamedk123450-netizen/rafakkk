@@ -3,6 +3,8 @@ import { InteractionManager, Pressable, Text, TextInput, View } from "react-nati
 import { useRouter } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, useSulyTheme } from "@/components/suly-ui";
+import { usePacksTick } from "@/lib/content-packs/loader";
+import { packsVersion } from "@/lib/content-packs/registry";
 import { buildSearchEntries, searchAll, type SearchKind } from "@/lib/search";
 import { rowDir, startAlign } from "@/lib/i18n";
 import { pick } from "@/lib/i18n/localize";
@@ -14,6 +16,8 @@ const KIND_ICON: Record<SearchKind, IconName> = { topic: "book-open-variant", ha
 export default function SearchScreen() {
   const router = useRouter();
   const { colors } = useSulyTheme();
+  usePacksTick();
+  const version = packsVersion();
   const [query, setQuery] = useState("");
   const [ready, setReady] = useState(false);
   const [debounced, setDebounced] = useState("");
@@ -28,7 +32,7 @@ export default function SearchScreen() {
     const timer = setTimeout(() => setDebounced(query), 200);
     return () => clearTimeout(timer);
   }, [query]);
-  const results = useMemo(() => (ready ? searchAll(debounced) : []), [ready, debounced]);
+  const results = useMemo(() => (ready ? searchAll(debounced) : []), [ready, debounced, version]);
 
   return (
     <AppScreen>

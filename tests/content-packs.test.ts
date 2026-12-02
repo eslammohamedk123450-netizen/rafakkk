@@ -199,3 +199,26 @@ describe("facts pack", () => {
     expect(factsIn("all").length).toBe(FACTS.length);
   });
 });
+
+describe("pack-aware screens, search and daily lesson", () => {
+  it("a newer sections pack replaces the built-in screen in search and daily lesson; clearing restores it", async () => {
+    const { BUILTIN_PACK_REVISIONS, PACK_SCHEMA: SCH } = await import("../lib/content-packs/core");
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    const { SCREENS, effectiveScreens, searchAll, buildSearchEntries } = await import("../lib/search");
+    const { buildDailyLessonCatalog } = await import("../lib/daily-lesson");
+    const base = buildSearchEntries().length;
+    const baseLessons = buildDailyLessonCatalog().length;
+    const target = SCREENS.find((s) => s.route === "/adab")!;
+    const id = "adab";
+    const section = { id: "s-test", title: "قسم تجريبي", description: "وصف", topics: [{ id: "t-test", title: "موضوع زنجبيلي فريد", icon: "star", plainLesson: { text: "نص مبسط" }, lesson: { text: "نص", reference: "مرجع" }, items: [] }] };
+    setLoadedPack(id, { schema: SCH, id, kind: "sections", revision: BUILTIN_PACK_REVISIONS[id] + 1, data: [section] });
+    expect(effectiveScreens().find((s) => s.route === "/adab")!.sections).toHaveLength(1);
+    expect(searchAll("زنجبيلي فريد").length).toBeGreaterThan(0);
+    expect(buildDailyLessonCatalog().some((l) => l.topicId === "t-test")).toBe(true);
+    clearLoadedPacks();
+    expect(effectiveScreens().find((s) => s.route === "/adab")!.sections).toBe(target.sections);
+    expect(searchAll("زنجبيلي فريد")).toHaveLength(0);
+    expect(buildSearchEntries().length).toBe(base);
+    expect(buildDailyLessonCatalog().length).toBe(baseLessons);
+  });
+});
