@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -121,5 +121,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "فقهاء المدينة السبعة",
     description: "سير سعيد بن المسيب وعروة بن الزبير والقاسم بن محمد وعبيد الله بن عبد الله بن عتبة وخارجة بن زيد وسليمان بن يسار وأبي بكر بن عبد الرحمن رحمهم الله: فقهاء المدينة وعلماؤها، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: FUQAHA_TOPICS,
+  },
+  {
+    id: "shuaraa",
+    title: "شعراء الإسلام",
+    description: "سير كعب بن مالك وعبد الله بن رواحة وكعب بن زهير رضي الله عنهم: شعراء رسول الله صلى الله عليه وسلم، دروس مقسمة إلى فصول من كتب التراجم والسيرة.",
+    topics: SHUARAA_TOPICS,
   },
 ];
