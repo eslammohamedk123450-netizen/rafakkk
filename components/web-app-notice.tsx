@@ -6,7 +6,7 @@ import { rowDir, startAlign } from "@/lib/i18n";
 
 export const WEB_NOTICE_TITLE = "نسخة الويب وتطبيق أندرويد";
 // ضع هنا رابط تحميل ملف APK العام (مثلًا صفحة إصدارات GitHub). إذا ظل فارغًا يختفي زر التحميل.
-export const APK_DOWNLOAD_URL = "";
+export const APK_DOWNLOAD_URL = "https://github.com/eslammohamedk123450-netizen/rafakkk/releases/latest/download/rafeeq.apk";
 export const APK_BUTTON_LABEL = "حمّل تطبيق أندرويد (APK) للأذان والتنبيهات";
 export const WEB_NOTICE_ITEMS: { icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"]; text: string }[] = [
   { icon: "bell-ring-outline", text: "الأذان وتنبيهات الصلاة في الخلفية (في تطبيق أندرويد فقط)" },
