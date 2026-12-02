@@ -92,6 +92,7 @@ const groups: ExploreGroup[] = [
     { title: "الإسلام والتقنية ووسائل التواصل", subtitle: "الغيبة على الإنترنت والخصوصية والتصوير والألعاب والشائعات وإدمان الهاتف والتعامل مع الغرباء والربح من الإنترنت", icon: "web", route: "/tech" },
     { title: "المال الحديث", subtitle: "البنوك والشهادات والصناديق والتأمين والعمل والتجارة الإلكترونية من فتاوى دار الإفتاء", icon: "cash-multiple", route: "/modern-money" },
     { title: "أحكام السفر والغربة", subtitle: "قصر الصلاة وصيام المسافر والجمعة والزكاة والأضحية والإقامة في بلد غريب وآداب الغربة", icon: "airplane", route: "/travel" },
+    { title: "أسئلة يسألها غير المسلمين", subtitle: "الله والمسيح ومريم والجهاد والحجاب وتعدد الزوجات والحدود وانتشار الإسلام", icon: "comment-question-outline", route: "/questions" },
     { title: "الصحة والإسعافات", subtitle: "الحروق والغصة والغرق ونوبة الصرع وإصابات الرأس", icon: "medical-bag", route: "/health" },
     { title: "مشكلتك", subtitle: "اختر مشكلتك ويظهر لك الجواب", icon: "lifebuoy", route: "/problems" },
     ],
