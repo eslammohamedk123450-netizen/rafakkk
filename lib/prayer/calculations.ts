@@ -1,4 +1,4 @@
-import { getLang } from "@/lib/i18n/core";
+import { getLang } from "../i18n/core";
 import { CalculationMethod, Coordinates, Madhab, PrayerTimes } from "adhan";
 import type { PrayerId } from "@/lib/app-store";
 
