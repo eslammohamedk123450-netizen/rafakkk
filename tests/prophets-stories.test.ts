@@ -5,9 +5,9 @@ const CHAPTER_RE = /^([a-z-]+)-ch(\d{2})$/;
 const ORDINALS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
 const CHAPTER_LABEL_RE = /^الفصل (الأول|الثاني|الثالث|الرابع|الخامس|السادس): /;
 // أنبياء دُمجت فصولهم في قصة واحدة كاملة: مدخل واحد لكل نبي، صفحاته فصول مرقمة ٤–٦
-const MERGED_FULL = ["adam", "idris", "nuh", "hud", "salih", "ibrahim"];
+const MERGED_FULL = ["adam", "idris", "nuh", "hud", "salih", "ibrahim", "shuaib", "musa", "harun", "dhulkifl", "dawud", "sulayman"];
 // الأنبياء المطلوب أن يغطى كل منهم بقصة كاملة من ٤ إلى ٦ فصول (بنية الفصول المرقمة، بانتظار الدمج)
-const REQUIRED_FULL = ["yusuf", "sulayman", "musa", "ilyas", "alyasa", "dhulkifl", "zakariya-yahya", "harun", "ishaq-yaqub", "yunus", "ismail", "ayyub", "dawud"];
+const REQUIRED_FULL = ["yusuf", "ilyas", "alyasa", "zakariya-yahya", "ishaq-yaqub", "yunus", "ismail", "ayyub"];
 
 describe("قصص الأنبياء المدموجة: مدخل واحد لكل نبي", () => {
   it("لكل نبي مدخل واحد لا يتكرر، وعنوانه اسمه بلا رقم فصل", () => {
@@ -93,19 +93,25 @@ describe("قصص الأنبياء: بنية الفصول المرقمة", () => 
     }
   });
 
-  it("سليمان: فصوله الخمسة بالترتيب المطلوب وبلا آيات إلياس", () => {
-    const list = chapters.get("sulayman") ?? [];
-    expect(list.map((story) => story.title)).toEqual([
-      "سليمان عليه السلام · الفصل الأول: الميراث والملك",
-      "سليمان عليه السلام · الفصل الثاني: الحكمة في القضاء",
-      "سليمان عليه السلام · الفصل الثالث: النملة والهدهد وسبأ",
-      "سليمان عليه السلام · الفصل الرابع: الابتلاء والأنابة",
-      "سليمان عليه السلام · الفصل الخامس: بيت المقدس والوفاة",
-    ]);
-    for (const story of list) {
-      for (const page of story.pages) {
-        expect(page.ayah?.reference ?? "").not.toContain("الصافات");
-      }
+  it("سليمان: خمسة فصول بالترتيب المطلوب وبلا آيات إلياس", () => {
+    const story = PROPHETS_STORIES.find((s) => s.id === "sulayman")!;
+    const names: string[] = [];
+    for (const page of story.pages) {
+      const name = /^الفصل [^:]+: ([^—]+) — /.exec(page.title ?? "")![1].trim();
+      if (names[names.length - 1] !== name) names.push(name);
+      expect(page.ayah?.reference ?? "").not.toContain("الصافات");
     }
+    expect(names).toEqual([
+      "الميراث والملك",
+      "الحكمة في القضاء",
+      "النملة والهدهد وسبأ",
+      "الابتلاء والأنابة",
+      "بيت المقدس والوفاة",
+    ]);
+  });
+
+  it("شعيب: لا يُنسب لقب خطيب الأنبياء إلى النبي صلى الله عليه وسلم بلا تضعيف", () => {
+    const first = PROPHETS_STORIES.find((story) => story.id === "shuaib")!.pages[0].text;
+    expect(first).toContain("ضعف");
   });
 });
