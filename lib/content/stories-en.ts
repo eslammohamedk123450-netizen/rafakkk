@@ -12,6 +12,7 @@ import { STORIES, type QuranStory } from "./stories-data";
 import { EN as EN_BASE } from "./en/stories-data";
 import { EN as EN_PROPHETS } from "./en/prophets-stories-data";
 import { EN as EN_HADITH } from "./en/hadith-stories-data";
+import { EN as EN_SIRA } from "./en/story-sira";
 
 export const HELD_STORIES = new Set(["islam-umar", "islam-salman"]);
 
@@ -29,7 +30,7 @@ export const HELD_PAGES: Record<string, number[]> = {
   harun: [18],
 };
 
-const RAW: Record<string, DeepPartial<QuranStory>> = { ...EN_BASE, ...EN_PROPHETS, ...EN_HADITH };
+const RAW: Record<string, DeepPartial<QuranStory>> = { ...EN_BASE, ...EN_PROPHETS, ...EN_HADITH, ...EN_SIRA };
 
 // A page with no verse in the Arabic keeps no verse in English (same content, same structure).
 const ARABIC = new Map(STORIES.map((s) => [s.id, s]));
