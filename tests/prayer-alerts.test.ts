@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import ts from "typescript";
 
 const root = new URL("..", import.meta.url).pathname;
-const notifications = readFileSync(join(root, "lib/notifications/index.ts"), "utf8");
+const notifications = readFileSync(join(root, "lib/notifications/index.ts"), "utf8") + "\n" + readFileSync(join(root, "lib/notifications/plan.ts"), "utf8");
 const storeSource = readFileSync(join(root, "lib/app-store.tsx"), "utf8");
 const settings = readFileSync(join(root, "app/settings.tsx"), "utf8");
 const prayer = readFileSync(join(root, "app/(tabs)/prayer.tsx"), "utf8");
