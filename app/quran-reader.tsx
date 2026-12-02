@@ -1,3 +1,4 @@
+import { getLang } from "@/lib/i18n/core";
 import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
@@ -29,6 +30,7 @@ import { AYAH_AUDIO_RECITERS, REPEAT_OPTIONS, ayahAudioUrl } from "@/lib/quran/a
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
 function arabicNumber(value: number) {
+  if (getLang() === "en") return `${value}`;
   return `${value}`.replace(/\d/g, (digit) => ARABIC_DIGITS[Number(digit)]);
 }
 
@@ -183,7 +185,7 @@ export default function QuranReaderScreen() {
       <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 8, paddingVertical: 2 }}>
         <Pressable onPress={() => setSurahPickerVisible(true)} accessibilityRole="button" accessibilityLabel={t("reader.nav")} style={{ flex: 1 }}>
           <Text numberOfLines={1} style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: startAlign() }}>{currentSurah?.name ?? ""}</Text>
-          <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{t("reader.pageOf", { page: arabicNumber(page), total: arabicNumber(QURAN_PAGE_COUNT) })}</Text>
+          <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{t("reader.pageOf", { page: num(page), total: num(QURAN_PAGE_COUNT) })}</Text>
         </Pressable>
         {([
           { icon: "image-multiple-outline", label: t("reader.images"), on: false, press: () => setImagesOpen(true) },

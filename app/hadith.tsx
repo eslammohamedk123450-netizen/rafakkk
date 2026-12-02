@@ -302,7 +302,7 @@ export default function HadithScreen() {
         })}
       </View>
       {visibleHadiths.length > shown ? (
-        <SulyButton title={`${t("hadith.showMore")} (${(visibleHadiths.length - shown).toLocaleString("ar-EG")})`} secondary onPress={() => setShown((n) => n + HADITH_PAGE_SIZE)} />
+        <SulyButton title={`${t("hadith.showMore")} (${(visibleHadiths.length - shown).toLocaleString(getLang() === "en" ? "en-US" : "ar-EG")})`} secondary onPress={() => setShown((n) => n + HADITH_PAGE_SIZE)} />
       ) : null}
       <ShareCardModal card={shareCard} onClose={() => setShareCard(null)} />
     </AppScreen>

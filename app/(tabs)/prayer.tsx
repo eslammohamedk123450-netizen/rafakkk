@@ -92,7 +92,7 @@ export default function PrayerScreen() {
     const timer = setTimeout(() => setBoundary((value) => value + 1), Math.min(2_000_000_000, Math.max(1000, nextTime - Date.now() + 500)));
     return () => clearTimeout(timer);
   }, [nextTime]);
-  const dateLabel = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(dateFromKey(selectedDay));
+  const dateLabel = new Intl.DateTimeFormat(getLang() === "en" ? "en-US" : "ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(dateFromKey(selectedDay));
 
   const togglePrayer = (id: PrayerId) => {
     const next = { ...log };

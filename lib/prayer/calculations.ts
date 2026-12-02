@@ -59,16 +59,18 @@ export function calculatePrayerTimes(
   };
 }
 
+const clockLocale = () => (getLang() === "en" ? "en-US" : "ar-EG-u-nu-arab");
+
 export function formatPrayerTime(date: Date, timeZone?: string) {
   try {
-    return new Intl.DateTimeFormat("ar-EG-u-nu-arab", {
+    return new Intl.DateTimeFormat(clockLocale(), {
       hour: "numeric",
       minute: "2-digit",
       hour12: true,
       ...(timeZone ? { timeZone } : {}),
     }).format(date);
   } catch {
-    return new Intl.DateTimeFormat("ar-EG-u-nu-arab", { hour: "numeric", minute: "2-digit", hour12: true }).format(date);
+    return new Intl.DateTimeFormat(clockLocale(), { hour: "numeric", minute: "2-digit", hour12: true }).format(date);
   }
 }
 
@@ -77,7 +79,7 @@ export function formatPrayerCountdown(target: Date, now = new Date()) {
   const hours = Math.floor(remainingSeconds / 3600);
   const minutes = Math.floor((remainingSeconds % 3600) / 60);
   const seconds = remainingSeconds % 60;
-  const digits = new Intl.NumberFormat("ar-EG", { minimumIntegerDigits: 2, useGrouping: false });
+  const digits = new Intl.NumberFormat(getLang() === "en" ? "en-US" : "ar-EG", { minimumIntegerDigits: 2, useGrouping: false });
   return [hours, minutes, seconds].map((value) => digits.format(value)).join(":");
 }
 
