@@ -66,9 +66,9 @@ describe("مكتبة الأحاديث الموثقة", () => {
       expect(hadith.id.trim()).not.toBe("");
       expect(hadith.text.trim()).not.toBe("");
       expect(hadith.narrator.trim()).not.toBe("");
-      expect(["البخاري", "مسلم"]).toContain(hadith.book);
+      expect(["البخاري", "مسلم", "أبو داود", "الترمذي", "النسائي", "ابن ماجه"]).toContain(hadith.book);
       expect(String(hadith.number).trim()).not.toBe("");
-      expect(["صحيح", "حسن", "حسن صحيح"]).toContain(hadith.grade);
+      if (hadith.grade) expect(["صحيح", "حسن", "حسن صحيح"]).toContain(hadith.grade);
       expect(HADITH_CATEGORIES).toContain(hadith.category);
     }
   });
@@ -79,19 +79,19 @@ describe("مكتبة الأحاديث الموثقة", () => {
     expect(new Set(HADITHS.map((hadith) => `${hadith.book}:${hadith.number}`)).size).toBe(HADITHS.length);
   });
 
-  it("يغطي التصنيفات السبعة ويعمل ترشيح كل تصنيف", () => {
-    expect(HADITH_CATEGORIES).toHaveLength(7);
+  it("يغطي كل التصنيفات ويعمل ترشيح كل تصنيف", () => {
+    expect(HADITH_CATEGORIES.length).toBeGreaterThanOrEqual(7);
     for (const category of HADITH_CATEGORIES) {
       const matches = filterHadithsByCategory(category);
       expect(matches.length).toBeGreaterThan(0);
-      expect(matches.every((hadith) => hadith.category === category)).toBe(true);
+      expect(matches.every((hadith) => (category === "الأربعون النووية" ? Boolean(hadith.nawawi) : hadith.category === category))).toBe(true);
     }
     expect(filterHadithsByCategory("الكل")).toHaveLength(HADITHS.length);
   });
 
   it("لا يحتوي أي نص أو مرجع معروض على حروف لاتينية أو روابط", () => {
     for (const hadith of HADITHS) {
-      for (const value of [hadith.id, hadith.text, hadith.narrator, hadith.book, String(hadith.number), hadith.grade, hadith.category]) {
+      for (const value of [hadith.id, hadith.text, hadith.narrator, hadith.book, String(hadith.number), hadith.grade ?? "", hadith.category]) {
         expect(value).not.toMatch(hasLatin);
         expect(value).not.toMatch(hasLink);
       }

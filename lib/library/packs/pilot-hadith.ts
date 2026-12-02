@@ -7,7 +7,7 @@ export const pilotHadithPack: BookPack = {
   title: "أحاديث مختارة",
   author: "من صحيح البخاري وصحيح مسلم",
   sourceNote: "المحتوى مأخوذ من lib/content/hadith-data.ts، وهو ملف سبق التحقق من مصادره عبر sunnah.com.",
-  entries: HADITHS.map((hadith) => ({
+  entries: HADITHS.filter((hadith) => hadith.grade).map((hadith) => ({
     id: hadith.id,
     text: hadith.text,
     narrator: hadith.narrator,
