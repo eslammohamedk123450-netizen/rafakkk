@@ -30,12 +30,15 @@ const SOURCE_KEY: Record<string, string[]> = {
   "dhakah-tasmiya": ["dar-16886", "dar-22316"],
   "ma-yukal": ["dar-16253"],
   bahriyyat: ["dar-19764", "dar-14033"],
+  "lahm-mustawrad": ["dar-13022", "dar-11988"],
+  "masnuat-jelatin": ["dar-17472", "dar-11964"],
+  "khamr-mukhaddarat": ["dar-11548", "dar-12943"],
 };
 
 describe("الحلال والحرام في الطعام واللباس", () => {
   it("القسم مسجل وفيه كل المواضيع", () => {
-    expect(HALAL_SECTIONS.reduce((n, s) => n + (s.topics?.length ?? 0), 0)).toBe(3);
-    expect(HALAL_TOPICS.map((t) => t.id)).toEqual(["dhakah-tasmiya", "ma-yukal", "bahriyyat"]);
+    expect(HALAL_SECTIONS.reduce((n, s) => n + (s.topics?.length ?? 0), 0)).toBe(6);
+    expect(HALAL_TOPICS.map((t) => t.id)).toEqual(["dhakah-tasmiya", "ma-yukal", "bahriyyat", "lahm-mustawrad", "masnuat-jelatin", "khamr-mukhaddarat"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
