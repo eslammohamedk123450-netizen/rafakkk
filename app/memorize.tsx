@@ -414,6 +414,7 @@ export default function MemorizeScreen() {
                 if (!state.reminders.enabled) {
                   const granted = await requestNotificationPermission();
                   setMessage(granted ? "" : pick("التذكير يعمل على الهاتف بعد السماح بالإشعارات، ولا يعمل في نسخة الويب.", "Reminders work on the phone once notifications are allowed, and not in the web version."));
+                  if (!granted) return;
                 }
                 setMem((s) => ({ ...s, reminders: { ...s.reminders, enabled: !s.reminders.enabled } }));
               }}

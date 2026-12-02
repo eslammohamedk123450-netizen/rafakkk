@@ -54,7 +54,7 @@ export default function FavoritesScreen() {
       {entries.length === 0 && hadithEntries.length === 0 ? (
         <SulyCard>
           <MaterialCommunityIcons name="heart-outline" size={34} color={colors.gold} />
-          <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: startAlign() }}>{pick("لسه مفيش عناصر في المفضلة", "Nothing in your favorites yet")}</Text>
+          <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: startAlign() }}>{pick("لا توجد عناصر في المفضلة بعد", "Nothing in your favorites yet")}</Text>
           <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>{pick("اضغط على علامة القلب بجانب أي ذكر أو حديث، وسيظهر هنا تلقائيًا.", "Tap the heart next to any dhikr or hadith and it will appear here automatically.")}</Text>
           <SulyButton title={pick("افتح الأذكار", "Open adhkar")} onPress={() => router.push("/(tabs)/adhkar")} secondary />
         </SulyCard>

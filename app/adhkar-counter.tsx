@@ -44,6 +44,7 @@ function GoalCard({ goal, counts, onTap, onReset, onRemove }: {
   const count = countFor(counts, goal.id);
   const done = isGoalDone(counts, goal);
   const remaining = remainingFor(counts, goal);
+  const [confirm, setConfirm] = useState<"reset" | "remove" | null>(null);
   return (
     <SulyCard>
       <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 10 }}>
@@ -81,12 +82,12 @@ function GoalCard({ goal, counts, onTap, onReset, onRemove }: {
         </Text>
       </Pressable>
       <View style={{ flexDirection: rowDir(), gap: 16 }}>
-        <Pressable accessibilityRole="button" onPress={onReset}>
-          <Text style={{ color: colors.muted, fontSize: 13, fontWeight: "700" }}>{pick("إعادة من الصفر", "Reset to zero")}</Text>
+        <Pressable accessibilityRole="button" onPress={() => { if (confirm !== "reset") { setConfirm("reset"); return; } setConfirm(null); onReset(); }}>
+          <Text style={{ color: confirm === "reset" ? colors.gold : colors.muted, fontSize: 13, fontWeight: "700" }}>{confirm === "reset" ? pick("اضغط مرة أخرى لتأكيد التصفير", "Tap again to confirm reset") : pick("إعادة من الصفر", "Reset to zero")}</Text>
         </Pressable>
         {onRemove ? (
-          <Pressable accessibilityRole="button" onPress={onRemove}>
-            <Text style={{ color: colors.muted, fontSize: 13, fontWeight: "700" }}>{pick("حذف الهدف", "Delete goal")}</Text>
+          <Pressable accessibilityRole="button" onPress={() => { if (confirm !== "remove") { setConfirm("remove"); return; } setConfirm(null); onRemove(); }}>
+            <Text style={{ color: confirm === "remove" ? colors.gold : colors.muted, fontSize: 13, fontWeight: "700" }}>{confirm === "remove" ? pick("اضغط مرة أخرى لتأكيد الحذف", "Tap again to confirm delete") : pick("حذف الهدف", "Delete goal")}</Text>
           </Pressable>
         ) : null}
       </View>
@@ -100,8 +101,9 @@ export default function AdhkarCounterScreen() {
   const { t, lang } = useLanguage();
   const [phrase, setPhrase] = useState("");
   const [target, setTarget] = useState("");
+  const [addError, setAddError] = useState(false);
   const [reminderDenied, setReminderDenied] = useState(false);
-  const today = localDateKey();
+  const today = localDateKey(new Date(), store.location?.timeZone);
   const reminders = store.adhkarReminders;
   const timeLabel = (time: string) => (lang === "ar" ? ad(time) : time);
 
@@ -137,7 +139,8 @@ export default function AdhkarCounterScreen() {
   const addCustom = () => {
     const parsedTarget = Number(target.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))));
     const goal = makeCustomGoal(String(Date.now()), phrase, parsedTarget);
-    if (!goal) return;
+    if (!goal) { setAddError(true); return; }
+    setAddError(false);
     updateStore((current) => ({
       ...current,
       customDhikr: [...current.customDhikr, { id: goal.id, title: goal.title, body: goal.phrase, target: goal.target, category: CUSTOM_CATEGORY }],
@@ -205,6 +208,7 @@ export default function AdhkarCounterScreen() {
         <SulyInput label={pick("نص الذكر", "Dhikr text")} value={phrase} onChangeText={setPhrase} placeholder={pick("مثال: اللهم صلِّ على محمد", "Example: O Allah, send blessings upon Muhammad")} />
         <SulyInput label={pick("الهدف اليومي (من ١ إلى " + ad(CUSTOM_GOAL_MAX_TARGET) + ")", "Daily goal (1 to " + CUSTOM_GOAL_MAX_TARGET + ")")} value={target} onChangeText={setTarget} placeholder={pick("مثال: ١٠٠", "Example: 100")} keyboardType="number-pad" />
         <SulyButton title={pick("أضِف الهدف", "Add goal")} onPress={addCustom} disabled={!phrase.trim() || !target.trim()} />
+        {addError ? <Text style={{ color: colors.gold, fontSize: 13, textAlign: startAlign() }}>{pick("اكتب نصًا وهدفًا رقمه من ١ إلى " + ad(CUSTOM_GOAL_MAX_TARGET) + ".", "Enter text and a whole-number goal from 1 to " + CUSTOM_GOAL_MAX_TARGET + ".")}</Text> : null}
         <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 22, textAlign: startAlign(), fontFamily: "Amiri" }}>
           {pick("الهدف المخصص نصٌّ تضيفه بنفسك ولم تتم مراجعته كمصدر ديني.", "A custom goal is text you add yourself and it has not been reviewed as a religious source.")}
         </Text>

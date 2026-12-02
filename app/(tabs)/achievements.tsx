@@ -23,6 +23,7 @@ export default function AchievementsScreen() {
   const [period, setPeriod] = useState<(typeof periods)[number]["id"]>("day");
   const [dhikrGoalDraft, setDhikrGoalDraft] = useState(store.dhikrGoal ? `${store.dhikrGoal}` : "");
   const [tasbeehGoalDraft, setTasbeehGoalDraft] = useState(store.tasbeehGoal ? `${store.tasbeehGoal}` : "");
+  const [goalsSaved, setGoalsSaved] = useState(false);
   const range = periods.find((item) => item.id === period) ?? periods[0];
   const days = Array.from({ length: range.days }, (_, index) => shiftDateKey(today, -index));
   const quranHistory = useMemo(() => getQuranProgressHistory(
@@ -47,6 +48,7 @@ export default function AchievementsScreen() {
     const dhikrGoal = Number.parseInt(dhikrGoalDraft, 10);
     const tasbeehGoal = Number.parseInt(tasbeehGoalDraft, 10);
     updateStore((current) => ({ ...current, dhikrGoal: Number.isFinite(dhikrGoal) && dhikrGoal > 0 ? dhikrGoal : null, tasbeehGoal: Number.isFinite(tasbeehGoal) && tasbeehGoal > 0 ? tasbeehGoal : null }));
+    setGoalsSaved(true);
   };
 
   return (
@@ -77,6 +79,7 @@ export default function AchievementsScreen() {
         <SulyInput label={pick("هدف الأذكار اليومي (اتركه فارغًا لإلغائه)", "Daily adhkar goal (leave empty to remove)")} value={dhikrGoalDraft} onChangeText={setDhikrGoalDraft} keyboardType="number-pad" placeholder={pick("مثال: ٣٠", "Example: 30")} />
         <SulyInput label={pick("هدف التسبيح اليومي (اتركه فارغًا لإلغائه)", "Daily tasbih goal (leave empty to remove)")} value={tasbeehGoalDraft} onChangeText={setTasbeehGoalDraft} keyboardType="number-pad" placeholder={pick("مثال: ٣٣", "Example: 33")} />
         <SulyButton title={pick("حفظ الأهداف", "Save goals")} onPress={saveGoals} />
+        {goalsSaved ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{pick("حُفظت الأهداف على هذا الجهاز.", "Goals saved on this device.")}</Text> : null}
       </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card }}>
