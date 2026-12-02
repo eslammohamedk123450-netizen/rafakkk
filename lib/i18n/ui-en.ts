@@ -200,6 +200,8 @@ export const uiEn: Record<UiKey, string> = {
   "adhanGuard.open.battery": "Open battery settings",
   "adhanGuard.test": "Test the adhan now",
   "adhanGuard.refresh": "Refresh status",
+  "adhanLoud.title": "Loud adhan (alarm volume)",
+  "adhanLoud.hint": "The adhan plays on the alarm volume, which is louder and also sounds in silent mode. Set your phone's alarm volume to the maximum.",
   "adhanGuard.test.title": "Adhan test",
   "adhanGuard.test.body": "If you hear the adhan, your alerts work on this device.",
   "adhanGuard.test.sent": "A test adhan will arrive in {n} seconds. Close the app and lock the screen to be sure.",

@@ -129,7 +129,7 @@ export function AdhanGuaranteeCard() {
     const granted = await requestNotificationPermission();
     if (!granted) { setNotice(t("adhanGuard.test.denied")); return; }
     try {
-      await scheduleAdhanTest(store.notificationPrefs.adhanSound ?? "adhan_1", t("adhanGuard.test.title"), t("adhanGuard.test.body"));
+      await scheduleAdhanTest(store.notificationPrefs.adhanSound ?? "adhan_1", t("adhanGuard.test.title"), t("adhanGuard.test.body"), store.notificationPrefs.adhanLoud);
       setNotice(t("adhanGuard.test.sent", { n: ADHAN_TEST_DELAY_SECONDS.toLocaleString(digits) }));
     } catch { setNotice(t("adhanGuard.test.failed")); }
   };

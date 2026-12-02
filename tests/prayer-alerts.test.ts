@@ -53,10 +53,10 @@ const makeSavedState = () => ({
 
 describe("تنبيهات الصلاة والأذان", () => {
   it("ينشئ القنوات الثلاث وقناة ما قبل الصلاة ويستخدم الصوت المختار", () => {
-    for (const channel of ["suly-adhan-1", "suly-adhan-2", "suly-adhan-3", "suly-prayer-before"]) {
+    for (const channel of ["suly-adhan-1", "suly-adhan-2", "suly-adhan-3", "suly-adhan-alarm-1", "suly-adhan-alarm-2", "suly-adhan-alarm-3", "suly-prayer-before"]) {
       expect(notifications).toContain(channel);
     }
-    expect(notifications).toContain("ADHAN_CHANNEL_IDS[selectedSound]");
+    expect(notifications).toContain("adhanChannelFor(selectedSound, globalPreferences.adhanLoud)");
     expect(notifications).toContain("globalPreferences.adhanSound");
     expect(notifications).toContain('sound: ADHAN_SOUND_FILES[id]');
     expect(notifications).toContain('"suly-prayer-before"');

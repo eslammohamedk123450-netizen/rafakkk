@@ -36,7 +36,7 @@ export async function readScheduledAdhan(now = Date.now()): Promise<ScheduledAdh
 }
 
 /** تنبيه تجريبي بعد ثوانٍ بنفس قناة الأذان المختارة، ليتأكد المستخدم بعد إغلاق التطبيق وقفل الشاشة. */
-export async function scheduleAdhanTest(sound: AdhanSoundId, title: string, body: string) {
+export async function scheduleAdhanTest(sound: AdhanSoundId, title: string, body: string, loud?: boolean) {
   if (Platform.OS !== "android") return false;
   await prepareNotificationChannel();
   await Notifications.scheduleNotificationAsync({
@@ -44,7 +44,7 @@ export async function scheduleAdhanTest(sound: AdhanSoundId, title: string, body
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds: ADHAN_TEST_DELAY_SECONDS,
-      channelId: adhanChannelId(sound),
+      channelId: adhanChannelId(sound, loud),
     },
   });
   return true;
@@ -112,6 +112,6 @@ export async function rescheduleNow(store: AppStore) {
     store.notificationPrefs.prayers,
     days,
     store.prayerLogs,
-    { beforeMinutes: store.notificationPrefs.beforeMinutes, adhanMode: store.notificationPrefs.adhanMode, adhanSound: store.notificationPrefs.adhanSound },
+    { beforeMinutes: store.notificationPrefs.beforeMinutes, adhanMode: store.notificationPrefs.adhanMode, adhanSound: store.notificationPrefs.adhanSound, adhanLoud: store.notificationPrefs.adhanLoud },
   );
 }

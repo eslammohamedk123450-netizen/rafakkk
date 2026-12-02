@@ -2,7 +2,7 @@ import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import type { AdhanSoundId, PrayerId } from "@/lib/app-store";
 import type { DailyPrayerTimes } from "@/lib/prayer/calculations";
-import { ADHAN_CHANNEL_IDS, ADHAN_SOUND_FILES, planPrayerAlerts } from "@/lib/notifications/plan";
+import { ADHAN_CHANNEL_IDS, ADHAN_LOUD_CHANNEL_IDS, ADHAN_SOUND_FILES, adhanChannelFor, planPrayerAlerts } from "@/lib/notifications/plan";
 
 export type PrayerNotificationPrefs = Record<PrayerId, {
   enabled: boolean;
@@ -16,10 +16,12 @@ export type PrayerNotificationGlobalPrefs = {
   beforeMinutes?: number;
   adhanMode?: "adhan" | "silent";
   adhanSound?: AdhanSoundId;
+  /** الأذان العالي (مجرى المنبّه). الافتراضي: مفعّل. */
+  adhanLoud?: boolean;
 };
 
-export function adhanChannelId(sound: AdhanSoundId) {
-  return ADHAN_CHANNEL_IDS[sound];
+export function adhanChannelId(sound: AdhanSoundId, loud?: boolean) {
+  return adhanChannelFor(sound, loud);
 }
 
 export function adhanSoundFile(sound: AdhanSoundId) {
@@ -47,6 +49,20 @@ export async function prepareNotificationChannel() {
       vibrationPattern: [0, 180, 120, 180],
       sound: "default",
     }),
+    ...(["adhan_1", "adhan_2", "adhan_3"] as const).map((id, index) =>
+      Notifications.setNotificationChannelAsync(ADHAN_LOUD_CHANNEL_IDS[id], {
+        name: ["الأذان العالي - المؤذن الأول", "الأذان العالي - المؤذن الثاني", "الأذان العالي - المؤذن الثالث"][index],
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 300, 150, 300],
+        sound: ADHAN_SOUND_FILES[id],
+        audioAttributes: {
+          usage: Notifications.AndroidAudioUsage.ALARM,
+          contentType: Notifications.AndroidAudioContentType.MUSIC,
+        },
+        enableVibrate: true,
+        lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+      }),
+    ),
     ...(["adhan_1", "adhan_2", "adhan_3"] as const).map((id, index) =>
       Notifications.setNotificationChannelAsync(ADHAN_CHANNEL_IDS[id], {
         name: ["الأذان - المؤذن الأول", "الأذان - المؤذن الثاني", "الأذان - المؤذن الثالث"][index],

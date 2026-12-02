@@ -19,7 +19,7 @@ describe("prayer alert plan", () => {
     const a = of("dhuhr", "time");
     expect(a.at.getTime()).toBe(dhuhr.getTime());
     expect(a.sound).toBe("adhan_1.mp3");
-    expect(a.channelId).toBe("suly-adhan-1");
+    expect(a.channelId).toBe("suly-adhan-alarm-1");
   });
   it("uses the exact title for every prayer and no countdown number in the text", () => {
     const labels: Record<string, string> = { fajr: "الفجر", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء" };
@@ -36,5 +36,22 @@ describe("prayer alert plan", () => {
     expect(planPrayerAlerts([day], prefs, { beforeMinutes: 0 }, {}, 0).some((a) => a.phase === "before")).toBe(false);
     const off = { ...(prefs as object), dhuhr: { enabled: false, atTime: true, beforeMinutes: 0, followupMinutes: 0, silent: false } } as never;
     expect(planPrayerAlerts([day], off, { beforeMinutes: 15 }, {}, 0).some((a) => a.prayerId === "dhuhr")).toBe(false);
+  });
+});
+
+describe("قناة الأذان العالي", () => {
+  it("الأذان العالي هو الافتراضي ويستخدم قناة المنبّه، وإيقافه يعيد القناة العادية", async () => {
+    const { adhanChannelFor, ADHAN_LOUD_CHANNEL_IDS, ADHAN_CHANNEL_IDS } = await import("../lib/notifications/plan");
+    for (const id of ["adhan_1", "adhan_2", "adhan_3"] as const) {
+      expect(adhanChannelFor(id, undefined)).toBe(ADHAN_LOUD_CHANNEL_IDS[id]);
+      expect(adhanChannelFor(id, true)).toBe(ADHAN_LOUD_CHANNEL_IDS[id]);
+      expect(adhanChannelFor(id, false)).toBe(ADHAN_CHANNEL_IDS[id]);
+    }
+  });
+  it("قناة المنبّه تستخدم مجرى المنبّه وأعلى أهمية", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL("../lib/notifications/index.ts", import.meta.url), "utf8");
+    expect(src).toContain("AndroidAudioUsage.ALARM");
+    expect(src).toContain("AndroidImportance.MAX");
   });
 });

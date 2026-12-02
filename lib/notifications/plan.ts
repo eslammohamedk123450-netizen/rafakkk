@@ -14,6 +14,17 @@ export const ADHAN_CHANNEL_IDS: Record<AdhanSoundId, string> = {
   adhan_3: "suly-adhan-3",
 };
 
+/** قنوات الأذان العالي: تستخدم مجرى صوت المنبّه (يعلو على مجرى الإشعارات ويعمل في الوضع الصامت). */
+export const ADHAN_LOUD_CHANNEL_IDS: Record<AdhanSoundId, string> = {
+  adhan_1: "suly-adhan-alarm-1",
+  adhan_2: "suly-adhan-alarm-2",
+  adhan_3: "suly-adhan-alarm-3",
+};
+
+export function adhanChannelFor(sound: AdhanSoundId, loud: boolean | undefined) {
+  return loud === false ? ADHAN_CHANNEL_IDS[sound] : ADHAN_LOUD_CHANNEL_IDS[sound];
+}
+
 export type PlannedAlert = {
   prayerId: PrayerId;
   dateKey: string;
@@ -58,7 +69,7 @@ export function planPrayerAlerts(
           ...base, phase: "time", at: prayerTime,
           title: `دخل وقت صلاة ${label}`,
           body: "خذ لحظة هادئة، وسجّل صلاتك حين ترغب.",
-          channelId: silentAtTime ? "suly-prayer-silent" : ADHAN_CHANNEL_IDS[selectedSound],
+          channelId: silentAtTime ? "suly-prayer-silent" : adhanChannelFor(selectedSound, globalPreferences.adhanLoud),
           sound: silentAtTime ? false : ADHAN_SOUND_FILES[selectedSound],
         });
       }

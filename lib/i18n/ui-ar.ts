@@ -199,6 +199,8 @@ export const uiAr = {
   "adhanGuard.open.battery": "افتح إعدادات البطارية",
   "adhanGuard.test": "جرّب الأذان الآن",
   "adhanGuard.refresh": "حدّث الحالة",
+  "adhanLoud.title": "أذان عالٍ بصوت المنبّه",
+  "adhanLoud.hint": "يُرفع صوت الأذان عبر مجرى المنبّه، ويُسمع حتى في الوضع الصامت. اضبط صوت المنبّه في هاتفك على الأعلى.",
   "adhanGuard.test.title": "تجربة الأذان",
   "adhanGuard.test.body": "إن سمعت الأذان فتنبيهاتك تعمل على هذا الجهاز.",
   "adhanGuard.test.sent": "سيصلك أذان تجريبي بعد {n} ثانية. أغلق التطبيق وأقفل الشاشة لتتأكد.",
