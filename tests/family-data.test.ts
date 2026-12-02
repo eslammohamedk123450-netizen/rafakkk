@@ -71,12 +71,12 @@ describe("محتوى قسم الأسرة", () => {
     ]);
   });
 
-  it("يقسم قسمَا الزوجين والأبناء إلى أربعة موضوعات لكل قسم", () => {
+  it("يقسم قسمَا الزوجين والأبناء إلى موضوعات مسجلة لكل قسم", () => {
     const spouses = FAMILY_SECTIONS.find((section) => section.id === "spouses");
     const children = FAMILY_SECTIONS.find((section) => section.id === "children");
     expect(spouses?.topics).toBe(SPOUSES_TOPICS);
     expect(children?.topics).toBe(CHILDREN_TOPICS);
-    expect(SPOUSES_TOPICS).toHaveLength(4);
+    expect(SPOUSES_TOPICS).toHaveLength(5);
     expect(CHILDREN_TOPICS).toHaveLength(4);
     const ids = [...SPOUSES_TOPICS, ...CHILDREN_TOPICS].map((topic) => topic.id);
     expect(new Set(ids).size).toBe(ids.length);

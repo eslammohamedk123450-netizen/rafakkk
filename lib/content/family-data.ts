@@ -20,7 +20,7 @@ export const FAMILY_SECTIONS: FamilySection[] = [
   {
     id: "spouses",
     title: "حسن العشرة بين الزوجين",
-    description: "تذكير بمعاني المودة والرحمة والاحترام والتعاون في الحياة المشتركة.",
+    description: "تذكير بمعاني المودة والرحمة والاحترام والتعاون والحقوق المتقابلة في الحياة المشتركة.",
     topics: SPOUSES_TOPICS,
   },
   {
