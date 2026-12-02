@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -19,5 +19,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "أمهات المؤمنين وبيت النبوة",
     description: "سير خديجة وعائشة وأم سلمة أمهات المؤمنين وفاطمة الزهراء وأسماء ذات النطاقين رضي الله عنهن: الإيمان الأول والهجرة والعلم والصبر، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: MOTHERS_TOPICS,
+  },
+  {
+    id: "sahaba",
+    title: "كبار الصحابة",
+    description: "سير حمزة وبلال وخالد وأبي هريرة وسلمان ومصعب رضي الله عنهم: إسلامهم وصبرهم وجهادهم وروايتهم، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: SAHABA_TOPICS,
   },
 ];
