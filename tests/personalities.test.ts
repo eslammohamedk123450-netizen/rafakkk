@@ -53,7 +53,7 @@ describe("سير الأعلام والشخصيات", () => {
     expect(ANDALUS_MAMALIK_TOPICS.map((t) => t.id)).toEqual(["ibn-hazm", "al-izz", "al-nawawi", "ibn-al-qayyim", "ibn-al-nafis"]);
     for (const t of ANDALUS_MAMALIK_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("futuhat");
-    expect(FUTUHAT_TOPICS.map((t) => t.id)).toEqual(["tariq-ziyad", "muhammad-qasim"]);
+    expect(FUTUHAT_TOPICS.map((t) => t.id)).toEqual(["muhammad-qasim"]);
     for (const t of FUTUHAT_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("tabiin");
     expect(TABIIIN_TOPICS.map((t) => t.id)).toEqual(["ibn-sirin", "said-musayyib", "al-zuhri", "ata", "sufyan-thawri", "sufyan-uyayna"]);
