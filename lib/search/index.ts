@@ -53,6 +53,7 @@ import { SCHOOL_SECTIONS } from "../content/school-sections";
 import { ADAB_SECTIONS } from "../content/adab-sections";
 import { RAMADAN_SECTIONS } from "../content/ramadan-sections";
 import { SEASONS_SECTIONS } from "../content/seasons-sections";
+import { SHAMAIL_SECTIONS } from "../content/shamail-sections";
 import { CIV_SECTIONS } from "../content/civ-sections";
 import { SCIENTISTS_SECTIONS } from "../content/scientists-sections";
 import { FIGURES_SECTIONS } from "../content/figures-sections";
@@ -113,6 +114,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/surah-intros", sections: SURAH_INTROS_SECTIONS },
   { route: "/ramadan", sections: RAMADAN_SECTIONS },
   { route: "/seasons", sections: SEASONS_SECTIONS },
+  { route: "/shamail", sections: SHAMAIL_SECTIONS },
   { route: "/civilizations", sections: CIV_SECTIONS },
   { route: "/scientists", sections: SCIENTISTS_SECTIONS },
   { route: "/figures", sections: FIGURES_SECTIONS },
