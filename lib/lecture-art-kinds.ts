@@ -2,6 +2,6 @@
 export const LECTURE_ART_KINDS = [
   "citadel", "city", "mosque", "book", "scroll", "swords", "ship", "coins",
   "crown", "scales", "map", "cannon", "bridge", "wheat", "lamp", "pen",
-  "rivers", "round-city", "tent", "astrolabe", "shelf", "banner", "school", "siege", "ruins", "horseshoe-arches", "minaret", "palace",
+  "rivers", "round-city", "tent", "astrolabe", "shelf", "banner", "school", "siege", "ruins", "horseshoe-arches", "minaret", "palace", "hourglass", "eye", "wall", "sunset", "flame",
 ] as const;
 export type LectureArtKind = (typeof LECTURE_ART_KINDS)[number];

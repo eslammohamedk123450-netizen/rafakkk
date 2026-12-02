@@ -287,6 +287,54 @@ export function LectureArt({ kind, stroke, accent, width = 220 }: { kind: string
         </G>
       );
       break;
+    case "hourglass":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 52 18 L 108 18 M 52 94 L 108 94" />
+          <Path d="M 58 18 C 58 50 78 52 80 56 C 78 60 58 62 58 94 M 102 18 C 102 50 82 52 80 56 C 82 60 102 62 102 94" />
+          <Path d="M 68 82 L 92 82 M 74 74 L 86 74" stroke={accent} />
+          <Path d="M 80 40 L 80 52" stroke={accent} />
+        </G>
+      );
+      break;
+    case "eye":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 22 56 C 44 24 116 24 138 56 C 116 88 44 88 22 56 Z" />
+          <Circle cx={80} cy={56} r={14} stroke={accent} />
+          <Circle cx={80} cy={56} r={4} stroke={accent} />
+          <Path d="M 38 92 L 122 20" />
+        </G>
+      );
+      break;
+    case "wall":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 12 96 L 148 96" />
+          <Path d="M 24 96 L 24 30 L 136 30 L 136 96" />
+          <Path d="M 24 50 L 136 50 M 24 70 L 136 70 M 52 30 L 52 50 M 84 30 L 84 50 M 112 30 L 112 50 M 38 50 L 38 70 M 70 50 L 70 70 M 100 50 L 100 70 M 124 50 L 124 70" />
+          <Path d="M 70 96 L 70 82 L 96 82 L 96 96" stroke={accent} />
+        </G>
+      );
+      break;
+    case "sunset":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 12 84 L 148 84" />
+          <Path d="M 50 84 C 50 60 110 60 110 84" stroke={accent} />
+          <Path d="M 80 52 L 80 40 M 52 60 L 44 50 M 108 60 L 116 50 M 34 76 L 22 72 M 126 76 L 138 72" stroke={accent} />
+          <Path d="M 30 96 L 130 96 M 50 106 L 110 106" />
+        </G>
+      );
+      break;
+    case "flame":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 80 14 C 96 36 118 50 118 74 C 118 92 100 100 80 100 C 60 100 42 92 42 74 C 42 56 58 50 62 34 C 70 42 72 48 72 54 C 76 40 76 26 80 14 Z" />
+          <Path d="M 80 60 C 90 70 96 76 96 84 C 96 92 88 96 80 96 C 72 96 64 92 64 84 C 64 76 74 72 80 60 Z" stroke={accent} />
+        </G>
+      );
+      break;
   }
   return (
     <Svg width={width} height={height} viewBox="0 0 160 110">
