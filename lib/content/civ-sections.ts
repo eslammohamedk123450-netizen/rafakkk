@@ -5,6 +5,7 @@ import { CIV_PERSIANS_TOPICS } from "./civ-persians-data";
 import { CIV_TRANSLATION_TOPICS } from "./civ-translation-data";
 import { CIV_EGYPT_TOPICS } from "./civ-egypt-data";
 import { CIV_HIMYAR_TOPICS } from "./civ-himyar-data";
+import { CIV_BABYLON_TOPICS } from "./civ-babylon-data";
 
 // كل حضارة أو دولة قسم، وكل قسم فيه محاضرتها مقسّمة إلى فصول.
 export const CIV_SECTIONS: FamilySection[] = [
@@ -43,5 +44,11 @@ export const CIV_SECTIONS: FamilySection[] = [
     title: "اليمن وحمير",
     description: "ملوك حمير، وذو نواس وأصحاب الأخدود، والحبشة وأبرهة وعام الفيل، وسيف بن ذي يزن.",
     topics: CIV_HIMYAR_TOPICS,
+  },
+  {
+    id: "civ-babylon",
+    title: "بابل وآشور",
+    description: "الكلدانيون وبابل العظيمة، والنمرود وبختنصر، ودانيال ونينوى، وعلم النجوم، كما رواها مؤرخو العرب.",
+    topics: CIV_BABYLON_TOPICS,
   },
 ];
