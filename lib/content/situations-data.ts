@@ -622,12 +622,22 @@ export const SITUATIONS_TOPICS: FamilyTopic[] = [
       { type: "hadith", text: "الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ", reference: "سنن ابن ماجه، حديث ٣٨٠٣", grade: "حسن", gradeBy: "الألباني" },
     ],
   },
+  {
+    id: "libs-thawb",
+    title: "لبس الثوب",
+    icon: "hanger",
+    plainLesson: { text: "الموقف: عند لبس الثوب.\n\nالذكر:\nالْحَمْدُ للَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّة\n\nإرشاد عام: ردد هذا الذكر كلما لبست ثوبك، وتذكر أن اللباس نعمة من الله تستحق الشكر. وفي أي حالة خاصة اسأل عالمًا." },
+    lesson: { text: "الْحَمْدُ للَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّة", reference: "حصن المسلم، رقم ٥" },
+    items: [
+      { type: "hadith", text: "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ وَمَا تَأَخَّرَ", reference: "سنن أبي داود، حديث ٤٠٢٣", grade: "حسن", gradeBy: "الألباني" },
+    ],
+  },
 ];
 
 const byId = (ids: string[]) => ids.map((id) => SITUATIONS_TOPICS.find((topic) => topic.id === id)!);
 
 export const SITUATIONS_SECTIONS: FamilySection[] = [
-  { id: "s-home", title: "الطهارة واللباس", description: "ذكر الخلاء ولبس الثوب الجديد.", topics: byId(["khala", "newclothes", "home-enter"]) },
+  { id: "s-home", title: "الطهارة واللباس", description: "ذكر الخلاء ولبس الثوب.", topics: byId(["khala", "newclothes", "home-enter", "libs-thawb"]) },
   { id: "s-sleep", title: "النوم والرؤى", description: "الفزع في النوم، والرؤيا والحلم.", topics: byId(["fright-sleep", "dreams"]) },
   { id: "s-hardship", title: "الهموم والذنوب والغضب", description: "الهم والكرب والدين والذنب والغضب والوسوسة، وما يقال عند ما يسر أو يسوء.", topics: byId(["grief", "distress", "debt", "sin", "qadar", "anger", "waswasa", "hasbuna", "fear-people", "hamd"]) },
   { id: "s-sick", title: "المرض والمصيبة والموت", description: "زيارة المريض، والوجع، والمصيبة، وصلاة الجنازة.", topics: byId(["visit-sick", "pain", "calamity", "dead", "mubtala"]) },
