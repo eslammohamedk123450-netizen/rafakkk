@@ -1,6 +1,8 @@
 import { Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
+import { TaharaArt } from "@/components/tahara-art";
+import { SalahArt } from "@/components/salah-art";
 import { PRAYER_GUIDE_SECTIONS, type GuideSource } from "@/lib/content/prayer-guide";
 
 function SourceText({ source }: { source?: GuideSource }) {
@@ -48,6 +50,15 @@ export default function PrayerGuideScreen() {
                   </View>
                   <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: "right", flex: 1, lineHeight: 23 }}>{item.title}</Text>
                 </View>
+                {item.art ? (
+                  <View style={{ alignItems: "center", backgroundColor: colors.card, borderRadius: 16, paddingVertical: 8 }}>
+                    {section.id === "steps" ? (
+                      <SalahArt kind={item.art} stroke={colors.text} accent={colors.gold} />
+                    ) : (
+                      <TaharaArt kind={item.art} stroke={colors.text} accent={colors.gold} />
+                    )}
+                  </View>
+                ) : null}
                 <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 25, fontSize: 14 }}>{item.body}</Text>
                 <SourceText source={item.source} />
               </View>
