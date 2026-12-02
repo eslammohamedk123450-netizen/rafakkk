@@ -7,6 +7,7 @@ export const uiEn: Record<UiKey, string> = {
   "tab.adhkar": "Adhkar",
   "tab.prayer": "Prayer",
   "tab.more": "Explore",
+  "hadith.showMore": "Show more",
   "common.back": "Back",
   "quranSearch.label": "Search the Quran by word",
   "quranSearch.placeholder": "Type one or more Arabic words",

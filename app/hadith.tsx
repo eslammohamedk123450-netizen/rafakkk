@@ -1,11 +1,11 @@
 import { HadithSharhButton } from "@/components/hadith-sharh";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Clipboard from "expo-clipboard";
 import { IconChipGrid } from "@/components/icon-chip-grid";
-import { AppScreen, ScreenHeading, SulyCard, SulyInput, useSulyTheme } from "@/components/suly-ui";
+import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, useSulyTheme } from "@/components/suly-ui";
 import { normalizeArabic } from "@/lib/library/normalize";
 import { useAppStore } from "@/lib/app-store";
 import { DISPUTED_HADITH_LABEL, isDisputedHadith } from "@/lib/content/hadith-disputed";
@@ -173,6 +173,19 @@ function HadithCard({
   );
 }
 
+/** عدد الأحاديث المعروضة دفعة واحدة؛ عرض المئات معًا يثقل الشاشة. */
+const HADITH_PAGE_SIZE = 25;
+const SEARCHABLE_CACHE = new Map<string, string>();
+/** النص المطبَّع للبحث يُحسب مرة واحدة لكل حديث بدل كل ضغطة مفتاح. */
+function searchableText(hadith: Hadith): string {
+  let cached = SEARCHABLE_CACHE.get(hadith.id);
+  if (cached === undefined) {
+    cached = normalizeArabic([hadith.text, hadith.narrator, hadith.category].join(" "));
+    SEARCHABLE_CACHE.set(hadith.id, cached);
+  }
+  return cached;
+}
+
 export default function HadithScreen() {
   const { colors } = useSulyTheme();
   const { store, updateStore } = useAppStore();
@@ -185,6 +198,9 @@ export default function HadithScreen() {
   const { id: focusParam } = useLocalSearchParams<{ id?: string }>();
   const focusId = focusParam ? String(focusParam) : null;
 
+  const [shown, setShown] = useState(HADITH_PAGE_SIZE);
+  useEffect(() => { setShown(HADITH_PAGE_SIZE); }, [activeCategory, query, focusId]);
+
   const visibleHadiths = useMemo(() => {
     const base = activeCategory === FEATURED
       ? HADITHS.filter((hadith) => FEATURED_IDS.has(hadith.id))
@@ -195,7 +211,7 @@ export default function HadithScreen() {
     const ordered = focused && words.length === 0 ? [focused, ...base.filter((hadith) => hadith.id !== focused.id)] : base;
     if (words.length === 0) return ordered;
     return base.filter((hadith) => {
-      const searchable = normalizeArabic([hadith.text, hadith.narrator, hadith.category].join(" "));
+      const searchable = searchableText(hadith);
       return words.every((word) => searchable.includes(word));
     });
   }, [activeCategory, query, focusId]);
@@ -258,7 +274,7 @@ export default function HadithScreen() {
         </SulyCard>
       ) : null}
       <View style={{ gap: 12 }}>
-        {visibleHadiths.map((hadith) => {
+        {visibleHadiths.slice(0, shown).map((hadith) => {
           const favorite = store.favorites.includes(FAVORITE_PREFIX + hadith.id);
           return (
             <HadithCard
@@ -278,6 +294,9 @@ export default function HadithScreen() {
           );
         })}
       </View>
+      {visibleHadiths.length > shown ? (
+        <SulyButton title={`${t("hadith.showMore")} (${(visibleHadiths.length - shown).toLocaleString("ar-EG")})`} secondary onPress={() => setShown((n) => n + HADITH_PAGE_SIZE)} />
+      ) : null}
       <ShareCardModal card={shareCard} onClose={() => setShareCard(null)} />
     </AppScreen>
   );
