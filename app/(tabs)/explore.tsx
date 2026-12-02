@@ -97,6 +97,7 @@ const groups: ExploreGroup[] = [
     { title: "أسئلة يسألها غير المسلمين", subtitle: "الله والمسيح ومريم والجهاد والحجاب وتعدد الزوجات والحدود وانتشار الإسلام", icon: "comment-question-outline", route: "/questions" },
     { title: "الصحة والإسعافات", subtitle: "الحروق والغصة والغرق ونوبة الصرع وإصابات الرأس", icon: "medical-bag", route: "/health" },
     { title: "مشكلتك", subtitle: "اختر مشكلتك ويظهر لك الجواب", icon: "lifebuoy", route: "/problems" },
+    { title: "قبل أن تقدم", subtitle: "موقف أنت مقبل عليه؟ راجع الدروس الموثقة قبل أن تبدأ", icon: "clipboard-check-outline", route: "/before-act" },
     ],
   },
   {
