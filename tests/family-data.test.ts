@@ -77,7 +77,7 @@ describe("محتوى قسم الأسرة", () => {
     expect(spouses?.topics).toBe(SPOUSES_TOPICS);
     expect(children?.topics).toBe(CHILDREN_TOPICS);
     expect(SPOUSES_TOPICS).toHaveLength(5);
-    expect(CHILDREN_TOPICS).toHaveLength(4);
+    expect(CHILDREN_TOPICS).toHaveLength(5);
     const ids = [...SPOUSES_TOPICS, ...CHILDREN_TOPICS].map((topic) => topic.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const topic of [...SPOUSES_TOPICS, ...CHILDREN_TOPICS]) {
