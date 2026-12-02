@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -25,5 +25,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "كبار الصحابة",
     description: "سير حمزة وبلال وخالد وأبي هريرة وسلمان ومصعب رضي الله عنهم: إسلامهم وصبرهم وجهادهم وروايتهم، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: SAHABA_TOPICS,
+  },
+  {
+    id: "dawlatayn",
+    title: "رجال الدولتين الأموية والعباسية",
+    description: "سير معاوية وعبد الملك بن مروان وعمر بن عبد العزيز وأبي جعفر المنصور وهارون الرشيد والمأمون: الحكم والعلم والغزو والعبادة، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: DAWLATAYN_TOPICS,
   },
 ];
