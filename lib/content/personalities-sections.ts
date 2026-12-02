@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS, KUFA_TOPICS, QURRA_TOPICS, QUDAH_TOPICS, IBAD_TOPICS, MAKKAH_TOPICS, BASRA_TOPICS, SHAM_TOPICS, MISR_TOPICS, MADINA_TOPICS, SHUHADA_TOPICS, AALBAYT_TOPICS, NAHW_TOPICS, MALIKIYYA_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -157,5 +157,53 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "علماء مكة",
     description: "سير عطاء بن أبي رباح ومجاهد بن جبر وعكرمة مولى ابن عباس وعمرو بن دينار وسعيد بن جبير وعبد الله بن أبي نجيح رحمهم الله: أئمة الحرم والتفسير من التابعين، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: MAKKAH_TOPICS,
+  },
+  {
+    id: "basra",
+    title: "علماء البصرة",
+    description: "سير أيوب السختياني وعبد الله بن عون ويونس بن عبيد وثابت البناني وقتادة بن دعامة وسليمان التيمي رحمهم الله: أئمة البصرة من التابعين في الحديث والعمل، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: BASRA_TOPICS,
+  },
+  {
+    id: "sham",
+    title: "علماء الشام والجزيرة",
+    description: "سير مكحول ورجاء بن حيوة والضحاك بن مزاحم وأبي إدريس الخولاني وميمون بن مهران وعبد الرحمن بن غنم رحمهم الله: أئمة الشام والجزيرة من التابعين، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: SHAM_TOPICS,
+  },
+  {
+    id: "misr",
+    title: "علماء مصر والمغرب",
+    description: "سير يزيد بن أبي حبيب وعمرو بن الحارث وعبد الله بن لهيعة وعلي بن رباح وموسى بن نصير رحمهم الله: أئمة مصر وأمير المغرب وفاتح الأندلس، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: MISR_TOPICS,
+  },
+  {
+    id: "madina",
+    title: "علماء المدينة من التابعين",
+    description: "سير ابن شهاب الزهري وربيعة الرأي وأبي الزناد وهشام بن عروة ويحيى بن سعيد الأنصاري ومحمد بن المنكدر رحمهم الله: أئمة المدينة من التابعين في الحديث والفقه، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: MADINA_TOPICS,
+  },
+  {
+    id: "shuhada",
+    title: "شهداء",
+    description: "سير جعفر بن أبي طالب وزيد بن حارثة وسعد بن معاذ وخبيب بن عدي وعمرو بن الجموح وسعد بن الربيع رضي الله عنهم: شهداء مؤتة والخندق والرجيع وأحد، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: SHUHADA_TOPICS,
+  },
+  {
+    id: "aalbayt",
+    title: "علماء من آل البيت",
+    description: "سير علي بن الحسين زين العابدين ومحمد الباقر وجعفر الصادق وزيد بن علي والحسن بن الحسن وموسى الكاظم رحمهم الله: أعلام من آل البيت في العلم والعبادة، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: AALBAYT_TOPICS,
+  },
+  {
+    id: "nahw",
+    title: "أئمة النحو واللغة",
+    description: "سير سيبويه والكسائي والفراء والأصمعي وابن الأعرابي وأبي عبيدة معمر بن المثنى رحمهم الله: أئمة النحو واللغة والقراءة، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: NAHW_TOPICS,
+  },
+  {
+    id: "malikiyya",
+    title: "فقهاء المغرب وأصحاب مالك",
+    description: "سير عبد الله بن وهب وعبد الرحمن بن القاسم وأشهب وأسد بن الفرات وعبد الله بن نافع الصائغ وابن الماجشون رحمهم الله: أصحاب الإمام مالك ونوابغ فقهاء مصر والمغرب والمدينة، دروس مقسمة إلى فصول من سير أعلام النبلاء.",
+    topics: MALIKIYYA_TOPICS,
   },
 ];

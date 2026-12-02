@@ -35,6 +35,7 @@ import { AFTERLIFE_SECTIONS } from "../content/afterlife-sections";
 import { AKHIRA_SECTIONS } from "../content/akhira-sections";
 import { ARBAEEN_SECTIONS } from "../content/arbaeen-sections";
 import { MERCY_SECTIONS } from "../content/mercy-sections";
+import { SAHABIYAT_SECTIONS } from "../content/sahabiyat-sections";
 import { ARKAN_SECTIONS } from "../content/arkan-sections";
 import { SIGNS_SECTIONS } from "../content/signs-sections";
 import { ZAKAT_SECTIONS } from "../content/zakat-sections";
@@ -79,7 +80,7 @@ export type SearchEntry = {
   ownTitleKey?: string;
 };
 
-const SCREENS: { route: string; sections: FamilySection[] }[] = [
+export const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/family", sections: FAMILY_SECTIONS },
   { route: "/tahara", sections: TAHARA_SECTIONS },
   { route: "/marriage", sections: MARRIAGE_SECTIONS },
@@ -125,6 +126,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/afterlife", sections: AFTERLIFE_SECTIONS },
   { route: "/akhira", sections: AKHIRA_SECTIONS },
   { route: "/mercy", sections: MERCY_SECTIONS },
+  { route: "/sahabiyat", sections: SAHABIYAT_SECTIONS },
   { route: "/arkan", sections: ARKAN_SECTIONS },
   { route: "/arbaeen", sections: ARBAEEN_SECTIONS },
   { route: "/signs", sections: SIGNS_SECTIONS },
