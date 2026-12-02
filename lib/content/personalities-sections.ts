@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -31,5 +31,17 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "رجال الدولتين الأموية والعباسية",
     description: "سير معاوية وعبد الملك بن مروان وعمر بن عبد العزيز وأبي جعفر المنصور وهارون الرشيد والمأمون: الحكم والعلم والغزو والعبادة، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: DAWLATAYN_TOPICS,
+  },
+  {
+    id: "ulama-dawlatayn",
+    title: "علماء عصري الدولتين",
+    description: "سير الحسن البصري والأوزاعي والليث بن سعد وعبد الله بن المبارك وأبي يوسف رحمهم الله: طلب العلم والزهد والفتيا، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: ULAMA_DAWLATAYN_TOPICS,
+  },
+  {
+    id: "andalus-mamalik",
+    title: "أعلام الأندلس وعصر المماليك",
+    description: "سير ابن حزم والعز بن عبد السلام والنووي وابن قيم الجوزية وابن النفيس رحمهم الله: العلم والتصنيف والإنكار على المنكر، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: ANDALUS_MAMALIK_TOPICS,
   },
 ];
