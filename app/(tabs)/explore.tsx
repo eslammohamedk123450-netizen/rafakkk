@@ -107,6 +107,7 @@ const groups: ExploreGroup[] = [
     { title: "الثقافات والحضارات", subtitle: "مراكز العلم وعلماء الأمم ومقارنات بين الثقافات", icon: "earth", route: "/cultures" },
     { title: "الدول والحضارات", subtitle: "محاضرات تاريخية في فصول: اليونان وغيرها", icon: "bank", route: "/civilizations" },
     { title: "الأديان والملل", subtitle: "تعريفات ثقافية محايدة من تفسير ابن كثير وفهرست ابن النديم", icon: "book-open-variant", route: "/religions" },
+    { title: "أسئلة الشباب بأدب", subtitle: "الإيمان والقدر والعلم والحجاب والاختلاط ومن تسأل عند الإشكال", icon: "help-circle-outline", route: "/youth" },
     ],
   },
   {
