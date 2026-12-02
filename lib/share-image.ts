@@ -1,6 +1,6 @@
 // نسخة الويب: نرسم البطاقة على canvas مباشرة (يتولى المتصفح تشكيل الحروف العربية)،
 // ثم نشاركها كملف عبر نافذة المشاركة إن توفرت، وإلا نحفظها صورة PNG.
-import { CARD_H, CARD_LAYOUT as L, CARD_W, cardFontSize, getShareCardTheme, SHARE_CARD_FOOTER, starPolygons, wrapWords, type ShareCardData } from "./share-card";
+import { CARD_H, CARD_LAYOUT as L, CARD_W, cardFontSize, getShareCardTheme, lineFontSize, SHARE_CARD_FOOTER, starPolygons, wrapWords, type ShareCardData } from "./share-card";
 
 export type ShareResult = "shared" | "saved" | "cancelled" | "failed";
 
@@ -51,7 +51,7 @@ export function drawShareCard(canvas: HTMLCanvasElement, card: ShareCardData, th
     star(ctx, mid, y, 18, theme.gold);
   };
   ctx.fillStyle = theme.gold;
-  ctx.font = "bold 44px Amiri, serif";
+  ctx.font = `bold ${lineFontSize(44, card.heading)}px Amiri, serif`;
   ctx.fillText(card.heading, mid, L.headingY);
   divider(L.dividerY);
 
@@ -66,11 +66,11 @@ export function drawShareCard(canvas: HTMLCanvasElement, card: ShareCardData, th
   lines.forEach((line, i) => ctx.fillText(line, mid, top + lineHeight * (i + 0.5)));
 
   ctx.fillStyle = theme.gold;
-  ctx.font = "bold 44px Amiri, serif";
+  ctx.font = `bold ${lineFontSize(44, card.reference)}px Amiri, serif`;
   ctx.fillText(card.reference, mid, L.refY);
   if (card.subline) {
     ctx.fillStyle = theme.muted;
-    ctx.font = "36px Amiri, serif";
+    ctx.font = `${lineFontSize(36, card.subline)}px Amiri, serif`;
     ctx.fillText(card.subline, mid, L.sublineY);
   }
   divider(L.footerLineY);

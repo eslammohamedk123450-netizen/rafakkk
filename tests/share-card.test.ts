@@ -38,3 +38,22 @@ describe("بطاقة المشاركة", () => {
     for (const l of lines) expect(l.length * 10).toBeLessThanOrEqual(100);
   });
 });
+
+import { clipLine, lineFontSize, shareCardPlainText, SHARE_CARD_FOOTER } from "../lib/share-card";
+
+describe("بطاقة المشاركة: الدروس والقصص", () => {
+  it("النص العادي يحوي المتن والمرجع والتذييل فقط", () => {
+    const text = shareCardPlainText({ kind: "story", heading: "x", text: "متن القصة", reference: "قصة يوسف", subline: "الصفحة الأولى" });
+    expect(text).toBe(["متن القصة", "قصة يوسف", "الصفحة الأولى", SHARE_CARD_FOOTER].join("\n"));
+    expect(shareCardPlainText({ kind: "ayah", heading: "x", text: "آية", reference: "سورة ص" })).toContain("﴿ آية ﴾");
+  });
+  it("العناوين الطويلة تُقص وتصغر ولا تفقد بدايتها", () => {
+    const long = "عنوان طويل جدا جدا جدا جدا جدا جدا جدا جدا جدا جدا جدا";
+    const clipped = clipLine(long, 20);
+    expect(clipped.length).toBeLessThanOrEqual(20);
+    expect(long.startsWith(clipped.replace("…", ""))).toBe(true);
+    expect(lineFontSize(44, "قصير")).toBe(44);
+    expect(lineFontSize(44, long)).toBeLessThan(44);
+    expect(lineFontSize(44, long)).toBeGreaterThanOrEqual(30);
+  });
+});

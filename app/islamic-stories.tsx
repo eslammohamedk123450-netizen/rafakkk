@@ -6,7 +6,9 @@ import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/s
 import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
 import { STORIES, STORY_GROUPS, type QuranStory, type StoryGroupId } from "@/lib/content/stories-data";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
+import { ShareExcerptButton } from "@/components/share-excerpt-button";
+import { clipLine } from "@/lib/share-card";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -111,6 +113,7 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
 
 export default function IslamicStoriesScreen() {
   const { colors } = useSulyTheme();
+  const { t } = useLanguage();
   const [activeGroupId, setActiveGroupId] = useState<StoryGroupId | null>(null);
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
@@ -174,6 +177,7 @@ export default function IslamicStoriesScreen() {
                 <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: startAlign(), fontFamily: "Amiri" }}>
                   {page.text}
                 </Text>
+                <ShareExcerptButton card={{ kind: "story", heading: t("shareCard.heading.story"), text: page.text, reference: clipLine(activeStory.title), subline: page.title ? clipLine(page.title) : undefined }} />
                 {page.ayah ? (
                   <View style={{ backgroundColor: colors.card, borderRadius: 16, padding: 12, gap: 8 }}>
                     <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: startAlign(), fontWeight: "700", fontFamily: "Amiri-Bold" }}>
@@ -182,6 +186,7 @@ export default function IslamicStoriesScreen() {
                     <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), fontWeight: "700" }}>
                       {page.ayah.reference}
                     </Text>
+                    <ShareExcerptButton card={{ kind: "ayah", heading: t("shareCard.heading.ayah"), text: page.ayah.text, reference: page.ayah.reference }} />
                   </View>
                 ) : null}
               </View>
