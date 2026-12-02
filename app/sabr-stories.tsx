@@ -5,6 +5,7 @@ import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/s
 import { startAlign, useLanguage } from "@/lib/i18n";
 import { SABR_STORIES_ROUTE, SABR_STORY_GROUPS } from "@/lib/content/sabr-stories-data";
 import { STORIES_REAL_SECTIONS } from "@/lib/content/stories-real-sections";
+import { safeIcon } from "@/lib/safe-icon";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -28,7 +29,7 @@ export default function SabrStoriesScreen() {
       {SABR_STORY_GROUPS.map((group) => (
         <SulyCard key={group.id}>
           <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 8 }}>
-            <MaterialCommunityIcons name={group.icon as IconName} size={22} color={colors.gold} />
+            <MaterialCommunityIcons name={safeIcon(group.icon)} size={22} color={colors.gold} />
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={label}>{lang === "ar" ? group.title.ar : group.title.en}</Text>
               <Text style={hint}>{lang === "ar" ? group.hint.ar : group.hint.en}</Text>
@@ -45,7 +46,7 @@ export default function SabrStoriesScreen() {
                   onPress={() => router.push({ pathname: SABR_STORIES_ROUTE, params: { section: ref.section, topic: ref.topic } } as never)}
                   style={{ borderRadius: 13, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 10, flexDirection: "row-reverse", alignItems: "center", gap: 8 }}
                 >
-                  <MaterialCommunityIcons name={meta.icon as IconName} size={20} color={colors.accent} />
+                  <MaterialCommunityIcons name={safeIcon(meta.icon)} size={20} color={colors.accent} />
                   <Text style={{ flex: 1, color: colors.text, fontSize: 15, fontWeight: "600", textAlign: startAlign(), fontFamily: "Amiri" }}>{meta.title}</Text>
                   <MaterialCommunityIcons name={lang === "ar" ? "chevron-left" : "chevron-right"} size={20} color={colors.muted} />
                 </Pressable>

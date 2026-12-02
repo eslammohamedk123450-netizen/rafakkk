@@ -10,8 +10,8 @@ const strip = (v: string) => v.replace(/[\u064B-\u0652\u0670\u0640\u200e\u200f]/
 const archive = Object.values(JSON.parse(readFileSync(new URL("../data/source/akhira-hadith.json", import.meta.url), "utf8")).items as Record<string, string>).map(strip);
 
 describe("دروس رحلة الآخرة", () => {
-  it("ثمانية دروس موزعة على قسمين", () => {
-    expect(AKHIRA_TOPICS.length).toBe(8);
+  it("تسعة دروس موزعة على قسمين", () => {
+    expect(AKHIRA_TOPICS.length).toBe(9);
     const ids = AKHIRA_SECTIONS.flatMap((s) => s.topics ?? []).map((t) => t.id);
     for (const t of AKHIRA_TOPICS) expect(ids, t.id).toContain(t.id);
   });

@@ -31,6 +31,23 @@ const normDigits = (v: string) => v.replace(/[٠-٩]/g, (d) => String("٠١٢٣�
 const SOURCE_KEY: Record<string, string[]> = {
   "sawm-sukkar": [
     "dar-15941"
+  ],
+  "zakat-fitr-qima": [
+    "dar-21778",
+    "dar-12877"
+  ],
+  "fidya-kabir": [
+    "dar-16802",
+    "dar-16002"
+  ],
+  "tatayyub-sa2im": [
+    "dar-13976"
+  ],
+  "suhoor-ma2": [
+    "dar-20065"
+  ],
+  "itikaf-mar2a": [
+    "dar-20208"
   ]
 };
 
@@ -38,7 +55,7 @@ describe("مسائل الصيام", () => {
   it("القسم مسجل وفيه موضوعاته بمعرفاتها",() => {
     const sec = RAMADAN_SECTIONS.find((s) => s.id === "ramadan-fiqh")!;
     expect(sec.topics).toBe(RAMADAN_FIQH_TOPICS);
-    expect(RAMADAN_FIQH_TOPICS.map((t) => t.id)).toEqual(["sawm-sukkar"]);
+    expect(RAMADAN_FIQH_TOPICS.map((t) => t.id)).toEqual(["sawm-sukkar", "zakat-fitr-qima", "fidya-kabir", "tatayyub-sa2im", "suhoor-ma2", "itikaf-mar2a"]);
     expect(new Set(RAMADAN_FIQH_TOPICS.map((t) => t.id)).size).toBe(RAMADAN_FIQH_TOPICS.length);
   });
 

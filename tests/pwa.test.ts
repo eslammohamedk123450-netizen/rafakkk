@@ -42,9 +42,10 @@ describe("تثبيت التطبيق على الويب", () => {
     expect(manifest.orientation).toBe("portrait");
   });
   it("زر التثبيت بنص عربي بلا إنجليزي", () => {
-    const src = rd("components/pwa-install-button.tsx");
-    const texts = [...src.matchAll(/"([^"]*[ء-ي][^"]*)"/g)].map((m) => m[1]).join(" ");
+    const src = rd("lib/i18n/ui-ar.ts");
+    const texts = [...src.matchAll(/"pwa\.(?:install|iosHint)": "([^"]*)"/g)].map((m) => m[1]).join(" ");
     expect(texts.replace(/Rafeeq Suly/g, "")).not.toMatch(/[A-Za-z]/);
-    expect(texts).toContain("إضافة إلى الشاشة الرئيسية");
+    expect(texts).toContain("إلى الشاشة الرئيسية");
+    expect(rd("components/pwa-install-button.tsx")).not.toMatch(/[ء-ي]/);
   });
 });

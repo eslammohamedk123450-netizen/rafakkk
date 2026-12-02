@@ -45,7 +45,7 @@ export default function JournalScreen() {
     if (patch.enabled) {
       if (!isValidClock(time)) { setNotice(t("journal.reminder.invalidTime")); return; }
       const granted = await requestNotificationPermission();
-      if (!granted) setNotice(t("journal.reminder.denied"));
+      if (!granted) { setNotice(t("journal.reminder.denied")); return; }
       patch = { ...patch, time };
     }
     setJournal({ ...journal, reminder: { ...journal.reminder, ...patch } });

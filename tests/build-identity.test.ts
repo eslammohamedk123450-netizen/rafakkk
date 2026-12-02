@@ -96,7 +96,7 @@ describe("هوية بناء Rafeeq Suly", () => {
     // بطلب من المالك: إصدار الإطلاق النهائي 2.0.0 يُطبق في آخر بناء من الطابور،
     // ورقم البناء يزيد تلقائيًا مع كل بناء (1000 + رقم تشغيل سير البناء في CI)
     // حتى يقبل أندرويد التحديث فوق النسخة السابقة.
-    expect(appConfig.version).toBe("1.0.3");
+    expect(appConfig.version).toBe("1.0.4");
     expect(appConfig.android?.versionCode).toBeGreaterThanOrEqual(1004);
     // الموقع على النطاق rafeeq.suly.cloud من الجذر، فلا مسار فرعي
     expect(appConfig.experiments?.baseUrl).toBeUndefined();

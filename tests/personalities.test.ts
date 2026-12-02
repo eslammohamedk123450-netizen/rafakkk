@@ -50,19 +50,19 @@ describe("سير الأعلام والشخصيات", () => {
     expect(ULAMA_DAWLATAYN_TOPICS.map((t) => t.id)).toEqual(["hasan-basri", "al-awzai", "al-layth", "ibn-al-mubarak", "abu-yusuf"]);
     for (const t of ULAMA_DAWLATAYN_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("andalus-mamalik");
-    expect(ANDALUS_MAMALIK_TOPICS.map((t) => t.id)).toEqual(["ibn-hazm", "al-izz", "al-nawawi", "ibn-al-qayyim", "ibn-al-nafis"]);
+    expect(ANDALUS_MAMALIK_TOPICS.map((t) => t.id)).toEqual(["ibn-hazm", "al-izz", "al-nawawi", "ibn-al-qayyim", "ibn-al-nafis", "al-suyuti"]);
     for (const t of ANDALUS_MAMALIK_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("futuhat");
     expect(FUTUHAT_TOPICS.map((t) => t.id)).toEqual(["muhammad-qasim"]);
     for (const t of FUTUHAT_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("tabiin");
-    expect(TABIIIN_TOPICS.map((t) => t.id)).toEqual(["ibn-sirin", "said-musayyib", "al-zuhri", "ata", "sufyan-thawri", "sufyan-uyayna"]);
+    expect(TABIIIN_TOPICS.map((t) => t.id)).toEqual(["ibn-sirin", "sufyan-thawri", "sufyan-uyayna"]);
     for (const t of TABIIIN_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("muhaddithin");
-    expect(MUHADDITHIN_TOPICS.map((t) => t.id)).toEqual(["al-bukhari", "abu-dawud", "al-tirmidhi", "al-nasai", "ibn-majah"]);
+    expect(MUHADDITHIN_TOPICS.map((t) => t.id)).toEqual(["al-bukhari", "muslim-hajjaj", "abu-dawud", "al-tirmidhi", "al-nasai", "ibn-majah"]);
     for (const t of MUHADDITHIN_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("muarrikhun");
-    expect(MUARRIKHUN_TOPICS.map((t) => t.id)).toEqual(["al-tabari", "ibn-qutayba", "al-khatib", "al-bayhaqi", "ibn-al-jawzi", "ibn-al-athir"]);
+    expect(MUARRIKHUN_TOPICS.map((t) => t.id)).toEqual(["al-tabari", "ibn-qutayba", "al-khatib", "al-bayhaqi", "ibn-al-jawzi", "ibn-al-athir", "ibn-khaldun"]);
     for (const t of MUARRIKHUN_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("huffaz");
     expect(HUFFAZ_TOPICS.map((t) => t.id)).toEqual(["ibn-khuzayma", "al-tahawi", "al-tabarani", "al-daraqutni", "al-baghawi", "al-mizzi"]);
@@ -111,7 +111,7 @@ describe("سير الأعلام والشخصيات", () => {
     for (const t of BASRA_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(SHAM_TOPICS.map((t) => t.id)).toEqual(["makhul", "raja-haywa", "dahhak-muzahim", "abu-idris-khawlani", "maymun-mihran", "abdurrahman-ghanm"]);
     for (const t of SHAM_TOPICS) expect(t.lecture, t.id).toBeDefined();
-    expect(MISR_TOPICS.map((t) => t.id)).toEqual(["yazid-habib", "amr-harith", "ibn-lahia", "ali-rabah", "musa-nusayr"]);
+    expect(MISR_TOPICS.map((t) => t.id)).toEqual(["yazid-habib", "amr-harith", "ali-rabah", "musa-nusayr"]);
     for (const t of MISR_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(MADINA_TOPICS.map((t) => t.id)).toEqual(["zuhri", "rabia", "abu-zinad", "hisham-urwa", "yahya-ansari", "ibn-munkadir"]);
     for (const t of MADINA_TOPICS) expect(t.lecture, t.id).toBeDefined();
@@ -130,9 +130,9 @@ describe("سير الأعلام والشخصيات", () => {
   });
 
   it("malikiyya topics have ids and lectures", () => {
-    expect(MALIKIYYA_TOPICS.map((t) => t.id)).toEqual(["abdullah-wahb", "ibn-alqasim", "ashhab", "asad-furat", "abdullah-nafi-saigh", "ibn-majishun"]);
+    expect(MALIKIYYA_TOPICS.map((t) => t.id)).toEqual(["ibn-alqasim", "ashhab", "asad-furat", "abdullah-nafi-saigh", "ibn-majishun"]);
     for (const t of MALIKIYYA_TOPICS) expect(t.lecture, t.id).toBeDefined();
-    expect(HADITH2_TOPICS.map((t) => t.id)).toEqual(["shuba-hajjaj", "abdurrahman-mahdi", "waki-jarrah", "hammad-salama"]);
+    expect(HADITH2_TOPICS.map((t) => t.id)).toEqual(["shuba-hajjaj", "waki-jarrah", "hammad-salama"]);
     for (const t of HADITH2_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(TABIUN2_TOPICS.map((t) => t.id)).toEqual(["uways-qarani", "rabi-khuthaym", "abu-aliya", "abu-qilaba", "abu-uthman-nahdi", "ahnaf-qays"]);
     for (const t of TABIUN2_TOPICS) expect(t.lecture, t.id).toBeDefined();

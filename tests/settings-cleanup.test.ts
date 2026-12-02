@@ -28,8 +28,8 @@ describe("تنظيف شاشة الإعدادات", () => {
 
   it("يبقي الرجوع وينقل رقم النسخة إلى أسفل الشاشة بخط صغير", () => {
     expect(settings).toMatch(/<ScreenHeading[^>]*showBack/);
-    expect(settings).toMatch(/fontSize: 11[^>]*>رقم النسخة:/);
-    expect(settings.lastIndexOf("رقم النسخة:")).toBeGreaterThan(settings.lastIndexOf("الأذونات والخصوصية"));
+    expect(settings).toMatch(/fontSize: 11[^>]*>\{pick\("رقم النسخة"/);
+    expect(settings.lastIndexOf("رقم النسخة")).toBeGreaterThan(settings.lastIndexOf("الأذونات والخصوصية"));
   });
 
   it("يجعل القسم المتقدم مغلقًا افتراضيًا ويضع الإعدادات المطلوبة بداخله", () => {

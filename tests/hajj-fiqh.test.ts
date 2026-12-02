@@ -35,6 +35,10 @@ const SOURCE_KEY: Record<string, string[]> = {
   ],
   "hajj-sai-taqdim": [
     "dar-11706"
+  ],
+  "hajj-tasrih": [
+    "dar-13056",
+    "dar-17730"
   ]
 };
 
@@ -42,7 +46,7 @@ describe("مسائل الحج", () => {
   it("القسم مسجل وفيه موضوعاته بمعرفاتها",() => {
     const sec = HAJJ_SECTIONS.find((s) => s.id === "hajj-fiqh")!;
     expect(sec.topics).toBe(HAJJ_FIQH_TOPICS);
-    expect(HAJJ_FIQH_TOPICS.map((t) => t.id)).toEqual(["hajj-sabi", "hajj-sai-taqdim"]);
+    expect(HAJJ_FIQH_TOPICS.map((t) => t.id)).toEqual(["hajj-sabi", "hajj-sai-taqdim", "hajj-tasrih"]);
     expect(new Set(HAJJ_FIQH_TOPICS.map((t) => t.id)).size).toBe(HAJJ_FIQH_TOPICS.length);
   });
 

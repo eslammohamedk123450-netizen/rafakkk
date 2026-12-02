@@ -9,6 +9,7 @@ import { useInnerBack } from "@/hooks/use-inner-back";
 import { LEARNING_PATHS, PATH_LENGTHS, PATH_THEMES, getPath, type LearningPath } from "@/lib/paths/data";
 import { currentDay, doneCount, isComplete, resetPath, startPath, toggleDay } from "@/lib/paths/progress";
 import { lessonTitle } from "@/lib/paths/titles";
+import { safeIcon } from "@/lib/safe-icon";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -101,7 +102,7 @@ export default function PathsScreen() {
         <SulyCard key={theme.id}>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10 }}>
             <View style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
-              <MaterialCommunityIcons name={theme.icon as IconName} size={24} color={colors.gold} />
+              <MaterialCommunityIcons name={safeIcon(theme.icon)} size={24} color={colors.gold} />
             </View>
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{t(theme.titleKey)}</Text>

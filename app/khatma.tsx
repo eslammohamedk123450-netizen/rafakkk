@@ -50,7 +50,7 @@ export default function KhatmaScreen() {
     if (!granted) setNotice(t("khatma.reminderDenied"));
     const created = createKhatmaPlan({ days, startDate: today, reminderTime: time });
     if (!created) return;
-    setPlan(created);
+    setPlan(granted ? created : { ...created, reminderEnabled: false });
     setConfirmCancel(false);
   };
 
@@ -59,6 +59,7 @@ export default function KhatmaScreen() {
     if (!plan.reminderEnabled) {
       const granted = await requestNotificationPermission();
       setNotice(granted ? "" : t("khatma.reminderDenied"));
+      if (!granted) return;
     }
     setPlan({ ...plan, reminderEnabled: !plan.reminderEnabled });
   };

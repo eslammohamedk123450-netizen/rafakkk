@@ -15,6 +15,7 @@ import { ShareExcerptButton } from "@/components/share-excerpt-button";
 import { clipLine } from "@/lib/share-card";
 import { localize, type DeepPartial } from "@/lib/i18n/localize";
 import { packIdFromRoute, usePackSections } from "@/lib/content-packs/loader";
+import { safeIcon } from "@/lib/safe-icon";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -132,7 +133,7 @@ function TopicCard({ topic, onPress }: { topic: FamilyTopic; onPress: () => void
     >
       <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 14, gap: 9, minHeight: 128 }}>
         <View style={{ width: 44, height: 44, borderRadius: 15, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
-          <MaterialCommunityIcons name={topic.icon as IconName} size={23} color={colors.gold} />
+          <MaterialCommunityIcons name={safeIcon(topic.icon)} size={23} color={colors.gold} />
         </View>
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: startAlign(), lineHeight: 26, fontFamily: "Amiri-Bold" }}>{topic.title}</Text>
         <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: startAlign() }}>
@@ -175,7 +176,7 @@ function LectureView({ lecture, topicTitle }: { lecture: FamilyLecture; topicTit
         <View key={index} style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 12 }}>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 12 }}>
             <View style={{ width: 46, height: 46, borderRadius: 16, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
-              <MaterialCommunityIcons name={chapter.icon as IconName} size={24} color={colors.gold} />
+              <MaterialCommunityIcons name={safeIcon(chapter.icon)} size={24} color={colors.gold} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: startAlign() }}>{getLang() === "en" ? t("sb.chapter", { n: index + 1 }) : "الفصل " + (CHAPTER_ORDINALS[index] ?? toArabicDigits(index + 1))}</Text>
@@ -231,7 +232,7 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
 
 export type SectionEn = Record<string, { title?: string; description?: string }>;
 
-export function SectionBrowser({ sections: builtinSections, packId: packIdProp, en, sectionEn, title, subtitle, footer, topActions, renderTopicHeader }: { sections: FamilySection[]; packId?: string; en?: Record<string, DeepPartial<FamilyTopic>>; sectionEn?: SectionEn; title: string; subtitle: string; footer?: string; renderTopicHeader?: (topic: FamilyTopic) => React.ReactNode; topActions?: { label: string; hint: string; route: string; icon?: IconName }[] }) {
+export function SectionBrowser({ sections: builtinSections, packId: packIdProp, en, sectionEn, title, subtitle, footer, topActions, renderTopicHeader }: { sections: FamilySection[]; packId?: string; en?: Record<string, DeepPartial<FamilyTopic>>; sectionEn?: SectionEn; title: string; subtitle: string; footer?: string; renderTopicHeader?: (topic: FamilyTopic) => React.ReactNode; topActions?: { label: string; hint: string; route: string; icon?: IconName; replace?: boolean }[] }) {
   const { colors } = useSulyTheme();
   const { lang, t } = useLanguage();
   const router = useRouter();
@@ -346,7 +347,7 @@ export function SectionBrowser({ sections: builtinSections, packId: packIdProp, 
                 key={action.route}
                 accessibilityRole="button"
                 accessibilityLabel={action.label}
-                onPress={() => router.push(action.route as never)}
+                onPress={() => (action.replace ? router.replace(action.route as never) : router.push(action.route as never))}
                 style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1, backgroundColor: colors.card, borderColor: colors.gold, borderWidth: 1, borderRadius: 20, padding: 14 })}
               >
                 <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10 }}>
