@@ -31,7 +31,7 @@ export function WebAppNotice() {
           </View>
         ))}
       </View>
-      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 19, textAlign: startAlign() }}>تثبيت نسخة الويب يضيف رفيق إلى شاشتك الرئيسية ويعمل بدون إنترنت بعد أول زيارة، لكنه لا يشغّل الأذان ولا تنبيهات الصلاة. باقي المحتوى هو نفسه في النسختين.</Text>
+      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 19, textAlign: startAlign() }}>تثبيت نسخة الويب يضيف Rafeeq Suly إلى شاشتك الرئيسية ويعمل بدون إنترنت بعد أول زيارة، لكنه لا يشغّل الأذان ولا تنبيهات الصلاة. باقي المحتوى هو نفسه في النسختين.</Text>
       <PwaInstallButton />
       {APK_DOWNLOAD_URL ? (
         <Pressable

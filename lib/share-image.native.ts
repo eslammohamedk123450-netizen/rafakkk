@@ -10,7 +10,7 @@ export async function shareCardImage(_card: ShareCardData, _themeId: string, vie
     if (!viewRef) return "failed";
     const uri = await captureRef(viewRef as never, { format: "png", quality: 1, result: "tmpfile", width: CARD_W, height: CARD_H });
     if (!(await Sharing.isAvailableAsync())) return "failed";
-    await Sharing.shareAsync(uri, { mimeType: "image/png", dialogTitle: "رفيق" });
+    await Sharing.shareAsync(uri, { mimeType: "image/png", dialogTitle: "Rafeeq Suly" });
     return "shared";
   } catch {
     return "failed";

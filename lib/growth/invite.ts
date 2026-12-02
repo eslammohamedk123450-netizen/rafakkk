@@ -29,6 +29,6 @@ export function parseInviteSearch(search: string): InviteParams | null {
 /** نص الدعوة المرسَل مع الرابط. */
 export function inviteMessage(url: string, name = ""): string {
   const who = cleanName(name);
-  const head = who ? `${who} يدعوك لتطبيق رفيق سولي` : "أدعوك لتطبيق رفيق سولي";
+  const head = who ? `${who} يدعوك لتطبيق Rafeeq Suly` : "أدعوك لتطبيق Rafeeq Suly";
   return `${head}: القرآن والأذكار والصلاة والسنة في مكان واحد.\n${url}`;
 }
