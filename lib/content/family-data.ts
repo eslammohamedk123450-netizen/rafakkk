@@ -1,6 +1,7 @@
 import { CHILDREN_TOPICS, SPOUSES_TOPICS } from "./family-life-data";
 import { INHERITANCE_TOPICS } from "./family-society-data";
 import { SOCIAL_TOPICS } from "./social-data";
+import { SOCIAL2_TOPICS } from "./social2-data";
 import { PARENT_TOPICS, type FamilyTopic } from "./family-parents-data";
 
 export type FamilySection = {
@@ -38,7 +39,7 @@ export const FAMILY_SECTIONS: FamilySection[] = [
   {
     id: "social",
     title: "الجيران والزملاء والمجتمع",
-    description: "الخصوصية والابتزاز، وحقوق الجيران، والسخرية بين الزملاء، والغناء والموسيقى، والصبر، وواجب الأسرة تجاه الأولاد.",
-    topics: SOCIAL_TOPICS,
+    description: "الخصوصية والابتزاز، وحقوق الجيران، والسخرية بين الزملاء، والغناء والموسيقى، والصبر، وواجب الأسرة تجاه الأولاد، والشائعات، والسير المخالف وحق الطريق، وحماية البيئة، والمال العام، والعمل التطوعي، وإماطة الأذى عن الطريق.",
+    topics: [...SOCIAL_TOPICS, ...SOCIAL2_TOPICS],
   },
 ];
