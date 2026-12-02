@@ -25,6 +25,7 @@ import {
   resetCount,
   type DhikrGoal,
 } from "@/lib/adhkar/counter";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 const CUSTOM_CATEGORY = "adhkar-counter-goal";
 
@@ -41,17 +42,17 @@ function GoalCard({ goal, counts, onTap, onReset, onRemove }: {
   const remaining = remainingFor(counts, goal);
   return (
     <SulyCard>
-      <View style={{ flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-        <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right", flex: 1 }}>{goal.title}</Text>
+      <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+        <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign(), flex: 1 }}>{goal.title}</Text>
         {done ? (
-          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 4 }}>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 4 }}>
             <MaterialCommunityIcons name="check-circle" size={18} color={colors.gold} />
             <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800" }}>تمّ بحمد الله</Text>
           </View>
         ) : null}
       </View>
-      <Text style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: "right", fontFamily: "Amiri" }}>{goal.phrase}</Text>
-      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 22, textAlign: "right", fontFamily: "Amiri" }}>{goal.reference}</Text>
+      <Text style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: startAlign(), fontFamily: "Amiri" }}>{goal.phrase}</Text>
+      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 22, textAlign: startAlign(), fontFamily: "Amiri" }}>{goal.reference}</Text>
       <ProgressBar value={Math.min(count, goal.target)} max={goal.target} color={colors.gold} />
       <Pressable
         accessibilityRole="button"
@@ -75,7 +76,7 @@ function GoalCard({ goal, counts, onTap, onReset, onRemove }: {
           {done ? "أتممت الهدف، ويمكنك الاستمرار" : "المس هنا بعد كل مرة، تبقّى " + ad(remaining)}
         </Text>
       </Pressable>
-      <View style={{ flexDirection: "row-reverse", gap: 16 }}>
+      <View style={{ flexDirection: rowDir(), gap: 16 }}>
         <Pressable accessibilityRole="button" onPress={onReset}>
           <Text style={{ color: colors.muted, fontSize: 13, fontWeight: "700" }}>إعادة من الصفر</Text>
         </Pressable>
@@ -128,10 +129,10 @@ export default function AdhkarCounterScreen() {
         showBack
       />
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: "right", fontFamily: "Amiri" }}>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri" }}>
           أتممت اليوم {ad(doneCount)} من {ad(goals.length)} أهداف
         </Text>
-        <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 24, textAlign: "right", fontFamily: "Amiri" }}>
+        <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 24, textAlign: startAlign(), fontFamily: "Amiri" }}>
           الأعداد مأخوذة من أحاديث صحيحة مذكورة مراجعها تحت كل ذكر، والزيادة على الهدف مستحبة ولا تُحسب نقصًا.
         </Text>
       </SulyCard>
@@ -156,7 +157,7 @@ export default function AdhkarCounterScreen() {
         <SulyInput label="نص الذكر" value={phrase} onChangeText={setPhrase} placeholder="مثال: اللهم صلِّ على محمد" />
         <SulyInput label={"الهدف اليومي (من ١ إلى " + ad(CUSTOM_GOAL_MAX_TARGET) + ")"} value={target} onChangeText={setTarget} placeholder="مثال: ١٠٠" keyboardType="number-pad" />
         <SulyButton title="أضِف الهدف" onPress={addCustom} disabled={!phrase.trim() || !target.trim()} />
-        <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 22, textAlign: "right", fontFamily: "Amiri" }}>
+        <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 22, textAlign: startAlign(), fontFamily: "Amiri" }}>
           الهدف المخصص نصٌّ تضيفه بنفسك ولم تتم مراجعته كمصدر ديني.
         </Text>
       </SulyCard>

@@ -8,6 +8,7 @@ import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-au
 import { AppScreen, ScreenHeading, SulyCard, SulyButton, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { QURAN_SURAHS } from "@/lib/quran";
 import { ad } from "@/lib/arabic-digits";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 type Moshaf = { id: number; name: string; server: string; surah_total: number; surah_list?: string };
 type Reciter = { id: number; name: string; moshaf?: Moshaf[] };
@@ -180,7 +181,7 @@ export default function AudioScreen() {
   return (
     <AppScreen floatingBackOnPress={selectedReciter && section === "reciters" ? returnToReciters : null}>
       <ScreenHeading title="التلاوات والإذاعة" subtitle="استمع إلى القرآن الكريم" showBack onBack={selectedReciter && section === "reciters" ? returnToReciters : undefined} />
-      <View style={{ flexDirection: "row-reverse", gap: 7 }}>
+      <View style={{ flexDirection: rowDir(), gap: 7 }}>
         <View style={{ flex: 1 }}><SulyButton title="القراء" secondary={section !== "reciters"} onPress={() => { setSection("reciters"); setSelectedReciter(null); }} /></View>
         <View style={{ flex: 1 }}><SulyButton title="الإذاعة" secondary={section !== "radio"} onPress={() => setSection("radio")} /></View>
         <View style={{ flex: 1 }}><SulyButton title={`المحفوظات ${savedTracks.length ? `(${ad(savedTracks.length)})` : ""}`} secondary={section !== "downloads"} onPress={() => setSection("downloads")} /></View>
@@ -212,15 +213,15 @@ export default function AudioScreen() {
       </SulyCard>
 
       {loading ? <SulyCard><ActivityIndicator color={colors.gold} /><Text style={{ color: colors.muted, textAlign: "center" }}>تحميل مكتبة الصوت...</Text></SulyCard> : null}
-      {error ? <SulyCard><Text style={{ color: colors.text, textAlign: "right" }}>{error}</Text><SulyButton title="إعادة المحاولة" secondary onPress={() => router.replace("/audio")} /></SulyCard> : null}
+      {error ? <SulyCard><Text style={{ color: colors.text, textAlign: startAlign() }}>{error}</Text><SulyButton title="إعادة المحاولة" secondary onPress={() => router.replace("/audio")} /></SulyCard> : null}
 
       {!loading && !error && section === "reciters" && !selectedReciter ? <>
         <SulyCard>
-          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 18, textAlign: "right" }}>اختر القارئ</Text>
-          <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>صور متاحة لبعض القراء، وباقي القراء يظهر لهم رمز تعريفي بدل صورة غير مؤكدة.</Text>
-          <TextInput value={search} onChangeText={setSearch} placeholder="ابحث باسم القارئ..." placeholderTextColor={colors.muted} style={{ color: colors.text, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 10, textAlign: "right", marginTop: 10 }} />
+          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 18, textAlign: startAlign() }}>اختر القارئ</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>صور متاحة لبعض القراء، وباقي القراء يظهر لهم رمز تعريفي بدل صورة غير مؤكدة.</Text>
+          <TextInput value={search} onChangeText={setSearch} placeholder="ابحث باسم القارئ..." placeholderTextColor={colors.muted} style={{ color: colors.text, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 10, textAlign: startAlign(), marginTop: 10 }} />
         </SulyCard>
-        <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", justifyContent: "space-between", gap: 10 }}>
+        <View style={{ flexDirection: rowDir(), flexWrap: "wrap", justifyContent: "space-between", gap: 10 }}>
           {filteredReciters.map((item) => {
                         const count = item.moshaf?.reduce((sum, edition) => sum + (edition.surah_total || 0), 0) ?? 0;
             return <Pressable key={item.id} onPress={() => { setSelectedReciter(item.id); setSelectedMoshaf(item.moshaf?.[0]?.id ?? null); setSelectedSurah(1); }} style={{ width: "48%", backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 9, alignItems: "center" }}>
@@ -236,28 +237,28 @@ export default function AudioScreen() {
 
       {!loading && !error && section === "reciters" && selectedReciter && reciter ? <>
         <SulyCard>
-          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 12 }}>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 12 }}>
             <View style={{ width: 88, height: 104, borderRadius: 12, backgroundColor: colors.gold + "22", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: 34, fontWeight: "900" }}>{reciter.name.charAt(0)}</Text></View>
             <View style={{ flex: 1, alignItems: "flex-end" }}>
-              <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: "right" }}>{reciter.name}</Text>
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right", marginTop: 5 }}>{ad(availableSurahs.length)} سورة متاحة في المصحف المحدد</Text>
+              <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign() }}>{reciter.name}</Text>
+              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), marginTop: 5 }}>{ad(availableSurahs.length)} سورة متاحة في المصحف المحدد</Text>
             </View>
           </View>
         </SulyCard>
         {reciter.moshaf?.length ? <SulyCard>
-          <Text style={{ color: colors.text, fontWeight: "800", textAlign: "right" }}>اختر الرواية أو المصحف الصوتي</Text>
-          <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 7, marginTop: 9 }}>{reciter.moshaf.map((edition) => <TinyTag key={edition.id} title={edition.name} selected={selectedMoshaf === edition.id} onPress={() => { setSelectedMoshaf(edition.id); setSelectedSurah(1); }} />)}</View>
+          <Text style={{ color: colors.text, fontWeight: "800", textAlign: startAlign() }}>اختر الرواية أو المصحف الصوتي</Text>
+          <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 7, marginTop: 9 }}>{reciter.moshaf.map((edition) => <TinyTag key={edition.id} title={edition.name} selected={selectedMoshaf === edition.id} onPress={() => { setSelectedMoshaf(edition.id); setSelectedSurah(1); }} />)}</View>
         </SulyCard> : null}
         <SulyCard>
-          <Text style={{ color: colors.text, fontWeight: "900", fontSize: 17, textAlign: "right" }}>سور القرآن المتاحة بصوت القارئ</Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>اضغط تشغيل للاستماع، أو تنزيل لحفظ السورة على جهازك.</Text>
+          <Text style={{ color: colors.text, fontWeight: "900", fontSize: 17, textAlign: startAlign() }}>سور القرآن المتاحة بصوت القارئ</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>اضغط تشغيل للاستماع، أو تنزيل لحفظ السورة على جهازك.</Text>
           {availableSurahs.length ? availableSurahs.map((id) => {
             const key = `${reciter.id}-${moshaf?.id ?? 0}-${id}`;
             const saved = savedTracks.find((track) => track.key === key);
             const title = SURAH_NAMES[id - 1] ?? `سورة ${ad(id)}`;
-            return <View key={id} style={{ flexDirection: "row-reverse", alignItems: "center", borderTopWidth: 1, borderTopColor: colors.border, paddingVertical: 10, gap: 8 }}>
+            return <View key={id} style={{ flexDirection: rowDir(), alignItems: "center", borderTopWidth: 1, borderTopColor: colors.border, paddingVertical: 10, gap: 8 }}>
               <View style={{ width: 31, height: 31, borderRadius: 16, backgroundColor: colors.gold + "20", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{id}</Text></View>
-              <View style={{ flex: 1 }}><Text style={{ color: colors.text, textAlign: "right", fontWeight: "700" }}>{title}</Text><Text style={{ color: colors.muted, textAlign: "right", fontSize: 10 }}>{saved ? "محفوظة على الجهاز" : "متاحة للاستماع والتنزيل"}</Text></View>
+              <View style={{ flex: 1 }}><Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700" }}>{title}</Text><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 10 }}>{saved ? "محفوظة على الجهاز" : "متاحة للاستماع والتنزيل"}</Text></View>
               <Pressable onPress={() => saved ? playSurah(id, reciter, moshaf, saved.uri) : playSurah(id, reciter, moshaf)} style={{ backgroundColor: colors.gold + "20", paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10 }}><Text style={{ color: colors.gold, fontWeight: "800", fontSize: 11 }}>▶</Text></Pressable>
               <Pressable disabled={!!saved || downloadingKey === key} onPress={() => void downloadSurah(id, reciter, moshaf)} style={{ borderWidth: 1, borderColor: saved ? colors.gold : colors.border, paddingHorizontal: 9, paddingVertical: 8, borderRadius: 10, opacity: saved || downloadingKey === key ? 0.65 : 1 }}><Text style={{ color: saved ? colors.gold : colors.text, fontSize: 11, fontWeight: "700" }}>{downloadingKey === key ? "..." : saved ? "✓ تم" : "↓ تنزيل"}</Text></Pressable>
             </View>;
@@ -266,10 +267,10 @@ export default function AudioScreen() {
       </> : null}
 
       {!loading && !error && section === "downloads" ? <SulyCard>
-        <Text style={{ color: colors.text, fontWeight: "900", fontSize: 18, textAlign: "right" }}>التلاوات المحفوظة على جهازك</Text>
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>تقدر تشغل الملفات دي بدون إنترنت. التنزيلات محفوظة داخل مساحة التطبيق.</Text>
-        {savedTracks.length ? savedTracks.map((track) => <View key={track.key} style={{ flexDirection: "row-reverse", alignItems: "center", gap: 8, borderTopWidth: 1, borderTopColor: colors.border, paddingVertical: 11 }}>
-          <View style={{ flex: 1 }}><Text style={{ color: colors.text, textAlign: "right", fontWeight: "800" }}>{track.surahName}</Text><Text style={{ color: colors.muted, textAlign: "right", fontSize: 11 }}>{track.reciterName}</Text></View>
+        <Text style={{ color: colors.text, fontWeight: "900", fontSize: 18, textAlign: startAlign() }}>التلاوات المحفوظة على جهازك</Text>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>تقدر تشغل الملفات دي بدون إنترنت. التنزيلات محفوظة داخل مساحة التطبيق.</Text>
+        {savedTracks.length ? savedTracks.map((track) => <View key={track.key} style={{ flexDirection: rowDir(), alignItems: "center", gap: 8, borderTopWidth: 1, borderTopColor: colors.border, paddingVertical: 11 }}>
+          <View style={{ flex: 1 }}><Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>{track.surahName}</Text><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>{track.reciterName}</Text></View>
           <Pressable onPress={() => playSaved(track)} style={{ backgroundColor: colors.gold + "20", borderRadius: 10, padding: 9 }}><Text style={{ color: colors.gold }}>▶ تشغيل</Text></Pressable>
           <Pressable onPress={() => void deleteSaved(track)} style={{ borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 9 }}><Text style={{ color: colors.muted }}>حذف</Text></Pressable>
         </View>) : <Text style={{ color: colors.muted, textAlign: "center", paddingVertical: 20 }}>لسه مفيش سور محفوظة. افتح قارئ واضغط تنزيل بجانب السورة.</Text>}
@@ -277,9 +278,9 @@ export default function AudioScreen() {
 
       {!loading && !error && section === "radio" ? <>
         <SulyCard>
-          <Text style={{ color: colors.text, fontWeight: "900", fontSize: 19, textAlign: "right" }}>إذاعات القرآن الكريم الرسمية</Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right", lineHeight: 20, marginTop: 5 }}>هنا هتسمع الإذاعة ببرامجها وفقراتها المباشرة، مش قناة قارئ واحد. اختار الدولة واضغط على الإذاعة للتشغيل داخل التطبيق.</Text>
-          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 7, marginTop: 12 }}>
+          <Text style={{ color: colors.text, fontWeight: "900", fontSize: 19, textAlign: startAlign() }}>إذاعات القرآن الكريم الرسمية</Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), lineHeight: 20, marginTop: 5 }}>هنا هتسمع الإذاعة ببرامجها وفقراتها المباشرة، مش قناة قارئ واحد. اختار الدولة واضغط على الإذاعة للتشغيل داخل التطبيق.</Text>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 7, marginTop: 12 }}>
             <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.gold }} />
             <Text style={{ color: colors.muted, fontSize: 11 }}>بث مباشر • يحتاج اتصال بالإنترنت</Text>
           </View>
@@ -287,21 +288,21 @@ export default function AudioScreen() {
         {stations.map((station) => {
           const selected = trackTitle === station.name;
           return <Pressable key={station.id} onPress={() => void playUrl(station.url, station.name, station.country, true)} style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: selected ? colors.gold : colors.border, borderRadius: 18, padding: 15, marginBottom: 10 }}>
-            <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 12 }}>
+            <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 12 }}>
               <View style={{ width: 58, height: 58, borderRadius: 15, backgroundColor: colors.gold + "18", alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: colors.gold + "55" }}>
                 <Text style={{ fontSize: 31 }}>{station.flag}</Text>
               </View>
               <View style={{ flex: 1, alignItems: "flex-end" }}>
-                <Text style={{ color: selected ? colors.gold : colors.text, fontSize: 16, fontWeight: "900", textAlign: "right" }}>{station.name}</Text>
-                <Text style={{ color: colors.muted, fontSize: 11, marginTop: 4, textAlign: "right" }}>{station.country}</Text>
-                <Text style={{ color: colors.muted, fontSize: 10, marginTop: 3, textAlign: "right" }}>{station.city}</Text>
+                <Text style={{ color: selected ? colors.gold : colors.text, fontSize: 16, fontWeight: "900", textAlign: startAlign() }}>{station.name}</Text>
+                <Text style={{ color: colors.muted, fontSize: 11, marginTop: 4, textAlign: startAlign() }}>{station.country}</Text>
+                <Text style={{ color: colors.muted, fontSize: 10, marginTop: 3, textAlign: startAlign() }}>{station.city}</Text>
               </View>
               <View style={{ width: 38, height: 38, borderRadius: 20, backgroundColor: selected && status.playing ? colors.gold : colors.gold + "20", alignItems: "center", justifyContent: "center" }}>
                 <Text style={{ color: selected && status.playing ? "#111111" : colors.gold, fontWeight: "900", fontSize: 15 }}>{selected && status.playing ? "Ⅱ" : "▶"}</Text>
               </View>
             </View>
-            <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, lineHeight: 19, marginTop: 12 }}>{station.description}</Text>
-            <View style={{ flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between", borderTopWidth: 1, borderTopColor: colors.border, marginTop: 12, paddingTop: 10 }}>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, lineHeight: 19, marginTop: 12 }}>{station.description}</Text>
+            <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", borderTopWidth: 1, borderTopColor: colors.border, marginTop: 12, paddingTop: 10 }}>
               <Text style={{ color: selected ? colors.gold : colors.muted, fontSize: 11, fontWeight: "700" }}>{selected && status.playing ? "يُبث الآن على المشغل" : "اضغط للاستماع مباشرة"}</Text>
               <Text style={{ color: colors.muted, fontSize: 10 }}>{station.sourceLabel}</Text>
             </View>

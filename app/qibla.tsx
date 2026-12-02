@@ -6,6 +6,7 @@ import { useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { useAppStore } from "@/lib/app-store";
 import { ad } from "@/lib/arabic-digits";
+import { startAlign } from "@/lib/i18n";
 
 const KAABA_LAT = 21.422487;
 const KAABA_LON = 39.826206;
@@ -101,8 +102,8 @@ export default function QiblaScreen() {
       {bearing === null ? (
         <SulyCard>
           <MaterialCommunityIcons name="map-marker-alert-outline" size={34} color={colors.gold} />
-          <Text style={{ color: colors.text, textAlign: "right", fontWeight: "700" }}>نحتاج إلى موقعك لحساب اتجاه القبلة</Text>
-          <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>فعّل الموقع من إعدادات التطبيق أو اختر مدينتك يدويًا. لا يتم إرسال موقعك إلى خادم.</Text>
+          <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700" }}>نحتاج إلى موقعك لحساب اتجاه القبلة</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>فعّل الموقع من إعدادات التطبيق أو اختر مدينتك يدويًا. لا يتم إرسال موقعك إلى خادم.</Text>
           <SulyButton title="إعداد الموقع" onPress={() => router.push("/settings")} />
         </SulyCard>
       ) : (
@@ -140,9 +141,9 @@ export default function QiblaScreen() {
             {headingSource === "magnetic" ? <Text style={{ color: colors.muted, fontSize: 11, textAlign: "center" }}>قد يوجد فرق بسيط بين الشمال المغناطيسي والحقيقي حسب موقعك.</Text> : null}
           </SulyCard>
           <SulyCard>
-            <Text style={{ color: colors.text, fontWeight: "800", textAlign: "right" }}>طريقة الاستخدام</Text>
-            <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>امسك الهاتف أفقيًا وبعيدًا عن المعادن والمغناطيس، ثم لف جسمك والهاتف. يتحرك مؤشر الكعبة مع اتجاه الهاتف؛ عندما يصبح المؤشر في أعلى الدائرة تكون مواجهًا للقبلة.</Text>
-            <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, lineHeight: 20 }}>إذا كانت القراءة غير مستقرة، حرّك الهاتف ببطء على شكل رقم 8 لمعايرة المستشعر.</Text>
+            <Text style={{ color: colors.text, fontWeight: "800", textAlign: startAlign() }}>طريقة الاستخدام</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>امسك الهاتف أفقيًا وبعيدًا عن المعادن والمغناطيس، ثم لف جسمك والهاتف. يتحرك مؤشر الكعبة مع اتجاه الهاتف؛ عندما يصبح المؤشر في أعلى الدائرة تكون مواجهًا للقبلة.</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, lineHeight: 20 }}>إذا كانت القراءة غير مستقرة، حرّك الهاتف ببطء على شكل رقم 8 لمعايرة المستشعر.</Text>
           </SulyCard>
         </>
       )}

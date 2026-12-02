@@ -4,12 +4,13 @@ import { useLocalSearchParams } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { PRAYER_GUIDE_SECTIONS, type GuideSource } from "@/lib/content/prayer-guide";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 function SourceText({ source }: { source?: GuideSource }) {
   const { colors } = useSulyTheme();
   if (!source) return null;
   return (
-    <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "600" }}>
+    <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, fontWeight: "600" }}>
       {source.label}
     </Text>
   );
@@ -41,40 +42,40 @@ export default function PrayerGuideScreen() {
       <ScreenHeading title="شرح الصلاة" subtitle="دليل مرتب للطهارة والصلاة والأذكار والخلاف الفقهي" showBack />
 
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 8 }}>
+        <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
           <MaterialCommunityIcons name="book-open-variant" size={21} color={colors.gold} />
-          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 16, textAlign: "right", flex: 1 }}>دليل تعليمي موثّق</Text>
+          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 16, textAlign: startAlign(), flex: 1 }}>دليل تعليمي موثّق</Text>
         </View>
-        <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 24 }}>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 24 }}>
           يعرض الدليل خطوات عامة مع مصادرها. بعض تفاصيل الصلاة والوضوء محل خلاف فقهي معتبر؛ لذلك لا يفرض التطبيق مذهبًا واحدًا، ولا يغني الدليل عن سؤال أهل العلم في الحالات الخاصة.
         </Text>
       </SulyCard>
 
       {PRAYER_GUIDE_SECTIONS.map((section) => (
         <View key={section.id} style={{ gap: 10 }} onLayout={(e) => { layouts.current.section[section.id] = e.nativeEvent.layout.y; setLayoutTick((n) => n + 1); }}>
-          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 8, paddingHorizontal: 2 }}>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8, paddingHorizontal: 2 }}>
             <View style={{ width: 5, height: 25, borderRadius: 4, backgroundColor: colors.gold }} />
-            <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: "right", flex: 1 }}>{section.title}</Text>
+            <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: startAlign(), flex: 1 }}>{section.title}</Text>
           </View>
           <View onLayout={(e) => { layouts.current.card[section.id] = e.nativeEvent.layout.y; setLayoutTick((n) => n + 1); }}>
           <SulyCard>
             {section.intro ? (
-              <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 24 }}>{section.intro}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 24 }}>{section.intro}</Text>
             ) : null}
             {section.items.map((item, index) => (
               <View key={item.title} onLayout={(e) => { layouts.current.item[`${section.id}:${index}`] = e.nativeEvent.layout.y; setLayoutTick((n) => n + 1); }} style={{ gap: 7, paddingTop: index === 0 ? 0 : 12, borderTopWidth: index === 0 ? 0 : 1, borderTopColor: colors.border }}>
-                <View style={{ flexDirection: "row-reverse", alignItems: "flex-start", gap: 9 }}>
+                <View style={{ flexDirection: rowDir(), alignItems: "flex-start", gap: 9 }}>
                   <View style={{ width: 27, height: 27, borderRadius: 9, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
                     <Text style={{ color: colors.gold, fontWeight: "900", fontSize: 12 }}>{index + 1}</Text>
                   </View>
-                  <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: "right", flex: 1, lineHeight: 23 }}>{item.title}</Text>
+                  <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: startAlign(), flex: 1, lineHeight: 23 }}>{item.title}</Text>
                 </View>
-                <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 25, fontSize: 14 }}>{item.body}</Text>
+                <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 25, fontSize: 14 }}>{item.body}</Text>
                 <SourceText source={item.source} />
               </View>
             ))}
             <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8 }}>
-              <Text style={{ color: colors.muted, textAlign: "right", fontSize: 11 }}>المصدر الأساسي للقسم</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>المصدر الأساسي للقسم</Text>
               <SourceText source={section.source} />
             </View>
           </SulyCard>

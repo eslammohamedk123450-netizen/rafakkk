@@ -12,6 +12,7 @@ import {
   toArabicDigits,
   UMM_AL_QURA_MONTHS,
 } from "@/lib/hijri/umalqura";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 const WEEK_DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
 const DAY_MS = 86_400_000;
@@ -106,7 +107,7 @@ export default function HijriCalendarScreen() {
         {month ? (
           <>
             <SulyCard style={{ backgroundColor: colors.card, gap: 12 }}>
-              <View style={{ flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between" }}>
+              <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between" }}>
                 <Pressable
                   onPress={() => moveMonth(-1)}
                   disabled={!canGoPrevious}
@@ -144,7 +145,7 @@ export default function HijriCalendarScreen() {
             </SulyCard>
 
             <SulyCard style={{ padding: 10, gap: 8 }}>
-              <View style={{ flexDirection: "row-reverse", gap: 4 }}>
+              <View style={{ flexDirection: rowDir(), gap: 4 }}>
                 {WEEK_DAYS.map((day) => (
                   <View key={day} style={{ flex: 1, minWidth: 0, alignItems: "center", paddingVertical: 6 }}>
                     <Text style={{ color: colors.muted, fontSize: 10, fontWeight: "800" }}>{day}</Text>
@@ -153,7 +154,7 @@ export default function HijriCalendarScreen() {
               </View>
 
               {calendarWeeks.map((week, weekIndex) => (
-                <View key={"week-" + weekIndex} style={{ flexDirection: "row-reverse", gap: 4 }}>
+                <View key={"week-" + weekIndex} style={{ flexDirection: rowDir(), gap: 4 }}>
                   {week.map((day, columnIndex) => {
                     if (day === null) {
                       return <View key={"empty-" + weekIndex + "-" + columnIndex} style={{ flex: 1, minWidth: 0, minHeight: 76 }} />;
@@ -199,7 +200,7 @@ export default function HijriCalendarScreen() {
 
             {occasions.length > 0 ? (
               <SulyCard style={{ gap: 0 }}>
-                <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: "right", marginBottom: 8 }}>
+                <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: startAlign(), marginBottom: 8 }}>
                   مناسبات الشهر
                 </Text>
                 {occasions.map((occasion, index) => (

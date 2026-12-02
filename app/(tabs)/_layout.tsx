@@ -2,18 +2,20 @@ import { Tabs } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import type { UiKey } from "@/lib/i18n/ui-ar";
 import { useSulyTheme } from "@/components/suly-ui";
+import { rowDir, writingDir, t } from "@/lib/i18n";
 
-type NavItem = { route: string; label: string; icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"] };
+type NavItem = { route: string; label: UiKey; icon: React.ComponentProps<typeof MaterialCommunityIcons>["name"] };
 type NavigationBarProps = { state: any; navigation: any };
 
-// First item is rendered at the right edge of the right-to-left tab bar.
+// First item sits at the reading start: right edge in Arabic, left edge in English.
 const navItems: NavItem[] = [
-  { route: "index", label: "الرئيسية", icon: "home-outline" },
-  { route: "quran", label: "القرآن", icon: "book-open-page-variant" },
-  { route: "adhkar", label: "الأذكار", icon: "hands-pray" },
-  { route: "prayer", label: "الصلاة", icon: "clock-time-four-outline" },
-  { route: "explore", label: "المزيد", icon: "dots-horizontal" },
+  { route: "index", label: "tab.home", icon: "home-outline" },
+  { route: "quran", label: "tab.quran", icon: "book-open-page-variant" },
+  { route: "adhkar", label: "tab.adhkar", icon: "hands-pray" },
+  { route: "prayer", label: "tab.prayer", icon: "clock-time-four-outline" },
+  { route: "explore", label: "tab.more", icon: "dots-horizontal" },
 ];
 
 function NavigationBar({ state, navigation }: NavigationBarProps) {
@@ -22,7 +24,7 @@ function NavigationBar({ state, navigation }: NavigationBarProps) {
 
   return (
     <View style={{ backgroundColor: "#050605", paddingHorizontal: 7, paddingTop: 7, paddingBottom: Math.max(insets.bottom, 6), borderTopLeftRadius: 22, borderTopRightRadius: 22 }}>
-      <View style={{ flexDirection: "row-reverse", direction: "ltr", gap: 3 }}>
+      <View style={{ flexDirection: rowDir(), direction: "ltr", gap: 3 }}>
         {navItems.map((item) => {
           const route = state.routes.find((entry: { name: string; key: string; params?: unknown }) => entry.name === item.route);
           const selected = state.routes[state.index]?.name === item.route;
@@ -32,7 +34,7 @@ function NavigationBar({ state, navigation }: NavigationBarProps) {
               key={item.route}
               accessibilityRole="tab"
               accessibilityState={selected ? { selected: true } : {}}
-              accessibilityLabel={item.label}
+              accessibilityLabel={t(item.label)}
               onPress={() => {
                 const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
                 if (!selected && !event.defaultPrevented) navigation.navigate(route.name, route.params);
@@ -52,7 +54,7 @@ function NavigationBar({ state, navigation }: NavigationBarProps) {
               })}
             >
               <MaterialCommunityIcons name={item.icon} size={19} color={selected ? colors.gold : "#F2F1EC"} />
-              <Text numberOfLines={1} style={{ color: selected ? colors.gold : "#F2F1EC", fontSize: 10, fontWeight: selected ? "800" : "500", writingDirection: "rtl", textAlign: "center" }}>{item.label}</Text>
+              <Text numberOfLines={1} style={{ color: selected ? colors.gold : "#F2F1EC", fontSize: 10, fontWeight: selected ? "800" : "500", writingDirection: writingDir(), textAlign: "center" }}>{t(item.label)}</Text>
             </Pressable>
           );
         })}
@@ -68,11 +70,11 @@ export default function TabLayout() {
       tabBar={(props) => <NavigationBar state={props.state} navigation={props.navigation} />}
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.background } }}
     >
-      <Tabs.Screen name="index" options={{ title: "الرئيسية" }} />
-      <Tabs.Screen name="quran" options={{ title: "القرآن" }} />
-      <Tabs.Screen name="adhkar" options={{ title: "الأذكار" }} />
-      <Tabs.Screen name="prayer" options={{ title: "الصلاة" }} />
-      <Tabs.Screen name="explore" options={{ title: "المزيد" }} />
+      <Tabs.Screen name="index" options={{ title: t("tab.home") }} />
+      <Tabs.Screen name="quran" options={{ title: t("tab.quran") }} />
+      <Tabs.Screen name="adhkar" options={{ title: t("tab.adhkar") }} />
+      <Tabs.Screen name="prayer" options={{ title: t("tab.prayer") }} />
+      <Tabs.Screen name="explore" options={{ title: t("tab.more") }} />
       <Tabs.Screen name="favorites" options={{ href: null }} />
       <Tabs.Screen name="achievements" options={{ href: null }} />
     </Tabs>

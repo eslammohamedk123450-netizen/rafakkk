@@ -14,8 +14,8 @@ describe("تنظيم التابات", () => {
     expect(layout).not.toMatch(/name="quran" options=\{\{ href: null \}\}/);
     expect(layout).toContain('name="favorites" options={{ href: null }}');
     expect(layout).toContain('name="achievements" options={{ href: null }}');
-    expect(layout).toContain('route: "quran", label: "القرآن", icon: "book-open-page-variant"');
-    expect(layout).toContain('route: "explore", label: "المزيد", icon: "dots-horizontal"');
+    expect(layout).toContain('route: "quran", label: "tab.quran", icon: "book-open-page-variant"');
+    expect(layout).toContain('route: "explore", label: "tab.more", icon: "dots-horizontal"');
   });
 
   it("يزيل العناصر المكررة من قائمة المزيد", () => {

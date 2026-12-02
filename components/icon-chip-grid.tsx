@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSulyTheme } from "@/components/suly-ui";
+import { rowDir } from "@/lib/i18n";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 export type IconChip = { id: string; label: string; icon: IconName };
@@ -14,7 +15,7 @@ export function IconChipGrid({ items, selected, onSelect }: { items: IconChip[];
   return (
     <View style={{ gap: 8 }}>
       {rows.map((row, index) => (
-        <View key={index} style={{ flexDirection: "row-reverse", gap: 8 }}>
+        <View key={index} style={{ flexDirection: rowDir(), gap: 8 }}>
           {row.map((item) => {
             const active = item.id === selected;
             return (

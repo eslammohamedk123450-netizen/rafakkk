@@ -35,8 +35,8 @@ describe("الرجوع الموحد", () => {
 
   it("يستخدم سهم الرجوع العربي ومساحة لمس ٤٤ ويعود للاستكشاف عند غياب سجل سابق", () => {
     const ui = source("../components/suly-ui.tsx");
-    expect(ui).toContain('accessibilityLabel="رجوع"');
-    expect(ui).toContain('name="arrow-right"');
+    expect(ui).toContain('accessibilityLabel={t("common.back")}');
+    expect(ui).toContain('name={backArrow()}');
     expect(ui).toContain("width: 44");
     expect(ui).toContain("height: 44");
     expect(ui).toContain("router.canGoBack()");

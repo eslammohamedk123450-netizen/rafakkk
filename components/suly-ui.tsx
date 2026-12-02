@@ -4,6 +4,7 @@ import { useRouter, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAppStore } from "@/lib/app-store";
+import { rowDir, startAlign, startItems, backArrow, t } from "@/lib/i18n";
 
 export function useSulyTheme() {
   const deviceScheme = useColorScheme();
@@ -115,7 +116,7 @@ export function BackButton({ onPress }: { onPress?: () => void }) {
     <Pressable
       onPress={handlePress}
       accessibilityRole="button"
-      accessibilityLabel="رجوع"
+      accessibilityLabel={t("common.back")}
       style={({ pressed }) => ({
         width: 44,
         height: 44,
@@ -128,7 +129,7 @@ export function BackButton({ onPress }: { onPress?: () => void }) {
         opacity: pressed ? 0.72 : 1,
       })}
     >
-      <MaterialCommunityIcons name="arrow-right" size={22} color={colors.gold} />
+      <MaterialCommunityIcons name={backArrow()} size={22} color={colors.gold} />
     </Pressable>
   );
 }
@@ -148,12 +149,12 @@ export function ScreenHeading({
 }) {
   const { colors } = useSulyTheme();
   return (
-    <View style={{ flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center", paddingTop: 4, paddingBottom: 8, gap: 10 }}>
-      <View style={{ flex: 1, minWidth: 0, flexDirection: "row-reverse", alignItems: "center", gap: 8 }}>
+    <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center", paddingTop: 4, paddingBottom: 8, gap: 10 }}>
+      <View style={{ flex: 1, minWidth: 0, flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
         {showBack || onBack ? <BackButton onPress={onBack} /> : null}
-        <View style={{ flex: 1, minWidth: 0, alignItems: "flex-end" }}>
-          <Text style={{ color: colors.text, fontSize: 30, fontWeight: "800", textAlign: "right", fontFamily: "Amiri-Bold" }}>{title}</Text>
-          {subtitle ? <Text style={{ color: colors.muted, fontSize: 15, marginTop: 4, textAlign: "right", lineHeight: 24, fontFamily: "Amiri" }}>{subtitle}</Text> : null}
+        <View style={{ flex: 1, minWidth: 0, alignItems: startItems() }}>
+          <Text style={{ color: colors.text, fontSize: 30, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{title}</Text>
+          {subtitle ? <Text style={{ color: colors.muted, fontSize: 15, marginTop: 4, textAlign: startAlign(), lineHeight: 24, fontFamily: "Amiri" }}>{subtitle}</Text> : null}
         </View>
       </View>
       {action}
@@ -168,7 +169,7 @@ export function SulyCard({ children, style }: { children: ReactNode; style?: Vie
 
 export function SectionTitle({ children, trailing }: { children: string; trailing?: ReactNode }) {
   const { colors } = useSulyTheme();
-  return <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 4 }}><Text style={{ color: colors.text, fontSize: 21, fontWeight: "700", textAlign: "right", fontFamily: "Amiri-Bold" }}>{children}</Text>{trailing}</View>;
+  return <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 4 }}><Text style={{ color: colors.text, fontSize: 21, fontWeight: "700", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{children}</Text>{trailing}</View>;
 }
 
 export function SulyButton({ title, onPress, secondary = false, disabled = false }: { title: string; onPress: () => void; secondary?: boolean; disabled?: boolean }) {
@@ -182,7 +183,7 @@ export function SulyButton({ title, onPress, secondary = false, disabled = false
 
 export function SulyInput({ label, value, onChangeText, placeholder, keyboardType = "default", ...props }: TextInputProps & { label: string; value: string; onChangeText: (value: string) => void }) {
   const { colors } = useSulyTheme();
-  return <View style={{ gap: 6 }}><Text style={{ color: colors.muted, fontSize: 14, textAlign: "right", fontFamily: "Amiri" }}>{label}</Text><TextInput {...props} value={value} onChangeText={onChangeText} placeholder={placeholder} keyboardType={keyboardType} placeholderTextColor={colors.muted} style={{ minHeight: 46, borderRadius: 13, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.field, color: colors.text, paddingHorizontal: 12, textAlign: "right", fontSize: 16, fontFamily: "Amiri" }} /></View>;
+  return <View style={{ gap: 6 }}><Text style={{ color: colors.muted, fontSize: 14, textAlign: startAlign(), fontFamily: "Amiri" }}>{label}</Text><TextInput {...props} value={value} onChangeText={onChangeText} placeholder={placeholder} keyboardType={keyboardType} placeholderTextColor={colors.muted} style={{ minHeight: 46, borderRadius: 13, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.field, color: colors.text, paddingHorizontal: 12, textAlign: startAlign(), fontSize: 16, fontFamily: "Amiri" }} /></View>;
 }
 
 export function ProgressBar({ value, max, color }: { value: number; max: number; color?: string }) {

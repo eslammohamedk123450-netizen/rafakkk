@@ -8,6 +8,7 @@ import { useAppStore } from "@/lib/app-store";
 import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
 import { HADITHS, formatHadithReference } from "@/lib/content/hadith-data";
 import { ad } from "@/lib/arabic-digits";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 type FavoriteEntry = StoredContentRecord & { custom?: boolean };
 
@@ -50,8 +51,8 @@ export default function FavoritesScreen() {
       {entries.length === 0 && hadithEntries.length === 0 ? (
         <SulyCard>
           <MaterialCommunityIcons name="heart-outline" size={34} color={colors.gold} />
-          <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: "right" }}>لسه مفيش عناصر في المفضلة</Text>
-          <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>اضغط على علامة القلب بجانب أي ذكر أو حديث، وسيظهر هنا تلقائيًا.</Text>
+          <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: startAlign() }}>لسه مفيش عناصر في المفضلة</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>اضغط على علامة القلب بجانب أي ذكر أو حديث، وسيظهر هنا تلقائيًا.</Text>
           <SulyButton title="افتح الأذكار" onPress={() => router.push("/(tabs)/adhkar")} secondary />
         </SulyCard>
       ) : (
@@ -63,18 +64,18 @@ export default function FavoritesScreen() {
                   <MaterialCommunityIcons name="heart" size={23} color={colors.gold} />
                 </Pressable>
                 <View style={{ flex: 1, alignItems: "flex-end", marginRight: 8 }}>
-                  <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: "right" }}>{entry.title}</Text>
+                  <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: startAlign() }}>{entry.title}</Text>
                   {entry.repetition ? <Text style={{ color: colors.gold, fontSize: 12, marginTop: 3 }}>{entry.repetition}</Text> : null}
                 </View>
               </View>
-              <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: "right" }}>{entry.body}</Text>
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>{entry.sourceReference}</Text>
+              <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: startAlign() }}>{entry.body}</Text>
+              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{entry.sourceReference}</Text>
               <SulyButton title="إزالة من المفضلة" secondary onPress={() => removeFavorite(entry.id)} />
             </SulyCard>
           ))}
           {hadithEntries.map((hadith) => (
             <SulyCard key={hadith.id}>
-              <View style={{ flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between" }}>
+              <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between" }}>
                 <Pressable
                   onPress={() => removeFavorite("حديث-" + hadith.id)}
                   accessibilityRole="button"
@@ -83,11 +84,11 @@ export default function FavoritesScreen() {
                 >
                   <MaterialCommunityIcons name="heart" size={23} color={colors.gold} />
                 </Pressable>
-                <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: "right" }}>{hadith.category}</Text>
+                <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{hadith.category}</Text>
               </View>
-              <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: "right" }}>{hadith.text}</Text>
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>الراوي: {hadith.narrator}</Text>
-              <Text style={{ color: colors.gold, fontSize: 12, textAlign: "right" }}>{formatHadithReference(hadith)}</Text>
+              <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: startAlign() }}>{hadith.text}</Text>
+              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>الراوي: {hadith.narrator}</Text>
+              <Text style={{ color: colors.gold, fontSize: 12, textAlign: startAlign() }}>{formatHadithReference(hadith)}</Text>
               <HadithSharhButton book={hadith.book} number={hadith.number} />
               <SulyButton title="إزالة من المفضلة" secondary onPress={() => removeFavorite("حديث-" + hadith.id)} />
             </SulyCard>

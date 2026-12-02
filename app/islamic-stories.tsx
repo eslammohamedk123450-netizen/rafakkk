@@ -6,6 +6,7 @@ import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/s
 import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
 import { STORIES, STORY_GROUPS, type QuranStory, type StoryGroupId } from "@/lib/content/stories-data";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -69,8 +70,8 @@ function GroupCard({
         <View style={{ width: 44, height: 44, borderRadius: 15, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
           <MaterialCommunityIcons name={icon as IconName} size={23} color={colors.gold} />
         </View>
-        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: "right", lineHeight: 25, fontFamily: "Amiri-Bold" }}>{title}</Text>
-        <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: "right" }}>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: startAlign(), lineHeight: 25, fontFamily: "Amiri-Bold" }}>{title}</Text>
+        <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: startAlign() }}>
           {arabicCount(count, { one: "قصة واحدة", two: "قصتان", few: "قصص", many: "قصة" })}
         </Text>
       </View>
@@ -88,13 +89,13 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
       style={({ pressed }) => ({ opacity: pressed ? 0.78 : 1 })}
     >
       <SulyCard>
-        <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 12 }}>
+        <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 12 }}>
           <View style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
             <MaterialCommunityIcons name={(story.icon ?? "book-open-page-variant") as IconName} size={24} color={colors.gold} />
           </View>
           <View style={{ flex: 1, alignItems: "flex-end", gap: 5 }}>
-            <Text style={{ color: colors.text, fontSize: 18, fontWeight: "800", textAlign: "right", fontFamily: "Amiri-Bold" }}>{story.title}</Text>
-            <Text style={{ color: colors.gold, fontSize: 12, textAlign: "right" }}>{story.reference}</Text>
+            <Text style={{ color: colors.text, fontSize: 18, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{story.title}</Text>
+            <Text style={{ color: colors.gold, fontSize: 12, textAlign: startAlign() }}>{story.reference}</Text>
             <Text style={{ color: colors.muted, fontSize: 12 }}>
               {story.group === "sira"
                 ? arabicCount(story.pages.length, { one: "قسم واحد", two: "قسمان", few: "أقسام", many: "قسمًا" })
@@ -166,19 +167,19 @@ export default function IslamicStoriesScreen() {
               <View key={isSira ? sectionIndex : pageIndex} style={{ gap: 12 }}>
                 {sectionIndex > 0 ? <View style={{ borderTopWidth: 1, borderTopColor: colors.border }} /> : null}
                 {page.title ? (
-                  <Text style={{ color: colors.gold, fontSize: isSira ? 16 : 13, fontWeight: "900", textAlign: "right", lineHeight: 28, fontFamily: "Amiri-Bold" }}>
+                  <Text style={{ color: colors.gold, fontSize: isSira ? 16 : 13, fontWeight: "900", textAlign: startAlign(), lineHeight: 28, fontFamily: "Amiri-Bold" }}>
                     {page.title}
                   </Text>
                 ) : null}
-                <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: "right", fontFamily: "Amiri" }}>
+                <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: startAlign(), fontFamily: "Amiri" }}>
                   {page.text}
                 </Text>
                 {page.ayah ? (
                   <View style={{ backgroundColor: colors.card, borderRadius: 16, padding: 12, gap: 8 }}>
-                    <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: "right", fontWeight: "700", fontFamily: "Amiri-Bold" }}>
+                    <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: startAlign(), fontWeight: "700", fontFamily: "Amiri-Bold" }}>
                       {page.ayah.text}
                     </Text>
-                    <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right", fontWeight: "700" }}>
+                    <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), fontWeight: "700" }}>
                       {page.ayah.reference}
                     </Text>
                   </View>
@@ -192,19 +193,19 @@ export default function IslamicStoriesScreen() {
             ) : null}
             {(isSira || isLastPage) && activeStory.lessons && activeStory.lessons.length > 0 ? (
               <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, gap: 12 }}>
-                <Text style={{ color: colors.gold, fontSize: 14, fontWeight: "900", textAlign: "right" }}>الدروس المستفادة</Text>
+                <Text style={{ color: colors.gold, fontSize: 14, fontWeight: "900", textAlign: startAlign() }}>الدروس المستفادة</Text>
                 {activeStory.lessons.map((storyLesson, lessonIndex) => (
                   <View key={activeStory.id + "-lesson-" + lessonIndex} style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12, gap: 8 }}>
-                    <Text style={{ color: colors.text, fontSize: 16, lineHeight: 29, textAlign: "right", fontFamily: "Amiri" }}>{storyLesson.text}</Text>
-                    <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: "right" }}>كيف تطبقها في يومك</Text>
-                    <Text style={{ color: colors.muted, fontSize: 14, lineHeight: 25, textAlign: "right", fontFamily: "Amiri" }}>{storyLesson.application}</Text>
+                    <Text style={{ color: colors.text, fontSize: 16, lineHeight: 29, textAlign: startAlign(), fontFamily: "Amiri" }}>{storyLesson.text}</Text>
+                    <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: startAlign() }}>كيف تطبقها في يومك</Text>
+                    <Text style={{ color: colors.muted, fontSize: 14, lineHeight: 25, textAlign: startAlign(), fontFamily: "Amiri" }}>{storyLesson.application}</Text>
                   </View>
                 ))}
               </View>
             ) : null}
           </SulyCard>
 
-          <View style={{ flexDirection: "row-reverse", gap: 10 }}>
+          <View style={{ flexDirection: rowDir(), gap: 10 }}>
             <StoryButton
               title={isSira ? "الفصل التالي" : "التالي"}
               disabled={isSira ? !nextSiraChapter : isLastPage}
@@ -249,7 +250,7 @@ export default function IslamicStoriesScreen() {
               const slice = groups.slice(row * 2, row * 2 + 2);
               if (slice.length === 0) return null;
               return (
-                <View key={row} style={{ flexDirection: "row-reverse", gap: 12 }}>
+                <View key={row} style={{ flexDirection: rowDir(), gap: 12 }}>
                   {slice.map((group) => (
                     <GroupCard
                       key={group.id}

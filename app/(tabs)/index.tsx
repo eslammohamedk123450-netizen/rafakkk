@@ -12,6 +12,7 @@ import { calculateQuranDayProgress } from "@/lib/quran/progress";
 import { formatHijriDate, gregorianToHijri } from "@/lib/hijri/umalqura";
 import { ad } from "@/lib/arabic-digits";
 import { getDailyLesson } from "@/lib/daily-lesson";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -79,7 +80,7 @@ export default function HomeScreen() {
       <SulyCard style={{ backgroundColor: colors.card, borderColor: colors.card, paddingVertical: 18 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
           <View style={{ alignItems: "flex-end", flex: 1 }}>
-            <Text style={{ color: colors.text, fontSize: 21, fontWeight: "700", marginTop: 4, textAlign: "right" }}>رفيقك نحو الالتزام</Text>
+            <Text style={{ color: colors.text, fontSize: 21, fontWeight: "700", marginTop: 4, textAlign: startAlign() }}>رفيقك نحو الالتزام</Text>
             <Text style={{ color: colors.muted, fontSize: 12, marginTop: 3 }}>{pageTitle}</Text>
             <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "700", marginTop: 3 }}>{hijriTodayLabel}</Text>
           </View>
@@ -96,7 +97,7 @@ export default function HomeScreen() {
               <Text style={{ color: colors.gold, fontSize: 15, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{remainingTimeLabel ? `متبقي ${remainingTimeLabel}` : "جارٍ تحديث الصلاة القادمة"}</Text>
               <Text style={{ color: colors.muted, fontSize: 11 }}>{store.location?.name}</Text>
             </View>
-            <View style={{ flexDirection: "row-reverse", gap: 5 }}>
+            <View style={{ flexDirection: rowDir(), gap: 5 }}>
               {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => (
                 <View key={id} style={{ flex: 1, minWidth: 0, backgroundColor: colors.surface, borderRadius: 12, paddingVertical: 9, paddingHorizontal: 2, alignItems: "center", gap: 4 }}>
                   <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 10 }}>{PRAYER_LABELS[id]}</Text>
@@ -107,7 +108,7 @@ export default function HomeScreen() {
           </>
         ) : (
           <View style={{ gap: 10, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 13, marginTop: 6 }}>
-            <Text style={{ color: colors.muted, textAlign: "right" }}>حدّد مدينتك لعرض المواقيت المحسوبة على جهازك.</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign() }}>حدّد مدينتك لعرض المواقيت المحسوبة على جهازك.</Text>
             <SulyButton title="إعداد مواقيت الصلاة" secondary onPress={() => router.push("/settings")} />
           </View>
         )}
@@ -117,7 +118,7 @@ export default function HomeScreen() {
         onPress={() => router.push("/(tabs)/prayer")}
         accessibilityRole="button"
         accessibilityLabel={`${ad(completedPrayers)} من ٥ مسجلة، افتح الصلاة`}
-        style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16 }}
+        style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16 }}
       >
         <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15 }}>{ad(completedPrayers)} من ٥ مسجلة</Text>
         <MaterialCommunityIcons name="chevron-left" size={22} color={colors.gold} />
@@ -127,9 +128,9 @@ export default function HomeScreen() {
         onPress={() => router.push({ pathname: dailyLesson.route, params: { section: dailyLesson.sectionId, topic: dailyLesson.topicId } } as never)}
         accessibilityRole="button"
         accessibilityLabel={`درس اليوم: ${dailyLesson.title}، من قسم ${dailyLesson.sectionTitle}`}
-        style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, gap: 10 }}
+        style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, gap: 10 }}
       >
-        <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 10, flex: 1 }}>
+        <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, flex: 1 }}>
           <MaterialCommunityIcons name={(dailyLesson.icon || "book-open-variant") as IconName} size={22} color={colors.gold} />
           <View style={{ flex: 1, alignItems: "flex-end" }}>
             <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "700" }}>درس اليوم</Text>
@@ -142,7 +143,7 @@ export default function HomeScreen() {
 
       <SectionTitle>التسجيل السريع للصلوات</SectionTitle>
       <SulyCard style={{ padding: 12 }}>
-        <View style={{ flexDirection: "row-reverse", gap: 6 }}>
+        <View style={{ flexDirection: rowDir(), gap: 6 }}>
           {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => {
             const done = todayLog[id] === "completed";
             return (
@@ -153,14 +154,14 @@ export default function HomeScreen() {
             );
           })}
         </View>
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>غير المسجلة هنا لا تعني بالضرورة أنك لم تصلِّ؛ عدّل السجل متى احتجت.</Text>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>غير المسجلة هنا لا تعني بالضرورة أنك لم تصلِّ؛ عدّل السجل متى احتجت.</Text>
       </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><MaterialCommunityIcons name="book-open-page-variant-outline" size={22} color={colors.gold} /><Text style={{ color: colors.text, fontWeight: "700" }}>الورد اليومي</Text></View>
-        <Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: "right" }}>{ad(quranDone)} / {ad(store.quranPlan.target)} {store.quranPlan.mode === "pages" ? "صفحة" : store.quranPlan.mode === "juz" ? "جزء" : store.quranPlan.mode === "minutes" ? "دقيقة" : "مقطع"}</Text>
+        <Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: startAlign() }}>{ad(quranDone)} / {ad(store.quranPlan.target)} {store.quranPlan.mode === "pages" ? "صفحة" : store.quranPlan.mode === "juz" ? "جزء" : store.quranPlan.mode === "minutes" ? "دقيقة" : "مقطع"}</Text>
         <ProgressBar value={quranDone} max={store.quranPlan.target} />
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>متبقي {Math.max(0, store.quranPlan.target - quranDone)}</Text>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>متبقي {Math.max(0, store.quranPlan.target - quranDone)}</Text>
         <SulyButton title="متابعة الورد" secondary onPress={() => router.push("/(tabs)/quran")} />
       </SulyCard>
 
@@ -178,8 +179,8 @@ export default function HomeScreen() {
       </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: "right" }}>خطوة صغيرة اليوم تكفي</Text>
-        <Text style={{ color: colors.muted, textAlign: "right", lineHeight: 22 }}>اختر هدفًا واحدًا يناسب وقتك، وتذكّر أن التطبيق يسجل ما تختار إدخاله فقط.</Text>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: startAlign() }}>خطوة صغيرة اليوم تكفي</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>اختر هدفًا واحدًا يناسب وقتك، وتذكّر أن التطبيق يسجل ما تختار إدخاله فقط.</Text>
       </SulyCard>
     </AppScreen>
   );

@@ -3,6 +3,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter, type Href } from "expo-router";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { useAppStore } from "@/lib/app-store";
+import { rowDir, startAlign } from "@/lib/i18n";
 
 type ExploreItem = {
   title: string;
@@ -158,28 +159,28 @@ export default function ExploreScreen() {
     <AppScreen>
       <ScreenHeading title="المزيد" subtitle="خدمات وأقسام التطبيق" />
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: "right" }}>ابدأ من المكان الذي تحتاجه</Text>
-        <Text style={{ color: colors.muted, lineHeight: 21, textAlign: "right" }}>الخدمات المتاحة تفتح أقسام التطبيق مباشرة، والميزات التي لم تكتمل موضّح أنها قيد الإعداد.</Text>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: startAlign() }}>ابدأ من المكان الذي تحتاجه</Text>
+        <Text style={{ color: colors.muted, lineHeight: 21, textAlign: startAlign() }}>الخدمات المتاحة تفتح أقسام التطبيق مباشرة، والميزات التي لم تكتمل موضّح أنها قيد الإعداد.</Text>
       </SulyCard>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="ابحث في كل التطبيق"
         onPress={() => router.push("/search" as never)}
-        style={({ pressed }) => ({ flexDirection: "row-reverse", alignItems: "center", gap: 10, borderRadius: 19, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.surface, padding: 14, opacity: pressed ? 0.75 : 1 })}
+        style={({ pressed }) => ({ flexDirection: rowDir(), alignItems: "center", gap: 10, borderRadius: 19, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.surface, padding: 14, opacity: pressed ? 0.75 : 1 })}
       >
         <MaterialCommunityIcons name="magnify" size={24} color={colors.gold} />
-        <Text style={{ color: colors.muted, fontSize: 14, textAlign: "right", flex: 1 }}>ابحث في الأقسام والأحاديث والقصص</Text>
+        <Text style={{ color: colors.muted, fontSize: 14, textAlign: startAlign(), flex: 1 }}>ابحث في الأقسام والأحاديث والقصص</Text>
       </Pressable>
       {groups.map((group) => (
         <View key={group.title} style={{ gap: 10 }}>
-          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 10, marginTop: 8 }}>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, marginTop: 8 }}>
             <MaterialCommunityIcons name={group.icon} size={22} color={colors.gold} />
             <View style={{ flex: 1 }}>
-              <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: "right", fontFamily: "Amiri-Bold" }}>{group.title}</Text>
-              <Text style={{ color: colors.muted, fontSize: 11.5, textAlign: "right" }}>{group.subtitle}</Text>
+              <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{group.title}</Text>
+              <Text style={{ color: colors.muted, fontSize: 11.5, textAlign: startAlign() }}>{group.subtitle}</Text>
             </View>
           </View>
-        <View style={{ flexDirection: "row-reverse", flexWrap: "wrap", gap: 10 }}>
+        <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 10 }}>
           {group.items.map((item) => (
             <Pressable
               key={item.title}
@@ -202,8 +203,8 @@ export default function ExploreScreen() {
                 <MaterialCommunityIcons name={item.icon} size={23} color={colors.gold} />
               </View>
               <View style={{ alignItems: "flex-end", gap: 4 }}>
-                <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800", textAlign: "right" }}>{item.title}</Text>
-                <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 17, textAlign: "right" }}>{item.comingSoon ? "قريبًا" : item.subtitle}</Text>
+                <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800", textAlign: startAlign() }}>{item.title}</Text>
+                <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 17, textAlign: startAlign() }}>{item.comingSoon ? "قريبًا" : item.subtitle}</Text>
               </View>
             </Pressable>
           ))}
