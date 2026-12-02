@@ -10,6 +10,7 @@ import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
 import { AdabArt } from "@/components/adab-art";
 import { KidsArt } from "@/components/kids-art";
+import { HadithSharhButton } from "@/components/hadith-sharh";
 import { TaharaArt } from "@/components/tahara-art";
 import { LectureArt } from "@/components/lecture-art";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
@@ -217,6 +218,7 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
       </View>
       <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{item.text}</Text>
       <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>{item.reference}</Text>
+      {item.type === "hadith" ? <HadithSharhButton reference={item.reference} /> : null}
     </View>
   );
 }
