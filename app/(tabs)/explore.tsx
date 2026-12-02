@@ -28,6 +28,7 @@ const groups: ExploreGroup[] = [
     { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء وأدعية المؤمنين في القرآن مع معناها من تفسير ابن كثير", icon: "message-star-outline", route: "/prophets-duas" },
     { title: "وصايا القرآن", subtitle: "وصايا لقمان والأنعام والإسراء وآداب الحجرات مع معناها من تفسير ابن كثير", icon: "script-text-outline", route: "/wasaya" },
     { title: "أذكار ودعاء المواقف", subtitle: "أذكار وأدعية لمواقف اليوم من حصن المسلم والأحاديث الصحيحة", icon: "hands-pray", route: "/situations" },
+    { title: "علوم القرآن والتجويد", subtitle: "نزول القرآن وجمعه والمكي والمدني وأسباب النزول وأحكام التجويد وآداب التلاوة", icon: "book-open-variant", route: "/quran-sciences" },
     { title: "احفظ وتعلّم", subtitle: "خطة حفظ أحاديث وأذكار وآيات بمراجعة وتذكير", icon: "brain", route: "/memorize" },
     { title: "معلومات سريعة", subtitle: "أرقام وحقائق من المصحف والأذكار مع اختبار قصير", icon: "lightbulb-on-outline", route: "/facts" },
     ],
