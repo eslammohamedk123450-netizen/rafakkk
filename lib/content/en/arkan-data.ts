@@ -157,6 +157,14 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           ],
         },
         {
+          title: "Names and tasks of some of them",
+          paragraphs: [
+            "From the names and tasks of the angels we know what Allah and His Messenger mentioned: Gabriel is in charge of revelation to the messengers, Michael and Israfil are among those the Qur'an and Sunnah mention, the angel of death is in charge of taking souls, and over us are noble recording guardians who write down our deeds. We believe in whoever Allah and His Messenger named, and in the rest in general.",
+            "Allah says: “Say: The angel of death, who hath charge concerning you, will gather you, and afterward unto your Lord ye will be returned.” [As-Sajdah: 11]",
+            "And He says: “Lo! there are above you guardians,” “Generous and recording.” [Al-Infitar: 10-11]",
+          ],
+        },
+        {
           title: "What do we learn?",
           paragraphs: [
             "We learn to be ashamed before our Lord because His angels are with us, to be keen on Fajr and Asr, and to attend gatherings of remembrance and knowledge often. We believe in the angels as the texts came, without imagining forms for them or adding what was not reported.",
@@ -164,7 +172,7 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
         },
       ],
       sources: [
-        "Qur'an: At-Tahrim, verse 6 (Pickthall).",
+        "Qur'an: At-Tahrim verse 6, As-Sajdah verse 11, and Al-Infitar verses 10 and 11 (Pickthall).",
         "Sahih al-Bukhari (Fath numbering): hadiths 555, 3209 and 6408.",
         "Sahih Muslim (Muhammad Fu'ad Abd al-Baqi numbering): hadith 2996.",
       ],
@@ -209,6 +217,16 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
           ],
         },
         {
+          title: "Our position on the Torah and the Gospel today",
+          paragraphs: [
+            "We believe that the Torah, the Gospel and the Psalms are books Allah sent down to His messengers, and we hold that what is in the hands of their people today is not as it was sent down. The Qur'an is the guardian over the books before it, and it is the Book we refer to for judgment. On the verses that mention the Jews' tampering with their book, the commentators have two views: Ibn Abbas and Ibn Ishaq took it to mean that they interpreted the words of Allah wrongly, while As-Suddi and Qatadah held that they altered the Torah itself. Both are recorded in Ibn Kathir's commentary.",
+            "Allah says: “And unto thee have We revealed the Scripture with the truth, confirming whatever Scripture was before it, and a watcher over it.” [Al-Ma'idah: 48]",
+            "The Prophet, peace be upon him, said: “Convey (my teachings) to the people even if it were a single sentence, and tell others the stories of Bani Israel, for it is not sinful to do so.”",
+            "And he, peace be upon him, said: “Do not believe the people of the Scripture or disbelieve them.”",
+            "So we neither believe everything they report nor deny it, we reject what contradicts the Qur'an, and we do not affirm what is not established.",
+          ],
+        },
+        {
           title: "What do we learn?",
           paragraphs: [
             "We learn that we have a preserved book to return to, and to set aside time for it every day for reading and reflection. We respect the earlier divine books by believing that they originally came down from Allah, and we follow what the Qur'an brought.",
@@ -217,7 +235,9 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
       ],
       sources: [
         "Qur'an: An-Nisa verses 136 and 163, Al-A'la verses 18 and 19, Al-Hijr verse 9, and Al-Isra verse 9 (Pickthall).",
-        "Sahih al-Bukhari (Fath numbering): hadith 5027.",
+        "Sahih al-Bukhari (Fath numbering): hadiths 5027, 3461 and 4485.",
+        "Qur'an: Al-Ma'idah verse 48 (Pickthall).",
+        "Tafsir Ibn Kathir: Al-Baqarah verse 75.",
       ],
     },
   },
@@ -487,6 +507,298 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
         "Qur'an: Ar-Rum verse 30, Surat al-Ikhlas, Al-Baqarah verses 155 and 186, Qaf verse 16 and Al-An'am verse 103 (Pickthall).",
         "Sahih al-Bukhari (Fath numbering): hadiths 1358 and 3276.",
         "Sahih Muslim (Muhammad Fu'ad Abd al-Baqi numbering): hadith 2999.",
+      ],
+    },
+  },
+  "arkan-tawhid-anwa": {
+    id: "arkan-tawhid-anwa",
+    title: "Types of Tawhid According to the Scholars",
+    plainLesson: { text: "Tawhid is singling out Allah alone for worship. It is the foundation of Islam and the first thing the messengers called to. Many scholars arranged its meanings in three parts to make them easier to understand: Tawhid of Lordship, Tawhid of Divinity, and Tawhid of Names and Attributes. Some scholars arranged it differently, and all agree on one content: none is truly worshipped but Allah." },
+    lesson: { text: "", reference: "Sources at the bottom of the lesson" },
+    lecture: {
+      intro: "This lesson explains the meaning of Tawhid and its divisions as the scholars arranged them, and mentions their disagreement over this arrangement without partisanship. The difference here is in the division and terminology, not in the root of the creed.",
+      chapters: [
+        {
+          title: "Tawhid is the foundation of the religion",
+          paragraphs: [
+            "Allah called all His servants to worship Him alone, with no partner, and made the word of Tawhid the foundation on which deeds are accepted. Whoever realizes it has his property and blood protected, and whoever neglects it has lost this world and the next.",
+            "The Prophet, peace be upon him, said: “I have been commanded to fight against people till they testify that there is no god but Allah, that Muhammad is the messenger of Allah, and they establish prayer, and pay Zakat and if they do it, their blood and property are guaranteed protection on my behalf except when justified by law, and their affairs rest with Allah.”",
+            "So Tawhid is not only a word said with the tongue. It is belief, action and following.",
+          ],
+        },
+        {
+          title: "Tawhid of Lordship",
+          paragraphs: [
+            "Tawhid of Lordship is to believe that Allah alone is the Creator, Provider, Giver of life and death, and Manager of the whole universe, and that none shares this with Him. Even the polytheists acknowledged this, and yet it did not bring them into Islam.",
+            "Allah says: “Allah is Creator of all things, and He is Guardian over all things.” [Az-Zumar: 62]",
+            "Whoever alone is able to create, provide and manage is alone worthy that the heart and deeds turn to Him.",
+          ],
+        },
+        {
+          title: "Tawhid of Divinity",
+          paragraphs: [
+            "Tawhid of Divinity is to single out Allah alone for worship: in supplication, prayer, fasting, love, fear and hope, so that we direct none of it to anyone else. This is what Allah sent the messengers for and sent down the books for.",
+            "Allah says: “And they are ordered naught else than to serve Allah, keeping religion pure for Him, as men by nature upright, and to establish worship and to pay the poor-due. That is true religion.” [Al-Bayyinah: 5]",
+            "All worship belongs to Allah, and whoever directs it, or any part of it, to another has fallen into shirk.",
+          ],
+        },
+        {
+          title: "Tawhid of Names and Attributes",
+          paragraphs: [
+            "Tawhid of Names and Attributes is to believe in what Allah described Himself with and what His Messenger described Him with, without distortion or denial, and without likening Him to His creation. There is nothing like Him, glory be to Him.",
+            "Allah says: “The Creator of the heavens and the earth. He hath made for you pairs of yourselves, and of the cattle also pairs, whereby He multiplieth you. Naught is as His likeness; and He is the Hearer, the Seer.” [Ash-Shura: 11]",
+            "The Prophet, peace be upon him, said: “Allah has ninety-nine names, i.e. one-hundred minus one, and whoever knows them will go to Paradise.”",
+            "So we affirm for Allah what He affirmed for Himself in the way that suits His majesty, and we declare Him far above what He denied of Himself.",
+          ],
+        },
+        {
+          title: "The scholars' disagreement over this division",
+          paragraphs: [
+            "This threefold division became well known in the books of many later scholars, who saw in it an arrangement that makes the meanings of Tawhid easier to teach. Some scholars divided Tawhid into two: Tawhid of knowledge and affirmation, and Tawhid of intention and seeking.",
+            "Meanwhile, Egypt's Dar al-Ifta holds that the threefold division is a later development that the early generations did not follow, and that Sunni scholars spoke of Tawhid from three angles: Tawhid of the Essence, of the Attributes and of the Acts, and that Tawhid is one meaning that is not split up.",
+            "What everyone agrees on is the content: singling out Allah for creation, management and worship, and affirming His names and attributes as He affirmed them for Himself. The difference is in the way of presenting it, not in the root of the belief.",
+          ],
+        },
+        {
+          title: "The fruit of Tawhid",
+          paragraphs: [
+            "Among the fruits of Tawhid are safety from remaining forever in the Fire, guidance in this world, and peace of heart, because its holder knows that all his affairs are in Allah's hand alone.",
+            "Allah says: “Those who believe and obscure not their belief by wrongdoing, theirs is safety; and they are rightly guided.” [Al-An'am: 82]",
+            "So let us be keen to learn Tawhid and to teach it, and ask Allah for steadfastness on it until we meet Him with it.",
+          ],
+        },
+      ],
+      sources: [
+        "Qur'an: Az-Zumar verse 62, Al-Bayyinah verse 5, Ash-Shura verse 11, and Al-An'am verse 82 (Pickthall).",
+        "Sahih Muslim (Muhammad Fu'ad Abd al-Baqi numbering): hadith 22.",
+        "Sahih al-Bukhari (Fath numbering): hadith 2736.",
+        "Egypt's Dar al-Ifta: article “Dividing Tawhid into Divinity, Lordship, and Names and Attributes” (July 2024).",
+      ],
+    },
+  },
+  "arkan-shirk": {
+    id: "arkan-shirk",
+    title: "Shirk and Its Types",
+    plainLesson: { text: "Shirk is to set up a partner with Allah in what is particular to Him of worship or attributes. It is the greatest of sins, because it is an offence against Allah and a wrong done to Him. The highest is major shirk, which takes one out of Islam, and there is also minor shirk, such as showing off in deeds. We beware of all of it, and learn its meaning and forms so we can avoid them." },
+    lesson: { text: "", reference: "Sources at the bottom of the lesson" },
+    lecture: {
+      intro: "Shirk is the opposite of Tawhid, and Allah warned against it in the strongest terms. In this lesson we learn its danger and its types from the Qur'an and the two Sahihs.",
+      chapters: [
+        {
+          title: "Shirk is the greatest of sins",
+          paragraphs: [
+            "The greatest sin with Allah is associating others with Him, because it is a wrong against the Lord of the worlds and puts Him on the same level as His creation. Allah told us that He does not forgive this sin alone for one who dies on it unless he repents.",
+            "Allah says: “Lo! Allah forgiveth not that a partner should be ascribed unto Him. He forgiveth (all) save that to whom He will. Whoso ascribeth partners to Allah, he hath indeed invented a tremendous sin.” [An-Nisa: 48]",
+            "The Prophet, peace be upon him, counted the destructive sins: “Avoid the seven great destructive sins.” The people enquired: “O Allah's Messenger! What are they?” He said: “To join others in worship along with Allah, to practice sorcery, to kill the life which Allah has forbidden except for a just cause, to eat up Riba, to eat up an orphan's wealth, to turn back and flee from the battlefield at the time of fighting, and to accuse chaste women who never even think of anything touching chastity and are good believers.”",
+            "So the first thing we beware of is worshipping anything alongside Allah.",
+          ],
+        },
+        {
+          title: "Major shirk",
+          paragraphs: [
+            "Major shirk is when a servant directs some worship to other than Allah: such as calling on someone other than Allah in an act of worship, or slaughtering or making a vow for another, or asking another for what none but Allah can give. This takes its doer out of Islam if he dies on it.",
+            "Allah says: “They surely disbelieve who say: Lo! Allah is the Messiah, son of Mary. The Messiah (himself) said: O Children of Israel, worship Allah, my Lord and your Lord. Lo! whoso ascribeth partners unto Allah, for him Allah hath forbidden paradise. His abode is the Fire. For evil-doers there will be no helpers.” [Al-Ma'idah: 72]",
+            "All worship is for Allah alone, not for idols or anything else.",
+          ],
+        },
+        {
+          title: "Minor shirk: showing off",
+          paragraphs: [
+            "Showing off is when a servant does good deeds so that people will see him and praise him. The scholars called it minor shirk, because it spoils the sincerity of the deed and does not take one out of Islam, but it is a serious affliction of the heart.",
+            "The Prophet, peace be upon him, told of three whose deeds looked good outwardly and were corrupt inwardly, the first being the fighter: “The first of men whose case will be decided on the Day of Judgment will be a man who died as a martyr. He shall be brought. Allah will make him recount His blessings and he will recount them. Allah will say: What did you do to requite these blessings? He will say: I fought for Thee until I died as a martyr. Allah will say: You have told a lie. You fought that you might be called a brave warrior. And you were called so. Then orders will be passed against him and he will be dragged with his face downward and cast into Hell.”",
+            "What counts is the intention of the heart, so we cleanse our deeds from love of praise and reputation.",
+          ],
+        },
+        {
+          title: "Including swearing by other than Allah",
+          paragraphs: [
+            "Among the forms of minor shirk the Prophet, peace be upon him, warned about is swearing by other than Allah, such as swearing by fathers, prophets or others, because an oath is an act of glorification, and glorifying by oath is only for Allah.",
+            "The Prophet, peace be upon him, said: “Verily! Allah forbids you to swear by your fathers. If one has to take an oath, he should swear by Allah or otherwise keep quiet.”",
+            "So if we need to swear, we swear by Allah or we stay silent.",
+          ],
+        },
+        {
+          title: "The opposite of shirk, and what we learn",
+          paragraphs: [
+            "Against the punishment of one who dies on shirk stands a great glad tiding for one who dies on pure Tawhid, whatever his sins.",
+            "The Prophet, peace be upon him, said: “He who dies without associating anyone with Allah would enter Paradise and he who dies associating anything with Allah would enter the Fire of Hell.”",
+            "We beware of shirk, open and hidden, we review our intentions in every deed, and we ask Allah for sincerity.",
+          ],
+        },
+      ],
+      sources: [
+        "Qur'an: An-Nisa verse 48 and Al-Ma'idah verse 72 (Pickthall).",
+        "Sahih al-Bukhari (Fath numbering): hadiths 2766 and 6108.",
+        "Sahih Muslim (Muhammad Fu'ad Abd al-Baqi numbering): hadiths 1905 and 93.",
+      ],
+    },
+  },
+  "arkan-nawaqid": {
+    id: "arkan-nawaqid",
+    title: "What Nullifies Islam, and Rules for Judging People",
+    plainLesson: { text: "The nullifiers are the words and actions that invalidate a servant's faith if they come from him, such as shirk and mocking the religion. The scholars listed them to warn against them, not to pass judgment on people. Judging a specific person to be a disbeliever is a grave matter with conditions and obstacles, and no one should rush into it without knowledge." },
+    lesson: { text: "", reference: "Sources at the bottom of the lesson" },
+    lecture: {
+      intro: "In this lesson we learn what a nullifier is and some of what the scholars established, then we see the scholars' careful rules for judging individuals, so that we avoid extremism and haste.",
+      chapters: [
+        {
+          title: "What does nullifier mean?",
+          paragraphs: [
+            "A nullifier is what invalidates a servant's faith and takes him out of Islam if it comes from him, the highest being shirk with Allah. The scholars mentioned its kinds as a warning and to protect the religion, not so that everyone would judge his brother.",
+            "Allah says: “And verily it hath been revealed unto thee as unto those before thee (saying): If thou ascribe a partner to Allah thy work will fail and thou indeed wilt be among the losers.” [Az-Zumar: 65]",
+            "So shirk makes deeds fail, which shows that protecting Tawhid is protecting the whole religion.",
+          ],
+        },
+        {
+          title: "Mocking the religion",
+          paragraphs: [
+            "Among the nullifiers the Qur'an made clear is mockery of Allah, His verses and His Messenger. The religion is no place for joking and belittling, and Allah ruled that whoever mocks this has disbelieved after having believed.",
+            "Allah says: “And if thou ask them (O Muhammad) they will say: We did but talk and jest. Say: Was it at Allah and His revelations and His messenger that ye did scoff?” “Make no excuse. Ye have disbelieved after your (confession of) belief. If We forgive a party of you, a party of you We shall punish because they have been guilty.” [At-Tawbah: 65-66]",
+            "So we honour the Book of Allah, the Sunnah of His Messenger and the symbols of His religion, and we do not joke about them.",
+          ],
+        },
+        {
+          title: "Abandoning prayer, and the scholars' disagreement",
+          paragraphs: [
+            "Prayer is the pillar of the religion and there is a severe warning about abandoning it. The scholars distinguished: whoever denies that it is obligatory is a disbeliever by the consensus of the Muslims. As for one who leaves it out of laziness while believing it is obligatory, the majority hold that he does not become a disbeliever by that, though he commits a grave wrong, and a group of scholars held that he does.",
+            "The Prophet, peace be upon him, said: “Verily between man and polytheism and unbelief is the negligence of prayer.”",
+            "This disagreement over the ruling on the negligent is mentioned as the people of knowledge established it, and the duty on every Muslim remains to keep up his prayer.",
+          ],
+        },
+        {
+          title: "Rules for judging a specific person",
+          paragraphs: [
+            "The people of knowledge established that judging a specific person to be a disbeliever is only done when conditions are met and obstacles are absent: the ignorant, the mistaken and the one who gives a wrong interpretation are in a different case, and one excused by ignorance, or who is new to Islam, is not judged until the proof has been established against him.",
+            "One of their settled principles is that saying an act is disbelief does not mean everyone who falls into it has become a disbeliever, since declaring the act disbelief does not require declaring its specific doer a disbeliever. That is why the scholars warned against rushing into takfir and left this ruling to the firmly grounded people of knowledge.",
+            "So we learn the nullifiers to guard against them in ourselves, we think well of Muslims, and we leave judging them to their Lord and to the specialists.",
+          ],
+        },
+        {
+          title: "The door of repentance is open",
+          paragraphs: [
+            "However great the sin, the door of repentance is open. Whoever returns to Allah before death overtakes him, Allah accepts his repentance, even one who did what was described as disbelief.",
+            "Allah says: “Tell those who disbelieve that if they cease (from persecution of believers) that which is past will be forgiven them; but if they return (thereto) then the example of the men of old hath already gone (before them, for a warning).” [Al-Anfal: 38]",
+            "What do we learn? To beware of what the religion warns against, not to hurry to judge anyone, and to give glad tidings to those who repent of the vastness of Allah's mercy.",
+          ],
+        },
+      ],
+      sources: [
+        "Qur'an: Az-Zumar verse 65, At-Tawbah verses 65 and 66, and Al-Anfal verse 38 (Pickthall).",
+        "Sahih Muslim (Muhammad Fu'ad Abd al-Baqi numbering): hadith 82.",
+        "Egypt's Dar al-Ifta: the study “The Status of Prayer in Islam and the Ruling on One Who Abandons It,” the article “Takfir: Its Meaning and Rules,” and the fatwa “Excuse by Ignorance.”",
+      ],
+    },
+  },
+  "arkan-sahaba": {
+    id: "arkan-sahaba",
+    title: "The Status of the Companions, May Allah Be Pleased with Them",
+    plainLesson: { text: "The Companions are those who believed in the Prophet, peace be upon him, accompanied him and died as believers, and they are the best generations of this nation. Allah testified to His pleasure with them in the Qur'an, the Prophet, peace be upon him, forbade reviling them, and he made loving them a sign of faith. So we ask Allah to be pleased with them and we follow their example." },
+    lesson: { text: "", reference: "Sources at the bottom of the lesson" },
+    lecture: {
+      intro: "It is part of the creed of Ahl as-Sunnah to love the Companions and praise them. In this lesson we read what the Qur'an and Sunnah testify of their merit and standing.",
+      chapters: [
+        {
+          title: "Who are the Companions?",
+          paragraphs: [
+            "A Companion, according to the people of knowledge, is one who met the Prophet, peace be upon him, believing in him and died a believer. They transmitted the Qur'an and Sunnah to us, and gave their wealth and lives with their Prophet until the religion stood.",
+            "So loving them is not partisanship for persons, but thanks to those who carried this religion to us and following those with whom Allah is pleased.",
+          ],
+        },
+        {
+          title: "Allah's testimony of His pleasure with them",
+          paragraphs: [
+            "Allah praised the first of the Muhajirin and Ansar and those who followed them in goodness, and told us that He is pleased with them and they are pleased with Him. He described them in the Qur'an as hard against the disbelievers and merciful among themselves.",
+            "Allah says: “And the first to lead the way, of the Muhajirin and the Ansar, and those who followed them in goodness - Allah is well pleased with them and they are well pleased with Him, and He hath made ready for them Gardens underneath which rivers flow, wherein they will abide for ever. That is the supreme triumph.” [At-Tawbah: 100]",
+            "And He says: “Muhammad is the messenger of Allah. And those with him are hard against the disbelievers and merciful among themselves. Thou (O Muhammad) seest them bowing and falling prostrate (in worship), seeking bounty from Allah and (His) acceptance. The mark of them is on their foreheads from the traces of prostration. Such is their likeness in the Torah and their likeness in the Gospel - like as sown corn that sendeth forth its shoot and strengtheneth it and riseth firm upon its stalk, delighting the sowers - that He may enrage the disbelievers with (the sight of) them. Allah hath promised, unto such of them as believe and do good works, forgiveness and immense reward.” [Al-Fath: 29]",
+            "Whoever his Lord has testified for in this way, it is right that we ask Allah to be pleased with him.",
+          ],
+        },
+        {
+          title: "The best of generations",
+          paragraphs: [
+            "The generation of the Prophet, peace be upon him, is the best of all eras, followed by the generation of the Successors, then theirs, because they were the closest people to guidance and the most truthful in following.",
+            "The Prophet, peace be upon him, said: “The best of my Umma would be those of the generation nearest to mine. Then those nearest to them, then those nearest to them, then people would come whose witness would precede the oath and the oath will precede the witness.”",
+            "And in Sahih al-Bukhari, from Imran ibn Husayn, may Allah be pleased with him, the same with the wording “The best of my followers are those living in my generation.”",
+            "So their merit is established by the words of the Messenger of Allah, peace be upon him.",
+          ],
+        },
+        {
+          title: "The prohibition of reviling them",
+          paragraphs: [
+            "The Prophet, peace be upon him, forbade reviling his Companions, and explained that the standing they reached in faith is such that if one of us spent gold the size of a mountain, it would not equal what one of them spent, even a small amount.",
+            "The Prophet, peace be upon him, said: “Do not abuse my companions, for if any one of you spent gold equal to Uhud in Allah's cause, it would not be equal to a Mud or even a half Mud spent by one of them.”",
+            "So whoever hurts them with his tongue has gone against the prohibition of the Messenger of Allah, peace be upon him, and attacked those who carried the religion.",
+          ],
+        },
+        {
+          title: "Loving them is a sign of faith",
+          paragraphs: [
+            "The Prophet, peace be upon him, made love of the Ansar a sign of faith and hatred of them a sign of hypocrisy. So whoever loves the people of the Prophet and his Companions, that is evidence of the truth of his faith.",
+            "The Prophet, peace be upon him, said: “The sign of a hypocrite is the hatred against the Ansar and the sign of a believer is the love for the Ansar.”",
+            "What do we learn? To ask Allah to be pleased with all the Companions, to mention them with good, and to hold our tongues about what happened between them, for they have gone to their Lord.",
+          ],
+        },
+      ],
+      sources: [
+        "Qur'an: At-Tawbah verse 100 and Al-Fath verse 29 (Pickthall).",
+        "Sahih Muslim (Muhammad Fu'ad Abd al-Baqi numbering): hadiths 2533 and 74.",
+        "Sahih al-Bukhari (Fath numbering): hadiths 2651 and 3673.",
+      ],
+    },
+  },
+  "arkan-shafaa": {
+    id: "arkan-shafaa",
+    title: "Intercession on the Day of Resurrection",
+    plainLesson: { text: "Intercession is when an intercessor asks for good for another on the Day of Resurrection, and it happens only by Allah's permission and for the one with whom He is pleased. The greatest is the intercession of our Prophet Muhammad, peace be upon him, for his nation, including his intercession for the people of major sins among the believers that they be brought out of the Fire, which is the view of the majority of Ahl as-Sunnah." },
+    lesson: { text: "", reference: "Sources at the bottom of the lesson" },
+    lecture: {
+      intro: "Intercession is one of the doors of Allah's mercy for the nation of Muhammad, peace be upon him. In this lesson we learn its reality, its rules and what is established about it in the two Sahihs.",
+      chapters: [
+        {
+          title: "Intercession by Allah's permission",
+          paragraphs: [
+            "No one intercedes with Allah on his own. All intercession belongs to Allah, and it happens only with His permission and for one with whom He is pleased. This cuts off the hope of whoever attaches himself to creatures rather than the Lord of creatures.",
+            "Allah says: “Allah! There is no deity save Him, the Alive, the Eternal. Neither slumber nor sleep overtaketh Him. Unto Him belongeth whatsoever is in the heavens and whatsoever is in the earth. Who is he that intercedeth with Him save by His leave? He knoweth that which is in front of them and that which is behind them, while they encompass nothing of His knowledge save what He will. His throne includeth the heavens and the earth, and He is never weary of preserving them. He is the Sublime, the Tremendous.” [Al-Baqarah: 255]",
+            "All dominion belongs to Allah, and whoever his Lord permits to intercede, intercedes.",
+          ],
+        },
+        {
+          title: "The intercession of our Prophet, peace be upon him",
+          paragraphs: [
+            "The greatest intercession is that of our Prophet Muhammad, peace be upon him. Allah promised him the praised station for which the first and the last will praise him, and he saved his answered prayer to be an intercession for his nation on the Day of Resurrection.",
+            "Allah says: “And some part of the night awake for it, a largess for thee. It may be that thy Lord will raise thee to a praised estate.” [Al-Isra: 79]",
+            "The Prophet, peace be upon him, said: “For every prophet there is one special invocation that will not be rejected with which he appeals to Allah, and I want to keep such an invocation for interceding for my followers in the Hereafter.”",
+            "So we hold his intercession in high regard and ask Allah to let us reach it.",
+          ],
+        },
+        {
+          title: "His intercession for the people of major sins from his nation",
+          paragraphs: [
+            "It is established in the two Sahihs that Allah brings out of the Fire, through the intercession of His Prophet, people of the monotheists who had in their hearts the least weight of faith, even though they were punished for their sins. So a believer who committed a major sin does not remain in the Fire forever.",
+            "The Prophet, peace be upon him, said: “Whoever said: None has the right to be worshipped but Allah, and has in his heart good equal to the weight of a barley grain will be taken out of Hell. And whoever said: None has the right to be worshipped but Allah, and has in his heart good equal to the weight of a wheat grain will be taken out of Hell. And whoever said: None has the right to be worshipped but Allah, and has in his heart good equal to the weight of an atom will be taken out of Hell.” Abu Abdullah said: Aban said, Qatadah told us, Anas told us from the Prophet, peace be upon him: “from faith,” in place of “good.”",
+            "This is a great glad tiding for the nation of Muhammad, peace be upon him.",
+          ],
+        },
+        {
+          title: "The scholars' disagreement over intercession for the people of major sins",
+          paragraphs: [
+            "The majority of Ahl as-Sunnah affirm intercession for the people of major sins from this nation, while the Khawarij and Mu'tazila denied it, claiming that one who commits a major sin stays in the Fire forever.",
+            "The people of knowledge answered them that the verses that deny intercession are about the disbelievers, because intercession benefits only one whose faith is on his side, as Ibn Kathir established on the words of Allah: “So the intercession of the intercessors will not benefit them.”",
+            "The disagreement is well known and is recorded in the books of creed, and what the majority of the nation hold is that it is established by sound hadiths whose meaning is mass-transmitted.",
+          ],
+        },
+        {
+          title: "What do we learn?",
+          paragraphs: [
+            "We learn that intercession is a mercy from Allah and not a guarantee for laziness. Whoever wants the intercession of his Prophet should hold to Tawhid and obedience, and beware of major sins, for whoever of the believers enters the Fire enters it for his sin.",
+            "And we ask Allah to grant us the intercession of His Prophet, peace be upon him, on the day when neither wealth nor sons will avail, save him who brings to Allah a sound heart.",
+          ],
+        },
+      ],
+      sources: [
+        "Qur'an: Al-Baqarah verse 255 and Al-Isra verse 79 (Pickthall).",
+        "Sahih al-Bukhari (Fath numbering): hadiths 6304 and 44.",
+        "Tafsir Ibn Kathir: Surat al-Muddaththir verse 48.",
       ],
     },
   },
