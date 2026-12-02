@@ -19,9 +19,9 @@ function letters(value: string): string {
 const words = (v: string) => v.split(/\s+/).map(letters).filter((w) => w.length > 0).join(" ");
 
 describe("دليل الزكاة", () => {
-  it("القسم مسجل وفيه ثمانية مواضيع", () => {
-    expect(ZAKAT_SECTIONS[0].topics?.length).toBe(8);
-    expect(ZAKAT_TOPICS.map((t) => t.id)).toEqual(["who", "crops", "masarif", "takhir-zakat", "nisab-ayar", "urud-tijara", "zakat-huliy", "zakat-ashum"]);
+  it("القسم مسجل وفيه اثنا عشر موضوعًا", () => {
+    expect(ZAKAT_SECTIONS[0].topics?.length).toBe(12);
+    expect(ZAKAT_TOPICS.map((t) => t.id)).toEqual(["who", "crops", "masarif", "takhir-zakat", "nisab-ayar", "urud-tijara", "zakat-huliy", "zakat-ashum", "zakat-ratib", "zakat-nisab", "zakat-hawl", "zakat-fitr"]);
   });
 
   it("الدرس الأساسي مقتطفات حرفية من فتاوى دار الإفتاء (مع تحويل الأرقام للعربية فقط)", () => {
