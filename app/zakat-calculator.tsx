@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useRouter } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { FloatingBackButton, ScreenHeading, SulyCard, SulyInput, TinyTag, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
+import { FloatingBackButton, ScreenHeading, SulyCard, SulyInput, TinyTag, useFloatingBack, useSulyTheme, contentColumn } from "@/components/suly-ui";
 import { ad } from "@/lib/arabic-digits";
 import { calculateZakat, parseAmount } from "@/lib/zakat/calc";
 
@@ -35,7 +35,7 @@ export default function ZakatCalculatorScreen() {
 
   return (
     <SafeAreaView edges={["top", "left", "right", "bottom"]} style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView keyboardShouldPersistTaps="handled" onScroll={floating.onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 10, paddingBottom: 24, gap: 14 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" onScroll={floating.onScroll} scrollEventThrottle={16} contentContainerStyle={{ ...contentColumn, paddingHorizontal: 18, paddingTop: 10, paddingBottom: 24, gap: 14 }}>
         <ScreenHeading title="حاسبة الزكاة" subtitle="تقدير لزكاة المال: النقد والادخار وعروض التجارة والذهب المدخر." showBack />
         <SulyCard>
           <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>المعطيات</Text>

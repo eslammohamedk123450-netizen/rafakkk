@@ -1,4 +1,4 @@
-import { useColorScheme, View, Text, Pressable, ScrollView, TextInput, type ViewStyle, type TextInputProps, type NativeSyntheticEvent, type NativeScrollEvent } from "react-native";
+import { useColorScheme, useWindowDimensions, View, Text, Pressable, ScrollView, TextInput, type ViewStyle, type TextInputProps, type NativeSyntheticEvent, type NativeScrollEvent } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -16,6 +16,10 @@ export function useSulyTheme() {
 }
 
 // زر رجوع عائم: يظهر بعد النزول في الصفحة، يختفي بعد ثوانٍ من توقف التمرير، ويعود مع أي تمرير جديد.
+// عرض أقصى للمحتوى على الشاشات العريضة حتى لا تمتد أسطر العربية على كامل العرض.
+export const CONTENT_MAX_WIDTH = 720;
+export const contentColumn = { width: "100%", maxWidth: CONTENT_MAX_WIDTH, alignSelf: "center" } as const;
+
 export function useFloatingBack() {
   const [visible, setVisible] = useState(false);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -42,13 +46,15 @@ export function useFloatingBack() {
 }
 
 export function FloatingBackButton({ visible, onPress }: { visible: boolean; onPress?: () => void }) {
+  const { width } = useWindowDimensions();
   if (!visible) return null;
+  const left = Math.max(18, (width - CONTENT_MAX_WIDTH) / 2 + 18);
   return (
     <View
       style={{
         position: "absolute",
         top: 8,
-        left: 18,
+        left,
         zIndex: 40,
         elevation: 8,
         shadowColor: "#000",
@@ -77,7 +83,7 @@ export function AppScreen({ children, noBottomSpace = false, floatingBackOnPress
         keyboardShouldPersistTaps="handled"
         onScroll={withFloatingBack ? floating.onScroll : undefined}
         scrollEventThrottle={withFloatingBack ? 16 : undefined}
-        contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 8, paddingBottom: noBottomSpace ? 24 : 96, gap: 14 }}
+        contentContainerStyle={{ ...contentColumn, paddingHorizontal: 18, paddingTop: 8, paddingBottom: noBottomSpace ? 24 : 96, gap: 14 }}
       >
         {children}
       </ScrollView>
