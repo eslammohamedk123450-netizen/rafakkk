@@ -58,7 +58,7 @@ describe("Arabic-only user-facing text", () => {
   });
 
   it("keeps every displayed Quran story field and page fully Arabic", () => {
-    expect(STORIES).toHaveLength(137);
+    expect(STORIES).toHaveLength(140);
     for (const story of STORIES) {
       for (const value of [
         story.title,
