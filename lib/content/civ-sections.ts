@@ -7,6 +7,7 @@ import { CIV_EGYPT_TOPICS } from "./civ-egypt-data";
 import { CIV_HIMYAR_TOPICS } from "./civ-himyar-data";
 import { CIV_BABYLON_TOPICS } from "./civ-babylon-data";
 import { CIV_PHOENICIA_TOPICS } from "./civ-phoenicia-data";
+import { CIV_SABA_TOPICS } from "./civ-saba-data";
 
 // كل حضارة أو دولة قسم، وكل قسم فيه محاضرتها مقسّمة إلى فصول.
 export const CIV_SECTIONS: FamilySection[] = [
@@ -57,5 +58,11 @@ export const CIV_SECTIONS: FamilySection[] = [
     title: "الفينيقيون",
     description: "محاضرة تاريخية في مدن الساحل الكنعاني: صور وصيدا، من التسمية الأولى إلى الحصار الكبير.",
     topics: CIV_PHOENICIA_TOPICS,
+  },
+  {
+    id: "civ-saba",
+    title: "مملكة سبأ",
+    description: "محاضرة تاريخية في مملكة سبأ: بلاد الجنتين، سد مأرب، بلقيس، وسيل العرم.",
+    topics: CIV_SABA_TOPICS,
   },
 ];
