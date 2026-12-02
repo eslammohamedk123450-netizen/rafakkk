@@ -294,3 +294,21 @@ describe("hadith pack", () => {
     expect(activeHadiths()).toBe(HADITHS);
   });
 });
+
+describe("asma and kids-track packs", () => {
+  it("are pack sources, and a kids-track pack reaches effectiveScreens", async () => {
+    const { PACK_SOURCES } = await import("../lib/content-packs/sources");
+    const { BUILTIN_PACK_REVISIONS, PACK_SCHEMA: SCH } = await import("../lib/content-packs/core");
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    const { effectiveScreens, SCREENS } = await import("../lib/search");
+    const ids = PACK_SOURCES.map((s) => s.id);
+    for (const id of ["asma", "kids-track-duas", "kids-track-manners"]) expect(ids).toContain(id);
+    const section = { id: "s-k", title: "قسم", description: "وصف", topics: [{ id: "t-k", title: "موضوع", icon: "star", plainLesson: { text: "نص" }, lesson: { text: "نص", reference: "مرجع" }, items: [] }] };
+    setLoadedPack("kids-track-duas", { schema: SCH, id: "kids-track-duas", kind: "sections", revision: BUILTIN_PACK_REVISIONS["kids-track-duas"] + 1, data: [section] });
+    const kt = effectiveScreens().find((s) => s.route === "/kids-track")!;
+    expect(kt.sections[0].id).toBe("s-k");
+    expect(kt.sections.length).toBeGreaterThan(1);
+    clearLoadedPacks();
+    expect(effectiveScreens().find((s) => s.route === "/kids-track")).toBe(SCREENS.find((s) => s.route === "/kids-track"));
+  });
+});

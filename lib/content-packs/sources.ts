@@ -74,6 +74,8 @@ import { MOTIVATION_MESSAGES } from "../content/motivation-messages";
 import { BUILTIN_CONTENT } from "../content/seed";
 import { QUIZ_QUESTIONS } from "../content/quiz-data";
 import { HADITHS } from "../content/hadith-data";
+import { ASMA_SECTIONS } from "../content/asma-sections";
+import { KIDS_TRACK_DUA_SECTIONS, KIDS_TRACK_MANNERS_SECTIONS } from "../content/kids-track-sections";
 import { CHALLENGES } from "../content/challenges-data";
 
 export const PACK_SOURCES: PackSource[] = [
@@ -85,6 +87,9 @@ export const PACK_SOURCES: PackSource[] = [
   { id: "facts", kind: "data", data: () => FACTS },
   { id: "challenges", kind: "data", data: () => CHALLENGES },
   { id: "islamic-stories", kind: "stories", data: () => ({ groups: STORY_GROUPS, stories: STORIES }) },
+  { id: "asma", kind: "sections", data: () => ASMA_SECTIONS },
+  { id: "kids-track-duas", kind: "sections", data: () => KIDS_TRACK_DUA_SECTIONS },
+  { id: "kids-track-manners", kind: "sections", data: () => KIDS_TRACK_MANNERS_SECTIONS },
   { id: "adab", kind: "sections", data: () => S0 },
   { id: "afterlife", kind: "sections", data: () => S1 },
   { id: "aiman", kind: "sections", data: () => S2 },

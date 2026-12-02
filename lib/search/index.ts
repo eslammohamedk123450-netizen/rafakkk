@@ -161,6 +161,12 @@ function firstSentences(text: string, limit = 150): string {
 /** الشاشات بأحدث محتوى: حزمة منزَّلة أحدث من المدمج تحلّ محله، وإلا يبقى المدمج. */
 export function effectiveScreens(): { route: string; sections: FamilySection[] }[] {
   return SCREENS.map((s) => {
+    if (s.route === "/kids-track") {
+      // شاشة واحدة بحزمتين: الأدعية والآداب.
+      const duas = packSectionsSync<FamilySection>("kids-track-duas", KIDS_TRACK_DUA_SECTIONS);
+      const manners = packSectionsSync<FamilySection>("kids-track-manners", KIDS_TRACK_MANNERS_SECTIONS);
+      return duas === KIDS_TRACK_DUA_SECTIONS && manners === KIDS_TRACK_MANNERS_SECTIONS ? s : { route: s.route, sections: [...duas, ...manners] };
+    }
     const id = s.route.replace(/^\//, "");
     const sections = packSectionsSync<FamilySection>(id, s.sections);
     return sections === s.sections ? s : { route: s.route, sections };

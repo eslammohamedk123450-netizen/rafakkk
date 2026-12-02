@@ -27,6 +27,10 @@
     "revision": 1,
     "key": "bb8f0d6c3586c912d5e26dcfac4c0b797ecc1ba5db02e6beebb9e5c2af1eb0b6"
   },
+  "asma": {
+    "revision": 1,
+    "key": "2753eaaec5890d316642f77072930bc5ff78b2b5cb50bfaa0bce80f6011ef6d8"
+  },
   "battles": {
     "revision": 1,
     "key": "a8d2e014639f442c27749439f0a1bc97a603b0cd45ecd6a0b70df4a3320ac4b2"
@@ -106,6 +110,14 @@
   "kids-stories": {
     "revision": 1,
     "key": "0738434cdafe4f9055bd48f96ef3eae7c8217f5f6b7c3c83015ddfa300f87c48"
+  },
+  "kids-track-duas": {
+    "revision": 1,
+    "key": "37417f7ea4ebba1d175019177a96c0757397e5f0a55cc31ee2b425e3f05e57b3"
+  },
+  "kids-track-manners": {
+    "revision": 1,
+    "key": "04bd7c037d686512888a9188b968fe624860d1a63253ae8ffe3dda5b3e719256"
   },
   "kids-worship": {
     "revision": 1,

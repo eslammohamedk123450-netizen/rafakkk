@@ -22,6 +22,7 @@ export default function KidsTrackScreen() {
     <SectionBrowser
       key={tab}
       sections={sections}
+      packId={tab === "manners" ? "kids-track-manners" : tab === "stories" ? "kids-stories" : "kids-track-duas"}
       title={t("kidstrack.title")}
       subtitle={t(`kidstrack.sub.${tab}` as "kidstrack.sub.duas")}
       footer="للفتوى في أي مسألة خاصة: اسأل عالمًا أو دار الإفتاء المصرية"
