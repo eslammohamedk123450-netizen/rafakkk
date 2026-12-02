@@ -75,6 +75,7 @@ const groups: ExploreGroup[] = [
     items: [
     { title: "الأسرة والمجتمع", subtitle: "حسن العشرة وتربية الأبناء وبر الوالدين والتعامل مع الناس", icon: "account-group-outline", route: "/family" },
     { title: "الخطوبة والزواج", subtitle: "المهر والقائمة ورضا البنت والولي", icon: "ring", route: "/marriage" },
+    { title: "الطلاق والخلع والعدة", subtitle: "شروط الطلاق والطلاق البدعي والخلع والعدة والنفقة والحضانة والرجعة وحقوق المطلقة", icon: "gavel", route: "/divorce" },
     { title: "رعاية الطفل", subtitle: "حقوق الطفل والرضاعة والتسمية والعقيقة وتعليمه العبادة", icon: "baby-carriage", route: "/childcare" },
     { title: "أحكام المولود", subtitle: "الأذان والتحنيك والتسمية والعقيقة والختان والرضاعة والدعاء للمولود", icon: "baby", route: "/newborn" },
     { title: "عبادات الأطفال", subtitle: "نتعلم الصلاة والصيام والذكر: الوضوء خطوة خطوة والصلاة والصيام التدريجي والأذكار وآداب المسجد", icon: "hands-pray", route: "/kids-worship" },
