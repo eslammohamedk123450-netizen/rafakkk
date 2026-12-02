@@ -269,8 +269,8 @@ export default function AudioScreen() {
         {notice ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: 12 }}>{notice}</Text> : null}
       </SulyCard>
 
-      {loading ? <SulyCard><ActivityIndicator color={colors.gold} /><Text style={{ color: colors.muted, textAlign: "center" }}>{pick("تحميل مكتبة الصوت...", "Loading the audio library...")}</Text></SulyCard> : null}
-      {error ? <SulyCard><Text style={{ color: colors.text, textAlign: startAlign() }}>{error}</Text><SulyButton title={pick("إعادة المحاولة", "Try again")} secondary onPress={() => router.replace("/audio")} /></SulyCard> : null}
+      {loading && section === "reciters" ? <SulyCard><ActivityIndicator color={colors.gold} /><Text style={{ color: colors.muted, textAlign: "center" }}>{pick("تحميل مكتبة الصوت...", "Loading the audio library...")}</Text></SulyCard> : null}
+      {error && section === "reciters" ? <SulyCard><Text style={{ color: colors.text, textAlign: startAlign() }}>{error}</Text><SulyButton title={pick("إعادة المحاولة", "Try again")} secondary onPress={() => router.replace("/audio")} /></SulyCard> : null}
 
       {!loading && !error && section === "reciters" && !selectedReciter ? <>
         <SulyCard>
@@ -323,7 +323,7 @@ export default function AudioScreen() {
         </SulyCard>
       </> : null}
 
-      {!loading && !error && section === "downloads" ? <SulyCard>
+      {section === "downloads" ? <SulyCard>
         <Text style={{ color: colors.text, fontWeight: "900", fontSize: 18, textAlign: startAlign() }}>{pick("التلاوات المحفوظة على جهازك", "Recitations saved on your device")}</Text>
         <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("يمكنك تشغيل هذه الملفات دون اتصال بالإنترنت. التنزيلات محفوظة داخل مساحة التطبيق.", "You can play these files offline. Downloads are stored inside the app.")}</Text>
         {savedTracks.length ? savedTracks.map((track) => <View key={track.key} style={{ flexDirection: rowDir(), alignItems: "center", gap: 8, borderTopWidth: 1, borderTopColor: colors.border, paddingVertical: 11 }}>
@@ -333,7 +333,7 @@ export default function AudioScreen() {
         </View>) : <Text style={{ color: colors.muted, textAlign: "center", paddingVertical: 20 }}>{pick("لا توجد سور محفوظة بعد. افتح قارئًا واضغط تنزيل بجانب السورة.", "No saved surahs yet. Open a reciter and tap download next to a surah.")}</Text>}
       </SulyCard> : null}
 
-      {!loading && !error && section === "radio" ? <>
+      {section === "radio" ? <>
         <SulyCard>
           <Text style={{ color: colors.text, fontWeight: "900", fontSize: 19, textAlign: startAlign() }}>{pick("إذاعات القرآن الكريم الرسمية", "Official Holy Quran radio stations")}</Text>
           <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), lineHeight: 20, marginTop: 5 }}>{pick("هنا تسمع الإذاعة ببرامجها وفقراتها المباشرة، لا قناة قارئ واحد. اختر الدولة واضغط على الإذاعة للتشغيل داخل التطبيق.", "Here you hear the station with its live programs and segments, not a single reciter's channel. Choose a country and tap the station to play it in the app.")}</Text>
