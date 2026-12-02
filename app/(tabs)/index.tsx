@@ -137,7 +137,7 @@ export default function HomeScreen() {
 
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><MaterialCommunityIcons name="book-open-page-variant-outline" size={22} color={colors.gold} /><Text style={{ color: colors.text, fontWeight: "700" }}>الورد اليومي</Text></View>
-        <Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: "right" }}>{quranDone} / {store.quranPlan.target} {store.quranPlan.mode === "pages" ? "صفحة" : store.quranPlan.mode === "juz" ? "جزء" : store.quranPlan.mode === "minutes" ? "دقيقة" : "مقطع"}</Text>
+        <Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: "right" }}>{ad(quranDone)} / {ad(store.quranPlan.target)} {store.quranPlan.mode === "pages" ? "صفحة" : store.quranPlan.mode === "juz" ? "جزء" : store.quranPlan.mode === "minutes" ? "دقيقة" : "مقطع"}</Text>
         <ProgressBar value={quranDone} max={store.quranPlan.target} />
         <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>متبقي {Math.max(0, store.quranPlan.target - quranDone)}</Text>
         <SulyButton title="متابعة الورد" secondary onPress={() => router.push("/(tabs)/quran")} />
