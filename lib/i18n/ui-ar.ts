@@ -309,5 +309,10 @@ export const uiAr = {
   "kidstrack.sub.duas": "أدعية قصيرة للبيت والمسجد والطعام والنوم.",
   "kidstrack.sub.manners": "أخلاق وآداب طعام من كلام النبي صلى الله عليه وسلم.",
   "kidstrack.sub.stories": "قصص قصيرة بلغة بسيطة يقرؤها الأب أو الأم.",
+  "sabrStories.title": "قصص الصبر",
+  "sabrStories.subtitle": "قصص من صحيح البخاري مرتبة بما تمر به من شعور، تُفتح من مكانها الأصلي",
+  "sabrStories.footer": "القصص تُفتح من قسمها الأصلي بمصادرها الكاملة، وهي إرشاد عام؛ وفي الحالات الخاصة اسأل عالمًا أو دار الإفتاء",
+  "explore.sabrStories.title": "قصص الصبر حسب شعورك",
+  "explore.sabrStories.subtitle": "عند الهم أو الحزن أو ضيق الرزق أو الذنب: قصة تصبرك من مكانها الأصلي",
 } as const;
 export type UiKey = keyof typeof uiAr;
