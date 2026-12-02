@@ -52,7 +52,15 @@ describe("توافق المنصات: حزمة أندرويد والويب وPWA 
 
   it("عامل الخدمة (PWA) لا يخبئ شاشات بأسمائها: لا رابط من سجل الشاشات أو المزيد داخله، وقائمته الثابتة موجودة فعلًا، ونسخة الكاش مرقمة", () => {
     const sw = read("public/sw.js");
-    expect(sw).toMatch(/const CACHE = "rafeeq-pwa-v\d+"/);
+    // اسم الكاش مشتق من بصمة البناء التي تمررها شفرة التسجيل، لا رقم ثابت يُنسى تحديثه.
+    expect(sw).toContain('searchParams.get("v")');
+    expect(sw).toMatch(/const CACHE = "rafeeq-pwa-" \+ BUILD/);
+    // طلبات Range للصوت تتخطى عامل الخدمة حتى لا يكسر التشغيل ولا يخبئ استجابة جزئية.
+    expect(sw).toContain('req.headers.has("range")');
+    const pwa = read("lib/pwa.ts");
+    expect(pwa).toContain('"sw.js?v="');
+    expect(pwa).toContain("buildSha");
+    expect(read("app.config.ts")).toContain("buildSha: process.env.GITHUB_SHA");
     const assetsBlock = sw.slice(sw.indexOf("STATIC_ASSETS"), sw.indexOf("].map"));
     const assets = [...assetsBlock.matchAll(/"([\w./-]+\.(?:webmanifest|ico|png))"/g)].map((m) => m[1]);
     expect(assets.length).toBeGreaterThan(0);

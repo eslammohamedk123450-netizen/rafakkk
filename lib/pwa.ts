@@ -1,3 +1,4 @@
+import Constants from "expo-constants";
 import { Platform } from "react-native";
 
 // تثبيت التطبيق على الويب: ملف الوصف وخدمة العمل دون إنترنت وزر التثبيت. لا يعمل إلا في المتصفح.
@@ -50,7 +51,12 @@ export function startPwa(): void {
     notify();
   });
   if ("serviceWorker" in navigator) {
-    const register = () => void navigator.serviceWorker.register(PWA_BASE + "sw.js", { scope: PWA_BASE }).catch(() => undefined);
+    // بصمة البناء تُمرَّر في عنوان عامل الخدمة ليأخذ اسم الكاش قيمتها، فيتجدد المحتوى مع كل نشر.
+    const swBuild =
+      ((Constants.expoConfig?.extra as Record<string, string | undefined> | undefined)?.buildSha ?? "") ||
+      Constants.expoConfig?.version ||
+      "dev";
+    const register = () => void navigator.serviceWorker.register(PWA_BASE + "sw.js?v=" + swBuild, { scope: PWA_BASE }).catch(() => undefined);
     if (document.readyState === "complete") register();
     else window.addEventListener("load", register);
   }
