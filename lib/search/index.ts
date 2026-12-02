@@ -16,6 +16,7 @@ import { STATES_SECTIONS } from "../content/states-sections";
 import { BATTLES_SECTIONS } from "../content/battles-sections";
 import { HOME_ETHICS_SECTIONS } from "../content/home-ethics-sections";
 import { RELIGIONS_SECTIONS } from "../content/religions-sections";
+import { YOUTH_SECTIONS } from "../content/youth-sections";
 import { STORIES_REAL_SECTIONS } from "../content/stories-real-sections";
 import { EXCUSES_SECTIONS } from "../content/excuses-sections";
 import { HALAL_SECTIONS } from "../content/halal-sections";
@@ -89,6 +90,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/adab", sections: ADAB_SECTIONS },
   { route: "/situations", sections: SITUATIONS_SECTIONS },
   { route: "/religions", sections: RELIGIONS_SECTIONS },
+  { route: "/youth", sections: YOUTH_SECTIONS },
   { route: "/stories-real", sections: STORIES_REAL_SECTIONS },
   { route: "/cultures", sections: CULTURES_SECTIONS },
   { route: "/states", sections: STATES_SECTIONS },
