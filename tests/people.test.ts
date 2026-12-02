@@ -49,6 +49,13 @@ const SOURCE_KEY: Record<string, string[]> = {
   loan: ["dar-19472"],
   "doctor-secret": ["dar-22068"],
   mockery: ["dar-17103"],
+  sir: ["dar-18055"],
+  bakhl: ["dar-18434"],
+  surur: ["dar-17875"],
+  "qada-haja": ["dar-17628"],
+  ghash: ["dar-19078"],
+  musafaha: ["dar-19070"],
+  tatawwu: ["dar-18087"],
 };
 
 describe("التعامل مع الناس وحل المشكلات", () => {
