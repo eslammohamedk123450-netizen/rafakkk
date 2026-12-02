@@ -24,6 +24,7 @@ import { RUQYA_SECTIONS } from "../content/ruqya-sections";
 import { QURAN_SCIENCES_SECTIONS } from "../content/quran-sciences-sections";
 import { PEOPLE_SECTIONS } from "../content/people-sections";
 import { AFTERLIFE_SECTIONS } from "../content/afterlife-sections";
+import { AKHIRA_SECTIONS } from "../content/akhira-sections";
 import { SIGNS_SECTIONS } from "../content/signs-sections";
 import { ZAKAT_SECTIONS } from "../content/zakat-sections";
 import { MAWARITH_SECTIONS } from "../content/mawarith-sections";
@@ -86,6 +87,7 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/figures", sections: FIGURES_SECTIONS },
   { route: "/hajj", sections: HAJJ_SECTIONS },
   { route: "/afterlife", sections: AFTERLIFE_SECTIONS },
+  { route: "/akhira", sections: AKHIRA_SECTIONS },
   { route: "/signs", sections: SIGNS_SECTIONS },
   { route: "/zakat", sections: ZAKAT_SECTIONS },
   { route: "/mawarith", sections: MAWARITH_SECTIONS },
