@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -61,5 +61,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "قادة الفتوح",
     description: "سيرة محمد بن القاسم فاتح السند: فتح ديبل ويوم الرور وبلوغ ملتان، دروس مقسمة إلى فصول من كتب التاريخ.",
     topics: FUTUHAT_TOPICS,
+  },
+  {
+    id: "muarrikhun",
+    title: "أئمة التفسير والتاريخ والحديث",
+    description: "سير ابن جرير الطبري وابن قتيبة والخطيب البغدادي والبيهقي وابن الجوزي وابن الأثير رحمهم الله: أصحاب التصانيف الكبار في التفسير والتاريخ والحديث، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: MUARRIKHUN_TOPICS,
   },
 ];
