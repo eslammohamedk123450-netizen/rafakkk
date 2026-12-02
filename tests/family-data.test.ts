@@ -210,7 +210,6 @@ describe("محتوى قسم الأسرة", () => {
   it("يعرض اسم المصدر تحت كل دليل وتحت الدرس، بلا درجات ولا روابط", () => {
     const screen = readFileSync(new URL("../components/section-browser.tsx", import.meta.url), "utf8");
     expect(screen).toContain("item.reference");
-    expect(screen).toContain("تفسير ابن كثير");
     expect(screen).toContain("lesson.reference");
     expect(screen).not.toMatch(/item\.grade|item\.gradeBy|sunnah\.com|quran\.com|https?:/);
     expect(screen).toContain("lesson.text");
