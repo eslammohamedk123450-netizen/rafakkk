@@ -112,7 +112,7 @@ export async function reschedulePrayerNotifications(
       const alerts: { at: Date; suffix: string; phase: "time" | "before" | "followup" }[] = [];
       if (prefs.atTime) alerts.push({ at: prayerTime, suffix: "دخل وقت", phase: "time" });
       if (beforeMinutes > 0) {
-        alerts.push({ at: new Date(prayerTime.getTime() - beforeMinutes * 60_000), suffix: `باقي ${beforeMinutes.toLocaleString("ar-EG")} دقيقة على`, phase: "before" });
+        alerts.push({ at: new Date(prayerTime.getTime() - beforeMinutes * 60_000), suffix: "اقتربت", phase: "before" });
       }
       if (prefs.followupMinutes > 0 && prayerLogs[day.dateKey]?.[prayerId] !== "completed") {
         alerts.push({ at: new Date(prayerTime.getTime() + prefs.followupMinutes * 60_000), suffix: "تذكير اختياري بشأن", phase: "followup" });
@@ -134,7 +134,7 @@ export async function reschedulePrayerNotifications(
         schedules.push(Notifications.scheduleNotificationAsync({
           content: {
             title: `${alert.suffix} صلاة ${PRAYER_LABELS[prayerId]}`,
-            body: alert.phase === "before" ? "اقترب موعد الصلاة، استعد لها بهدوء." : alert.phase === "followup" ? "إن كنت قد صليت، يمكنك تسجيلها؛ وإن لم يكن التنبيه مناسبًا فتجاهله." : "خذ لحظة هادئة، وسجّل صلاتك حين ترغب.",
+            body: alert.phase === "before" ? `باقي نحو ${beforeMinutes.toLocaleString("ar-EG")} دقيقة على الأذان، استعد لها بهدوء.` : alert.phase === "followup" ? "إن كنت قد صليت، يمكنك تسجيلها؛ وإن لم يكن التنبيه مناسبًا فتجاهله." : "خذ لحظة هادئة، وسجّل صلاتك حين ترغب.",
             sound,
             data: { kind: "suly-prayer", prayerId, dateKey: day.dateKey, phase: alert.phase },
           },
