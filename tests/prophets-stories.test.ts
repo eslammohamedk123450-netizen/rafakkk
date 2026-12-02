@@ -3,8 +3,59 @@ import { PROPHETS_STORIES } from "../lib/content/prophets-stories-data";
 
 const CHAPTER_RE = /^([a-z-]+)-ch(\d{2})$/;
 const ORDINALS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
-// الأنبياء المطلوب أن يغطى كل منهم بقصة كاملة من ٤ إلى ٦ فصول
-const REQUIRED_FULL = ["adam", "nuh", "ibrahim", "yusuf", "sulayman", "musa", "ilyas", "idris", "alyasa", "dhulkifl", "zakariya-yahya", "harun", "ishaq-yaqub", "yunus", "ismail", "ayyub", "dawud"];
+const CHAPTER_LABEL_RE = /^الفصل (الأول|الثاني|الثالث|الرابع|الخامس|السادس): /;
+// أنبياء دُمجت فصولهم في قصة واحدة كاملة: مدخل واحد لكل نبي، صفحاته فصول مرقمة ٤–٦
+const MERGED_FULL = ["adam", "idris", "nuh", "hud", "salih", "ibrahim"];
+// الأنبياء المطلوب أن يغطى كل منهم بقصة كاملة من ٤ إلى ٦ فصول (بنية الفصول المرقمة، بانتظار الدمج)
+const REQUIRED_FULL = ["yusuf", "sulayman", "musa", "ilyas", "alyasa", "dhulkifl", "zakariya-yahya", "harun", "ishaq-yaqub", "yunus", "ismail", "ayyub", "dawud"];
+
+describe("قصص الأنبياء المدموجة: مدخل واحد لكل نبي", () => {
+  it("لكل نبي مدخل واحد لا يتكرر، وعنوانه اسمه بلا رقم فصل", () => {
+    for (const prophet of MERGED_FULL) {
+      const matches = PROPHETS_STORIES.filter((story) => story.id === prophet);
+      expect(matches.length, prophet).toBe(1);
+      expect(matches[0].title, prophet).not.toContain("الفصل");
+    }
+  });
+
+  it("صفحات كل قصة مدموجة فصول متسلسلة من ٤ إلى ٦، وكل صفحة تبدأ باسم فصلها", () => {
+    for (const prophet of MERGED_FULL) {
+      const story = PROPHETS_STORIES.find((s) => s.id === prophet)!;
+      const seen: string[] = [];
+      for (const page of story.pages) {
+        const m = CHAPTER_LABEL_RE.exec(page.title ?? "");
+        expect(m, `${prophet}: ${page.title}`).toBeTruthy();
+        const ordinal = m![1];
+        if (seen[seen.length - 1] !== ordinal) seen.push(ordinal);
+      }
+      expect(seen, prophet).toEqual(ORDINALS.slice(0, seen.length));
+      expect(seen.length, prophet).toBeGreaterThanOrEqual(4);
+      expect(seen.length, prophet).toBeLessThanOrEqual(6);
+    }
+  });
+
+  it("كل فصل أربع صفحات على الأقل، والقصة ثلاثة دروس على الأقل", () => {
+    for (const prophet of MERGED_FULL) {
+      const story = PROPHETS_STORIES.find((s) => s.id === prophet)!;
+      const perChapter = new Map<string, number>();
+      for (const page of story.pages) {
+        const ordinal = CHAPTER_LABEL_RE.exec(page.title ?? "")![1];
+        perChapter.set(ordinal, (perChapter.get(ordinal) ?? 0) + 1);
+      }
+      for (const [ordinal, count] of perChapter) {
+        expect(count, `${prophet} ${ordinal}`).toBeGreaterThanOrEqual(4);
+      }
+      expect(story.lessons?.length ?? 0, prophet).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("لا يبقى للأنبياء المدموجين فصول منفصلة بالصيغة القديمة", () => {
+    for (const story of PROPHETS_STORIES) {
+      const m = CHAPTER_RE.exec(story.id);
+      if (m) expect(MERGED_FULL, story.id).not.toContain(m[1]);
+    }
+  });
+});
 
 describe("قصص الأنبياء: بنية الفصول المرقمة", () => {
   const chapters = new Map<string, typeof PROPHETS_STORIES>();
