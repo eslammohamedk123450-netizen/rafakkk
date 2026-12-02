@@ -122,6 +122,7 @@ const groups: ExploreGroup[] = [
     icon: "tools",
     items: [
     { title: "أدوات الصلاة", subtitle: "المواقيت والقبلة والتقويم في مكان واحد", icon: "clock-time-four-outline", route: "/(tabs)/prayer" },
+    { title: "عدّاد الأذكار اليومي", subtitle: "أهداف يومية من السنة بعدّاد يلمسه إصبعك", icon: "counter", route: "/adhkar-counter" },
     { title: "المساجد القريبة", subtitle: "افتح البحث عن المساجد حول موقعك", icon: "mosque", action: "mosques" },
     { title: "المفضلة", subtitle: "الأذكار والأحاديث التي احتفظت بها", icon: "heart-outline", route: "/(tabs)/favorites" },
     { title: "إنجازاتي", subtitle: "راجع تقدمك وسجلاتك", icon: "chart-box-outline", route: "/(tabs)/achievements" },
