@@ -10,6 +10,7 @@ import { activatePrayerNotifications, useAppStore, type PrayerId } from "@/lib/a
 import { CALCULATION_METHODS, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { requestLocationWithExplainer } from "@/lib/permissions/guide";
 import { AdhanGuaranteeCard } from "@/components/adhan-guarantee-card";
+import { WhatsNewModal } from "@/components/whats-new";
 import { ContentPackCard } from "@/components/content-pack-card";
 import { requestNotificationPermission } from "@/lib/notifications";
 import { ad } from "@/lib/arabic-digits";
@@ -51,6 +52,7 @@ export default function SettingsScreen() {
   const { colors } = useSulyTheme();
   const router = useRouter();
   const { lang, setLang } = useLanguage();
+  const [whatsNewOpen, setWhatsNewOpen] = useState(false);
   const appVersion = String(Constants.expoConfig?.version ?? "");
   const buildSha = String(Constants.expoConfig?.extra?.buildSha ?? "").slice(0, 7);
   const [cityName, setCityName] = useState(store.location?.name ?? "");
@@ -331,6 +333,13 @@ export default function SettingsScreen() {
           </>
         ) : null}
       </SulyCard>
+
+      <SulyCard>
+        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("ما الجديد", "What's new")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("اعرض قائمة مميزات هذا الإصدار في أي وقت.", "See this version's feature list any time.")}</Text>
+        <SulyButton title={pick("عرض ما الجديد", "Show what's new")} secondary onPress={() => setWhatsNewOpen(true)} />
+      </SulyCard>
+      <WhatsNewModal visible={whatsNewOpen} onClose={() => setWhatsNewOpen(false)} />
 
       <SulyCard>
         <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("نسخ احتياطي واستعادة", "Backup and restore")}</Text>

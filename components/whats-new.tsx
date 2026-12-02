@@ -10,8 +10,6 @@ import { WHATS_NEW_CLOSE, WHATS_NEW_ID, WHATS_NEW_ITEMS, WHATS_NEW_TITLE } from 
 import { decideWhatsNew, WHATS_NEW_KEY } from "@/lib/whats-new/logic";
 
 export function WhatsNew() {
-  const { colors } = useSulyTheme();
-  const { lang } = useLanguage();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -35,9 +33,16 @@ export function WhatsNew() {
     };
   }, []);
 
-  if (!open) return null;
+  return <WhatsNewModal visible={open} onClose={() => setOpen(false)} />;
+}
+
+/** القائمة الكاملة لمميزات الإصدار؛ مصدرها الوحيد lib/whats-new/content.ts. تُفتح من الإعدادات ومن نافذة التحديث بلا حد للمرات. */
+export function WhatsNewModal({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+  const { colors } = useSulyTheme();
+  const { lang } = useLanguage();
+  if (!visible) return null;
   const en = lang === "en";
-  const close = () => setOpen(false);
+  const close = onClose;
   return (
     <Modal visible transparent animationType="fade" onRequestClose={close}>
       <Pressable accessibilityLabel={en ? WHATS_NEW_CLOSE.en : WHATS_NEW_CLOSE.ar} onPress={close} style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.5)", justifyContent: "center", padding: 18 }}>
