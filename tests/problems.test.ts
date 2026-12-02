@@ -12,7 +12,7 @@ const toArabic = (v: string | number) => String(v).replace(/[0-9]/g, (d) => AR[N
 
 describe("مشكلتك", () => {
   it("القسم مسجل وفيه أربعة وأربعين موضوعًا", () => {
-    expect(PROBLEMS_SECTIONS[0].topics?.length).toBe(68);
+    expect(PROBLEMS_SECTIONS[0].topics?.length).toBe(74);
     expect(PROBLEMS_TOPICS.map((t) => t.id)).toEqual(Object.keys(SOURCE.fatwas));
   });
 
