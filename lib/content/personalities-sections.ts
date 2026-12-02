@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -67,5 +67,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "أئمة التفسير والتاريخ والحديث",
     description: "سير ابن جرير الطبري وابن قتيبة والخطيب البغدادي والبيهقي وابن الجوزي وابن الأثير رحمهم الله: أصحاب التصانيف الكبار في التفسير والتاريخ والحديث، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: MUARRIKHUN_TOPICS,
+  },
+  {
+    id: "huffaz",
+    title: "حفاظ الحديث وفقهاء الأمة",
+    description: "سير ابن خزيمة والطحاوي والطبراني والدارقطني والبغوي والمزي رحمهم الله: الرحلة في طلب الحديث والتصنيف والعبادة حتى آخر العمر، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: HUFFAZ_TOPICS,
   },
 ];
