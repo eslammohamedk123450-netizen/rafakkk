@@ -28,4 +28,10 @@ export const MARRIAGE_SECTIONS: FamilySection[] = [
     description: "من يحدده ولمن هو، وأشكاله، وبدائل الشبكة، والتيسير فيه، وقائمة العفش، ورضا البنت والولي.",
     topics: pick(["mahr-basics", "mahr-forms", "shabka-alternatives", "mahr-ease", "qaima", "girl-guardian"]),
   },
+  {
+    id: "married-life",
+    title: "الحياة الزوجية",
+    description: "الحقوق المتبادلة بين الزوجين، وعلاج الخلاف والنشوز، وأحكام الطلاق.",
+    topics: pick(["spouses-rights", "nushuz-shiqaq", "talaq-rules"]),
+  },
 ];
