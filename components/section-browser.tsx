@@ -8,6 +8,8 @@ import type { FamilyEvidence, FamilyLecture, FamilyStep, FamilyTopic } from "@/l
 import { DISPUTED_HADITH_LABEL, isDisputedHadith } from "@/lib/content/hadith-disputed";
 import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
+import { AdabArt } from "@/components/adab-art";
+import { KidsArt } from "@/components/kids-art";
 import { TaharaArt } from "@/components/tahara-art";
 import { LectureArt } from "@/components/lecture-art";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
@@ -15,6 +17,7 @@ import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme } from
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
 const SECTION_ICONS: Record<string, IconName> = {
+  "women-fiqh": "human-female",
   spouses: "handshake-outline",
   children: "human-child",
   parents: "human-male-female-child",
@@ -48,6 +51,11 @@ const SECTION_ICONS: Record<string, IconName> = {
   "sch-sawm": "weather-night",
   "ram-sawm": "weather-night",
   "civ-greeks": "bank",
+  "civ-romans": "castle",
+  "civ-persians": "crown-outline",
+  "civ-himyar": "castle",
+  "civ-egypt": "pyramid",
+  "civ-translation": "book-open-page-variant",
   "ram-qiyam": "star-four-points-outline",
   "ram-eid": "party-popper",
   "ram-adha": "sheep",
@@ -262,6 +270,15 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
           <LectureView lecture={activeTopic.lecture} />
         ) : activeTopic ? (
           <>
+            {activeTopic.art ? (
+              <View style={{ alignItems: "center", backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, paddingVertical: 10 }}>
+                {activeSection?.id === "kids-adab" ? (
+                  <KidsArt kind={activeTopic.art} stroke={colors.text} accent={colors.gold} />
+                ) : (
+                  <AdabArt kind={activeTopic.art} stroke={colors.text} accent={colors.gold} />
+                )}
+              </View>
+            ) : null}
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الدرس</Text>
               {activeTopic.plainLesson.text.split("\n\n").map((paragraph, index) => (
@@ -284,7 +301,7 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الشرح</Text>
               <Text style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.lesson.text}</Text>
               <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>
-                {(/^(دار الإفتاء|تفسير|حصن المسلم)/.test(activeTopic.lesson.reference) ? "" : "تفسير ابن كثير · ") + activeTopic.lesson.reference}
+                {activeTopic.lesson.reference}
               </Text>
             </View>
           </>

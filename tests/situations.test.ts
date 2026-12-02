@@ -19,10 +19,10 @@ const arDigits = (s: string) => s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤�
 const LABEL = /^(عند الدخول|عند الخروج|عند نزول المطر|بعد نزول المطر): /;
 
 describe("أذكار ودعاء المواقف", () => {
-  it("القسم مسجل بسبعة أقسام وستة وعشرين موضوعًا بلا تكرار في المعرّفات", () => {
-    expect(SITUATIONS_SECTIONS.length).toBe(7);
-    expect(SITUATIONS_TOPICS.length).toBe(26);
-    expect(new Set(SITUATIONS_TOPICS.map((t) => t.id)).size).toBe(26);
+  it("القسم مسجل بأحد عشر قسمًا وستين موضوعًا بلا تكرار في المعرّفات", () => {
+    expect(SITUATIONS_SECTIONS.length).toBe(11);
+    expect(SITUATIONS_TOPICS.length).toBe(60);
+    expect(new Set(SITUATIONS_TOPICS.map((t) => t.id)).size).toBe(60);
     const placed = SITUATIONS_SECTIONS.flatMap((s) => s.topics!.map((t) => t.id));
     expect([...placed].sort()).toEqual(SITUATIONS_TOPICS.map((t) => t.id).sort());
   });
@@ -59,11 +59,11 @@ describe("أذكار ودعاء المواقف", () => {
     }
   });
 
-  it("الدرس المبسط يحتوي نص الذكر حرفيًا ويسمّي المصدر ويحمل إرشادًا عامًا واسأل عالمًا، وبلا إنجليزية أو روابط", () => {
+  it("الدرس المبسط يحتوي نص الذكر حرفيًا ولا يسمّي المصدر ويحمل إرشادًا عامًا واسأل عالمًا، وبلا إنجليزية أو روابط", () => {
     for (const topic of SITUATIONS_TOPICS) {
       const plain = topic.plainLesson.text;
       for (const line of topic.lesson.text.split("\n")) expect(plain.includes(line), `${topic.id}: ${line.slice(0, 30)}`).toBe(true);
-      expect(plain).toContain("حصن المسلم");
+      expect(plain).not.toMatch(/حصن المسلم|دار الإفتاء/);
       expect(plain).toContain("إرشاد عام");
       expect(plain).toContain("اسأل عالمًا");
       expect(plain).not.toMatch(/[A-Za-z]|https?:|www\./);
@@ -73,7 +73,7 @@ describe("أذكار ودعاء المواقف", () => {
   });
 
   it("المواضيع الطبية تحمل «ليس بديلًا عن الطبيب»", () => {
-    for (const id of ["visit-sick", "pain"]) {
+    for (const id of ["visit-sick", "pain", "sick-dua", "dying"]) {
       const topic = SITUATIONS_TOPICS.find((t) => t.id === id)!;
       expect(topic.plainLesson.text).toContain("ليس بديلًا عن الطبيب");
     }

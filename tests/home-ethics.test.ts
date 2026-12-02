@@ -33,12 +33,16 @@ const SOURCE_KEY: Record<string, string[]> = {
   taawun: ["dar-art-8318"],
   karam: ["dar-art-4394"],
   ghadab: ["dar-art-4129", "dar-art-4115"],
+  istidhan: ["dar-16239"],
+  asrar: ["dar-art-8314"],
+  nazafa: ["dar-19250"],
+  infaq: ["dar-art-6536"],
 };
 
 describe("بيت الأخلاق والمودة", () => {
   it("القسم مسجل وفيه ستة مواضيع", () => {
-    expect(HOME_ETHICS_SECTIONS[0].topics?.length).toBe(6);
-    expect(HOME_ETHICS_TOPICS.map((t) => t.id)).toEqual(["rifq", "salam", "musafaha", "taawun", "karam", "ghadab"]);
+    expect(HOME_ETHICS_SECTIONS[0].topics?.length).toBe(10);
+    expect(HOME_ETHICS_TOPICS.map((t) => t.id)).toEqual(["rifq", "salam", "musafaha", "taawun", "karam", "ghadab", "istidhan", "asrar", "nazafa", "infaq"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {

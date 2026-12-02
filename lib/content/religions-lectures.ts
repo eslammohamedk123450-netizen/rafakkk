@@ -56,7 +56,7 @@ export const RELIGIONS_LECTURES: FamilyTopic[] = [
     id: "lec-jewish-sects",
     title: "فرق اليهود",
     icon: "star-david",
-    plainLesson: { text: "درس في فصول عن أربع فرق كبرى من اليهود: العنانية والعيسوية والمقاربة واليوذعانية والسامرة، كما وصفها الشهرستاني." },
+    plainLesson: { text: "درس في فصول عن فرق اليهود الكبرى: العنانية والعيسوية والمقاربة واليوذعانية والسامرة، كما وصفها الشهرستاني." },
     lesson: { text: "", reference: "الشهرستاني، الملل والنحل، الفصل الأول: اليهود خاصة" },
     items: [],
     lecture: {

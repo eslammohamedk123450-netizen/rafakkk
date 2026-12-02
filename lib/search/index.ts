@@ -4,6 +4,8 @@ import { MARRIAGE_SECTIONS } from "../content/marriage-sections";
 import { STORIES } from "../content/stories-data";
 import { TAHARA_SECTIONS } from "../content/tahara-sections";
 import { TONGUE_SECTIONS } from "../content/tongue-sections";
+import { WASAYA_SECTIONS } from "../content/wasaya-sections";
+import { PROPHETS_DUAS_SECTIONS } from "../content/prophets-duas-sections";
 import { SCIENCE_SECTIONS } from "../content/science-sections";
 import { CULTURES_SECTIONS } from "../content/cultures-sections";
 import { STATES_SECTIONS } from "../content/states-sections";
@@ -18,13 +20,17 @@ import { HAJJ_SECTIONS } from "../content/hajj-sections";
 import { RUQYA_SECTIONS } from "../content/ruqya-sections";
 import { PEOPLE_SECTIONS } from "../content/people-sections";
 import { AFTERLIFE_SECTIONS } from "../content/afterlife-sections";
+import { SIGNS_SECTIONS } from "../content/signs-sections";
 import { ZAKAT_SECTIONS } from "../content/zakat-sections";
 import { MAWARITH_SECTIONS } from "../content/mawarith-sections";
 import { PROBLEMS_SECTIONS } from "../content/problems-sections";
 import { PERSONALITIES_SECTIONS } from "../content/personalities-sections";
 import { SCHOOL_SECTIONS } from "../content/school-sections";
+import { ADAB_SECTIONS } from "../content/adab-sections";
 import { RAMADAN_SECTIONS } from "../content/ramadan-sections";
 import { CIV_SECTIONS } from "../content/civ-sections";
+import { SCIENTISTS_SECTIONS } from "../content/scientists-sections";
+import { FIGURES_SECTIONS } from "../content/figures-sections";
 import { SITUATIONS_SECTIONS } from "../content/situations-data";
 import { PRAYER_DETAIL_SECTIONS } from "../content/prayer-detail-sections";
 import { normalizeArabic } from "../library/normalize";
@@ -47,8 +53,11 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/tahara", sections: TAHARA_SECTIONS },
   { route: "/marriage", sections: MARRIAGE_SECTIONS },
   { route: "/tongue", sections: TONGUE_SECTIONS },
+  { route: "/wasaya", sections: WASAYA_SECTIONS },
+  { route: "/prophets-duas", sections: PROPHETS_DUAS_SECTIONS },
   { route: "/people", sections: PEOPLE_SECTIONS },
   { route: "/school", sections: SCHOOL_SECTIONS },
+  { route: "/adab", sections: ADAB_SECTIONS },
   { route: "/situations", sections: SITUATIONS_SECTIONS },
   { route: "/religions", sections: RELIGIONS_SECTIONS },
   { route: "/stories-real", sections: STORIES_REAL_SECTIONS },
@@ -64,8 +73,11 @@ const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/ruqya", sections: RUQYA_SECTIONS },
   { route: "/ramadan", sections: RAMADAN_SECTIONS },
   { route: "/civilizations", sections: CIV_SECTIONS },
+  { route: "/scientists", sections: SCIENTISTS_SECTIONS },
+  { route: "/figures", sections: FIGURES_SECTIONS },
   { route: "/hajj", sections: HAJJ_SECTIONS },
   { route: "/afterlife", sections: AFTERLIFE_SECTIONS },
+  { route: "/signs", sections: SIGNS_SECTIONS },
   { route: "/zakat", sections: ZAKAT_SECTIONS },
   { route: "/mawarith", sections: MAWARITH_SECTIONS },
   { route: "/problems", sections: PROBLEMS_SECTIONS },

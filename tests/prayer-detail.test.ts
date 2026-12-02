@@ -37,13 +37,18 @@ const SOURCE_KEY: Record<string, string[]> = {
   rawatib: ["dar-17478", "dar-17492"],
   tumanina: ["dar-17528"],
   transport: ["dar-15018", "dar-17190"],
+  "sujud-tilawa": ["dar-22162", "dar-16497", "dar-16780"],
+  "makraoh-times": ["dar-11593"],
+  "salat-al-duha": ["dar-20135", "dar-18032"],
+  "shak-waqt": ["dar-22009"],
+  "witr-naqd": ["dar-21574"],
 };
 
 describe("الصلاة تفصيليًا", () => {
-  it("القسم مسجل وفيه عشرة مواضيع موزعة على أربعة أقسام", () => {
-    expect(PRAYER_DETAIL_TOPICS.map((t) => t.id)).toEqual(["sahw-shak", "qasr", "jam", "sick-prayer", "jumua", "jamaa", "masbooq", "rawatib", "tumanina", "transport"]);
+  it("القسم مسجل وفيه خمسة عشر موضوعًا موزعة على أربعة أقسام", () => {
+    expect(PRAYER_DETAIL_TOPICS.map((t) => t.id)).toEqual(["sahw-shak", "qasr", "jam", "sick-prayer", "jumua", "jamaa", "masbooq", "rawatib", "tumanina", "transport", "sujud-tilawa", "makraoh-times", "salat-al-duha", "shak-waqt", "witr-naqd"]);
     expect(PRAYER_DETAIL_SECTIONS.length).toBe(4);
-    expect(PRAYER_DETAIL_SECTIONS.reduce((n, sec) => n + (sec.topics?.length ?? 0), 0)).toBe(10);
+    expect(PRAYER_DETAIL_SECTIONS.reduce((n, sec) => n + (sec.topics?.length ?? 0), 0)).toBe(15);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {

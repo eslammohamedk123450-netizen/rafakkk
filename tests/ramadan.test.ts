@@ -50,13 +50,22 @@ const SOURCE_KEY: Record<string, string[]> = {
   "ashura": ["dar-21972"],
   "white-days": ["dar-12420"],
   "nafl-qada": ["dar-23940"],
+  "siwak-fursha": ["dar-12673"],
+  "huqan": ["dar-12661"],
+  "tabarrud": ["dar-16946"],
+  "hayd": ["dar-16936"],
+  "hamil-murdi": ["dar-15912"],
+  "qay-balgham": ["dar-13097"],
+  "qatra-ayn": ["dar-12483"],
+  "jumua-sawm": ["dar-19559"],
+  "hijama-dam": ["dar-13036"],
 };
 
 describe("رمضان والصيام والأعياد", () => {
-  it("القسم مسجل وفيه ثلاثة وعشرون موضوعًا في خمسة مجالات", () => {
+  it("القسم مسجل وفيه اثنان وثلاثون موضوعًا في خمسة مجالات", () => {
     expect(RAMADAN_SECTIONS.length).toBe(5);
-    expect(RAMADAN_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(23);
-    expect(RAMADAN_TOPICS.map((t) => t.id)).toEqual(["niyyah", "mufattirat", "sick-traveler", "qada-fidya", "intentional", "suhoor", "taraweeh", "qiyam-khatm", "qadr", "itikaf", "zakat-fitr", "eid-prayer", "takbeer", "eid-adab", "udhiya-hukm", "udhiya-shurut", "shawwal", "arafah", "traveler", "traveler-start", "ashura", "white-days", "nafl-qada"]);
+    expect(RAMADAN_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(32);
+    expect(RAMADAN_TOPICS.map((t) => t.id)).toEqual(["niyyah", "mufattirat", "sick-traveler", "qada-fidya", "intentional", "suhoor", "taraweeh", "qiyam-khatm", "qadr", "itikaf", "zakat-fitr", "eid-prayer", "takbeer", "eid-adab", "udhiya-hukm", "udhiya-shurut", "shawwal", "arafah", "traveler", "traveler-start", "ashura", "white-days", "nafl-qada", "siwak-fursha", "huqan", "tabarrud", "hayd", "hamil-murdi", "qay-balgham", "qatra-ayn", "jumua-sawm", "hijama-dam"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {

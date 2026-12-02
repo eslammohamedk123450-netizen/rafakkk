@@ -61,9 +61,10 @@ describe("library engine pilot", () => {
     expect(getPack("pilot-hadith")).toBe(pack);
     expect(listPacks()).toEqual([pack]);
     expect(validatePack(pack)).toEqual([]);
-    expect(pack.entries).toHaveLength(HADITHS.length);
+    const graded = HADITHS.filter((hadith) => hadith.grade);
+    expect(pack.entries).toHaveLength(graded.length);
     pack.entries.forEach((entry, index) => {
-      const source = HADITHS[index];
+      const source = graded[index];
       expect(entry.text).toBe(source.text);
       expect(entry.narrator).toBe(source.narrator);
       expect(entry.grade).toBe(source.grade);

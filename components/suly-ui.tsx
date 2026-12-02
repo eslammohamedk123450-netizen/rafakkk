@@ -32,8 +32,8 @@ export function useFloatingBack() {
       hideTimer.current = null;
     }
     if (y > 140) {
+      // زر الرجوع يبقى ظاهرًا في أعلى الشاشة طوال التمرير.
       setVisible(true);
-      hideTimer.current = setTimeout(() => setVisible(false), 2500);
     } else {
       setVisible(false);
     }
@@ -47,7 +47,7 @@ export function FloatingBackButton({ visible, onPress }: { visible: boolean; onP
     <View
       style={{
         position: "absolute",
-        bottom: 30,
+        top: 8,
         left: 18,
         zIndex: 40,
         elevation: 8,
@@ -62,13 +62,18 @@ export function FloatingBackButton({ visible, onPress }: { visible: boolean; onP
   );
 }
 
-export function AppScreen({ children, noBottomSpace = false, floatingBackOnPress }: { children: ReactNode; noBottomSpace?: boolean; floatingBackOnPress?: (() => void) | null }) {
+export function AppScreen({ children, noBottomSpace = false, floatingBackOnPress, scrollTopKey }: { children: ReactNode; noBottomSpace?: boolean; floatingBackOnPress?: (() => void) | null; scrollTopKey?: string | number }) {
   const { colors } = useSulyTheme();
   const floating = useFloatingBack();
+  const scrollRef = useRef<ScrollView>(null);
+  useEffect(() => {
+    if (scrollTopKey !== undefined) scrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [scrollTopKey]);
   const withFloatingBack = floatingBackOnPress !== undefined;
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.background }}>
       <ScrollView
+        ref={scrollRef}
         keyboardShouldPersistTaps="handled"
         onScroll={withFloatingBack ? floating.onScroll : undefined}
         scrollEventThrottle={withFloatingBack ? 16 : undefined}

@@ -1,5 +1,10 @@
 import type { FamilySection } from "./family-data";
 import { CIV_GREEKS_TOPICS } from "./civ-greeks-data";
+import { CIV_ROMANS_TOPICS } from "./civ-romans-data";
+import { CIV_PERSIANS_TOPICS } from "./civ-persians-data";
+import { CIV_TRANSLATION_TOPICS } from "./civ-translation-data";
+import { CIV_EGYPT_TOPICS } from "./civ-egypt-data";
+import { CIV_HIMYAR_TOPICS } from "./civ-himyar-data";
 
 // كل حضارة أو دولة قسم، وكل قسم فيه محاضرتها مقسّمة إلى فصول.
 export const CIV_SECTIONS: FamilySection[] = [
@@ -8,5 +13,35 @@ export const CIV_SECTIONS: FamilySection[] = [
     title: "اليونان",
     description: "من الإسكندر المقدوني إلى دولة البطالسة، وانتقال الملك إلى الروم.",
     topics: CIV_GREEKS_TOPICS,
+  },
+  {
+    id: "civ-romans",
+    title: "الروم",
+    description: "من أغسطس قيصر إلى هرقل، وصراع الروم والفرس، وظهور العرب.",
+    topics: CIV_ROMANS_TOPICS,
+  },
+  {
+    id: "civ-persians",
+    title: "الفرس",
+    description: "من أردشير مؤسس الدولة الساسانية إلى أنوشروان وأبرويز، وسقوط ملكهم أمام العرب.",
+    topics: CIV_PERSIANS_TOPICS,
+  },
+  {
+    id: "civ-translation",
+    title: "حركة الترجمة",
+    description: "كيف انتقلت علوم اليونان والفرس والسريان إلى العربية: خالد بن يزيد والمأمون وبنو شاكر وحنين.",
+    topics: CIV_TRANSLATION_TOPICS,
+  },
+  {
+    id: "civ-egypt",
+    title: "مصر القديمة",
+    description: "مصر وأهلها الأوائل ويوسف والفيوم وفرعون موسى ودلوكة، كما رواها مؤرخو العرب.",
+    topics: CIV_EGYPT_TOPICS,
+  },
+  {
+    id: "civ-himyar",
+    title: "اليمن وحمير",
+    description: "ملوك حمير، وذو نواس وأصحاب الأخدود، والحبشة وأبرهة وعام الفيل، وسيف بن ذي يزن.",
+    topics: CIV_HIMYAR_TOPICS,
   },
 ];

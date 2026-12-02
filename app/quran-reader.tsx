@@ -93,7 +93,7 @@ export default function QuranReaderScreen() {
   };
 
   return (
-    <AppScreen floatingBackOnPress={null}>
+    <AppScreen floatingBackOnPress={null} scrollTopKey={page}>
       <ScreenHeading
         title="المصحف الشريف"
         subtitle="قراءة محلية محفوظة على هذا الجهاز"
@@ -107,8 +107,6 @@ export default function QuranReaderScreen() {
         </View>
         <View style={{ flexDirection: "row-reverse", gap: 8 }}>
           <View style={{ flex: 1 }}><SulyButton title="السورة" secondary onPress={() => setSurahPickerVisible(true)} /></View>
-          <View style={{ flex: 1 }}><SulyButton title="السابقة" secondary disabled={page <= 1} onPress={() => goToPage(page - 1)} /></View>
-          <View style={{ flex: 1 }}><SulyButton title="التالية" secondary disabled={page >= QURAN_PAGE_COUNT} onPress={() => goToPage(page + 1)} /></View>
         </View>
         <View style={{ flexDirection: "row-reverse", alignItems: "flex-end", gap: 8 }}>
           <View style={{ flex: 1 }}><SulyInput label="اذهب إلى صفحة" value={pageDraft ?? `${page}`} onChangeText={setPageDraft} keyboardType="number-pad" returnKeyType="go" onSubmitEditing={submitPage} /></View>
@@ -178,7 +176,9 @@ export default function QuranReaderScreen() {
         </View>
       </SulyCard>
 
-      <View style={{ alignItems: "center", gap: 6, paddingHorizontal: 8, paddingBottom: 12 }}>
+      <View style={{ flexDirection: "row-reverse", gap: 8 }}>
+        <View style={{ flex: 1 }}><SulyButton title="السابقة" secondary disabled={page <= 1} onPress={() => goToPage(page - 1)} /></View>
+        <View style={{ flex: 1 }}><SulyButton title="التالية" disabled={page >= QURAN_PAGE_COUNT} onPress={() => goToPage(page + 1)} /></View>
       </View>
 
       <Modal visible={surahPickerVisible} transparent animationType="slide" onRequestClose={() => setSurahPickerVisible(false)}>

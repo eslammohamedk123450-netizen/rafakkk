@@ -1,6 +1,12 @@
 import { CHILDREN_TOPICS, SPOUSES_TOPICS } from "./family-life-data";
 import { INHERITANCE_TOPICS } from "./family-society-data";
 import { SOCIAL_TOPICS } from "./social-data";
+import { SOCIAL2_TOPICS } from "./social2-data";
+import { KIDSMONEY_TOPICS } from "./kidsmoney-data";
+import { WORK_TOPICS } from "./work-data";
+import { ELDERS_TOPICS } from "./elders-data";
+import { KIDS_TOPICS } from "./kids-data";
+import { WOMEN_TOPICS } from "./women-data";
 import { PARENT_TOPICS, type FamilyTopic } from "./family-parents-data";
 
 export type FamilySection = {
@@ -38,7 +44,37 @@ export const FAMILY_SECTIONS: FamilySection[] = [
   {
     id: "social",
     title: "الجيران والزملاء والمجتمع",
-    description: "الخصوصية والابتزاز، وحقوق الجيران، والسخرية بين الزملاء، والغناء والموسيقى، والصبر، وواجب الأسرة تجاه الأولاد.",
-    topics: SOCIAL_TOPICS,
+    description: "الخصوصية والابتزاز، وحقوق الجيران، والسخرية بين الزملاء، والغناء والموسيقى، والصبر، وواجب الأسرة تجاه الأولاد، والشائعات، والسير المخالف وحق الطريق، وحماية البيئة، والمال العام، والعمل التطوعي، وإماطة الأذى عن الطريق.",
+    topics: [...SOCIAL_TOPICS, ...SOCIAL2_TOPICS],
+  },
+  {
+    id: "kids-money",
+    title: "مصروفي وأنا صغير",
+    description: "التصدق من المصروف، والصرف بحساب والحوش، والكسب من شغل اليد، ورد الدين لأصحابه.",
+    topics: KIDSMONEY_TOPICS,
+  },
+  {
+    id: "work-ethics",
+    title: "أخلاقيات العمل والمهن",
+    description: "الأمانة وعدم الإهمال، والعلاقة بين العامل وصاحب العمل، والصدق في الحضور، والرشوة والهدية، والغش، وطلب الرزق الحلال.",
+    topics: WORK_TOPICS,
+  },
+  {
+    id: "elderly",
+    title: "كبار السن ورعاية الوالدين",
+    description: "بر الوالدين في الكبر، ورعايتهما وحدود الطاعة، وضابط العقوق، ودور رعاية المسنين.",
+    topics: ELDERS_TOPICS,
+  },
+  {
+    id: "kids-adab",
+    title: "الصلاة والخلق وأنا صغير",
+    description: "دروس سهلة للصغار: الصلاة والوضوء والأذكار، والصدق وبر الوالدين، وحسن الخلق مع الأصدقاء، والنظافة والرحمة بالحيوان والشكر.",
+    topics: KIDS_TOPICS,
+  },
+  {
+    id: "women-fiqh",
+    title: "أحكام تخص المرأة",
+    description: "أساسيات أحكام الحيض وقضاء الصوم، والحجاب، والنفاس ومدته وأحكامه.",
+    topics: WOMEN_TOPICS,
   },
 ];
