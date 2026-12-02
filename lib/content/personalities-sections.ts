@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -79,5 +79,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "العشرة المبشرون بالجنة",
     description: "سير الزبير بن العوام وطلحة بن عبيد الله وعبد الرحمن بن عوف وسعد بن أبي وقاص وسعيد بن زيد وأبي عبيدة بن الجراح رضي الله عنهم: بقية العشرة المشهود لهم بالجنة، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: ASHARA_TOPICS,
+  },
+  {
+    id: "azwaj",
+    title: "بقية أمهات المؤمنين",
+    description: "سير سودة وحفصة وزينب بنت جحش وأم حبيبة وجويرية وصفية وميمونة أمهات المؤمنين رضي الله عنهن: الهجرة والزواج والورع والصدقة، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: AZWAJ_TOPICS,
   },
 ];
