@@ -10,6 +10,7 @@ import { LEARNING_PATHS } from "./paths/data";
 
 const PATH_LENGTHS_BY_ID: Record<string, number> = Object.fromEntries(LEARNING_PATHS.map((p) => [p.id, p.steps.length]));
 import type { KhatmaPlan } from "@/lib/quran/khatma-plan";
+import { DEFAULT_JOURNAL, type JournalState } from "@/lib/journal/journal";
 
 export type ThemeChoice = "system" | "light" | "dark";
 export type PrayerId = "fajr" | "dhuhr" | "asr" | "maghrib" | "isha";
@@ -75,6 +76,8 @@ export type AppStore = {
   qada: QadaState;
   paths: PathsState;
   khatmaPlan: KhatmaPlan | null;
+  /** دفتر الشكر والدعاء: على الجهاز فقط. */
+  journal: JournalState;
 }
 
 const defaultStore: AppStore = {
@@ -126,6 +129,7 @@ const defaultStore: AppStore = {
   qada: DEFAULT_QADA_STATE,
   paths: DEFAULT_PATHS_STATE,
   khatmaPlan: null,
+  journal: DEFAULT_JOURNAL,
 };
 
 const StoreContext = createContext<{
@@ -156,6 +160,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
           qada: sanitizeQada(saved.qada),
           paths: sanitizePaths(saved.paths, PATH_LENGTHS_BY_ID),
           khatmaPlan: saved.khatmaPlan ?? null,
+          journal: { entries: Array.isArray(saved.journal?.entries) ? saved.journal.entries : [], reminder: { ...DEFAULT_JOURNAL.reminder, ...saved.journal?.reminder } },
           notificationPrefsVersion: saved.notificationPrefsVersion ?? 0,
           notificationPrefs: {
             ...defaultStore.notificationPrefs,
