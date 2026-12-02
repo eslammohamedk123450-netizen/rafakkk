@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -91,5 +91,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "الزهاد والعباد من السلف",
     description: "سير الفضيل بن عياض وإبراهيم بن أدهم وداود الطائي وبشر الحافي ومعروف الكرخي وشقيق البلخي رحمهم الله: التوبة والورع والعبادة وخبز الحلال، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: ZUHHAD_TOPICS,
+  },
+  {
+    id: "lugha",
+    title: "أئمة اللغة والأدب",
+    description: "سير الزجاج وابن دريد والمتنبي وابن سيده وابن زيدون والحريري رحمهم الله: النحو واللغة والشعر والمقامات، دروس مقسمة إلى فصول من كتب التاريخ.",
+    topics: LUGHA_TOPICS,
   },
 ];
