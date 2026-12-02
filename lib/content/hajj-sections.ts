@@ -4,6 +4,7 @@ import { HAJJ_TOPICS } from "./hajj-data";
 const byId = (ids: string[]) => ids.map((id) => HAJJ_TOPICS.find((topic) => topic.id === id)!);
 
 export const HAJJ_SECTIONS: FamilySection[] = [
+  { id: "hajj-shurut", title: "شروط الحج وزيارة المدينة", description: "معنى الاستطاعة وشروط وجوب الحج، واستحباب زيارة أهل البقيع بعد المناسك.", topics: byId(["istitaa", "ziyarat-madina"]) },
   { id: "hajj-days", title: "خطوات الحج يومًا بيوم", description: "أنواع الحج، ثم أعمال أيام التروية وعرفة ومزدلفة والنحر والتشريق مرتبة.", topics: byId(["types", "tarwiya", "arafa-day", "muzdalifa-steps", "nahr-day", "tashreeq"]) },
   { id: "hajj-umra", title: "العمرة", description: "حكم العمرة وسننها وأوقاتها وأركانها وتكرارها، وما يباح للمتمتع، وفضل مكة.", topics: byId(["umra-hukm", "umra-sunan", "umra-awqat", "umra-arkan", "mutamatti-bayn", "takrar-umra", "fadl-makka", "umra-baad-hajj"]) },
   { id: "hajj-ihram", title: "الإحرام والتلبية", description: "لباس الإحرام للرجل والمرأة، وصيغة التلبية، ومحظورات الإحرام.", topics: byId(["ihram-clothes", "ghusl-ihram", "miqat-madina", "talbiya", "mahzurat"]) },
