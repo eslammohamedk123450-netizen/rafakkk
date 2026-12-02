@@ -490,5 +490,17 @@ export const uiAr = {
   "dhikrReminders.denied": "لم يُسمح بالإشعارات من إعدادات الجهاز.",
   "adhkar.notif.title": "أذكار اليوم",
   "adhkar.notif.body": "تبقّى {n} من أهداف أذكارك اليوم",
+  "sb.openSection": "افتح قسم {title}",
+  "sb.openTopic": "افتح موضوع {title}",
+  "sb.lectureHint": "درس تاريخي مقسّم إلى فصول",
+  "sb.evidenceHint": "آيات وأحاديث في هذا الموضوع",
+  "sb.lesson": "الدرس",
+  "sb.steps": "الخطوات",
+  "sb.evidence": "الأدلة",
+  "sb.explanation": "الشرح",
+  "sb.sources": "المصادر",
+  "sb.chapter": "الفصل {n}",
+  "sb.disputed": "مختلف في درجته",
+  "sb.footer": "إرشادات عامة للتذكير، وفي المسائل الخاصة يُرجع إلى أهل العلم والاختصاص",
 } as const;
 export type UiKey = keyof typeof uiAr;

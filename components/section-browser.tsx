@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -10,9 +10,10 @@ import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
 import { HadithSharhButton } from "@/components/hadith-sharh";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme, contentColumn } from "@/components/suly-ui";
-import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
+import { getLang, rowDir, startAlign, t, useLanguage } from "@/lib/i18n";
 import { ShareExcerptButton } from "@/components/share-excerpt-button";
 import { clipLine } from "@/lib/share-card";
+import { localize, type DeepPartial } from "@/lib/i18n/localize";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -86,11 +87,13 @@ const SECTION_ICONS: Record<string, IconName> = {
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
 function toArabicDigits(value: number): string {
+  if (getLang() === "en") return String(value);
   return String(value).replace(/\d/g, (digit) => ARABIC_DIGITS[Number(digit)]);
 }
 
 function sectionCountLabel(section: FamilySection): string {
   const count = section.topics?.length ?? 0;
+  if (getLang() === "en") return count + (count === 1 ? " topic" : " topics");
   return arabicCount(count, { one: "موضوع واحد", two: "موضوعان", few: "موضوعات", many: "موضوعًا" });
 }
 
@@ -99,7 +102,7 @@ function SectionCard({ section, onPress }: { section: FamilySection; onPress: ()
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={"افتح قسم " + section.title}
+      accessibilityLabel={t("sb.openSection", { title: section.title })}
       onPress={onPress}
       style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1, flex: 1 })}
     >
@@ -122,7 +125,7 @@ function TopicCard({ topic, onPress }: { topic: FamilyTopic; onPress: () => void
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={"افتح موضوع " + topic.title}
+      accessibilityLabel={t("sb.openTopic", { title: topic.title })}
       onPress={onPress}
       style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1, flex: 1 })}
     >
@@ -132,7 +135,7 @@ function TopicCard({ topic, onPress }: { topic: FamilyTopic; onPress: () => void
         </View>
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: startAlign(), lineHeight: 26, fontFamily: "Amiri-Bold" }}>{topic.title}</Text>
         <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: startAlign() }}>
-          {topic.lecture ? arabicCount(topic.lecture.chapters.length, { one: "فصل واحد", two: "فصلان", few: "فصول", many: "فصلًا" }) : arabicCount(topic.items.length, { one: "نص واحد", two: "نصّان", few: "نصوص", many: "نصًّا" })}
+          {getLang() === "en" ? (topic.lecture ? topic.lecture.chapters.length + (topic.lecture.chapters.length === 1 ? " chapter" : " chapters") : topic.items.length + (topic.items.length === 1 ? " text" : " texts")) : topic.lecture ? arabicCount(topic.lecture.chapters.length, { one: "فصل واحد", two: "فصلان", few: "فصول", many: "فصلًا" }) : arabicCount(topic.items.length, { one: "نص واحد", two: "نصّان", few: "نصوص", many: "نصًّا" })}
         </Text>
       </View>
     </Pressable>
@@ -174,7 +177,7 @@ function LectureView({ lecture, topicTitle }: { lecture: FamilyLecture; topicTit
               <MaterialCommunityIcons name={chapter.icon as IconName} size={24} color={colors.gold} />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: startAlign() }}>{"الفصل " + (CHAPTER_ORDINALS[index] ?? toArabicDigits(index + 1))}</Text>
+              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: startAlign() }}>{getLang() === "en" ? t("sb.chapter", { n: index + 1 }) : "الفصل " + (CHAPTER_ORDINALS[index] ?? toArabicDigits(index + 1))}</Text>
               <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: startAlign(), lineHeight: 30, fontFamily: "Amiri-Bold" }}>{chapter.title}</Text>
             </View>
           </View>
@@ -188,7 +191,7 @@ function LectureView({ lecture, topicTitle }: { lecture: FamilyLecture; topicTit
       ))}
       {lecture.sources.length > 0 ? (
         <View style={{ paddingHorizontal: 6, gap: 2 }}>
-          <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "800", textAlign: startAlign() }}>المصادر</Text>
+          <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "800", textAlign: startAlign() }}>{t("sb.sources")}</Text>
           {lecture.sources.map((source, i) => (
             <Text key={i} style={{ color: colors.muted, fontSize: 11, lineHeight: 18, textAlign: startAlign() }}>{source}</Text>
           ))}
@@ -211,13 +214,13 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
         {item.type === "hadith" && isDisputedHadith(item.reference) ? (
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 5, backgroundColor: colors.card, borderColor: colors.gold, borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
             <MaterialCommunityIcons name="alert-circle-outline" size={14} color={colors.gold} />
-            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{DISPUTED_HADITH_LABEL}</Text>
+            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{getLang() === "en" ? t("sb.disputed") : DISPUTED_HADITH_LABEL}</Text>
           </View>
         ) : null}
       </View>
       <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{item.text}</Text>
       <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, fontWeight: "700" }}>{item.reference}</Text>
-      {item.type === "hadith" ? <HadithSharhButton reference={item.reference} /> : null}
+      {item.type === "hadith" && getLang() === "ar" ? <HadithSharhButton reference={item.reference} /> : null}
       {item.type === "hadith" && isDisputedHadith(item.reference) ? null : (
         <ShareExcerptButton card={{ kind: item.type === "quran" ? "ayah" : "hadith", heading: t(item.type === "quran" ? "shareCard.heading.ayah" : "shareCard.heading.hadith"), text: item.text, reference: item.reference }} />
       )}
@@ -225,10 +228,24 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
   );
 }
 
-export function SectionBrowser({ sections, title, subtitle, footer, topActions, renderTopicHeader }: { renderTopicHeader?: (topic: FamilyTopic) => React.ReactNode; sections: FamilySection[]; title: string; subtitle: string; footer?: string; topActions?: { label: string; hint: string; route: string; icon?: IconName }[] }) {
+export type SectionEn = Record<string, { title?: string; description?: string }>;
+
+export function SectionBrowser({ sections: arabicSections, en, sectionEn, title, subtitle, footer, topActions, renderTopicHeader }: { sections: FamilySection[]; en?: Record<string, DeepPartial<FamilyTopic>>; sectionEn?: SectionEn; title: string; subtitle: string; footer?: string; renderTopicHeader?: (topic: FamilyTopic) => React.ReactNode; topActions?: { label: string; hint: string; route: string; icon?: IconName }[] }) {
   const { colors } = useSulyTheme();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const router = useRouter();
+  // English overlay (lib/content/en/*): topics by id, sections by id; anything missing stays Arabic.
+  const sections = useMemo(
+    () => (lang === "en" && (en || sectionEn)
+      ? arabicSections.map((section) => ({
+          ...section,
+          title: sectionEn?.[section.id]?.title?.trim() || section.title,
+          description: sectionEn?.[section.id]?.description?.trim() || section.description,
+          topics: section.topics ? localize(section.topics, en, lang) : section.topics,
+        }))
+      : arabicSections),
+    [arabicSections, en, sectionEn, lang],
+  );
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
   const params = useLocalSearchParams<{ section?: string; topic?: string }>();
@@ -278,7 +295,7 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions, 
       >
         <ScreenHeading
           title={activeTopic?.title ?? (soleSection ? title : activeSection?.title) ?? title}
-          subtitle={activeTopic ? (activeTopic.lecture ? "درس تاريخي مقسّم إلى فصول" : "آيات وأحاديث في هذا الموضوع") : (soleSection ? subtitle : activeSection?.description) ?? subtitle}
+          subtitle={activeTopic ? (activeTopic.lecture ? t("sb.lectureHint") : t("sb.evidenceHint")) : (soleSection ? subtitle : activeSection?.description) ?? subtitle}
           showBack
           onBack={canGoBack ? goBack : undefined}
         />
@@ -290,7 +307,7 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions, 
         ) : activeTopic ? (
           <>
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
-              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>الدرس</Text>
+              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>{t("sb.lesson")}</Text>
               {activeTopic.plainLesson.text.split("\n\n").map((paragraph, index) => (
                 <View key={index} style={{ gap: 4 }}>
                   <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
@@ -300,18 +317,18 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions, 
             </View>
             {activeTopic.steps && activeTopic.steps.length > 0 ? (
               <>
-                <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>الخطوات</Text>
+                <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{t("sb.steps")}</Text>
                 {activeTopic.steps.map((step, index) => (
                   <StepCard key={activeTopic.id + "-step-" + index} step={step} index={index} />
                 ))}
               </>
             ) : null}
-            <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>الأدلة</Text>
+            <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{t("sb.evidence")}</Text>
             {activeTopic.items.map((item, index) => (
               <EvidenceCard key={activeTopic.id + "-" + index} item={item} index={index} />
             ))}
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
-              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>الشرح</Text>
+              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>{t("sb.explanation")}</Text>
               <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.lesson.text}</Text>
               <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, fontWeight: "700" }}>
                 {activeTopic.lesson.reference}
@@ -369,7 +386,7 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions, 
 
       <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingHorizontal: 15, paddingTop: 10, paddingBottom: 8, backgroundColor: colors.background }}>
         <Text style={{ color: colors.muted, textAlign: "center", fontSize: 11, lineHeight: 19 }}>
-          {footer ?? "إرشادات عامة للتذكير، وفي المسائل الخاصة يُرجع إلى أهل العلم والاختصاص"}
+          {footer ?? t("sb.footer")}
         </Text>
       </View>
           <FloatingBackButton visible={floating.visible} onPress={canGoBack ? goBack : undefined} />
