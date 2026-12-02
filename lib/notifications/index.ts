@@ -2,6 +2,7 @@ import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import type { AdhanSoundId, PrayerId } from "@/lib/app-store";
 import type { DailyPrayerTimes } from "@/lib/prayer/calculations";
+import { cancelNativeAdhans, scheduleNativeAdhans } from "@/lib/adhan-native";
 import { ADHAN_CHANNEL_IDS, ADHAN_LOUD_CHANNEL_IDS, ADHAN_SOUND_FILES, adhanChannelFor, planPrayerAlerts } from "@/lib/notifications/plan";
 
 export type PrayerNotificationPrefs = Record<PrayerId, {
@@ -94,14 +95,16 @@ export async function reschedulePrayerNotifications(
   const existing = await Notifications.getAllScheduledNotificationsAsync();
   const appReminders = existing.filter((item) => item.content.data?.kind === "suly-prayer");
   await Promise.all(appReminders.map((item) => Notifications.cancelScheduledNotificationAsync(item.identifier)));
-  if (!enabled) return;
+  if (!enabled) { cancelNativeAdhans(); return; }
 
   const permission = await Notifications.getPermissionsAsync();
-  if (!permission.granted) return;
+  if (!permission.granted) { cancelNativeAdhans(); return; }
 
   await prepareNotificationChannel();
   const planned = planPrayerAlerts(days, preferences, globalPreferences, prayerLogs, Date.now());
-  const schedules: Promise<string>[] = planned.map((alert) => Notifications.scheduleNotificationAsync({
+  // الأذان في وقته تتولاه الخدمة الأصلية إن وُجدت (يكتمل ولا يتوقف بسحب الستارة)، وإلا يبقى إشعار القناة.
+  const handledNatively = scheduleNativeAdhans(planned, globalPreferences.adhanLoud !== false);
+  const schedules: Promise<string>[] = planned.filter((alert) => !handledNatively.has(alert)).map((alert) => Notifications.scheduleNotificationAsync({
     content: {
       title: alert.title,
       body: alert.body,
