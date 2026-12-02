@@ -5,7 +5,7 @@ import { SCHOOL_TOPICS } from "./school-data";
 const byId = (ids: string[]) => ids.map((id) => SCHOOL_TOPICS.find((topic) => topic.id === id)!);
 
 export const SCHOOL_SECTIONS: FamilySection[] = [
-  { id: "sch-sawm", title: "الصيام", description: "معنى صيام رمضان وفضله وحقيقة الإيمان والاحتساب فيه.", topics: byId(["fasting", "fadl-ramadan", "ihtisab"]) },
+  { id: "sch-sawm", title: "الصيام", description: "معنى صيام رمضان وفضله وحقيقة الإيمان والاحتساب فيه، وصيام الست من شوال وعرفة وعاشوراء وفضل السحور.", topics: byId(["fasting", "fadl-ramadan", "ihtisab", "shawwal", "arafa-ashura", "suhoor"]) },
   { id: "sch-zakat", title: "الزكاة", description: "معنى الزكاة وحكمتها ومقصدها، والزكاة على القريب المستحق، وفضل الصدقة وإخفاؤها والصدقة الجارية.", topics: byId(["zakat", "hikmat-zakat", "zakat-qarib", "sadaqa-jariya", "fadl-sadaqa", "ikhfaa-sadaqa"]) },
   { id: "sch-hajj", title: "الحج", description: "فضل الحج المبرور ومعنى الاستطاعة والمتابعة بين الحج والعمرة.", topics: byId(["hajj", "istitaa", "mutaba-hajj"]) },
   { id: "sch-heart", title: "أخلاق القلب", description: "النية والإخلاص والتوكل والصبر والشكر والخوف والرجاء وتزكية القلب من الرياء والكبر والحسد، والرحمة والصدق والأمانة والحلم والعفو والإيثار والقناعة والزهد والحياء والغيرة المحمودة والصحبة الصالحة والرضا وكظم الغيظ والوفاء بالعهد والتراحم بين الجيران ورقائق الصحابة.", topics: byId(["intention", "ikhlas", "tawakkul", "sabr", "shukr", "khawf-raja", "riya", "kibr", "hasad", "husn-dhann", "tawadu", "tawba", "ihsan", "rahma", "sidq", "amana", "hilm", "afw", "ithar", "qanaa", "zuhd", "hayaa", "ghira", "suhba", "rida", "kazm", "wafa", "jar", "raqaaq"]) },
