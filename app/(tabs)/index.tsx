@@ -11,12 +11,16 @@ import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
 import { formatHijriDate, gregorianToHijri } from "@/lib/hijri/umalqura";
 import { ad } from "@/lib/arabic-digits";
+import { getDailyLesson } from "@/lib/daily-lesson";
+
+type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
 export default function HomeScreen() {
   const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
   const today = localDateKey(new Date(), store.location?.timeZone);
+  const dailyLesson = getDailyLesson(today);
   const hijriToday = gregorianToHijri(today);
   const hijriTodayLabel = hijriToday ? formatHijriDate(hijriToday) : "التاريخ خارج النطاق المدعوم";
   const todayLog = store.prayerLogs[today] ?? {};
@@ -116,6 +120,23 @@ export default function HomeScreen() {
         style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16 }}
       >
         <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15 }}>{ad(completedPrayers)} من ٥ مسجلة</Text>
+        <MaterialCommunityIcons name="chevron-left" size={22} color={colors.gold} />
+      </Pressable>
+
+      <Pressable
+        onPress={() => router.push({ pathname: dailyLesson.route, params: { section: dailyLesson.sectionId, topic: dailyLesson.topicId } } as never)}
+        accessibilityRole="button"
+        accessibilityLabel={`درس اليوم: ${dailyLesson.title}، من قسم ${dailyLesson.sectionTitle}`}
+        style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, gap: 10 }}
+      >
+        <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 10, flex: 1 }}>
+          <MaterialCommunityIcons name={(dailyLesson.icon || "book-open-variant") as IconName} size={22} color={colors.gold} />
+          <View style={{ flex: 1, alignItems: "flex-end" }}>
+            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "700" }}>درس اليوم</Text>
+            <Text numberOfLines={1} style={{ color: colors.text, fontWeight: "700", fontSize: 14 }}>{dailyLesson.title}</Text>
+            <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 11 }}>{dailyLesson.sectionTitle}</Text>
+          </View>
+        </View>
         <MaterialCommunityIcons name="chevron-left" size={22} color={colors.gold} />
       </Pressable>
 

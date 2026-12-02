@@ -80,7 +80,7 @@ export type SearchEntry = {
   ownTitleKey?: string;
 };
 
-const SCREENS: { route: string; sections: FamilySection[] }[] = [
+export const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/family", sections: FAMILY_SECTIONS },
   { route: "/tahara", sections: TAHARA_SECTIONS },
   { route: "/marriage", sections: MARRIAGE_SECTIONS },
