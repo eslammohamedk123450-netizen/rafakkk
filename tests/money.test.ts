@@ -33,7 +33,7 @@ describe("المعاملات والمال", () => {
   it("المواضيع مسجلة داخل قسم المعاملات والمال ومعرفاتها فريدة وكل موضوع له دليل", () => {
     const section = SCHOOL_SECTIONS.find((s) => s.id === "sch-money");
     expect(section?.topics?.length).toBe(MONEY_TOPICS.length + 1);
-    expect(MONEY_TOPICS.length).toBe(25);
+    expect(MONEY_TOPICS.length).toBe(29);
     for (const topic of MONEY_TOPICS) expect(section?.topics?.some((t) => t.id === topic.id), topic.id).toBe(true);
     expect(new Set(MONEY_TOPICS.map((t) => t.id)).size).toBe(MONEY_TOPICS.length);
     for (const topic of MONEY_TOPICS) expect(topic.items.length, topic.id).toBeGreaterThan(0);
