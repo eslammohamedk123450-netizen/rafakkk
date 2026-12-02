@@ -9,7 +9,8 @@ import { SpinningDisc } from "@/components/spinning-disc";
 import { AppScreen, ScreenHeading, SulyCard, SulyButton, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { QURAN_SURAHS } from "@/lib/quran";
 import { ad } from "@/lib/arabic-digits";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
+import { SLEEP_TIMER_OPTIONS, remainingMinutes, sleepDeadline } from "@/lib/sleep-timer";
 
 type Moshaf = { id: number; name: string; server: string; surah_total: number; surah_list?: string };
 type Reciter = { id: number; name: string; moshaf?: Moshaf[] };
@@ -39,6 +40,33 @@ export default function AudioScreen() {
   const [search, setSearch] = useState("");
   const [notice, setNotice] = useState("");
   const [trackTitle, setTrackTitle] = useState("اختر قارئًا أو إذاعة");
+  const { t, lang } = useLanguage();
+  const num = (n: number) => (lang === "ar" ? ad(n) : String(n));
+  const [sleepMinutes, setSleepMinutes] = useState<number | null>(null);
+  const [sleepAt, setSleepAt] = useState<number | null>(null);
+  const sleepTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearSleepTimer = () => {
+    if (sleepTimerRef.current) { clearTimeout(sleepTimerRef.current); sleepTimerRef.current = null; }
+    setSleepAt(null);
+    setSleepMinutes(null);
+  };
+
+  const setSleepTimer = (minutes: number | null) => {
+    clearSleepTimer();
+    if (minutes === null) return;
+    setSleepMinutes(minutes);
+    setSleepAt(sleepDeadline(Date.now(), minutes));
+    sleepTimerRef.current = setTimeout(() => {
+      player.pause();
+      sleepTimerRef.current = null;
+      setSleepAt(null);
+      setSleepMinutes(null);
+      setNotice(t("sleep.fired"));
+    }, minutes * 60_000);
+  };
+
+  useEffect(() => () => { if (sleepTimerRef.current) clearTimeout(sleepTimerRef.current); }, []);
   const [trackArtist, setTrackArtist] = useState("رفيقك نحو الالتزام");
   const [isLive, setIsLive] = useState(false);
   const [savedTracks, setSavedTracks] = useState<SavedTrack[]>([]);
@@ -151,6 +179,7 @@ export default function AudioScreen() {
   };
 
   const stopAudio = () => {
+    clearSleepTimer();
     player.pause();
     void player.seekTo(0).catch(() => undefined);
     player.clearLockScreenControls();
@@ -197,6 +226,16 @@ export default function AudioScreen() {
           <View style={{ flexDirection: "row", gap: 10, marginTop: 14 }}>
             <SulyButton title={status.playing ? "إيقاف مؤقت" : "استكمال"} secondary onPress={() => status.playing ? player.pause() : player.play()} disabled={trackTitle === "اختر قارئًا أو إذاعة"} />
             <SulyButton title="إيقاف" secondary onPress={stopAudio} disabled={trackTitle === "اختر قارئًا أو إذاعة"} />
+          </View>
+          <View style={{ width: "100%", marginTop: 14, gap: 6 }}>
+            <Text style={{ color: colors.muted, textAlign: "center", fontSize: 13, fontWeight: "800" }}>{t("sleep.title")}</Text>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
+              <TinyTag title={t("sleep.off")} selected={sleepAt === null} onPress={() => setSleepTimer(null)} />
+              {SLEEP_TIMER_OPTIONS.map((m) => (
+                <TinyTag key={m} title={t("sleep.minutes", { n: num(m) })} selected={sleepAt !== null && sleepMinutes === m} onPress={() => setSleepTimer(m)} />
+              ))}
+            </View>
+            {sleepAt !== null ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: 12 }}>{t("sleep.remaining", { n: num(remainingMinutes(sleepAt, Date.now())) })}</Text> : null}
           </View>
         </View>
         {notice ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: 12 }}>{notice}</Text> : null}

@@ -10,6 +10,8 @@ import { summarizeKhatma } from "@/lib/quran/khatma";
 import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
 import { khatmaStatus } from "@/lib/quran/khatma-plan";
 import { dailyGoalResumePage, khatmaResumePage, sessionResumePage } from "@/lib/quran/reading-position";
+import { suggestWird, WIRD_EVIDENCE } from "@/lib/quran/wird";
+import { EN as WIRD_EVIDENCE_EN } from "@/lib/content/en/quran-wird";
 
 const modes = [
   { id: "pages", label: "صفحات", unit: "صفحة" },
@@ -22,8 +24,9 @@ export default function QuranScreen() {
   const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const today = localDateKey(new Date(), store.location?.timeZone);
+  const num = (n: number) => (lang === "ar" ? ad(n) : String(n));
   const pagesReadToday = store.quranReader.pagesReadByDate[today]?.length ?? 0;
   const progress = calculateQuranDayProgress({
     mode: store.quranPlan.mode,
@@ -89,6 +92,13 @@ export default function QuranScreen() {
     });
   };
   const goalCaption = store.quranPlan.mode === "surah" ? `${store.quranPlan.surahName || "المقطع المحدد"}${store.quranPlan.passage ? ` · ${store.quranPlan.passage}` : ""}` : `هدفك اليومي ${ad(store.quranPlan.target)} ${selectedMode.unit}`;
+  const wird = suggestWird({ lastPage: store.quranReader.lastPage, dailyTarget: store.quranPlan.target, pagesReadToday: store.quranReader.pagesReadByDate[today] ?? [] });
+  const wirdEvidence = WIRD_EVIDENCE[0];
+  const wirdEvidenceEn = WIRD_EVIDENCE_EN[wirdEvidence.id];
+  const startWird = () => {
+    updateStore((current) => ({ ...current, quranReader: { ...current.quranReader, lastPage: wird.startPage } }));
+    router.push("/quran-reader" as Href);
+  };
 
   return (
     <AppScreen>
@@ -112,6 +122,22 @@ export default function QuranScreen() {
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Text style={{ color: colors.muted }}>متبقي {ad(remaining)} {selectedMode.unit}</Text><Text style={{ color: colors.text, fontSize: 27, fontWeight: "800" }}>{ad(progress)} / {ad(store.quranPlan.target)}</Text></View>
         <ProgressBar value={progress} max={store.quranPlan.target} color={colors.gold} />
         <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>الصفحات التي سجّلت قراءتها اليوم: {ad(pagesReadToday)}</Text>
+        {store.quranPlan.mode === "pages" ? (
+          <View style={{ gap: 6, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
+            <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 14, lineHeight: 24, fontFamily: "Amiri" }}>{wirdEvidence.text}</Text>
+            {lang === "en" && wirdEvidenceEn?.text ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, lineHeight: 20 }}>{wirdEvidenceEn.text}</Text> : null}
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>{wirdEvidence.reference}{lang === "en" && wirdEvidenceEn?.reference ? ` · ${wirdEvidenceEn.reference}` : ""}</Text>
+            {wird.done ? (
+              <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 14, fontWeight: "800", fontFamily: "Amiri-Bold" }}>{t("wird.done", { from: num(wird.startPage) })}</Text>
+            ) : (
+              <>
+                <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 15, fontWeight: "800", fontFamily: "Amiri-Bold" }}>{t("wird.range", { from: num(wird.startPage), to: num(wird.endPage) })}</Text>
+                <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{t("wird.personalized", { page: num(lastPage), target: num(store.quranPlan.target) })}</Text>
+                <SulyButton title={t("wird.start", { from: num(wird.startPage) })} onPress={startWird} />
+              </>
+            )}
+          </View>
+        ) : null}
         {store.quranPlan.targetEndDate ? <Text style={{ color: colors.muted, textAlign: startAlign() }}>موعد هدف الختم: {store.quranPlan.targetEndDate}{endDateDays !== null ? endDateDays >= 0 ? ` · متبقٍ ${ad(endDateDays)} يومًا` : " · تجاوز الموعد المحدد" : ""}</Text> : null}
         {store.quranPlan.mode === "pages" ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>يُحدّث تقدم الصفحات تلقائيًا عند تسجيل قراءة الصفحة في المصحف.</Text> : <View style={{ flexDirection: "row", gap: 10 }}><SulyButton title={`أتممت ${store.quranPlan.mode === "minutes" ? "١٠ دقائق" : "وحدة واحدة"}`} onPress={() => addProgress(store.quranPlan.mode === "minutes" ? 10 : 1)} /><View style={{ width: 92 }}><SulyButton title="تراجع" secondary onPress={() => addProgress(store.quranPlan.mode === "minutes" ? -10 : -1)} /></View></View>}
         <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>التقدم محفوظ على هذا الجهاز، ويمكن تعديله في أي وقت.</Text>
