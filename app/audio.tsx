@@ -120,7 +120,7 @@ export default function AudioScreen() {
       setIsLive(live);
       player.pause();
       player.replace(url);
-      player.setActiveForLockScreen(true, { title, artist, albumTitle: "رفيقك نحو الالتزام" }, { isLiveStream: live });
+      player.setActiveForLockScreen(true, { title, artist, albumTitle: "Rafeeq Suly" }, { isLiveStream: live });
       player.play();
       setNotice("");
     } catch { setNotice("تعذر تشغيل هذا المصدر. جرّب مصدرًا آخر."); }
@@ -140,7 +140,7 @@ export default function AudioScreen() {
     try {
       player.pause();
       player.replace(track.uri);
-      player.setActiveForLockScreen(true, { title: track.surahName, artist: track.reciterName, albumTitle: "رفيقك نحو الالتزام" });
+      player.setActiveForLockScreen(true, { title: track.surahName, artist: track.reciterName, albumTitle: "Rafeeq Suly" });
       player.play();
       setNotice("");
     } catch { setNotice("تعذر تشغيل الملف المحفوظ."); }
@@ -207,7 +207,7 @@ export default function AudioScreen() {
       </View>
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontWeight: "800", fontSize: 17, textAlign: "center" }}>مشغل رفيقك الصوتي</Text>
+        <Text style={{ color: colors.text, fontWeight: "800", fontSize: 17, textAlign: "center" }}>مشغل Rafeeq Suly الصوتي</Text>
         <View style={{ alignItems: "center", paddingVertical: 12 }}>
           <View style={{ width: 224, height: 224, alignItems: "center", justifyContent: "center" }}>
             <SpinningDisc spinning={status.playing} style={{ width: 208, height: 208, borderRadius: 104, backgroundColor: "#101114", borderWidth: 7, borderColor: "#292A2E", alignItems: "center", justifyContent: "center" }}>

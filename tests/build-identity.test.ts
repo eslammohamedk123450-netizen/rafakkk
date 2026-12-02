@@ -69,9 +69,9 @@ const BLOCKED_PERMISSIONS = [
   "android.permission.MODIFY_AUDIO_SETTINGS",
 ];
 
-describe("هوية بناء رفيق", () => {
+describe("هوية بناء Rafeeq Suly", () => {
   it("يستخدم الاسم العربي والـscheme والـpackage الثابتة", () => {
-    expect(appConfig.name).toBe("رفيق");
+    expect(appConfig.name).toBe("Rafeeq Suly");
     expect(appConfig.slug).toBe("suly");
     expect(appConfig.scheme).toBe("rafeeq");
     expect(appConfig.android?.package).toBe("cloud.suly.rafeeq");

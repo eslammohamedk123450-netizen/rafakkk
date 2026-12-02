@@ -35,7 +35,7 @@ describe("تثبيت التطبيق على الويب", () => {
     const src = rd("lib/pwa.ts");
     expect(src).toContain('name: "mobile-web-app-capable", content: "yes"');
     expect(src).toContain('name: "apple-mobile-web-app-capable", content: "yes"');
-    expect(src).toContain('name: "apple-mobile-web-app-title", content: "رفيق"');
+    expect(src).toContain('name: "apple-mobile-web-app-title", content: "Rafeeq Suly"');
     expect(src).toContain("apple-mobile-web-app-status-bar-style");
   });
   it("ملف الوصف يثبّت الاتجاه الطولي مثل التطبيق", () => {

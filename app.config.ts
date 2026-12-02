@@ -4,7 +4,7 @@ import type { ExpoConfig } from "expo/config";
 
 const env = {
   // App branding - update these values directly (do not use env vars)
-  appName: "رفيق",
+  appName: "Rafeeq Suly",
   appSlug: "suly",
   // Public CDN URL used as the WebDev project logo; native image files remain bundled below.
   // Leave empty to use the default icon from assets/images/icon.png
