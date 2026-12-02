@@ -42,7 +42,7 @@ describe("قصص الأنبياء والصحابة والأئمة", () => {
 
   it("لكل قصة مجموعة معروفة من مجموعات الأيقونات", () => {
     const groupIds = STORY_GROUPS.map((group) => group.id);
-    expect(groupIds).toEqual(["sira", "prophets", "quran", "companions", "imams"]);
+    expect(groupIds).toEqual(["sira", "prophets", "quran", "companions", "imams", "hadith"]);
     for (const group of STORY_GROUPS) {
       expect(group.title).not.toMatch(hasLatin);
       expect(group.icon.length).toBeGreaterThan(2);
