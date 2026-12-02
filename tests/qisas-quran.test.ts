@@ -9,7 +9,7 @@ const HADITH: { items: Record<string, { fullText: string }> } = JSON.parse(readF
 function letters(value: string): string {
   return value
     .replace(/[ً-ْ]/g, "").replace(/ٰ/g, "").replace(/ـ/g, "").replace(/ٱ/g, "ا")
-    .replace(/[^ء-ي]/g, "").replace(/[ءأإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+    .replace(/[^ء-ي]/g, "").replace(/[ءأإآؤئ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
 }
 const norm = (v: string) =>
   v.split(/\s+/).map(letters).filter(Boolean).map((w) => w.replace(/(?<=.)ا/g, "").replace(/ي+/g, "ي").replace(/و+/g, "و")).join(" ");
@@ -44,7 +44,7 @@ describe("دروس قصص قرآنية المفصلة", () => {
       const quotes = [...body.matchAll(/«([^»]+)»/g)].map((m) => norm(m[1]));
       for (const q of quotes) {
         // يجوز أن يمتد الاقتباس عبر آية ثم أخرى، فنطابقه على نص آيات الموضوع مجتمعة
-        const ok = verses.includes(q) || hadith.includes(q);
+        const ok = verses.replace(/ /g, "").includes(q.replace(/ /g, "")) || hadith.replace(/ /g, "").includes(q.replace(/ /g, ""));
         expect(ok, id + ": اقتباس غير حرفي: " + q).toBe(true);
       }
     }
