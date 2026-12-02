@@ -1,5 +1,6 @@
 import { SIRA_CHAPTERS } from "./story-sira";
 import { PROPHETS_STORIES } from "./prophets-stories-data";
+import { COMPANIONS_STORIES } from "./companions-stories-data";
 import { HADITH_STORIES } from "./hadith-stories-data";
 import { SAHABIYAT_STORIES } from "./sahabiyat-stories-data";
 
@@ -52,6 +53,7 @@ export const STORY_GROUPS: StoryGroup[] = [
 export const STORIES: QuranStory[] = [
   ...SIRA_CHAPTERS,
   ...PROPHETS_STORIES,
+  ...COMPANIONS_STORIES,
   {
     id: "cave",
     title: "أصحاب الكهف",
