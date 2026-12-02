@@ -2,6 +2,7 @@ import type { FamilySection } from "./family-data";
 import { CIV_GREEKS_TOPICS } from "./civ-greeks-data";
 import { CIV_ROMANS_TOPICS } from "./civ-romans-data";
 import { CIV_PERSIANS_TOPICS } from "./civ-persians-data";
+import { CIV_TRANSLATION_TOPICS } from "./civ-translation-data";
 
 // كل حضارة أو دولة قسم، وكل قسم فيه محاضرتها مقسّمة إلى فصول.
 export const CIV_SECTIONS: FamilySection[] = [
@@ -22,5 +23,11 @@ export const CIV_SECTIONS: FamilySection[] = [
     title: "الفرس",
     description: "من أردشير مؤسس الدولة الساسانية إلى أنوشروان وأبرويز، وسقوط ملكهم أمام العرب.",
     topics: CIV_PERSIANS_TOPICS,
+  },
+  {
+    id: "civ-translation",
+    title: "حركة الترجمة",
+    description: "كيف انتقلت علوم اليونان والفرس والسريان إلى العربية: خالد بن يزيد والمأمون وبنو شاكر وحنين.",
+    topics: CIV_TRANSLATION_TOPICS,
   },
 ];
