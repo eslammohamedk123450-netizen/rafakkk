@@ -254,6 +254,39 @@ export function LectureArt({ kind, stroke, accent, width = 220 }: { kind: string
         </G>
       );
       break;
+    case "horseshoe-arches":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 10 96 L 150 96 M 10 28 L 150 28" />
+          <Path d="M 22 96 L 22 66 C 14 44 52 44 44 66 L 44 96 M 58 96 L 58 66 C 50 44 88 44 80 66 L 80 96 M 94 96 L 94 66 C 86 44 124 44 116 66 L 116 96" />
+          <Path d="M 130 96 L 130 66 C 122 44 150 44 144 66" stroke={accent} />
+          <Path d="M 22 40 L 44 40 M 58 40 L 80 40 M 94 40 L 116 40" stroke={accent} />
+        </G>
+      );
+      break;
+    case "minaret":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 64 98 L 68 40 L 92 40 L 96 98 Z" />
+          <Path d="M 62 40 L 98 40 L 98 30 L 62 30 Z" />
+          <Path d="M 70 30 L 70 20 L 90 20 L 90 30" />
+          <Path d="M 80 20 L 80 8" stroke={accent} /><Circle cx={80} cy={5} r={3} stroke={accent} />
+          <Path d="M 74 80 C 74 70 86 70 86 80 L 86 98" stroke={accent} />
+          <Path d="M 20 98 L 140 98" />
+        </G>
+      );
+      break;
+    case "palace":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 18 98 L 18 58 L 142 58 L 142 98 Z" />
+          <Path d="M 54 58 C 54 24 106 24 106 58" stroke={accent} />
+          <Path d="M 66 98 L 66 76 C 66 66 94 66 94 76 L 94 98" />
+          <Path d="M 28 74 L 28 86 M 40 74 L 40 86 M 120 74 L 120 86 M 132 74 L 132 86" />
+          <Path d="M 80 24 L 80 14" stroke={accent} />
+        </G>
+      );
+      break;
   }
   return (
     <Svg width={width} height={height} viewBox="0 0 160 110">
