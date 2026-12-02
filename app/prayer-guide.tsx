@@ -5,6 +5,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { PRAYER_GUIDE_SECTIONS, type GuideSource } from "@/lib/content/prayer-guide";
 import { rowDir, startAlign } from "@/lib/i18n";
+import { pick } from "@/lib/i18n/localize";
 
 function SourceText({ source }: { source?: GuideSource }) {
   const { colors } = useSulyTheme();
@@ -39,15 +40,15 @@ export default function PrayerGuideScreen() {
 
   return (
     <AppScreen floatingBackOnPress={null} scrollToY={scrollToY}>
-      <ScreenHeading title="شرح الصلاة" subtitle="دليل مرتب للطهارة والصلاة والأذكار والخلاف الفقهي" showBack />
+      <ScreenHeading title={pick("شرح الصلاة", "Prayer Guide")} subtitle={pick("دليل مرتب للطهارة والصلاة والأذكار والخلاف الفقهي", "An organized guide to purification, prayer, remembrance and juristic differences")} showBack />
 
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
           <MaterialCommunityIcons name="book-open-variant" size={21} color={colors.gold} />
-          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 16, textAlign: startAlign(), flex: 1 }}>دليل تعليمي موثّق</Text>
+          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 16, textAlign: startAlign(), flex: 1 }}>{pick("دليل تعليمي موثّق", "A documented learning guide")}</Text>
         </View>
         <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 24 }}>
-          يعرض الدليل خطوات عامة مع مصادرها. بعض تفاصيل الصلاة والوضوء محل خلاف فقهي معتبر؛ لذلك لا يفرض التطبيق مذهبًا واحدًا، ولا يغني الدليل عن سؤال أهل العلم في الحالات الخاصة.
+          {pick("يعرض الدليل خطوات عامة مع مصادرها. بعض تفاصيل الصلاة والوضوء محل خلاف فقهي معتبر؛ لذلك لا يفرض التطبيق مذهبًا واحدًا، ولا يغني الدليل عن سؤال أهل العلم في الحالات الخاصة.", "The guide gives general steps with their sources. Some details of prayer and wudu are matters of recognized juristic difference, so the app does not impose a single school, and the guide does not replace asking scholars in individual cases.")}
         </Text>
       </SulyCard>
 
@@ -75,7 +76,7 @@ export default function PrayerGuideScreen() {
               </View>
             ))}
             <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8 }}>
-              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>المصدر الأساسي للقسم</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>{pick("المصدر الأساسي للقسم", "Main source of the section")}</Text>
               <SourceText source={section.source} />
             </View>
           </SulyCard>

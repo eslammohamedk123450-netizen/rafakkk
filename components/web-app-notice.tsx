@@ -3,6 +3,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSulyTheme } from "@/components/suly-ui";
 import { PwaInstallButton } from "@/components/pwa-install-button";
 import { rowDir, startAlign } from "@/lib/i18n";
+import { pick } from "@/lib/i18n/localize";
 
 export const WEB_NOTICE_TITLE = "نسخة الويب وتطبيق أندرويد";
 // ضع هنا رابط تحميل ملف APK العام (مثلًا صفحة إصدارات GitHub). إذا ظل فارغًا يختفي زر التحميل.
@@ -14,6 +15,9 @@ export const WEB_NOTICE_ITEMS: { icon: React.ComponentProps<typeof MaterialCommu
   { icon: "headphones", text: "الصوتيات الكبيرة (في تطبيق أندرويد فقط)" },
 ];
 
+const EN_NOTICE: Record<string, string> = {"نسخة الويب وتطبيق أندرويد": "Web version and Android app", "حمّل تطبيق أندرويد (APK) للأذان والتنبيهات": "Download the Android app (APK) for the adhan and alerts", "الأذان وتنبيهات الصلاة في الخلفية (في تطبيق أندرويد فقط)": "Adhan and prayer alerts in the background (Android app only)", "المنبه والتذكيرات (في تطبيق أندرويد فقط)": "Alarm and reminders (Android app only)", "الصوتيات الكبيرة (في تطبيق أندرويد فقط)": "Large audio files (Android app only)", "تثبيت نسخة الويب يضيف Rafeeq Suly إلى شاشتك الرئيسية ويعمل بدون إنترنت بعد أول زيارة، لكنه لا يشغّل الأذان ولا تنبيهات الصلاة. باقي المحتوى هو نفسه في النسختين.": "Installing the web version adds Rafeeq Suly to your home screen and works offline after the first visit, but it does not play the adhan or prayer alerts. All other content is the same in both versions."};
+const tr = (ar: string) => pick(ar, EN_NOTICE[ar] ?? ar);
+
 export function WebAppNotice() {
   const { colors } = useSulyTheme();
   if (Platform.OS !== "web") return null;
@@ -21,27 +25,27 @@ export function WebAppNotice() {
     <View style={{ backgroundColor: colors.surface, borderColor: colors.gold + "66", borderWidth: 1, borderRadius: 19, padding: 14, gap: 10 }}>
       <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
         <MaterialCommunityIcons name="cellphone-arrow-down" size={22} color={colors.gold} />
-        <Text style={{ color: colors.text, fontSize: 15, fontWeight: "800", textAlign: startAlign(), flex: 1 }}>{WEB_NOTICE_TITLE}</Text>
+        <Text style={{ color: colors.text, fontSize: 15, fontWeight: "800", textAlign: startAlign(), flex: 1 }}>{tr(WEB_NOTICE_TITLE)}</Text>
       </View>
       <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
         {WEB_NOTICE_ITEMS.map((item) => (
           <View key={item.text} style={{ flexDirection: rowDir(), alignItems: "center", gap: 6, backgroundColor: colors.card, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 7 }}>
             <MaterialCommunityIcons name={item.icon} size={16} color={colors.gold} />
-            <Text style={{ color: colors.text, fontSize: 12.5, textAlign: startAlign() }}>{item.text}</Text>
+            <Text style={{ color: colors.text, fontSize: 12.5, textAlign: startAlign() }}>{tr(item.text)}</Text>
           </View>
         ))}
       </View>
-      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 19, textAlign: startAlign() }}>تثبيت نسخة الويب يضيف Rafeeq Suly إلى شاشتك الرئيسية ويعمل بدون إنترنت بعد أول زيارة، لكنه لا يشغّل الأذان ولا تنبيهات الصلاة. باقي المحتوى هو نفسه في النسختين.</Text>
+      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 19, textAlign: startAlign() }}>{pick("تثبيت نسخة الويب يضيف Rafeeq Suly إلى شاشتك الرئيسية ويعمل بدون إنترنت بعد أول زيارة، لكنه لا يشغّل الأذان ولا تنبيهات الصلاة. باقي المحتوى هو نفسه في النسختين.", "Installing the web version adds Rafeeq Suly to your home screen and works offline after the first visit, but it does not play the adhan or prayer alerts. All other content is the same in both versions.")}</Text>
       <PwaInstallButton />
       {APK_DOWNLOAD_URL ? (
         <Pressable
           accessibilityRole="link"
-          accessibilityLabel={APK_BUTTON_LABEL}
+          accessibilityLabel={tr(APK_BUTTON_LABEL)}
           onPress={() => void Linking.openURL(APK_DOWNLOAD_URL)}
           style={({ pressed }) => ({ flexDirection: rowDir(), alignItems: "center", justifyContent: "center", gap: 8, borderColor: colors.gold, borderWidth: 1, borderRadius: 14, paddingVertical: 11, opacity: pressed ? 0.8 : 1 })}
         >
           <MaterialCommunityIcons name="android" size={20} color={colors.gold} />
-          <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800" }}>{APK_BUTTON_LABEL}</Text>
+          <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800" }}>{tr(APK_BUTTON_LABEL)}</Text>
         </Pressable>
       ) : null}
     </View>

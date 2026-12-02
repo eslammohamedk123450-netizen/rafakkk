@@ -31,3 +31,19 @@ describe("seerah map", () => {
     expect(stepIndex(0, -1, 3)).toBe(0); expect(stepIndex(2, 1, 3)).toBe(2); expect(stepIndex(1, 1, 3)).toBe(2);
   });
 });
+
+import { setCurrentLang } from "../lib/i18n/core";
+describe("seerah map English", () => {
+  it("shows English chapters with the same counts", () => {
+    setCurrentLang("ar");
+    const ar = SEERAH_MAP_EVENTS.flatMap((e) => e.stops.map((s) => stopChapters(s)));
+    setCurrentLang("en");
+    const en = SEERAH_MAP_EVENTS.flatMap((e) => e.stops.map((s) => stopChapters(s)));
+    setCurrentLang("ar");
+    expect(en.length).toBe(ar.length);
+    en.forEach((chs, i) => chs.forEach((c, j) => {
+      expect(c.paragraphs.length).toBe(ar[i][j].paragraphs.length);
+      expect(/[ء-ي]/.test(c.title)).toBe(false);
+    }));
+  });
+});

@@ -4,8 +4,10 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSulyTheme } from "@/components/suly-ui";
 import { findSharh, sharhKey, sharhKeyFromReference } from "@/lib/content/hadith-sharh";
 import { rowDir, startAlign } from "@/lib/i18n";
+import { pick } from "@/lib/i18n/localize";
 
 export const SHARH_LABEL = "تفسير الحديث";
+const sharhLabel = () => pick(SHARH_LABEL, "Hadith commentary");
 
 type Props = { book?: string; number?: string | number; reference?: string; variant?: "action" | "pill" };
 
@@ -22,7 +24,7 @@ export function HadithSharhButton({ book, number, reference, variant = "pill" }:
     <>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={SHARH_LABEL}
+        accessibilityLabel={sharhLabel()}
         onPress={() => setOpen(true)}
         style={({ pressed }) => ({
           minHeight: 42,
@@ -39,15 +41,15 @@ export function HadithSharhButton({ book, number, reference, variant = "pill" }:
         })}
       >
         <MaterialCommunityIcons name="book-open-variant" size={action ? 16 : 18} color={colors.muted} />
-        <Text numberOfLines={1} style={{ color: colors.text, fontSize: action ? 11 : 12, fontWeight: "800" }}>{SHARH_LABEL}</Text>
+        <Text numberOfLines={1} style={{ color: colors.text, fontSize: action ? 11 : 12, fontWeight: "800" }}>{sharhLabel()}</Text>
       </Pressable>
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <Pressable accessibilityLabel="إغلاق" onPress={() => setOpen(false)} style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.45)", justifyContent: "center", padding: 18 }}>
+        <Pressable accessibilityLabel={pick("إغلاق", "Close")} onPress={() => setOpen(false)} style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.45)", justifyContent: "center", padding: 18 }}>
           <Pressable onPress={() => undefined} style={{ maxHeight: "82%", backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 22, overflow: "hidden" }}>
             <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, padding: 16, borderBottomWidth: 1, borderBottomColor: colors.border }}>
               <MaterialCommunityIcons name="book-open-variant" size={22} color={colors.gold} />
-              <Text style={{ flex: 1, color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{SHARH_LABEL}</Text>
-              <Pressable accessibilityRole="button" accessibilityLabel="إغلاق" onPress={() => setOpen(false)} hitSlop={10}>
+              <Text style={{ flex: 1, color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{sharhLabel()}</Text>
+              <Pressable accessibilityRole="button" accessibilityLabel={pick("إغلاق", "Close")} onPress={() => setOpen(false)} hitSlop={10}>
                 <MaterialCommunityIcons name="close" size={22} color={colors.muted} />
               </Pressable>
             </View>
@@ -55,7 +57,7 @@ export function HadithSharhButton({ book, number, reference, variant = "pill" }:
               {paragraphs.map((p, i) => (
                 <Text key={i} style={{ color: colors.text, fontSize: 17, lineHeight: 33, textAlign: startAlign(), fontFamily: "Amiri" }}>{p}</Text>
               ))}
-              <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>المصدر: {sharh.source}</Text>
+              <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{pick("المصدر: ", "Source: ")}{sharh.source}</Text>
             </ScrollView>
           </Pressable>
         </Pressable>

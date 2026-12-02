@@ -9,29 +9,32 @@ import { calculatePrayerTimes, formatPrayerTime, PRAYER_LABELS, CALCULATION_METH
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { requestNotificationPermission } from "@/lib/notifications";
 import { rowDir, startAlign, t } from "@/lib/i18n";
+import { pick } from "@/lib/i18n/localize";
+import { getLang } from "@/lib/i18n/core";
 
 const NAFILAH = [
-  { id: "rawatib", label: "السنن الرواتب" },
-  { id: "duha", label: "الضحى" },
-  { id: "witr", label: "الوتر" },
-  { id: "qiyam", label: "قيام الليل" },
+  { id: "rawatib", label: "السنن الرواتب", en: "Regular sunnah prayers" },
+  { id: "duha", label: "الضحى", en: "Duha" },
+  { id: "witr", label: "الوتر", en: "Witr" },
+  { id: "qiyam", label: "قيام الليل", en: "Night prayer" },
 ];
 
 const PRAYER_TOOLS = [
-  { title: "اتجاه القبلة", icon: "compass-outline", route: "/qibla" },
-  { title: "شرح الصلاة", icon: "book-open-page-variant", route: "/prayer-guide" },
-  { title: "التقويم الهجري", icon: "calendar-month-outline", route: "/hijri-calendar" },
+  { title: "اتجاه القبلة", en: "Qibla direction", icon: "compass-outline", route: "/qibla" },
+  { title: "شرح الصلاة", en: "Prayer guide", icon: "book-open-page-variant", route: "/prayer-guide" },
+  { title: "التقويم الهجري", en: "Hijri calendar", icon: "calendar-month-outline", route: "/hijri-calendar" },
 ] as const;
 
 const ADHAN_SOUNDS = [
-  { id: "adhan_1", label: "المؤذن الأول", source: require("@/assets/sounds/adhan_1.mp3") },
-  { id: "adhan_2", label: "المؤذن الثاني", source: require("@/assets/sounds/adhan_2.m4a") },
-  { id: "adhan_3", label: "المؤذن الثالث", source: require("@/assets/sounds/adhan_3.mp3") },
+  { id: "adhan_1", label: "المؤذن الأول", en: "First muezzin", source: require("@/assets/sounds/adhan_1.mp3") },
+  { id: "adhan_2", label: "المؤذن الثاني", en: "Second muezzin", source: require("@/assets/sounds/adhan_2.m4a") },
+  { id: "adhan_3", label: "المؤذن الثالث", en: "Third muezzin", source: require("@/assets/sounds/adhan_3.mp3") },
 ] as const;
 
 const PRAYER_IDS = Object.keys(PRAYER_LABELS) as PrayerId[];
 
 function arabicDigits(value: number) {
+  if (getLang() === "en") return String(value);
   return String(value).replace(/\d/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]);
 }
 
@@ -40,7 +43,7 @@ function formatCountdown(target: Date, now: number) {
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
   const remainder = seconds % 60;
-  return [hours, minutes, remainder].map((value) => arabicDigits(value).padStart(2, "٠")).join(":");
+  return [hours, minutes, remainder].map((value) => arabicDigits(value).padStart(2, getLang() === "en" ? "0" : "٠")).join(":");
 }
 
 /** العدّ التنازلي له مؤقته الخاص حتى لا تُعاد رسم تبويب الصلاة كله كل ثانية. */
@@ -103,13 +106,13 @@ export default function PrayerScreen() {
     const enabling = !currentPreference.enabled;
     setAlertNotice("");
     if (Platform.OS === "web") {
-      setAlertNotice("التنبيهات متاحة على تطبيق أندرويد.");
+      setAlertNotice(pick("التنبيهات متاحة على تطبيق أندرويد.", "Notifications are available in the Android app."));
       return;
     }
     if (enabling) {
       const granted = await requestNotificationPermission();
       if (!granted) {
-        setAlertNotice("لم يُمنح إذن التنبيهات. يمكنك تفعيله من إعدادات الهاتف.");
+        setAlertNotice(pick("لم يُمنح إذن التنبيهات. يمكنك تفعيله من إعدادات الهاتف.", "Notification permission was not granted. You can turn it on in the phone settings."));
         return;
       }
       updateStore((current) => {
@@ -178,11 +181,11 @@ export default function PrayerScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading title="الصلاة" subtitle="مواقيتك وسجلّك اليومي" action={<Pressable onPress={() => router.push("/settings")} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="cog-outline" size={22} color={colors.gold} /></Pressable>} />
+      <ScreenHeading title={pick("الصلاة", "Prayer")} subtitle={pick("مواقيتك وسجلّك اليومي", "Your prayer times and daily log")} action={<Pressable onPress={() => router.push("/settings")} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="cog-outline" size={22} color={colors.gold} /></Pressable>} />
 
       {nextPrayer && store.location ? (
         <View style={{ backgroundColor: "#1D654B", borderRadius: 22, padding: 20, gap: 7 }}>
-          <Text style={{ color: "#D7EBDD", textAlign: startAlign(), fontSize: 13, fontWeight: "600" }}>الصلاة القادمة</Text>
+          <Text style={{ color: "#D7EBDD", textAlign: startAlign(), fontSize: 13, fontWeight: "600" }}>{pick("الصلاة القادمة", "Next prayer")}</Text>
           <Text style={{ color: "#FFFFFF", textAlign: startAlign(), fontSize: 25, fontWeight: "800" }}>{PRAYER_LABELS[nextPrayer.id]}</Text>
           <Text style={{ color: "#FFFFFF", textAlign: startAlign(), fontSize: 17, fontWeight: "700" }}>{formatPrayerTime(nextPrayer.time, store.location.timeZone)}</Text>
           <Countdown target={nextPrayer.time} style={{ color: "#F0DFAE", textAlign: startAlign(), fontSize: 27, fontWeight: "800", fontVariant: ["tabular-nums"] }} />
@@ -202,9 +205,9 @@ export default function PrayerScreen() {
         <Pressable onPress={() => setSoundPickerOpen((open) => !open)} style={{ minHeight: 42, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             <MaterialCommunityIcons name={soundPickerOpen ? "chevron-up" : "chevron-down"} size={20} color={colors.gold} />
-            <Text style={{ color: colors.gold, fontWeight: "700" }}>{ADHAN_SOUNDS.find((sound) => sound.id === selectedSound)?.label ?? "المؤذن الأول"}</Text>
+            <Text style={{ color: colors.gold, fontWeight: "700" }}>{pick(ADHAN_SOUNDS.find((sound) => sound.id === selectedSound)?.label ?? "المؤذن الأول", ADHAN_SOUNDS.find((sound) => sound.id === selectedSound)?.en ?? "First muezzin")}</Text>
           </View>
-          <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700" }}>اختيار صوت الأذان</Text>
+          <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700" }}>{pick("اختيار صوت الأذان", "Choose the adhan voice")}</Text>
         </Pressable>
         {soundPickerOpen ? ADHAN_SOUNDS.map((sound) => {
           const selected = selectedSound === sound.id;
@@ -213,10 +216,10 @@ export default function PrayerScreen() {
             <View key={sound.id} style={{ minHeight: 54, borderTopWidth: 1, borderTopColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
               <Pressable onPress={() => previewAdhanSound(sound.id)} style={{ minWidth: 92, minHeight: 38, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: 9 }}>
                 <MaterialCommunityIcons name={playing ? "stop" : "play"} size={17} color={colors.gold} />
-                <Text style={{ color: colors.text, fontSize: 12, fontWeight: "600" }}>{playing ? "إيقاف" : "استماع"}</Text>
+                <Text style={{ color: colors.text, fontSize: 12, fontWeight: "600" }}>{playing ? pick("إيقاف", "Stop") : pick("استماع", "Listen")}</Text>
               </Pressable>
               <Pressable onPress={() => selectAdhanSound(sound.id)} style={{ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 9, minHeight: 44 }}>
-                <Text style={{ color: selected ? colors.gold : colors.text, fontWeight: selected ? "800" : "600" }}>{sound.label}</Text>
+                <Text style={{ color: selected ? colors.gold : colors.text, fontWeight: selected ? "800" : "600" }}>{pick(sound.label, sound.en)}</Text>
                 <MaterialCommunityIcons name={selected ? "check-circle" : "circle-outline"} size={21} color={selected ? colors.gold : colors.muted} />
               </Pressable>
             </View>
@@ -236,18 +239,18 @@ export default function PrayerScreen() {
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <Pressable onPress={() => setSelectedDay((day) => shiftDateKey(day, 1))} style={{ padding: 9 }}><MaterialCommunityIcons name="chevron-left" size={24} color={colors.text} /></Pressable>
-          <View style={{ alignItems: "center", flex: 1 }}><Text style={{ color: colors.text, fontWeight: "700", fontSize: 17, textAlign: "center" }}>{selectedDay === todayKey ? "اليوم" : dateLabel}</Text><Text style={{ color: colors.muted, fontSize: 12, marginTop: 3 }}>{dateLabel}</Text></View>
+          <View style={{ alignItems: "center", flex: 1 }}><Text style={{ color: colors.text, fontWeight: "700", fontSize: 17, textAlign: "center" }}>{selectedDay === todayKey ? pick("اليوم", "Today") : dateLabel}</Text><Text style={{ color: colors.muted, fontSize: 12, marginTop: 3 }}>{dateLabel}</Text></View>
           <Pressable onPress={() => setSelectedDay((day) => shiftDateKey(day, -1))} style={{ padding: 9 }}><MaterialCommunityIcons name="chevron-right" size={24} color={colors.text} /></Pressable>
         </View>
-        <Text style={{ color: colors.gold, fontSize: 16, fontWeight: "700", textAlign: "center" }}>{arabicDigits(completedCount)} من ٥ صلوات مسجلة</Text>
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center" }}>غير المسجل لا يعني بالضرورة أنه لم يُؤدَّ. يمكنك تعديل سجل أي يوم.</Text>
+        <Text style={{ color: colors.gold, fontSize: 16, fontWeight: "700", textAlign: "center" }}>{pick(`${arabicDigits(completedCount)} من ٥ صلوات مسجلة`, `${completedCount} of 5 prayers logged`)}</Text>
+        <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center" }}>{pick("غير المسجل لا يعني بالضرورة أنه لم يُؤدَّ. يمكنك تعديل سجل أي يوم.", "Not logged does not necessarily mean not performed. You can edit any day's log.")}</Text>
       </SulyCard>
 
       {store.location ? (
         <SulyCard>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-            <Text style={{ color: colors.text, fontWeight: "700" }}>مواقيت {store.location.name}</Text>
-            <Text style={{ color: colors.muted, fontSize: 12 }}>{CALCULATION_METHODS.find((method) => method.id === store.calculationMethod)?.label ?? "طريقة الحساب المصرية"}</Text>
+            <Text style={{ color: colors.text, fontWeight: "700" }}>{pick(`مواقيت ${store.location.name}`, `Prayer times for ${store.location.name}`)}</Text>
+            <Text style={{ color: colors.muted, fontSize: 12 }}>{CALCULATION_METHODS.find((method) => method.id === store.calculationMethod)?.label ?? pick("طريقة الحساب المصرية", "Egyptian calculation method")}</Text>
           </View>
           {PRAYER_IDS.map((id) => {
             const completed = log[id] === "completed";
@@ -257,7 +260,7 @@ export default function PrayerScreen() {
                 <Pressable onPress={() => togglePrayer(id)} accessibilityRole="checkbox" accessibilityState={{ checked: completed }} style={{ flex: 1, minHeight: 48, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}>
                     <MaterialCommunityIcons name={completed ? "check-circle" : "circle-outline"} size={23} color={completed ? colors.gold : colors.muted} />
-                    <Text style={{ color: completed ? colors.gold : colors.muted, fontSize: 12 }}>{completed ? "سُجّلت" : "غير مسجلة"}</Text>
+                    <Text style={{ color: completed ? colors.gold : colors.muted, fontSize: 12 }}>{completed ? pick("سُجّلت", "Logged") : pick("غير مسجلة", "Not logged")}</Text>
                   </View>
                   <View style={{ flex: 1, alignItems: "flex-end", marginRight: 8 }}>
                     <Text style={{ color: colors.text, fontWeight: "700", fontSize: 16 }}>{PRAYER_LABELS[id]}</Text>
@@ -268,7 +271,7 @@ export default function PrayerScreen() {
                   onPress={() => togglePrayerAlert(id)}
                   disabled={Platform.OS === "web"}
                   accessibilityRole="button"
-                  accessibilityLabel={`تنبيه صلاة ${PRAYER_LABELS[id]}`}
+                  accessibilityLabel={pick(`تنبيه صلاة ${PRAYER_LABELS[id]}`, `${PRAYER_LABELS[id]} prayer alert`)}
                   accessibilityState={{ disabled: Platform.OS === "web", checked: alertEnabled }}
                   style={{ width: 42, height: 42, borderRadius: 13, backgroundColor: alertEnabled ? colors.surface : "transparent", borderWidth: 1, borderColor: alertEnabled ? colors.gold : colors.border, alignItems: "center", justifyContent: "center", opacity: Platform.OS === "web" ? 0.5 : 1 }}
                 >
@@ -277,31 +280,31 @@ export default function PrayerScreen() {
               </View>
             );
           })}
-          {Platform.OS === "web" ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>التنبيهات متاحة على تطبيق أندرويد.</Text> : null}
+          {Platform.OS === "web" ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick("التنبيهات متاحة على تطبيق أندرويد.", "Notifications are available in the Android app.")}</Text> : null}
         </SulyCard>
       ) : (
         <SulyCard>
-          <Text style={{ color: colors.text, fontWeight: "700", fontSize: 17, textAlign: startAlign() }}>أضف مدينتك لحساب المواقيت</Text>
-          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>يمكنك السماح باستخدام موقعك أو اختيار مدينة يدويًا. يعمل الحساب على الجهاز ولا يحتاج إلى اتصال.</Text>
-          <SulyButton title="إعداد الموقع وطريقة الحساب" onPress={() => router.push("/settings")} />
+          <Text style={{ color: colors.text, fontWeight: "700", fontSize: 17, textAlign: startAlign() }}>{pick("أضف مدينتك لحساب المواقيت", "Add your city to calculate prayer times")}</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("يمكنك السماح باستخدام موقعك أو اختيار مدينة يدويًا. يعمل الحساب على الجهاز ولا يحتاج إلى اتصال.", "You can allow location access or choose a city manually. Calculation runs on the device and needs no connection.")}</Text>
+          <SulyButton title={pick("إعداد الموقع وطريقة الحساب", "Set location and calculation method")} onPress={() => router.push("/settings")} />
         </SulyCard>
       )}
 
-      <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: startAlign(), marginTop: 2 }}>أدوات الصلاة</Text>
+      <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: startAlign(), marginTop: 2 }}>{pick("أدوات الصلاة", "Prayer tools")}</Text>
       <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
         {PRAYER_TOOLS.map((item) => (
           <Pressable key={item.route} onPress={() => router.push(item.route)} accessibilityRole="button" style={{ flex: 1, minWidth: "30%", minHeight: 100, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 12, justifyContent: "center", alignItems: "flex-end", gap: 8 }}>
             <MaterialCommunityIcons name={item.icon} size={23} color={colors.gold} />
-            <Text style={{ color: colors.text, fontSize: 13, fontWeight: "700", textAlign: startAlign() }}>{item.title}</Text>
+            <Text style={{ color: colors.text, fontSize: 13, fontWeight: "700", textAlign: startAlign() }}>{pick(item.title, item.en)}</Text>
           </Pressable>
         ))}
       </View>
 
-      <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: startAlign(), marginTop: 2 }}>النوافل (اختياري)</Text>
+      <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: startAlign(), marginTop: 2 }}>{pick("النوافل (اختياري)", "Voluntary prayers (optional)")}</Text>
       <SulyCard>
         {NAFILAH.map((item) => {
           const selected = (store.naflLogs[selectedDay] ?? []).includes(item.id);
-          return <Pressable key={item.id} onPress={() => toggleNafl(item.id)} style={{ minHeight: 48, borderTopWidth: item.id === "rawatib" ? 0 : 1, borderTopColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Text style={{ color: selected ? colors.gold : colors.text, fontWeight: selected ? "700" : "500" }}>{selected ? "تم التسجيل" : "اضغط للتسجيل"}</Text><View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}><Text style={{ color: colors.text }}>{item.label}</Text><MaterialCommunityIcons name={selected ? "checkbox-marked-circle" : "circle-outline"} size={21} color={selected ? colors.gold : colors.muted} /></View></Pressable>;
+          return <Pressable key={item.id} onPress={() => toggleNafl(item.id)} style={{ minHeight: 48, borderTopWidth: item.id === "rawatib" ? 0 : 1, borderTopColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Text style={{ color: selected ? colors.gold : colors.text, fontWeight: selected ? "700" : "500" }}>{selected ? pick("تم التسجيل", "Logged") : pick("اضغط للتسجيل", "Tap to log")}</Text><View style={{ flexDirection: "row", alignItems: "center", gap: 9 }}><Text style={{ color: colors.text }}>{item.label}</Text><MaterialCommunityIcons name={selected ? "checkbox-marked-circle" : "circle-outline"} size={21} color={selected ? colors.gold : colors.muted} /></View></Pressable>;
         })}
       </SulyCard>
     </AppScreen>

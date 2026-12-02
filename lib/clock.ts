@@ -1,6 +1,7 @@
+import { getLang } from "./i18n/core";
 // الساعة الحية: الوقت الحالي في المنطقة الزمنية المحفوظة (مدينة المواقيت)، وإلا بتوقيت الجهاز.
 const DIGITS = "٠١٢٣٤٥٦٧٨٩";
-const arabicDigits = (value: number, pad = 2) => String(value).padStart(pad, "0").replace(/\d/g, (d) => DIGITS[Number(d)]);
+const arabicDigits = (value: number, pad = 2) => { const t = String(value).padStart(pad, "0"); return getLang() === "en" ? t : t.replace(/\d/g, (d) => DIGITS[Number(d)]); };
 
 export type ClockParts = { hour: number; minute: number; second: number; period: "ص" | "م"; text: string; zone: string };
 

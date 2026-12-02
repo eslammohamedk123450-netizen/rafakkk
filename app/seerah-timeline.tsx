@@ -4,7 +4,9 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { SEERAH_TIMELINE, type SeerahTimelineEvent } from "@/lib/content/seerah-timeline";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme, contentColumn } from "@/components/suly-ui";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { getLang, rowDir, startAlign } from "@/lib/i18n";
+import { EN } from "@/lib/content/en/seerah-timeline";
+import { localize, pick } from "@/lib/i18n/localize";
 
 function EventCard({ event }: { event: SeerahTimelineEvent }) {
   const { colors } = useSulyTheme();
@@ -23,14 +25,14 @@ function EventCard({ event }: { event: SeerahTimelineEvent }) {
       <Text style={{ color: colors.muted, fontSize: 13.5, textAlign: startAlign(), lineHeight: 24, fontFamily: "Amiri" }}>{event.description}</Text>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={"افتح درس " + event.title}
+        accessibilityLabel={pick("افتح درس ", "Open the lesson: ") + event.title}
         onPress={openLesson}
         style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1 })}
       >
         <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 6 }}>
           <MaterialCommunityIcons name="book-open-page-variant-outline" size={17} color={colors.gold} />
-          <Text style={{ color: colors.gold, fontSize: 12.5, fontWeight: "800" }}>اقرأ الدرس كاملا</Text>
-          <MaterialCommunityIcons name="chevron-left" size={17} color={colors.gold} />
+          <Text style={{ color: colors.gold, fontSize: 12.5, fontWeight: "800" }}>{pick("اقرأ الدرس كاملا", "Read the full lesson")}</Text>
+          <MaterialCommunityIcons name={getLang() === "en" ? "chevron-right" : "chevron-left"} size={17} color={colors.gold} />
         </View>
       </Pressable>
     </View>
@@ -50,18 +52,18 @@ export default function SeerahTimelineScreen() {
         contentContainerStyle={{ ...contentColumn, paddingHorizontal: 18, paddingTop: 10, paddingBottom: 18, gap: 14 }}
       >
         <ScreenHeading
-          title="خط السيرة الزمني"
-          subtitle="أحداث السيرة من المولد إلى الوفاة بتواريخ هجرية تقريبية، وكل حدث يفتح درسه الكامل في شاشة السيرة."
+          title={pick("خط السيرة الزمني", "Seerah Timeline")}
+          subtitle={pick("أحداث السيرة من المولد إلى الوفاة بتواريخ هجرية تقريبية، وكل حدث يفتح درسه الكامل في شاشة السيرة.", "The events of the Seerah from birth to death with approximate Hijri dates. Each event opens its full lesson in the Seerah screen.")}
           showBack
           onBack={() => router.back()}
         />
-        {SEERAH_TIMELINE.map((event) => (
+        {localize(SEERAH_TIMELINE, EN).map((event) => (
           <EventCard key={event.id} event={event} />
         ))}
       </ScrollView>
       <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingHorizontal: 15, paddingTop: 10, paddingBottom: 8, backgroundColor: colors.background }}>
         <Text style={{ color: colors.muted, textAlign: "center", fontSize: 11, lineHeight: 19 }}>
-          دروس تاريخية من مصادر مسماة، وفي المسائل الدينية اسأل عالمًا أو دار الإفتاء المصرية
+          {pick("دروس تاريخية من مصادر مسماة، وفي المسائل الدينية اسأل عالمًا أو دار الإفتاء المصرية", "Historical lessons from named sources. For religious questions, ask a scholar or Egypt's Dar al-Ifta.")}
         </Text>
       </View>
       <FloatingBackButton visible={floating.visible} onPress={() => router.back()} />
