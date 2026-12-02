@@ -5,6 +5,7 @@ import { SIYAM_SECTIONS } from "../lib/content/siyam-data";
 import { ZAKATQ_SECTIONS } from "../lib/content/zakat-quran-data";
 import { HAJJQ_SECTIONS } from "../lib/content/hajj-quran-data";
 import { QISAS_SECTIONS } from "../lib/content/qisas-data";
+import { QQ_SECTIONS } from "../lib/content/qisas-quran-data";
 // IMPORTS
 
 // حارس قسم الطهارة: الدرس الأساسي مقتطف حرفي من تفسير ابن كثير المؤرشف، والأحاديث مطابقة لنسخ الكتب المؤرشفة،
@@ -33,6 +34,7 @@ const ENTRIES: { slug: string; sections: FamilySection[] }[] = [
   { slug: "zakat-quran", sections: ZAKATQ_SECTIONS },
   { slug: "hajj-quran", sections: HAJJQ_SECTIONS },
   { slug: "qisas", sections: QISAS_SECTIONS },
+  { slug: "qisas-quran", sections: QQ_SECTIONS },
   // ENTRIES
 ];
 
