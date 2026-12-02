@@ -11,8 +11,8 @@ import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
 import { formatHijriDate, gregorianToHijri } from "@/lib/hijri/umalqura";
 import { ad } from "@/lib/arabic-digits";
-import { getDailyLesson } from "@/lib/daily-lesson";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { currentDailyStreak, dailyLessonDone, getDailyLesson, markDailyLessonRead } from "@/lib/daily-lesson";
+import { forwardChevron, getLang, rowDir, startAlign, useLanguage } from "@/lib/i18n";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -21,7 +21,14 @@ export default function HomeScreen() {
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
   const today = localDateKey(new Date(), store.location?.timeZone);
+  const { t } = useLanguage();
   const dailyLesson = getDailyLesson(today);
+  const lessonStreak = currentDailyStreak(store.dailyLesson, today);
+  const lessonDone = dailyLessonDone(store.dailyLesson, today);
+  const openDailyLesson = () => {
+    updateStore((current) => ({ ...current, dailyLesson: markDailyLessonRead(current.dailyLesson, today) }));
+    router.push({ pathname: dailyLesson.route, params: { section: dailyLesson.sectionId, topic: dailyLesson.topicId } } as never);
+  };
   const hijriToday = gregorianToHijri(today);
   const hijriTodayLabel = hijriToday ? formatHijriDate(hijriToday) : "التاريخ خارج النطاق المدعوم";
   const todayLog = store.prayerLogs[today] ?? {};
@@ -125,20 +132,30 @@ export default function HomeScreen() {
       </Pressable>
 
       <Pressable
-        onPress={() => router.push({ pathname: dailyLesson.route, params: { section: dailyLesson.sectionId, topic: dailyLesson.topicId } } as never)}
+        onPress={openDailyLesson}
         accessibilityRole="button"
-        accessibilityLabel={`درس اليوم: ${dailyLesson.title}، من قسم ${dailyLesson.sectionTitle}`}
-        style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, gap: 10 }}
+        accessibilityLabel={t("daily.a11y", { title: dailyLesson.title, section: dailyLesson.sectionTitle })}
+        style={{ borderRadius: 16, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, padding: 14, gap: 8 }}
       >
-        <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, flex: 1 }}>
-          <MaterialCommunityIcons name={(dailyLesson.icon || "book-open-variant") as IconName} size={22} color={colors.gold} />
-          <View style={{ flex: 1, alignItems: "flex-end" }}>
-            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "700" }}>درس اليوم</Text>
-            <Text numberOfLines={1} style={{ color: colors.text, fontWeight: "700", fontSize: 14 }}>{dailyLesson.title}</Text>
-            <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 11 }}>{dailyLesson.sectionTitle}</Text>
+        <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
+            <MaterialCommunityIcons name={(dailyLesson.icon || "book-open-variant") as IconName} size={22} color={colors.gold} />
+            <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "800" }}>{t("daily.title")}</Text>
+          </View>
+          <Text style={{ color: colors.muted, fontSize: 11 }}>{t("daily.time")}</Text>
+        </View>
+        <Text style={{ color: colors.text, fontWeight: "800", fontSize: 16, textAlign: startAlign() }}>{dailyLesson.title}</Text>
+        <Text numberOfLines={4} style={{ color: colors.muted, fontSize: 13, lineHeight: 21, textAlign: startAlign() }}>{dailyLesson.snippet}</Text>
+        <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{t("daily.from", { section: dailyLesson.sectionTitle })}</Text>
+        <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+          <Text style={{ color: lessonStreak > 0 ? colors.gold : colors.muted, fontSize: 12, fontWeight: "700" }}>
+            {lessonDone ? "✓ " + t("daily.done") + " · " : ""}{lessonStreak > 0 ? t("daily.streak", { n: getLang() === "ar" ? ad(lessonStreak) : lessonStreak }) : t("daily.streak.none")}
+          </Text>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 2 }}>
+            <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "700" }}>{t("daily.open")}</Text>
+            <MaterialCommunityIcons name={forwardChevron()} size={20} color={colors.gold} />
           </View>
         </View>
-        <MaterialCommunityIcons name="chevron-left" size={22} color={colors.gold} />
       </Pressable>
 
       <SectionTitle>التسجيل السريع للصلوات</SectionTitle>
