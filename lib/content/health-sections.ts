@@ -1,5 +1,6 @@
 import type { FamilySection } from "./family-data";
 import { HEALTH_TOPICS } from "./health-data";
+import { HEALTH2_TOPICS } from "./health2-data";
 
 export const HEALTH_SECTIONS: FamilySection[] = [
   {
@@ -7,5 +8,11 @@ export const HEALTH_SECTIONS: FamilySection[] = [
     title: "الصحة والإسعافات",
     description: "الإسعافات الأولية للحروق، والغصة والاختناق، وإسعاف الغريق، والتعامل مع نوبة الصرع، وإصابات الرأس، والعناية بالجروح والغرز.",
     topics: HEALTH_TOPICS,
+  },
+  {
+    id: "health-ifta",
+    title: "أحكام الصحة والوقاية",
+    description: "التدخين والسجائر الإلكترونية والمخدرات، والعدوى والحجر الصحي والوباء، والنظافة وقاية من الأمراض، ونقل الأعضاء من الميت إلى الحي.",
+    topics: HEALTH2_TOPICS,
   },
 ];

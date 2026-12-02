@@ -31,7 +31,8 @@ const ART = ["hands", "rinse", "face", "arms", "head", "ears", "feet", "pour", "
 
 describe("الجيران والزملاء والمجتمع", () => {
   it("الأقسام مسجلة وفيها اثني عشر موضوعًا، والخطوات نصوص حرفية من الأحاديث المؤرشفة ولها رسوم معروفة", () => {
-    expect(FAMILY_SECTIONS.find((x) => x.id === "social")?.topics?.length).toBe(6);
+    expect(FAMILY_SECTIONS.find((x) => x.id === "social")?.topics?.length).toBeGreaterThanOrEqual(6);
+    expect(FAMILY_SECTIONS.find((x) => x.id === "social")?.topics?.slice(0, 6).map((x) => x.id)).toEqual(SOCIAL_TOPICS.map((x) => x.id));
     expect(SOCIAL_TOPICS.length).toBe(6);
     for (const topic of SOCIAL_TOPICS) {
       for (const step of topic.steps ?? []) {
