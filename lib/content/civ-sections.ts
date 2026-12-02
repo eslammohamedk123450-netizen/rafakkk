@@ -4,6 +4,7 @@ import { CIV_ROMANS_TOPICS } from "./civ-romans-data";
 import { CIV_PERSIANS_TOPICS } from "./civ-persians-data";
 import { CIV_TRANSLATION_TOPICS } from "./civ-translation-data";
 import { CIV_EGYPT_TOPICS } from "./civ-egypt-data";
+import { CIV_HIMYAR_TOPICS } from "./civ-himyar-data";
 
 // كل حضارة أو دولة قسم، وكل قسم فيه محاضرتها مقسّمة إلى فصول.
 export const CIV_SECTIONS: FamilySection[] = [
@@ -36,5 +37,11 @@ export const CIV_SECTIONS: FamilySection[] = [
     title: "مصر القديمة",
     description: "مصر وأهلها الأوائل ويوسف والفيوم وفرعون موسى ودلوكة، كما رواها مؤرخو العرب.",
     topics: CIV_EGYPT_TOPICS,
+  },
+  {
+    id: "civ-himyar",
+    title: "اليمن وحمير",
+    description: "ملوك حمير، وذو نواس وأصحاب الأخدود، والحبشة وأبرهة وعام الفيل، وسيف بن ذي يزن.",
+    topics: CIV_HIMYAR_TOPICS,
   },
 ];
