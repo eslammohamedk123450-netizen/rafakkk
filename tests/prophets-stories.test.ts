@@ -5,9 +5,9 @@ const CHAPTER_RE = /^([a-z-]+)-ch(\d{2})$/;
 const ORDINALS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
 const CHAPTER_LABEL_RE = /^الفصل (الأول|الثاني|الثالث|الرابع|الخامس|السادس): /;
 // أنبياء دُمجت فصولهم في قصة واحدة كاملة: مدخل واحد لكل نبي، صفحاته فصول مرقمة ٤–٦
-const MERGED_FULL = ["adam", "idris", "nuh", "hud", "salih", "ibrahim", "shuaib", "musa", "harun", "dhulkifl", "dawud", "sulayman"];
+const MERGED_FULL = ["adam", "idris", "nuh", "hud", "salih", "ibrahim", "shuaib", "musa", "harun", "dhulkifl", "dawud", "sulayman", "yusuf", "lut", "ismail", "ishaq", "yaqub", "ayyub"];
 // الأنبياء المطلوب أن يغطى كل منهم بقصة كاملة من ٤ إلى ٦ فصول (بنية الفصول المرقمة، بانتظار الدمج)
-const REQUIRED_FULL = ["yusuf", "ilyas", "alyasa", "zakariya-yahya", "ishaq-yaqub", "yunus", "ismail", "ayyub"];
+const REQUIRED_FULL = ["ilyas", "alyasa", "zakariya-yahya", "yunus"];
 
 describe("قصص الأنبياء المدموجة: مدخل واحد لكل نبي", () => {
   it("لكل نبي مدخل واحد لا يتكرر، وعنوانه اسمه بلا رقم فصل", () => {
