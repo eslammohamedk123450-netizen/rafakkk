@@ -66,9 +66,12 @@ import { YOUTH_SECTIONS as S60 } from "../content/youth-sections";
 import { ZAKATQ_SECTIONS as S61 } from "../content/zakat-quran-data";
 import { ZAKAT_SECTIONS as S62 } from "../content/zakat-sections";
 
-export type PackSource = { id: string; kind: "sections" | "stories"; data: () => unknown };
+export type PackSource = { id: string; kind: "sections" | "stories" | "data"; data: () => unknown };
+
+import { CHALLENGES } from "../content/challenges-data";
 
 export const PACK_SOURCES: PackSource[] = [
+  { id: "challenges", kind: "data", data: () => CHALLENGES },
   { id: "islamic-stories", kind: "stories", data: () => ({ groups: STORY_GROUPS, stories: STORIES }) },
   { id: "adab", kind: "sections", data: () => S0 },
   { id: "afterlife", kind: "sections", data: () => S1 },

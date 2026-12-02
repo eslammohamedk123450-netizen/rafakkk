@@ -27,6 +27,10 @@
     "revision": 1,
     "key": "a8d2e014639f442c27749439f0a1bc97a603b0cd45ecd6a0b70df4a3320ac4b2"
   },
+  "challenges": {
+    "revision": 1,
+    "key": "be213ebd5e9cb88652dcfcdb4e4f53d9afdd23566f406b550a4b6ed709452048"
+  },
   "childcare": {
     "revision": 1,
     "key": "7a95389fb1ba43a8ceac086965b399fe55c8f7281a2615eeb18ef4be5e806380"

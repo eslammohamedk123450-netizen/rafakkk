@@ -8,7 +8,7 @@ export const MAX_PACK_BYTES = 8 * 1024 * 1024;
 /** على شبكة غير معروفة النوع لا نحمّل إلا الحزم الصغيرة. */
 export const UNKNOWN_NET_MAX_BYTES = 300_000;
 
-export type PackKind = "sections" | "stories";
+export type PackKind = "sections" | "stories" | "data";
 export type PackEntry = {
   id: string;
   kind: PackKind;
@@ -52,7 +52,7 @@ export function parseManifest(raw: unknown): Manifest | null {
     const e = p as Record<string, unknown>;
     if (
       typeof e.id === "string" && /^[a-z0-9-]+$/.test(e.id) &&
-      (e.kind === "sections" || e.kind === "stories") &&
+      (e.kind === "sections" || e.kind === "stories" || e.kind === "data") &&
       Number.isInteger(e.revision) && (e.revision as number) > 0 &&
       typeof e.file === "string" && FILE_RE.test(e.file) &&
       typeof e.sha256 === "string" && SHA_RE.test(e.sha256) &&
@@ -171,11 +171,23 @@ export function validateSectionsData(d: unknown): unknown[] | null {
   return d;
 }
 
+// حزم "data": بيانات عامة لكل معرّف مدقّق خاص به. معرّف بلا مدقّق يُرفض، فلا يدخل التطبيق شيء لا نعرف شكله.
+const arrOf = (v: unknown, ok: (x: Record<string, unknown>) => boolean): boolean =>
+  Array.isArray(v) && v.length > 0 && v.every((x) => isObj(x) && ok(x));
+const strArr = (v: unknown): boolean => Array.isArray(v) && v.every((x) => typeof x === "string");
+
+export const DATA_VALIDATORS: Record<string, (data: unknown) => boolean> = {
+  challenges: (d) => arrOf(d, (c) =>
+    isStr(c.id) && isStr(c.title) && isStr(c.icon) && isStr(c.intro) && strArr(c.tasks) && (c.tasks as string[]).length > 0 &&
+    Array.isArray(c.evidence) && (c.evidence as unknown[]).every((e) => isObj(e) && (e.kind === "quran" || e.kind === "hadith") && typeof e.text === "string" && typeof e.reference === "string")),
+};
+
 export type PackFile = { schema: number; id: string; kind: PackKind; revision: number; data: unknown };
 
 export function validatePackFile(raw: unknown): PackFile | null {
   if (!isObj(raw) || raw.schema !== PACK_SCHEMA || !isStr(raw.id) || !Number.isInteger(raw.revision)) return null;
   if (raw.kind === "stories") return validateStoriesData(raw.data) ? (raw as unknown as PackFile) : null;
+  if (raw.kind === "data") return DATA_VALIDATORS[raw.id]?.(raw.data) ? (raw as unknown as PackFile) : null;
   if (raw.kind === "sections") return validateSectionsData(raw.data) ? (raw as unknown as PackFile) : null;
   return null;
 }

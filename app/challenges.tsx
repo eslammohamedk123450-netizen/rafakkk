@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { AppScreen, ProgressBar, ScreenHeading, SulyButton, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { CHALLENGES } from "@/lib/content/challenges-data";
+import { usePackData } from "@/lib/content-packs/loader";
 import { EN } from "@/lib/content/en/challenges-data";
 import { ad } from "@/lib/arabic-digits";
 import { localDateKey, useAppStore } from "@/lib/app-store";
@@ -17,7 +18,8 @@ export default function ChallengesScreen() {
   const { lang, t } = useLanguage();
   const { store } = useAppStore();
   const today = localDateKey(new Date(), store.location?.timeZone);
-  const challenges = useMemo(() => localize(CHALLENGES, EN as never), [lang]);
+  const challengeList = usePackData("challenges", CHALLENGES);
+  const challenges = useMemo(() => localize(challengeList, EN as never), [lang, challengeList]);
   const [runs, setRuns] = useState<Record<string, ChallengeRun>>({});
   const [ready, setReady] = useState(false);
   const num = (n: number) => (lang === "en" ? String(n) : ad(n));

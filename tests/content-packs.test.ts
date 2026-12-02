@@ -172,3 +172,13 @@ describe("حزم المحتوى: ربط التطبيق", () => {
     expect(read("modules/suly-net/android/src/main/java/expo/modules/sulynet/SulyNetModule.kt")).toContain("NET_CAPABILITY_NOT_METERED");
   });
 });
+
+describe("data packs", () => {
+  it("challenges data validates and unknown data ids are rejected", async () => {
+    const { validatePackFile } = await import("../lib/content-packs/core");
+    const { CHALLENGES } = await import("../lib/content/challenges-data");
+    expect(validatePackFile({ schema: PACK_SCHEMA, id: "challenges", kind: "data", revision: 2, data: CHALLENGES })).not.toBeNull();
+    expect(validatePackFile({ schema: PACK_SCHEMA, id: "challenges", kind: "data", revision: 2, data: [{ id: "x" }] })).toBeNull();
+    expect(validatePackFile({ schema: PACK_SCHEMA, id: "unknown-thing", kind: "data", revision: 2, data: [1] })).toBeNull();
+  });
+});

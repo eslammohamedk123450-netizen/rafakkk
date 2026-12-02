@@ -8,7 +8,21 @@ const listeners = new Set<() => void>();
 let libraries: PackEntry[] = [];
 let librariesLoaded = false;
 
-const emit = () => listeners.forEach((l) => l());
+let version = 0;
+const emit = () => { version += 1; listeners.forEach((l) => l()); };
+/** يزيد كلما تغيّرت الحزم المحمّلة، لتعيد الفهارس المخزّنة بناء نفسها. */
+export const packsVersion = () => version;
+
+/** يحمّل الحزم مسبقًا ليقرأها الكود غير المرتبط بالواجهة (بحث، درس اليوم، معلومات). */
+export async function preloadPacks(ids: string[]) {
+  await Promise.all(ids.map((id) => ensureLoaded(id)));
+}
+
+/** قراءة متزامنة: الحزمة المحمّلة إن كانت أحدث من المدمج، وإلا المدمج. */
+export function packDataSync<T>(id: string, builtin: T): T {
+  const pack = cache.get(id) ?? null;
+  return pack && pack.kind === "data" && pack.revision > (BUILTIN_PACK_REVISIONS[id] ?? 0) ? (pack.data as T) : builtin;
+}
 
 async function ensureLoaded(id: string) {
   if (cache.has(id) || !packsSupported()) return;
@@ -46,6 +60,11 @@ export function usePackFile(id: string | null): PackFile | null {
 export function usePackSections<T>(id: string | null, builtin: T[]): T[] {
   const pack = usePackFile(id);
   return pack && pack.kind === "sections" ? (pack.data as T[]) : builtin;
+}
+
+export function usePackData<T>(id: string, builtin: T): T {
+  const pack = usePackFile(id);
+  return pack && pack.kind === "data" ? (pack.data as T) : builtin;
 }
 
 export function useStoriesContent<S, G>(id: string, builtinStories: S[], builtinGroups: G[]): { stories: S[]; groups: G[] } {
