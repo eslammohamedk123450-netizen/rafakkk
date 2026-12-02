@@ -274,3 +274,23 @@ describe("quiz pack", () => {
     expect(buildSession("all", 50, 1).length).toBeGreaterThan(1);
   });
 });
+
+describe("hadith pack", () => {
+  it("builtin validates; bad grade/category/duplicates rejected; override reaches search and filters", async () => {
+    const { validatePackFile, BUILTIN_PACK_REVISIONS } = await import("../lib/content-packs/core");
+    const { HADITHS, filterHadithsByCategory } = await import("../lib/content/hadith-data");
+    const { activeHadiths } = await import("../lib/content/hadith-active");
+    const { setLoadedPack, clearLoadedPacks } = await import("../lib/content-packs/registry");
+    const f = (data: unknown) => validatePackFile({ schema: PACK_SCHEMA, id: "hadith", kind: "data", revision: 2, data });
+    expect(f(HADITHS)).not.toBeNull();
+    expect(f([{ ...HADITHS[0], grade: "ضعيف" }])).toBeNull();
+    expect(f([{ ...HADITHS[0], category: "غير موجود" }])).toBeNull();
+    expect(f([HADITHS[0], HADITHS[0]])).toBeNull();
+    const one = [HADITHS[0]];
+    setLoadedPack("hadith", { schema: PACK_SCHEMA, id: "hadith", kind: "data", revision: BUILTIN_PACK_REVISIONS.hadith + 1, data: one });
+    expect(activeHadiths()).toEqual(one);
+    expect(filterHadithsByCategory("الكل", activeHadiths())).toHaveLength(1);
+    clearLoadedPacks();
+    expect(activeHadiths()).toBe(HADITHS);
+  });
+});

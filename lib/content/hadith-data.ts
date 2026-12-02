@@ -509,8 +509,8 @@ export function formatHadithReference(hadith: Hadith): string {
   return hadith.grade ? `${base} · ${hadith.grade}` : base;
 }
 
-export function filterHadithsByCategory(category: HadithCategory | "الكل"): Hadith[] {
-  if (category === "الكل") return HADITHS;
-  if (category === NAWAWI_CATEGORY) return HADITHS.filter((hadith) => hadith.nawawi).sort((a, b) => (a.nawawi ?? 0) - (b.nawawi ?? 0));
-  return HADITHS.filter((hadith) => hadith.category === category);
+export function filterHadithsByCategory(category: HadithCategory | "الكل", list: Hadith[] = HADITHS): Hadith[] {
+  if (category === "الكل") return list;
+  if (category === NAWAWI_CATEGORY) return list.filter((hadith) => hadith.nawawi).sort((a, b) => (a.nawawi ?? 0) - (b.nawawi ?? 0));
+  return list.filter((hadith) => hadith.category === category);
 }

@@ -2,6 +2,7 @@
 // المحتوى المدمج في التطبيق هو الأساس دائمًا. إذا نُشرت نسخة أحدث من حزمة (revision أكبر) ينزّل التطبيق
 // تلك الحزمة وحدها (وليس التطبيق كله) بعد التحقق من البصمة والبنية. مكتبة جديدة كليًا تصل أيضًا كحزمة.
 import LOCK from "./lock.json";
+import { HADITH_CATEGORIES } from "../content/hadith-data";
 
 export const PACK_SCHEMA = 2;
 export const MAX_PACK_BYTES = 8 * 1024 * 1024;
@@ -204,6 +205,19 @@ DATA_VALIDATORS.quiz = (d) => arrOf(d, (q) =>
   isStr(q.id) && ["quran", "seerah", "fiqh"].includes(q.category as string) && isStr(q.question) && isStr(q.answer) && isStr(q.source) &&
   Array.isArray(q.wrong) && q.wrong.length === 3 && strArr(q.wrong) && (q.wrong as string[]).every((w) => w.trim().length > 0 && w !== q.answer) &&
   new Set([q.answer, ...(q.wrong as string[])]).size === 4);
+
+const HADITH_BOOKS = ["البخاري", "مسلم", "أبو داود", "الترمذي", "النسائي", "ابن ماجه"];
+DATA_VALIDATORS.hadith = (d) => {
+  if (!arrOf(d, (h) =>
+    isStr(h.id) && isStr(h.text) && isStr(h.narrator) && HADITH_BOOKS.includes(h.book as string) &&
+    (typeof h.number === "number" || isStr(h.number)) &&
+    (h.grade === undefined || h.grade === "صحيح" || h.grade === "حسن") &&
+    (HADITH_CATEGORIES as string[]).includes(h.category as string) &&
+    (h.nawawi === undefined || (Number.isInteger(h.nawawi) && (h.nawawi as number) >= 1 && (h.nawawi as number) <= 42)) &&
+    (h.source === undefined || typeof h.source === "string"))) return false;
+  const rows = d as { id: string; text: string }[];
+  return new Set(rows.map((h) => h.id)).size === rows.length && new Set(rows.map((h) => h.text)).size === rows.length;
+};
 
 /** معرّفات حزم data التي تُحمَّل مسبقًا عند التشغيل لأن كودها غير مرتبط بالواجهة. */
 export const DATA_PACK_IDS = Object.keys(DATA_VALIDATORS);

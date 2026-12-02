@@ -1,4 +1,5 @@
 import { HADITHS, formatHadithReference } from "../content/hadith-data";
+import { activeHadiths } from "../content/hadith-active";
 import { packSectionsSync, packStoriesSync, packsVersion } from "../content-packs/registry";
 import { FAMILY_SECTIONS, type FamilySection } from "../content/family-data";
 import { MARRIAGE_SECTIONS } from "../content/marriage-sections";
@@ -207,7 +208,7 @@ export function buildSearchEntries(): SearchEntry[] {
       });
     });
   }
-  for (const hadith of HADITHS) {
+  for (const hadith of activeHadiths()) {
     entries.push({
       id: "hadith:" + hadith.id,
       kind: "hadith",

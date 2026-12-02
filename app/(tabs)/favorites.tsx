@@ -1,4 +1,5 @@
 import { HadithSharhButton } from "@/components/hadith-sharh";
+import { activeHadiths } from "@/lib/content/hadith-active";
 import { useCallback, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -40,7 +41,7 @@ export default function FavoritesScreen() {
     custom: true,
   }));
   const entries = [...records, ...custom].filter((entry) => store.favorites.includes(entry.id));
-  const hadithEntries = HADITHS.filter((hadith) => store.favorites.includes("حديث-" + hadith.id));
+  const hadithEntries = activeHadiths().filter((hadith) => store.favorites.includes("حديث-" + hadith.id));
 
   const removeFavorite = (id: string) => updateStore((current) => ({
     ...current,
