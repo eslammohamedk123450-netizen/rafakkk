@@ -10,6 +10,7 @@ import { ZANGID_TOPIC } from "./cultures-zangid";
 import { ANDALUS_TOPIC } from "./cultures-andalus";
 import { MAGHREB_TOPIC } from "./cultures-maghreb";
 import { JERUSALEM_TOPIC } from "./cultures-jerusalem";
+import { NISHAPUR_TOPIC } from "./cultures-nishapur";
 import { DAMASCUS_TOPIC } from "./cultures-damascus";
 import { SAMARKAND_BUKHARA_TOPIC } from "./cultures-samarkand-bukhara";
 import { FEZ_MARRAKESH_TOPIC } from "./cultures-fez-marrakesh";
@@ -43,6 +44,7 @@ export const CULTURES_TOPICS: FamilyTopic[] = [
   ANDALUS_TOPIC,
   MAGHREB_TOPIC,
   JERUSALEM_TOPIC,
+  NISHAPUR_TOPIC,
   {
     id: "persians-romans",
     title: "الفرس والروم: أكثر من عني بالعلوم قبل الإسلام",
