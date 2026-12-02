@@ -9,6 +9,7 @@ export default function FamilyScreen() {
       subtitle="إرشادات من القرآن الكريم والسنة لبناء المودة والرحمة وحسن المعاملة في البيت ومع الناس."
       topActions={[
         { label: "حفظ اللسان", hint: "الصدق والغيبة والنميمة والتوبة منها في قسم مخصص", route: "/tongue", icon: "chat-alert-outline" },
+        { label: "حق الجار", hint: "حقوق الجار وتحريم الاعتداء عليه في قسم التعامل مع الناس", route: "/people?section=people&topic=jar", icon: "home-city-outline" },
       ]}
     />
   );
