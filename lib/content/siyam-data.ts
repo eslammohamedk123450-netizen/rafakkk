@@ -1,6 +1,7 @@
 // الصيام وشهر رمضان. الآيات من بيانات المصحف داخل التطبيق، والدرس الأساسي مقتطف حرفي من تفسير ابن كثير المؤرشف. ملف مولَّد: scripts/build_tafsir_section.py siyam
 import { getQuranVerse } from "../quran";
 import type { FamilySection } from "./family-data";
+import { SIYAM_FADL_TOPICS } from "./siyam-fadl-data";
 import type { FamilyEvidence, FamilyTopic } from "./family-parents-data";
 
 function ayah(surah: number, number: number, reference: string): FamilyEvidence {
@@ -59,4 +60,5 @@ const byId = (ids: string[]) => ids.map((id) => SIYAM_TOPICS.find((topic) => top
 export const SIYAM_SECTIONS: FamilySection[] = [
   { id: "siyam-hukm", title: "فرض الصيام وأحكامه", description: "آيات الصيام في سورة البقرة.", topics: byId(["siyam-kutiba", "siyam-ayyam", "siyam-yusr", "siyam-dua", "siyam-layl"]) },
   { id: "siyam-fadl", title: "فضل رمضان وليلة القدر", description: "نزول القرآن وفضل الليلة المباركة.", topics: byId(["siyam-quran", "siyam-qadr"]) },
+  { id: "siyam-fadl-adab", title: "فضل الصيام وآداب الصائم", description: "أجر الصائمين وثواب الصوم في السنة الصحيحة، وآداب الصائم من السحور إلى الفطر.", topics: SIYAM_FADL_TOPICS },
 ];
