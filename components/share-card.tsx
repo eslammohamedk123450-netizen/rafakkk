@@ -7,6 +7,7 @@ import {
   CARD_W,
   cardFontSize,
   getShareCardTheme,
+  lineFontSize,
   pointsAttr,
   SHARE_CARD_FOOTER,
   starPolygons,
@@ -37,12 +38,12 @@ export const ShareCardView = forwardRef<View, { card: ShareCardData; themeId: st
           ...starPolygons(mid, y, 18).map((p, j) => <Polygon key={`s${i}${j}`} points={pointsAttr(p)} fill={theme.gold} />),
         ])}
       </Svg>
-      <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.headingY - 36) * k, color: theme.gold, fontSize: 44 * k, fontWeight: "700" }}>{card.heading}</Text>
+      <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.headingY - 36) * k, color: theme.gold, fontSize: lineFontSize(44, card.heading) * k, fontWeight: "700" }}>{card.heading}</Text>
       <View style={{ position: "absolute", left: L.textSide * k, right: L.textSide * k, top: L.textTop * k, height: (L.textBottom - L.textTop) * k, justifyContent: "center" }}>
         <Text style={{ ...font, color: theme.text, fontSize: size * k, lineHeight: size * 1.8 * k }}>{body}</Text>
       </View>
-      <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.refY - 36) * k, color: theme.gold, fontSize: 44 * k, fontWeight: "700" }}>{card.reference}</Text>
-      {card.subline ? <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.sublineY - 30) * k, color: theme.muted, fontSize: 36 * k }}>{card.subline}</Text> : null}
+      <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.refY - 36) * k, color: theme.gold, fontSize: lineFontSize(44, card.reference) * k, fontWeight: "700" }}>{card.reference}</Text>
+      {card.subline ? <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.sublineY - 30) * k, color: theme.muted, fontSize: lineFontSize(36, card.subline) * k }}>{card.subline}</Text> : null}
       <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.footerY - 32) * k, color: theme.muted, fontSize: 38 * k }}>{SHARE_CARD_FOOTER}</Text>
     </View>
   );

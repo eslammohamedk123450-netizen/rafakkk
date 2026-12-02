@@ -8,7 +8,7 @@ export const CARD_MAX_CHARS = 480;
 // سطر التذييل. اسم التطبيق فقط حتى يُحدَّد سطر الإحالة المعتمد.
 export const SHARE_CARD_FOOTER = "تطبيق رفيق";
 
-export type ShareCardKind = "ayah" | "hadith";
+export type ShareCardKind = "ayah" | "hadith" | "lesson" | "story";
 export type ShareCardData = {
   kind: ShareCardKind;
   text: string;
@@ -91,4 +91,23 @@ export function wrapWords(text: string, maxWidth: number, measure: (s: string) =
   }
   if (line) lines.push(line);
   return lines;
+}
+
+/** يقصّ سطرًا طويلًا (عنوان درس أو قصة) ليبقى في سطر واحد على البطاقة. */
+export function clipLine(text: string, max = 40): string {
+  const flat = text.replace(/\s+/g, " ").trim();
+  return flat.length <= max ? flat : flat.slice(0, max - 1).replace(/\s\S*$/, "") + "…";
+}
+
+/** حجم خط السطر القصير (العنوان أو المرجع) يصغر قليلًا إذا طال حتى لا يخرج من الإطار. */
+export function lineFontSize(base: number, text: string): number {
+  const limit = 26;
+  if (text.length <= limit) return base;
+  return Math.max(Math.round(base * 0.68), Math.round((base * limit) / text.length));
+}
+
+/** النص العادي للمشاركة: المتن ثم المرجع ثم اسم التطبيق. لا يضيف شيئًا من خارج المحتوى. */
+export function shareCardPlainText(card: ShareCardData): string {
+  const body = card.kind === "ayah" ? `﴿ ${card.text.trim()} ﴾` : card.text.trim();
+  return [body, card.reference, card.subline ?? "", SHARE_CARD_FOOTER].filter((part) => part.length > 0).join("\n");
 }

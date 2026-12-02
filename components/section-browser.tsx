@@ -10,7 +10,9 @@ import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
 import { HadithSharhButton } from "@/components/hadith-sharh";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme, contentColumn } from "@/components/suly-ui";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
+import { ShareExcerptButton } from "@/components/share-excerpt-button";
+import { clipLine } from "@/lib/share-card";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -154,8 +156,9 @@ function StepCard({ step, index }: { step: FamilyStep; index: number }) {
 
 const CHAPTER_ORDINALS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر"];
 
-function LectureView({ lecture }: { lecture: FamilyLecture }) {
+function LectureView({ lecture, topicTitle }: { lecture: FamilyLecture; topicTitle: string }) {
   const { colors } = useSulyTheme();
+  const { t } = useLanguage();
   return (
     <>
       {lecture.intro ? (
@@ -175,7 +178,10 @@ function LectureView({ lecture }: { lecture: FamilyLecture }) {
             </View>
           </View>
           {chapter.paragraphs.map((paragraph, i) => (
-            <Text key={i} style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
+            <View key={i} style={{ gap: 4 }}>
+              <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
+              <ShareExcerptButton card={{ kind: "story", heading: t("shareCard.heading.story"), text: paragraph, reference: clipLine(topicTitle), subline: clipLine(chapter.title) }} />
+            </View>
           ))}
         </View>
       ))}
@@ -193,6 +199,7 @@ function LectureView({ lecture }: { lecture: FamilyLecture }) {
 
 function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) {
   const { colors } = useSulyTheme();
+  const { t } = useLanguage();
   return (
     <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
       <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 9 }}>
@@ -210,12 +217,16 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
       <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{item.text}</Text>
       <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, fontWeight: "700" }}>{item.reference}</Text>
       {item.type === "hadith" ? <HadithSharhButton reference={item.reference} /> : null}
+      {item.type === "hadith" && isDisputedHadith(item.reference) ? null : (
+        <ShareExcerptButton card={{ kind: item.type === "quran" ? "ayah" : "hadith", heading: t(item.type === "quran" ? "shareCard.heading.ayah" : "shareCard.heading.hadith"), text: item.text, reference: item.reference }} />
+      )}
     </View>
   );
 }
 
 export function SectionBrowser({ sections, title, subtitle, footer, topActions }: { sections: FamilySection[]; title: string; subtitle: string; footer?: string; topActions?: { label: string; hint: string; route: string; icon?: IconName }[] }) {
   const { colors } = useSulyTheme();
+  const { t } = useLanguage();
   const router = useRouter();
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
@@ -263,13 +274,16 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
           onBack={canGoBack ? goBack : undefined}
         />
         {activeTopic?.lecture ? (
-          <LectureView lecture={activeTopic.lecture} />
+          <LectureView lecture={activeTopic.lecture} topicTitle={activeTopic.title} />
         ) : activeTopic ? (
           <>
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>الدرس</Text>
               {activeTopic.plainLesson.text.split("\n\n").map((paragraph, index) => (
-                <Text key={index} style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
+                <View key={index} style={{ gap: 4 }}>
+                  <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
+                  <ShareExcerptButton card={{ kind: "lesson", heading: t("shareCard.heading.lesson"), text: paragraph, reference: clipLine(activeTopic.title), subline: clipLine(activeTopic.lesson.reference, 48) }} />
+                </View>
               ))}
             </View>
             {activeTopic.steps && activeTopic.steps.length > 0 ? (
