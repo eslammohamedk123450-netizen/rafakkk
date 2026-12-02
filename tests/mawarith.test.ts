@@ -34,12 +34,14 @@ const SOURCE_KEY: Record<string, string[]> = {
   barriers: ["dar-15931", "dar-12257"],
   grandfather: ["dar-11691", "dar-14058"],
   willreq: ["dar-16352"],
+  wasiyya: ["dar-17869"],
+  waqf: ["dar-17274"],
 };
 
 describe("شرح المواريث", () => {
-  it("القسم مسجل وفيه سبعة مواضيع", () => {
-    expect(MAWARITH_SECTIONS[0].topics?.length).toBe(7);
-    expect(MAWARITH_TOPICS.map((t) => t.id)).toEqual(["certain", "wisdom", "order", "deprive", "barriers", "grandfather", "willreq"]);
+  it("القسم مسجل وفيه تسعة مواضيع", () => {
+    expect(MAWARITH_SECTIONS[0].topics?.length).toBe(9);
+    expect(MAWARITH_TOPICS.map((t) => t.id)).toEqual(["certain", "wisdom", "order", "deprive", "barriers", "grandfather", "willreq", "wasiyya", "waqf"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
