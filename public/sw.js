@@ -56,6 +56,20 @@ self.addEventListener("fetch", (event) => {
     })());
     return;
   }
+  // حزم المحتوى (/content/) والواجهة (/api/) تتغير دون نشر جديد للتطبيق: الشبكة أولًا والكاش عند انقطاع الاتصال فقط،
+  // وإلا بقي manifest.json القديم محفوظًا حتى النشر التالي فلا يصل المحتوى الجديد.
+  if (url.pathname.startsWith(BASE + "content/") || url.pathname.startsWith(BASE + "api/")) {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req);
+        if (fresh.ok) (await caches.open(CACHE)).put(req, fresh.clone());
+        return fresh;
+      } catch {
+        return (await caches.match(req)) || Response.error();
+      }
+    })());
+    return;
+  }
   event.respondWith((async () => {
     const cached = await caches.match(req);
     if (cached) return cached;

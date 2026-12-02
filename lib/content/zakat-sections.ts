@@ -2,6 +2,7 @@ import type { FamilySection } from "./family-data";
 import { ZAKAT_TOPICS } from "./zakat-data";
 import { TAZKIYA_TOPICS } from "./zakat-tazkiya-data";
 import { ZAKAT_FIQH_TOPICS } from "./zakat-fiqh-data";
+import { SADAQA_FIQH_TOPICS } from "./sadaqa-fiqh-data";
 
 
 export const ZAKAT_SECTIONS: FamilySection[] = [
@@ -18,4 +19,5 @@ export const ZAKAT_SECTIONS: FamilySection[] = [
     topics: TAZKIYA_TOPICS,
   },
   { id: "zakat-fiqh", title: "مسائل الزكاة", description: "مسائل مفصلة في الزكاة من فتاوى دار الإفتاء المصرية", topics: ZAKAT_FIQH_TOPICS },
+  { id: "sadaqa-fiqh", title: "الصدقة والوقف", description: "x", topics: SADAQA_FIQH_TOPICS },
 ];

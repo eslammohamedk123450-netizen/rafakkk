@@ -24,6 +24,7 @@ import { AppStoreProvider } from "@/lib/app-store";
 import { GrowthSync } from "@/components/growth-sync";
 import { UpdateCheck } from "@/components/update-check";
 import { ContentPackSync } from "@/components/content-pack-sync";
+import { WhatsNew } from "@/components/whats-new";
 import { LanguageProvider } from "@/lib/i18n";
 import { NotificationReconciler } from "@/lib/notifications/reconciler";
 import { FirstRunPermissionsGate } from "@/lib/permissions/first-run";
@@ -116,6 +117,7 @@ export default function RootLayout() {
             <UpdateCheck />
             <ContentPackSync />
             <FirstRunPermissionsGate />
+            <WhatsNew />
             <Stack screenOptions={{ headerShown: false }}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="settings" />

@@ -7,5 +7,5 @@ export const KIDS_TRACK_DUA_SECTIONS: FamilySection[] = [
 ];
 
 export const KIDS_TRACK_MANNERS_SECTIONS: FamilySection[] = [
-  { id: "kids-track-manners", title: "آداب الطفل", description: "أخلاق وآداب طعام من كلام النبي صلى الله عليه وسلم كما هو، في فصول قصيرة.", topics: KIDS_TRACK_MANNERS },
+  { id: "kids-track-manners", title: "آداب الطفل", description: "أخلاق وآداب طعام وشراب وسلام وبرّ بالوالدين من كلام النبي صلى الله عليه وسلم كما هو، في فصول قصيرة.", topics: KIDS_TRACK_MANNERS },
 ];

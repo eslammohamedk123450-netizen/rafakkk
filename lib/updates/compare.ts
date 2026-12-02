@@ -2,7 +2,7 @@
 export const LATEST_JSON_URL =
   "https://github.com/eslammohamedk123450-netizen/rafakkk/releases/latest/download/latest.json";
 
-export type LatestInfo = { versionName?: string; versionCode?: number; apkUrl?: string; size?: number };
+export type LatestInfo = { versionName?: string; versionCode?: number; apkUrl?: string; size?: number; notes?: string[]; notesEn?: string[] };
 export type UpdateCheckResult = { available: boolean; currentVersionCode: number; latest: LatestInfo | null };
 
 export async function compareWithLatest(

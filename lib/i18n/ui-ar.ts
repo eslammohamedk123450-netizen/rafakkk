@@ -513,5 +513,7 @@ export const uiAr = {
   "sb.chapter": "الفصل {n}",
   "sb.disputed": "مختلف في درجته",
   "sb.footer": "إرشادات عامة للتذكير، وفي المسائل الخاصة يُرجع إلى أهل العلم والاختصاص",
+  "pwa.install": "أضف Rafeeq Suly إلى الشاشة الرئيسية",
+  "pwa.iosHint": "للتثبيت على الآيفون: اضغط زر المشاركة في المتصفح ثم اختر إضافة إلى الشاشة الرئيسية.",
 } as const;
 export type UiKey = keyof typeof uiAr;

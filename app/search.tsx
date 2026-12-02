@@ -10,8 +10,8 @@ import { rowDir, startAlign } from "@/lib/i18n";
 import { pick } from "@/lib/i18n/localize";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
-const KIND_LABEL: Record<SearchKind, string> = { topic: "موضوع", hadith: "حديث", story: "قصة" };
-const KIND_ICON: Record<SearchKind, IconName> = { topic: "book-open-variant", hadith: "format-quote-close", story: "book-heart-outline" };
+const KIND_LABEL: Record<SearchKind, string> = { topic: "موضوع", hadith: "حديث", story: "قصة", tool: "قسم" };
+const KIND_ICON: Record<SearchKind, IconName> = { topic: "book-open-variant", hadith: "format-quote-close", story: "book-heart-outline", tool: "view-grid-outline" };
 
 export default function SearchScreen() {
   const router = useRouter();
@@ -66,7 +66,7 @@ export default function SearchScreen() {
             <MaterialCommunityIcons name={KIND_ICON[entry.kind]} size={22} color={colors.gold} />
           </View>
           <View style={{ flex: 1, gap: 4, alignItems: "flex-end" }}>
-            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{pick(KIND_LABEL[entry.kind], { topic: "Topic", hadith: "Hadith", story: "Story" }[entry.kind as "topic" | "hadith" | "story"])}{entry.sectionTitle ? " · " + entry.sectionTitle : ""}</Text>
+            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{pick(KIND_LABEL[entry.kind], { topic: "Topic", hadith: "Hadith", story: "Story", tool: "Section" }[entry.kind])}{entry.sectionTitle ? " · " + entry.sectionTitle : ""}</Text>
             <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{entry.title}</Text>
             <Text numberOfLines={3} style={{ color: colors.muted, fontSize: 13, lineHeight: 22, textAlign: startAlign(), fontFamily: "Amiri" }}>{entry.snippet}</Text>
           </View>
