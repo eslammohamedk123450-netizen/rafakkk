@@ -52,14 +52,18 @@ export async function installBuiltinContent(entries: ContentRecord[], version: s
   const existing = await getContentEntries();
   const incomingById = new Map(entries.map((entry) => [entry.id, entry]));
   const existingIds = new Set(existing.map((entry) => entry.id));
-  const refreshed = existing.map((stored) => {
+  // سجلات المكتبة الأساسية التي لم تعد تُشحن مع التطبيق تُحذف (مثل بطاقة مكررة بلفظ خاطئ)،
+  // ولا يُمس المحتوى المنشور ولا نصوص المستخدم.
+  const kept = existing.filter((stored) => stored.origin !== "builtin" || incomingById.has(stored.id));
+  const removedCount = existing.length - kept.length;
+  const refreshed = kept.map((stored) => {
     const current = incomingById.get(stored.id);
     if (!current || stored.origin === "published") return stored;
     // Refresh built-in source metadata while preserving the user's saved text and state.
     return { ...stored, sourceName: current.sourceName, sourceReference: current.sourceReference };
   });
   const missing = entries.filter((entry) => !existingIds.has(entry.id));
-  if (missing.length > 0 || refreshed.some((entry, index) => entry !== existing[index])) {
+  if (missing.length > 0 || removedCount > 0 || refreshed.some((entry, index) => entry !== kept[index])) {
     await AsyncStorage.setItem(
       WEB_CONTENT_KEY,
       JSON.stringify([

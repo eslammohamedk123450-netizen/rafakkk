@@ -1,19 +1,9 @@
 import type { ContentRecord } from "@/lib/local-db";
 import { ADHKAR_EXTRA_CONTENT } from "./adhkar-extra";
 
-export const BUILTIN_CONTENT_VERSION = "builtin-6";
+export const BUILTIN_CONTENT_VERSION = "builtin-7";
 
 const LEGACY_BUILTIN_CONTENT: ContentRecord[] = [
-  {
-    id: "builtin-morning-001",
-    category: "morning",
-    title: "اللهم بك أصبحنا",
-    body: "اللَّهمَّ بِكَ أصبَحنا، وبِكَ أمسَينا، وبِكَ نحيا وبِكَ نموتُ وإليكَ المصيرُ",
-    sourceName: "الموسوعة الحديثية - الدرر السنية، نقلًا عن صحيح الترمذي",
-    sourceReference: "صحيح الترمذي، رقم 3391؛ صحيح",
-    sourceUrl: "https://dorar.net/hadith/sharh/28966",
-    authenticity: "صحيح",
-  },
   {
     id: "builtin-evening-001",
     category: "evening",

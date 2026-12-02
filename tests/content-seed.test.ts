@@ -15,15 +15,29 @@ describe("offline religious content seed", () => {
     }
   });
 
-  it("keeps the eight original built-in identifiers unchanged", () => {
+  it("keeps the original built-in identifiers unchanged", () => {
+    // أُزيل builtin-morning-001 عمدًا: كان «اللهم بك أصبحنا» بلفظ المساء (وإليك المصير)
+    // ومكررًا مع البطاقة الصحيحة من حصن المسلم، وحذفه يصل إلى الأجهزة مع ترقية الإصدار.
     const legacyIds = [
-      "builtin-morning-001", "builtin-evening-001", "builtin-after-prayer-001",
+      "builtin-evening-001", "builtin-after-prayer-001",
       "builtin-sleep-wake-001", "builtin-istighfar-001", "builtin-salawat-001",
       "builtin-dua-quran-001", "builtin-quran-001",
     ];
+    expect(BUILTIN_CONTENT.some((entry) => entry.id === "builtin-morning-001")).toBe(false);
     for (const id of legacyIds) {
       expect(BUILTIN_CONTENT.some((entry) => entry.id === id)).toBe(true);
     }
+  });
+
+  it("يظهر «اللهم بك أصبحنا» مرة واحدة بلفظ الصباح، ومراده المسائي بلفظ المساء", () => {
+    const bare = (v: string) => v.replace(/[\u064B-\u065F\u0670\u0640]/g, "");
+    const morning = BUILTIN_CONTENT.filter((e) => e.category === "morning" && e.title === "اللهم بك أصبحنا");
+    expect(morning).toHaveLength(1);
+    expect(bare(morning[0].body)).toContain("النشور");
+    const evening = BUILTIN_CONTENT.filter((e) => e.category === "evening" && e.title === "اللهم بك أمسينا");
+    expect(evening).toHaveLength(1);
+    expect(bare(evening[0].body)).toContain("المصير");
+    expect(bare(evening[0].body)).not.toContain("النشور");
   });
 
   it("exposes the added home, food, and travel sections with Arabic sourced text", () => {
