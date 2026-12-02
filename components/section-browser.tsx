@@ -52,6 +52,7 @@ const SECTION_ICONS: Record<string, IconName> = {
   "civ-greeks": "bank",
   "civ-romans": "castle",
   "civ-persians": "crown-outline",
+  "civ-egypt": "pyramid",
   "civ-translation": "book-open-page-variant",
   "ram-qiyam": "star-four-points-outline",
   "ram-eid": "party-popper",

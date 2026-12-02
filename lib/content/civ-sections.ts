@@ -3,6 +3,7 @@ import { CIV_GREEKS_TOPICS } from "./civ-greeks-data";
 import { CIV_ROMANS_TOPICS } from "./civ-romans-data";
 import { CIV_PERSIANS_TOPICS } from "./civ-persians-data";
 import { CIV_TRANSLATION_TOPICS } from "./civ-translation-data";
+import { CIV_EGYPT_TOPICS } from "./civ-egypt-data";
 
 // كل حضارة أو دولة قسم، وكل قسم فيه محاضرتها مقسّمة إلى فصول.
 export const CIV_SECTIONS: FamilySection[] = [
@@ -29,5 +30,11 @@ export const CIV_SECTIONS: FamilySection[] = [
     title: "حركة الترجمة",
     description: "كيف انتقلت علوم اليونان والفرس والسريان إلى العربية: خالد بن يزيد والمأمون وبنو شاكر وحنين.",
     topics: CIV_TRANSLATION_TOPICS,
+  },
+  {
+    id: "civ-egypt",
+    title: "مصر القديمة",
+    description: "مصر وأهلها الأوائل ويوسف والفيوم وفرعون موسى ودلوكة، كما رواها مؤرخو العرب.",
+    topics: CIV_EGYPT_TOPICS,
   },
 ];
