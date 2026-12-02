@@ -67,6 +67,7 @@ export default function TabLayout() {
   const { colors } = useSulyTheme();
   return (
     <Tabs
+      backBehavior="history"
       tabBar={(props) => <NavigationBar state={props.state} navigation={props.navigation} />}
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.background } }}
     >
