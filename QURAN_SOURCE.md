@@ -14,3 +14,9 @@
 - شروط الترخيص: https://tanzil.net/docs/text_license
 - توثيق بيانات القرآن والصفحات: https://tanzil.net/docs/Quran_Metadata
 - ملف بيانات السور والصفحات: https://tanzil.net/res/text/metadata/quran-data.xml
+
+## مصدر معاني الكلمات الغريبة
+
+معاني الكلمات في المصحف مأخوذة حرفيًا من كتابين في غريب القرآن، عبر بيانات «الموسوعة القرآنية» (https://quranpedia.net، الإصدار 2026-11-28): «السراج في بيان غريب القرآن» لمحمد بن عبد العزيز الخضيري أولًا، ثم «كلمات القرآن» لحسنين محمد مخلوف لما لم يغطه الأول. الأرشيف في `data/source/gharib-quranpedia.json`، ويبنيه `scripts/build_gharib.py` إلى `assets/quran/gharib.json`. لا يُدرج مدخل لا تطابق عبارته كلمات الآية.
+
+عند الضغط على «مزيد من التفصيل» في بطاقة الكلمة تظهر معانٍ تراثية منقولة حرفيًا من «تذكرة الأريب في تفسير الغريب» لابن الجوزي ثم «التبيان في تفسير غريب القرآن» لابن الهائم، عبر «الموسوعة القرآنية» (https://quranpedia.net، الإصدار 2026-11-28). الأرشيف في `data/source/gharib-trad-quranpedia.json` والناتج في `assets/quran/gharib-trad.json` ويُبنى بـ `scripts/build_gharib_trad.py`.
