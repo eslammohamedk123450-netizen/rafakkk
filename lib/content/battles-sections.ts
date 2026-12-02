@@ -5,5 +5,6 @@ const byId = (ids: string[]) => ids.map((id) => BATTLES_TOPICS.find((topic) => t
 
 export const BATTLES_SECTIONS: FamilySection[] = [
   { id: "battles-prophetic", title: "من العهد النبوي", description: "مؤتة أول لقاء كبير مع الروم، وتبوك آخر الغزوات وجيش العسرة.", topics: byId(["mutah-battle", "tabuk-campaign"]) },
-  { id: "battles-rashidun", title: "حروب الردة والفتوح الأولى", description: "اليمامة وحسم فتنة مسيلمة، والقادسية وكسر جيوش كسرى.", topics: byId(["yamama-battle", "qadisiyya-battle"]) },
+  { id: "battles-rashidun", title: "حروب الردة والفتوح الأولى", description: "اليمامة وحسم فتنة مسيلمة، والقادسية وكسر جيوش كسرى، واليرموك وفتح الشام، وفتح مصر.", topics: byId(["yamama-battle", "qadisiyya-battle", "yarmuk-battle", "misr-conquest"]) },
+  { id: "battles-conquests", title: "الفتوح الكبرى", description: "فتح الأندلس على يد طارق بن زياد وموسى بن نصير في أقصى المغرب.", topics: byId(["andalus-conquest"]) },
 ];
