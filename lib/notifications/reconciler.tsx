@@ -10,6 +10,7 @@ import { rescheduleKhatmaNotifications } from "@/lib/notifications/khatma";
 import { rescheduleJournalNotifications } from "@/lib/notifications/journal";
 import { refreshNextPrayerWidget } from "@/lib/widget/refresh";
 import { rescheduleAdhkarNotifications } from "@/lib/notifications/adhkar";
+import { RESCHEDULE_DEBOUNCE_MS, scheduleCoalesced } from "@/lib/notifications/coalesce";
 import { localDateTimeToUtc } from "@/lib/time-zones";
 
 let scheduleQueue = Promise.resolve();
@@ -72,7 +73,7 @@ export function NotificationReconciler() {
 
   useEffect(() => {
     if (!hydrated || Platform.OS === "web") return;
-    enqueueSchedule(async () => {
+    return scheduleCoalesced(() => enqueueSchedule(async () => {
       const location = store.location;
       const days = location
         ? buildPrayerScheduleDays(location, store.calculationMethod, store.asrSchool, 8)
@@ -95,7 +96,7 @@ export function NotificationReconciler() {
       await rescheduleJournalNotifications(store);
       await rescheduleAdhkarNotifications(store);
       await refreshNextPrayerWidget();
-    });
+    }), RESCHEDULE_DEBOUNCE_MS);
   }, [hydrated, foregroundCycle, dayCycle, systemTimeZone, store.location?.latitude, store.location?.longitude, store.location?.timeZone, store.location?.source, store.calculationMethod, store.asrSchool, store.notificationPrefs, store.prayerLogs, store.memorize, store.fasting, store.khatmaPlan, store.journal.reminder, store.dhikrCounts, store.adhkarReminders]);
 
   return null;
