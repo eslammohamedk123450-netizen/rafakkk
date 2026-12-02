@@ -4,6 +4,7 @@ import { IconChipGrid, type IconChip } from "@/components/icon-chip-grid";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { FACT_CATEGORIES, factsIn, type FactCategoryId } from "@/lib/content/facts-data";
 import { buildQuiz } from "@/lib/content/facts-quiz";
+import { ad } from "@/lib/arabic-digits";
 
 const CHIPS: IconChip[] = [
   { id: "all", label: "الكل", icon: "view-grid-outline" },
@@ -55,12 +56,12 @@ export default function FactsScreen() {
           </View>
         ) : done ? (
           <SulyCard>
-            <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, fontWeight: "800" }}>نتيجتك: {score} من {quiz.length}</Text>
+            <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, fontWeight: "800" }}>نتيجتك: {ad(score)} من {ad(quiz.length)}</Text>
             <View style={{ marginTop: 10 }}><SulyButton title="اختبار جديد" onPress={() => restart()} /></View>
           </SulyCard>
         ) : (
           <SulyCard>
-            <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>السؤال {index + 1} من {quiz.length}</Text>
+            <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12 }}>السؤال {ad(index + 1)} من {ad(quiz.length)}</Text>
             <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, lineHeight: 30, fontFamily: "Amiri", marginTop: 6 }}>{q.fact.question}</Text>
             <View style={{ gap: 8, marginTop: 10 }}>
               {q.options.map((option, i) => {
