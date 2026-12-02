@@ -8,7 +8,7 @@ import { activatePrayerNotifications, localDateKey, useAppStore, type AdhanSound
 import { calculatePrayerTimes, formatPrayerTime, PRAYER_LABELS, CALCULATION_METHODS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { requestNotificationPermission } from "@/lib/notifications";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, t } from "@/lib/i18n";
 
 const NAFILAH = [
   { id: "rawatib", label: "السنن الرواتب" },
@@ -173,6 +173,10 @@ export default function PrayerScreen() {
         </View>
       ) : null}
 
+      <Pressable onPress={() => router.push("/permissions" as never)} accessibilityRole="button" style={{ minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+        <MaterialCommunityIcons name="shield-check-outline" size={22} color={colors.gold} />
+        <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15 }}>{t("adhanGuard.title")}</Text>
+      </Pressable>
       <SulyCard>
         <Pressable onPress={() => setSoundPickerOpen((open) => !open)} style={{ minHeight: 42, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>

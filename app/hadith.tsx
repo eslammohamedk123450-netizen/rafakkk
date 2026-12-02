@@ -20,7 +20,9 @@ import {
   type Hadith,
   type HadithCategory,
 } from "@/lib/content/hadith-data";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
+import { ShareCardModal } from "@/components/share-card-modal";
+import { canShareAsCard, type ShareCardData } from "@/lib/share-card";
 
 const FEATURED = "أحاديث مختارة";
 const FAVORITE_PREFIX = "حديث-";
@@ -98,6 +100,7 @@ function HadithCard({
   copyError,
   onCopy,
   onFavorite,
+  onShareCard,
 }: {
   hadith: Hadith;
   favorite: boolean;
@@ -105,8 +108,10 @@ function HadithCard({
   copyError: boolean;
   onCopy: () => void;
   onFavorite: () => void;
+  onShareCard?: () => void;
 }) {
   const { colors } = useSulyTheme();
+  const { t } = useLanguage();
   return (
     <SulyCard style={{ gap: 13 }}>
       <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between" }}>
@@ -156,6 +161,7 @@ function HadithCard({
           onPress={onFavorite}
           selected={favorite}
         />
+        {onShareCard ? <HadithAction title={t("shareCard.button")} icon="share-variant-outline" onPress={onShareCard} selected={false} /> : null}
         <HadithSharhButton book={hadith.book} number={hadith.number} variant="action" />
       </View>
       {copyError ? (
@@ -172,6 +178,8 @@ export default function HadithScreen() {
   const { store, updateStore } = useAppStore();
   const [activeCategory, setActiveCategory] = useState<HadithCategory | "الكل" | typeof FEATURED>("الكل");
   const [query, setQuery] = useState("");
+  const { t } = useLanguage();
+  const [shareCard, setShareCard] = useState<ShareCardData | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copyErrorId, setCopyErrorId] = useState<string | null>(null);
   const { id: focusParam } = useLocalSearchParams<{ id?: string }>();
@@ -261,10 +269,16 @@ export default function HadithScreen() {
               copyError={copyErrorId === hadith.id}
               onCopy={() => void copyHadith(hadith)}
               onFavorite={() => toggleFavorite(hadith)}
+              onShareCard={
+                canShareAsCard(hadith.text) && !(hadith.source && isDisputedHadith(hadith.source))
+                  ? () => setShareCard({ kind: "hadith", text: hadith.text, heading: t("shareCard.heading.hadith"), reference: formatHadithReference(hadith), subline: t("shareCard.narrator", { name: hadith.narrator }) })
+                  : undefined
+              }
             />
           );
         })}
       </View>
+      <ShareCardModal card={shareCard} onClose={() => setShareCard(null)} />
     </AppScreen>
   );
 }

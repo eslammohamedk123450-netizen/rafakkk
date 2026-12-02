@@ -9,7 +9,12 @@ import {
   QURAN_SURAHS,
 } from "@/lib/quran";
 import { getAyahTafsir, TAFSIR_SOURCE_LABEL } from "@/lib/quran/tafsir";
-import { rowDir, startAlign, writingDir } from "@/lib/i18n";
+import { khatmaStatus } from "@/lib/quran/khatma-plan";
+import { rowDir, startAlign, useLanguage, writingDir } from "@/lib/i18n";
+import { ShareCardModal } from "@/components/share-card-modal";
+import { canShareAsCard, type ShareCardData } from "@/lib/share-card";
+import { getQuranVerse } from "@/lib/quran";
+import { searchQuran, QURAN_SEARCH_MIN_CHARS } from "@/lib/quran/search";
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
@@ -24,22 +29,31 @@ function clampPage(value: number) {
 export default function QuranReaderScreen() {
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
+  const { lang, t } = useLanguage();
+  const num = (n: number) => (lang === "ar" ? arabicNumber(n) : String(n));
   const page = clampPage(store.quranReader.lastPage || 1);
   const [pageDraft, setPageDraft] = useState<string | null>(null);
   const [surahPickerVisible, setSurahPickerVisible] = useState(false);
   const [fontSize, setFontSize] = useState(27);
   const [notice, setNotice] = useState("");
+  const [shareCard, setShareCard] = useState<ShareCardData | null>(null);
+  const [searchText, setSearchText] = useState("");
+  const [foundAyah, setFoundAyah] = useState<{ surah: number; ayah: number } | null>(null);
+  const searchResult = useMemo(() => searchQuran(searchText), [searchText]);
   const [selectedAyah, setSelectedAyah] = useState<{ surah: number; ayah: number } | null>(null);
   const today = localDateKey(new Date(), store.location?.timeZone);
   const verses = useMemo(() => getQuranPage(page), [page]);
   const currentSurah = QURAN_SURAHS.find((surah) => surah.id === verses[0]?.surah);
   const pagesReadToday = store.quranReader.pagesReadByDate[today] ?? [];
   const pageIsRead = pagesReadToday.includes(page);
+  const khatma = store.khatmaPlan ? khatmaStatus(store.khatmaPlan, today, store.quranReader.pagesReadByDate) : null;
+  const khatmaPortion = khatma && !khatma.completed ? khatma.portion : null;
   const pageIsBookmarked = store.quranReader.bookmarkPage === page;
 
   const goToPage = (target: number) => {
     const nextPage = clampPage(target);
     setSelectedAyah(null);
+    setFoundAyah(null);
     setPageDraft(null);
     setNotice("");
     updateStore((current) => ({
@@ -124,6 +138,57 @@ export default function QuranReaderScreen() {
         {notice ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{notice}</Text> : null}
       </SulyCard>
 
+      {khatmaPortion ? (
+        <SulyCard style={{ gap: 6 }}>
+          <Text style={{ color: colors.gold, fontWeight: "800", textAlign: startAlign(), fontSize: 14 }}>{t("reader.khatma.title")}</Text>
+          <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 15 }}>
+            {t("khatma.fromTo", { from: num(khatmaPortion.fromPage), to: num(khatmaPortion.toPage) })}
+          </Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+            {khatma?.portionDoneToday
+              ? t("reader.khatma.done")
+              : t("reader.khatma.progress", { read: num(khatma?.portionReadToday ?? 0), total: num(khatmaPortion.pages) })}
+          </Text>
+          <SulyButton title={t("reader.khatma.goto")} secondary onPress={() => goToPage(khatmaPortion.fromPage)} />
+        </SulyCard>
+      ) : null}
+      <SulyCard>
+        <SulyInput label={t("quranSearch.label")} value={searchText} onChangeText={setSearchText} placeholder={t("quranSearch.placeholder")} returnKeyType="search" />
+        {searchText.trim().length > 0 && searchResult.total === 0 ? (
+          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>
+            {searchText.trim().length < QURAN_SEARCH_MIN_CHARS ? t("quranSearch.short") : t("quranSearch.none")}
+          </Text>
+        ) : null}
+        {searchResult.total > 0 ? (
+          <>
+            <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 13, fontWeight: "700" }}>
+              {searchResult.total > searchResult.hits.length
+                ? t("quranSearch.countMore", { n: arabicNumber(searchResult.total), shown: arabicNumber(searchResult.hits.length) })
+                : t("quranSearch.count", { n: arabicNumber(searchResult.total) })}
+            </Text>
+            <ScrollView nestedScrollEnabled style={{ maxHeight: 340 }} keyboardShouldPersistTaps="handled">
+              {searchResult.hits.map((hit) => (
+                <Pressable
+                  key={`${hit.surah}:${hit.ayah}`}
+                  onPress={() => {
+                    goToPage(hit.page);
+                    setFoundAyah({ surah: hit.surah, ayah: hit.ayah });
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={t("quranSearch.open", { surah: QURAN_SURAHS.find((x) => x.id === hit.surah)?.name ?? "", ayah: arabicNumber(hit.ayah), page: arabicNumber(hit.page) })}
+                  style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border, gap: 4 }}
+                >
+                  <Text numberOfLines={3} style={{ color: colors.text, fontFamily: "Amiri", fontSize: 19, lineHeight: 32, textAlign: "right", writingDirection: "rtl" }}>{hit.text}</Text>
+                  <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+                    {t("quranSearch.ref", { surah: QURAN_SURAHS.find((x) => x.id === hit.surah)?.name ?? "", ayah: arabicNumber(hit.ayah), page: arabicNumber(hit.page) })}
+                  </Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+          </>
+        ) : null}
+      </SulyCard>
+
       <SulyCard style={{ backgroundColor: colors.card, paddingHorizontal: 18, paddingVertical: 24 }}>
         <View style={{ alignItems: "center", marginBottom: 16, gap: 4 }}>
           <Text style={{ color: colors.text, fontWeight: "700", fontSize: 18 }}>{currentSurah?.name ?? ""}</Text>
@@ -146,7 +211,7 @@ export default function QuranReaderScreen() {
             <Text
               key={`${verse.surah}:${verse.ayah}`}
               onPress={() => setSelectedAyah(selectedAyah?.surah === verse.surah && selectedAyah.ayah === verse.ayah ? null : { surah: verse.surah, ayah: verse.ayah })}
-              style={selectedAyah?.surah === verse.surah && selectedAyah.ayah === verse.ayah ? { backgroundColor: colors.border } : undefined}
+              style={(selectedAyah?.surah === verse.surah && selectedAyah.ayah === verse.ayah) || (foundAyah?.surah === verse.surah && foundAyah.ayah === verse.ayah) ? { backgroundColor: colors.border } : undefined}
             >
               {verse.text}{" "}
               <Text style={{ color: colors.gold, fontSize: Math.round(fontSize * 0.72) }}>
@@ -164,6 +229,23 @@ export default function QuranReaderScreen() {
               {getAyahTafsir(selectedAyah.surah, selectedAyah.ayah) ?? "لا يتوفر تفسير لهذه الآية."}
             </Text>
             <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>المصدر: {TAFSIR_SOURCE_LABEL}</Text>
+            {(() => {
+              const verse = getQuranVerse(selectedAyah.surah, selectedAyah.ayah);
+              if (!verse) return null;
+              if (!canShareAsCard(verse.text)) return <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{t("shareCard.tooLong")}</Text>;
+              return (
+                <SulyButton
+                  title={t("shareCard.button")}
+                  secondary
+                  onPress={() => setShareCard({
+                    kind: "ayah",
+                    text: verse.text,
+                    heading: t("shareCard.heading.ayah"),
+                    reference: t("shareCard.ref.ayah", { surah: QURAN_SURAHS.find((x) => x.id === verse.surah)?.name ?? "", ayah: arabicNumber(verse.ayah) }),
+                  })}
+                />
+              );
+            })()}
             <Pressable onPress={() => setSelectedAyah(null)} accessibilityRole="button" style={{ alignSelf: "flex-start", padding: 6 }}>
               <Text style={{ color: colors.gold, fontWeight: "700" }}>إغلاق</Text>
             </Pressable>
@@ -204,6 +286,7 @@ export default function QuranReaderScreen() {
           </View>
         </View>
       </Modal>
+      <ShareCardModal card={shareCard} onClose={() => setShareCard(null)} />
     </AppScreen>
   );
 }

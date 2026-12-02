@@ -1,18 +1,22 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AppState, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { LiveClock } from "@/components/live-clock";
 import { WebAppNotice } from "@/components/web-app-notice";
 import { AppScreen, ScreenHeading, SectionTitle, SulyButton, SulyCard, useSulyTheme, ProgressBar } from "@/components/suly-ui";
+import { ProgressRing } from "@/components/progress-ring";
 import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
 import { calculatePrayerTimes, formatPrayerCountdown, formatPrayerTime, getNextPrayer, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
 import { formatHijriDate, gregorianToHijri } from "@/lib/hijri/umalqura";
 import { ad } from "@/lib/arabic-digits";
-import { getDailyLesson } from "@/lib/daily-lesson";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { currentDailyStreak, dailyLessonDone, getDailyLesson, markDailyLessonRead } from "@/lib/daily-lesson";
+import { forwardChevron, getLang, rowDir, startAlign, useLanguage } from "@/lib/i18n";
+import { QURAN_TOTAL_PAGES } from "@/lib/quran/khatma";
+import { khatmaStatus } from "@/lib/quran/khatma-plan";
+import { NameOfTheDayCard } from "@/components/name-of-the-day-card";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
 
@@ -20,8 +24,20 @@ export default function HomeScreen() {
   const router = useRouter();
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
+  const { lang, t } = useLanguage();
+  const num = (n: number) => (lang === "ar" ? ad(n) : String(n));
   const today = localDateKey(new Date(), store.location?.timeZone);
+  const khatmaInfo = useMemo(
+    () => (store.khatmaPlan ? khatmaStatus(store.khatmaPlan, today, store.quranReader.pagesReadByDate) : null),
+    [store.khatmaPlan, today, store.quranReader.pagesReadByDate],
+  );
   const dailyLesson = getDailyLesson(today);
+  const lessonStreak = currentDailyStreak(store.dailyLesson, today);
+  const lessonDone = dailyLessonDone(store.dailyLesson, today);
+  const openDailyLesson = () => {
+    updateStore((current) => ({ ...current, dailyLesson: markDailyLessonRead(current.dailyLesson, today) }));
+    router.push({ pathname: dailyLesson.route, params: { section: dailyLesson.sectionId, topic: dailyLesson.topicId } } as never);
+  };
   const hijriToday = gregorianToHijri(today);
   const hijriTodayLabel = hijriToday ? formatHijriDate(hijriToday) : "التاريخ خارج النطاق المدعوم";
   const todayLog = store.prayerLogs[today] ?? {};
@@ -125,21 +141,33 @@ export default function HomeScreen() {
       </Pressable>
 
       <Pressable
-        onPress={() => router.push({ pathname: dailyLesson.route, params: { section: dailyLesson.sectionId, topic: dailyLesson.topicId } } as never)}
+        onPress={openDailyLesson}
         accessibilityRole="button"
-        accessibilityLabel={`درس اليوم: ${dailyLesson.title}، من قسم ${dailyLesson.sectionTitle}`}
-        style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, gap: 10 }}
+        accessibilityLabel={t("daily.a11y", { title: dailyLesson.title, section: dailyLesson.sectionTitle })}
+        style={{ borderRadius: 16, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, padding: 14, gap: 8 }}
       >
-        <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, flex: 1 }}>
-          <MaterialCommunityIcons name={(dailyLesson.icon || "book-open-variant") as IconName} size={22} color={colors.gold} />
-          <View style={{ flex: 1, alignItems: "flex-end" }}>
-            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "700" }}>درس اليوم</Text>
-            <Text numberOfLines={1} style={{ color: colors.text, fontWeight: "700", fontSize: 14 }}>{dailyLesson.title}</Text>
-            <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 11 }}>{dailyLesson.sectionTitle}</Text>
+        <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
+            <MaterialCommunityIcons name={(dailyLesson.icon || "book-open-variant") as IconName} size={22} color={colors.gold} />
+            <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "800" }}>{t("daily.title")}</Text>
+          </View>
+          <Text style={{ color: colors.muted, fontSize: 11 }}>{t("daily.time")}</Text>
+        </View>
+        <Text style={{ color: colors.text, fontWeight: "800", fontSize: 16, textAlign: startAlign() }}>{dailyLesson.title}</Text>
+        <Text numberOfLines={4} style={{ color: colors.muted, fontSize: 13, lineHeight: 21, textAlign: startAlign() }}>{dailyLesson.snippet}</Text>
+        <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{t("daily.from", { section: dailyLesson.sectionTitle })}</Text>
+        <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+          <Text style={{ color: lessonStreak > 0 ? colors.gold : colors.muted, fontSize: 12, fontWeight: "700" }}>
+            {lessonDone ? "✓ " + t("daily.done") + " · " : ""}{lessonStreak > 0 ? t("daily.streak", { n: getLang() === "ar" ? ad(lessonStreak) : lessonStreak }) : t("daily.streak.none")}
+          </Text>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 2 }}>
+            <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "700" }}>{t("daily.open")}</Text>
+            <MaterialCommunityIcons name={forwardChevron()} size={20} color={colors.gold} />
           </View>
         </View>
-        <MaterialCommunityIcons name="chevron-left" size={22} color={colors.gold} />
       </Pressable>
+
+      <NameOfTheDayCard dateKey={today} />
 
       <SectionTitle>التسجيل السريع للصلوات</SectionTitle>
       <SulyCard style={{ padding: 12 }}>
@@ -164,6 +192,29 @@ export default function HomeScreen() {
         <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>متبقي {Math.max(0, store.quranPlan.target - quranDone)}</Text>
         <SulyButton title="متابعة الورد" secondary onPress={() => router.push("/(tabs)/quran")} />
       </SulyCard>
+
+      <Pressable onPress={() => router.push("/khatma")} accessibilityRole="button" accessibilityLabel={t("home.khatma.title")}>
+        <SulyCard style={{ backgroundColor: colors.card }}>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 14 }}>
+            <ProgressRing size={64} strokeWidth={7} progress={khatmaInfo ? khatmaInfo.read / QURAN_TOTAL_PAGES : 0} color={colors.gold} trackColor={colors.border}>
+              <Text style={{ color: colors.text, fontWeight: "900", fontSize: 13 }}>{khatmaInfo ? `${num(khatmaInfo.percent)}${lang === "ar" ? "٪" : "%"}` : ""}</Text>
+            </ProgressRing>
+            <View style={{ flex: 1, gap: 3 }}>
+              <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15, textAlign: startAlign() }}>{t("home.khatma.title")}</Text>
+              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+                {!khatmaInfo
+                  ? t("home.khatma.cta")
+                  : khatmaInfo.completed
+                    ? t("home.khatma.completed")
+                    : khatmaInfo.portion
+                      ? t("home.khatma.portion", { from: num(khatmaInfo.portion.fromPage), to: num(khatmaInfo.portion.toPage) })
+                      : t("home.khatma.cta")}
+              </Text>
+            </View>
+            <MaterialCommunityIcons name={forwardChevron()} size={22} color={colors.gold} />
+          </View>
+        </SulyCard>
+      </Pressable>
 
       <SulyCard style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <Pressable onPress={() => updateStore((current) => ({ ...current, tasbeehCounts: { ...current.tasbeehCounts, [today]: (current.tasbeehCounts[today] ?? 0) + 1 } }))} accessibilityRole="button" accessibilityLabel="زيادة عداد التسبيح" style={{ width: 58, height: 58, borderRadius: 20, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center" }}>

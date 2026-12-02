@@ -7,7 +7,8 @@ import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, useSulyTheme
 import { localDateKey, useAppStore } from "@/lib/app-store";
 import { getContentEntries, type StoredContentRecord } from "@/lib/local-db";
 import { ad } from "@/lib/arabic-digits";
-import { startAlign } from "@/lib/i18n";
+import { DuasPanel } from "@/components/duas-panel";
+import { startAlign, useLanguage } from "@/lib/i18n";
 
 const categories = [
   { id: "morning", label: "الصباح" },
@@ -57,6 +58,8 @@ export default function AdhkarScreen() {
   const { colors } = useSulyTheme();
   const today = localDateKey(new Date(), store.location?.timeZone);
   const [records, setRecords] = useState<StoredContentRecord[]>([]);
+  const { t } = useLanguage();
+  const [tab, setTab] = useState<"adhkar" | "duas">("adhkar");
   const [category, setCategory] = useState("morning");
   const [showComposer, setShowComposer] = useState(false);
   const [customTitle, setCustomTitle] = useState("");
@@ -127,6 +130,15 @@ export default function AdhkarScreen() {
           </View>
         }
       />
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        {(["adhkar", "duas"] as const).map((id) => (
+          <Pressable key={id} onPress={() => setTab(id)} accessibilityRole="button" accessibilityState={{ selected: tab === id }} style={{ flex: 1, minHeight: 44, borderRadius: 14, borderWidth: 1, borderColor: tab === id ? colors.gold : colors.border, backgroundColor: tab === id ? colors.card : "transparent", alignItems: "center", justifyContent: "center" }}>
+            <Text style={{ color: tab === id ? colors.gold : colors.text, fontWeight: "700" }}>{t(id === "adhkar" ? "adhkar.tab.adhkar" : "adhkar.tab.duas")}</Text>
+          </Pressable>
+        ))}
+      </View>
+      {tab === "duas" ? <DuasPanel /> : (
+        <>
       <SulyCard style={{ backgroundColor: colors.card }}>
         <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign(), fontSize: 17 }}>عداد التسبيح</Text>
         <Text style={{ color: colors.gold, fontSize: 34, fontWeight: "800", textAlign: "center" }}>{store.tasbeehCounts[today] ?? 0}</Text>
@@ -160,6 +172,8 @@ export default function AdhkarScreen() {
           </SulyCard>
         );
       })}
+        </>
+      )}
 
       <Modal visible={showComposer} transparent animationType="fade" onRequestClose={() => setShowComposer(false)}>
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.55)", justifyContent: "center", padding: 20 }}>

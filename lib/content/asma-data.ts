@@ -1,6 +1,7 @@
 // أسماء الله الحسنى: معاني الأسماء من شرح الخطابي في كتاب شأن الدعاء (مقتطفات حرفية من المصدر المؤرشف)، والأدلة آيات من بيانات المصحف داخل التطبيق وأحاديث من صحيح البخاري.
 import { getQuranVerse } from "../quran";
 import type { FamilyEvidence, FamilyTopic } from "./family-parents-data";
+import { ASMA_NAMES, type AsmaName } from "./asma-names";
 
 export type AsmaEntry = {
   key: number;
@@ -114,19 +115,47 @@ export const ASMA_ENTRIES: AsmaEntry[] = [
 
 const GUIDANCE = "إرشاد عام: هذه معاني الأسماء للتعلم والتأمل، وفي أي مسألة تخص العقيدة اسأل عالمًا أو دار الإفتاء المصرية.";
 
-function quranEvidence(entry: AsmaEntry): FamilyEvidence | null {
+const DIGITS = "٠١٢٣٤٥٦٧٨٩";
+function arabicNumber(value: number): string {
+  return String(value).replace(/[0-9]/g, (digit) => DIGITS[Number(digit)]);
+}
+
+export function asmaNameTopicId(num: number): string {
+  return "asma-n" + num;
+}
+
+function quranEvidence(entry: AsmaEntry, label: string): FamilyEvidence | null {
   if (!entry.quran) return null;
   const verse = getQuranVerse(entry.quran.surah, entry.quran.ayah);
   if (!verse) throw new Error("آية غير موجودة في بيانات المصحف");
-  return { type: "quran", text: verse.text, reference: entry.name + ": " + entry.quran.reference };
+  return { type: "quran", text: verse.text, reference: label + ": " + entry.quran.reference };
 }
 
-function hadithEvidence(entry: AsmaEntry): FamilyEvidence | null {
+function hadithEvidence(entry: AsmaEntry, label: string): FamilyEvidence | null {
   if (!entry.hadith) return null;
-  return { type: "hadith", text: entry.hadith.text, reference: entry.name + ": " + entry.hadith.reference, grade: "صحيح", gradeBy: "صحيح البخاري" };
+  return { type: "hadith", text: entry.hadith.text, reference: label + ": " + entry.hadith.reference, grade: "صحيح", gradeBy: "صحيح البخاري" };
 }
 
-export const ASMA_SIZES = [11, 10, 10, 10, 10, 10, 10, 10, 11];
+const ENTRY_BY_KEY = new Map(ASMA_ENTRIES.map((entry) => [entry.key, entry]));
+
+export function asmaNameExcerpts(item: AsmaName): string[] {
+  const entry = ENTRY_BY_KEY.get(item.key);
+  if (!entry) throw new Error("اسم بلا مقتطف في الشرح");
+  return item.excerpts ?? entry.excerpts;
+}
+
+function nameTopic(item: AsmaName): FamilyTopic {
+  const entry = ENTRY_BY_KEY.get(item.key)!;
+  const excerpts = asmaNameExcerpts(item);
+  return {
+    id: asmaNameTopicId(item.num),
+    title: "الاسم " + arabicNumber(item.num) + ": " + item.name,
+    icon: "star-crescent",
+    plainLesson: { text: ["«" + item.name + "»: " + excerpts.join(" "), "تأمل: " + item.reflection, GUIDANCE].join("\n\n") },
+    lesson: { text: "الاسم رقم " + arabicNumber(item.num) + " من أسماء الله الحسنى التسعة والتسعين: " + item.name + ".", reference: ASMA_SOURCE_REFERENCE },
+    items: [quranEvidence(entry, item.name), hadithEvidence(entry, item.name)].filter((evidence): evidence is FamilyEvidence => evidence !== null),
+  };
+}
 
 function buildTopics(): FamilyTopic[] {
   const topics: FamilyTopic[] = [
@@ -139,21 +168,7 @@ function buildTopics(): FamilyTopic[] {
       items: [{ type: "hadith", text: ASMA_INTRO.hadith.text, reference: ASMA_INTRO.hadith.reference, grade: "صحيح", gradeBy: "صحيح البخاري" }],
     },
   ];
-  let at = 0;
-  ASMA_SIZES.forEach((size, index) => {
-    const chunk = ASMA_ENTRIES.slice(at, at + size);
-    at += size;
-    const first = chunk[0].name;
-    const last = chunk[chunk.length - 1].name;
-    topics.push({
-      id: "asma-" + (index + 1),
-      title: "من " + first + " حتى " + last.replace("الخالق", "الْخَالِق"),
-      icon: "star-crescent",
-      plainLesson: { text: [...chunk.map((entry) => "«" + entry.name + "»: " + entry.excerpts.join(" ")), GUIDANCE].join("\n\n") },
-      lesson: { text: "الأسماء في هذا الجزء: " + chunk.map((entry) => entry.name).join("، ") + ".", reference: ASMA_SOURCE_REFERENCE },
-      items: chunk.flatMap((entry) => [quranEvidence(entry), hadithEvidence(entry)].filter((item): item is FamilyEvidence => item !== null)),
-    });
-  });
+  for (const item of ASMA_NAMES) topics.push(nameTopic(item));
   return topics;
 }
 

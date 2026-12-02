@@ -6,7 +6,8 @@ import { useRouter } from "expo-router";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { useAppStore } from "@/lib/app-store";
 import { ad } from "@/lib/arabic-digits";
-import { startAlign } from "@/lib/i18n";
+import { startAlign, t } from "@/lib/i18n";
+import { requestLocationWithExplainer } from "@/lib/permissions/guide";
 
 const KAABA_LAT = 21.422487;
 const KAABA_LON = 39.826206;
@@ -60,9 +61,9 @@ export default function QiblaScreen() {
         return;
       }
       try {
-        const permission = await Location.requestForegroundPermissionsAsync();
+        const granted = await requestLocationWithExplainer({ title: t("perm.location.dialog.title"), message: t("perm.location.dialog.body"), cancel: t("perm.later"), go: t("perm.continue") });
         if (!active) return;
-        if (permission.status !== "granted") {
+        if (!granted) {
           setPermissionReady(false);
           setSensorMessage("يلزم السماح بإذن الموقع لتحديد الشمال الحقيقي وتشغيل البوصلة.");
           return;

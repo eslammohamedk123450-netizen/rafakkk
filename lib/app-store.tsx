@@ -9,6 +9,9 @@ import { DEFAULT_PATHS_STATE, sanitizePaths, type PathsState } from "./paths/pro
 import { LEARNING_PATHS } from "./paths/data";
 
 const PATH_LENGTHS_BY_ID: Record<string, number> = Object.fromEntries(LEARNING_PATHS.map((p) => [p.id, p.steps.length]));
+import type { KhatmaPlan } from "@/lib/quran/khatma-plan";
+import { DEFAULT_JOURNAL, type JournalState } from "@/lib/journal/journal";
+import { EMPTY_GROWTH, sanitizeGrowth, type GrowthState } from "@/lib/growth/state";
 
 export type ThemeChoice = "system" | "light" | "dark";
 export type PrayerId = "fajr" | "dhuhr" | "asr" | "maghrib" | "isha";
@@ -43,6 +46,7 @@ export type AppStore = {
   };
   dhikrCounts: Record<string, Record<string, number>>;
   tasbeehCounts: Record<string, number>;
+  dailyLesson: { lastDate: string | null; streak: number; best: number };
   favorites: string[];
   customDhikr: {
     id: string;
@@ -72,6 +76,10 @@ export type AppStore = {
   fasting: FastingState;
   qada: QadaState;
   paths: PathsState;
+  khatmaPlan: KhatmaPlan | null;
+  /** دفتر الشكر والدعاء: على الجهاز فقط. */
+  journal: JournalState;
+  growth: GrowthState;
 }
 
 const defaultStore: AppStore = {
@@ -95,6 +103,7 @@ const defaultStore: AppStore = {
   quranReader: { lastPage: 1, bookmarkPage: null, pagesReadByDate: {} },
   dhikrCounts: {},
   tasbeehCounts: {},
+  dailyLesson: { lastDate: null, streak: 0, best: 0 },
   favorites: [],
   customDhikr: [],
   dhikrGoal: null,
@@ -121,6 +130,9 @@ const defaultStore: AppStore = {
   fasting: DEFAULT_FASTING_STATE,
   qada: DEFAULT_QADA_STATE,
   paths: DEFAULT_PATHS_STATE,
+  khatmaPlan: null,
+  journal: DEFAULT_JOURNAL,
+  growth: EMPTY_GROWTH,
 };
 
 const StoreContext = createContext<{
@@ -150,6 +162,9 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
           fasting: sanitizeFasting(saved.fasting),
           qada: sanitizeQada(saved.qada),
           paths: sanitizePaths(saved.paths, PATH_LENGTHS_BY_ID),
+          khatmaPlan: saved.khatmaPlan ?? null,
+          journal: { entries: Array.isArray(saved.journal?.entries) ? saved.journal.entries : [], reminder: { ...DEFAULT_JOURNAL.reminder, ...saved.journal?.reminder } },
+          growth: sanitizeGrowth(saved.growth),
           notificationPrefsVersion: saved.notificationPrefsVersion ?? 0,
           notificationPrefs: {
             ...defaultStore.notificationPrefs,

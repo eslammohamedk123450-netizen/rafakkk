@@ -43,6 +43,7 @@ const surahNames: Record<string, number> = {
   "نوح": 71,
   "العنكبوت": 29,
   "الفرقان": 25,
+      "الليل": 92,
 };
 
 describe("قصص الأنبياء والصحابة والأئمة", () => {
@@ -56,7 +57,7 @@ describe("قصص الأنبياء والصحابة والأئمة", () => {
 
   it("لكل قصة مجموعة معروفة من مجموعات الأيقونات", () => {
     const groupIds = STORY_GROUPS.map((group) => group.id);
-    expect(groupIds).toEqual(["sira", "prophets", "quran", "companions", "imams", "hadith"]);
+    expect(groupIds).toEqual(["sira", "prophets", "quran", "companions", "imams", "hadith", "sahabiyat"]);
     for (const group of STORY_GROUPS) {
       expect(group.title).not.toMatch(hasLatin);
       expect(group.icon.length).toBeGreaterThan(2);

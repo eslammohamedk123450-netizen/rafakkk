@@ -18,10 +18,8 @@ export function AutomaticLocationSetup() {
     let cancelled = false;
     const detect = async () => {
       try {
-        let permission = await Location.getForegroundPermissionsAsync();
-        if (!permission.granted && !store.location) {
-          permission = await Location.requestForegroundPermissionsAsync();
-        }
+        // لا نطلب الإذن هنا فجأة: الطلب يتم من دليل الأذونات بعد شرح السبب.
+        const permission = await Location.getForegroundPermissionsAsync();
         if (!permission.granted) return;
         const current = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
         if (cancelled) return;

@@ -66,7 +66,7 @@ const config: ExpoConfig = {
     },
     predictiveBackGestureEnabled: false,
     package: env.androidPackage,
-    permissions: ["POST_NOTIFICATIONS"],
+    permissions: ["POST_NOTIFICATIONS", "SCHEDULE_EXACT_ALARM", "USE_EXACT_ALARM"],
     blockedPermissions: [
       "android.permission.RECORD_AUDIO",
       "android.permission.SYSTEM_ALERT_WINDOW",
@@ -116,6 +116,24 @@ const config: ExpoConfig = {
       "expo-location",
       {
         locationWhenInUsePermission: "نحتاج إلى موقعك لحساب مواقيت الصلاة في مدينتك.",
+      },
+    ],
+    [
+      "react-native-android-widget",
+      {
+        widgets: [
+          {
+            name: "NextPrayer",
+            label: "الصلاة التالية",
+            description: "الصلاة التالية ووقتها والمتبقي عليها",
+            minWidth: "180dp",
+            minHeight: "110dp",
+            targetCellWidth: 3,
+            targetCellHeight: 2,
+            resizeMode: "horizontal|vertical",
+            updatePeriodMillis: 1800000,
+          },
+        ],
       },
     ],
     [

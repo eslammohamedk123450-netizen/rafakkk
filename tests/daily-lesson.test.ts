@@ -47,3 +47,37 @@ describe("درس اليوم", () => {
     }
   });
 });
+
+import { currentDailyStreak, dailyLessonDone, markDailyLessonRead } from "../lib/daily-lesson";
+
+describe("درس اليوم: المقتطف والمواظبة", () => {
+  it("لكل درس مقتطف ومرجع غير فارغين ومن نص الموضوع نفسه", () => {
+    for (const lesson of buildDailyLessonCatalog()) {
+      expect(lesson.snippet.length, lesson.topicId).toBeGreaterThan(10);
+      expect(lesson.reference.length, lesson.topicId).toBeGreaterThan(0);
+    }
+  });
+
+  it("العدّاد يبدأ بيوم ويزيد بالتتابع ولا يزيد في اليوم نفسه", () => {
+    let s = markDailyLessonRead(undefined, "2026-12-30");
+    expect(s.streak).toBe(1);
+    s = markDailyLessonRead(s, "2026-12-30");
+    expect(s.streak).toBe(1);
+    s = markDailyLessonRead(s, "2026-12-31");
+    s = markDailyLessonRead(s, "2027-01-01");
+    expect(s.streak).toBe(3);
+    expect(s.best).toBe(3);
+    expect(dailyLessonDone(s, "2027-01-01")).toBe(true);
+    expect(dailyLessonDone(s, "2027-01-02")).toBe(false);
+  });
+
+  it("ينقطع العدّاد بعد يوم فائت ويبقى أفضل رقم", () => {
+    let s = markDailyLessonRead(undefined, "2026-12-01");
+    s = markDailyLessonRead(s, "2026-12-02");
+    expect(currentDailyStreak(s, "2026-12-03")).toBe(2);
+    expect(currentDailyStreak(s, "2026-12-04")).toBe(0);
+    s = markDailyLessonRead(s, "2026-12-05");
+    expect(s.streak).toBe(1);
+    expect(s.best).toBe(2);
+  });
+});

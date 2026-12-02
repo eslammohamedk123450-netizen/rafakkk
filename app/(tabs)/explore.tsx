@@ -3,7 +3,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter, type Href } from "expo-router";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { useAppStore } from "@/lib/app-store";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
 
 type ExploreItem = {
   title: string;
@@ -17,7 +17,9 @@ type ExploreItem = {
 type ExploreGroup = { title: string; subtitle: string; icon: ExploreItem["icon"]; items: ExploreItem[] };
 
 // أقسام المزيد مجمعة تحت عناوين صغيرة ليسهل الوصول، والبحث يغطي كل الأقسام.
-const groups: ExploreGroup[] = [
+type TranslateFn = ReturnType<typeof useLanguage>["t"];
+
+const buildGroups = (t: TranslateFn): ExploreGroup[] => [
   {
     title: "القرآن والحديث والأذكار",
     subtitle: "الأحاديث والقصص والأسماء والأدعية",
@@ -27,16 +29,24 @@ const groups: ExploreGroup[] = [
     { title: "الأربعون النووية بشرح مبسط", subtitle: "اثنان وأربعون حديثًا: المعنى وما يُستفاد وكيف تطبّقه في يومك", icon: "book-open-page-variant-outline", route: "/arbaeen" },
     { title: "علوم الحديث", subtitle: "الصحيح والحسن والضعيف والجرح والتعديل وكتب الحديث ودرجاتها", icon: "check-decagram", route: "/mustalah" },
     { title: "القصص الإسلامية", subtitle: "قصص الأنبياء والسيرة والصحابة والأئمة وقصص من السنة", icon: "book-heart-outline", route: "/islamic-stories" },
-    { title: "أسماء الله الحسنى", subtitle: "معنى كل اسم مع دليله من القرآن والسنة", icon: "star-crescent", route: "/asma" },
+    { title: "أسماء الله الحسنى", subtitle: "الأسماء التسعة والتسعون، لكل اسم تأمل", icon: "star-crescent", route: "/asma" },
+    { title: t("explore.sabrStories.title"), subtitle: t("explore.sabrStories.subtitle"), icon: "heart-multiple-outline", route: "/sabr-stories" },
     { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء وأدعية المؤمنين في القرآن مع معناها من تفسير ابن كثير", icon: "message-star-outline", route: "/prophets-duas" },
     { title: "قصص القرآن من غير الأنبياء", subtitle: "قصص ليست للأنبياء: صاحب الجنتين وأصحاب الفيل وغيرهم", icon: "book-open-page-variant", route: "/qisas-quran" },
+    { title: "مسار الأطفال", subtitle: "أدعية وآداب وقصص في تبويبات للصغار", icon: "human-child", route: "/kids-track" },
     { title: "قصص للأطفال", subtitle: "قصص قصيرة بلغة بسيطة يقرؤها الأب أو الأم لأطفالهم، من القرآن والسنة", icon: "teddy-bear", route: "/kids-stories" },
     { title: "وصايا القرآن", subtitle: "وصايا لقمان والأنعام والإسراء وآداب الحجرات مع معناها من تفسير ابن كثير", icon: "script-text-outline", route: "/wasaya" },
     { title: "أذكار ودعاء المواقف", subtitle: "أذكار وأدعية لمواقف اليوم من حصن المسلم والأحاديث الصحيحة", icon: "hands-pray", route: "/situations" },
     { title: "علوم القرآن والتجويد", subtitle: "نزول القرآن وجمعه والمكي والمدني وأسباب النزول وأحكام التجويد وآداب التلاوة وفضل السور", icon: "book-open-variant", route: "/quran-sciences" },
     { title: "تعريف بسور القرآن", subtitle: "نزول كل سورة وموضوعها وفضلها مما ثبت في الصحيحين", icon: "book-open-page-variant-outline", route: "/surah-intros" },
+    { title: t("explore.tadabbur.title"), subtitle: t("explore.tadabbur.subtitle"), icon: "thought-bubble-outline", route: "/tadabbur" },
     { title: "احفظ وتعلّم", subtitle: "خطة حفظ أحاديث وأذكار وآيات بمراجعة وتذكير", icon: "brain", route: "/memorize" },
+    { title: "دفتر الشكر والدعاء", subtitle: "اكتب نعم الله عليك ودعواتك على جهازك فقط، مع تذكير بمراجعتها", icon: "notebook-heart-outline", route: "/journal" },
+    { title: "خطة الختم والورد", subtitle: "اختم المصحف على ٣٠ أو ٦٠ أو ٩٠ يومًا بورد يومي متابع من المصحف", icon: "book-check-outline", route: "/khatma" },
+    { title: "ملفي وشاراتي ودعوة صديق", subtitle: "شارات إنجازك ورابط دعوتك ورمز QR وملفك على جهازك فقط", icon: "account-heart-outline", route: "/profile" },
     { title: "معلومات سريعة", subtitle: "أرقام وحقائق من المصحف والأذكار مع اختبار قصير", icon: "lightbulb-on-outline", route: "/facts" },
+    { title: "تحديات الطاعة", subtitle: "صلة الرحم والصدقة والاستغفار وبر الوالدين لمدة ٧ أو ٣٠ يومًا بعلامة يومية وسلسلة", icon: "flag-checkered", route: "/challenges" },
+    { title: "اختبار العائلة", subtitle: "أسئلة من القرآن والسيرة والفقه الميسر بنقاط ومستويات ولاعبين متناوبين", icon: "account-group", route: "/quiz" },
     ],
   },
   {
@@ -144,6 +154,7 @@ const groups: ExploreGroup[] = [
 
 export default function ExploreScreen() {
   const router = useRouter();
+  const { t } = useLanguage();
   const { store } = useAppStore();
   const { colors } = useSulyTheme();
 
@@ -174,7 +185,7 @@ export default function ExploreScreen() {
         <MaterialCommunityIcons name="magnify" size={24} color={colors.gold} />
         <Text style={{ color: colors.muted, fontSize: 14, textAlign: startAlign(), flex: 1 }}>ابحث في الأقسام والأحاديث والقصص</Text>
       </Pressable>
-      {groups.map((group) => (
+      {buildGroups(t).map((group) => (
         <View key={group.title} style={{ gap: 10 }}>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, marginTop: 8 }}>
             <MaterialCommunityIcons name={group.icon} size={22} color={colors.gold} />
