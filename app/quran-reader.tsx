@@ -9,7 +9,8 @@ import {
   QURAN_SURAHS,
 } from "@/lib/quran";
 import { getAyahTafsir, TAFSIR_SOURCE_LABEL } from "@/lib/quran/tafsir";
-import { rowDir, startAlign, writingDir } from "@/lib/i18n";
+import { khatmaStatus } from "@/lib/quran/khatma-plan";
+import { rowDir, startAlign, useLanguage, writingDir } from "@/lib/i18n";
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 
@@ -24,6 +25,8 @@ function clampPage(value: number) {
 export default function QuranReaderScreen() {
   const { store, updateStore } = useAppStore();
   const { colors } = useSulyTheme();
+  const { lang, t } = useLanguage();
+  const num = (n: number) => (lang === "ar" ? arabicNumber(n) : String(n));
   const page = clampPage(store.quranReader.lastPage || 1);
   const [pageDraft, setPageDraft] = useState<string | null>(null);
   const [surahPickerVisible, setSurahPickerVisible] = useState(false);
@@ -35,6 +38,8 @@ export default function QuranReaderScreen() {
   const currentSurah = QURAN_SURAHS.find((surah) => surah.id === verses[0]?.surah);
   const pagesReadToday = store.quranReader.pagesReadByDate[today] ?? [];
   const pageIsRead = pagesReadToday.includes(page);
+  const khatma = store.khatmaPlan ? khatmaStatus(store.khatmaPlan, today, store.quranReader.pagesReadByDate) : null;
+  const khatmaPortion = khatma && !khatma.completed ? khatma.portion : null;
   const pageIsBookmarked = store.quranReader.bookmarkPage === page;
 
   const goToPage = (target: number) => {
@@ -123,6 +128,21 @@ export default function QuranReaderScreen() {
         </Text>
         {notice ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{notice}</Text> : null}
       </SulyCard>
+
+      {khatmaPortion ? (
+        <SulyCard style={{ gap: 6 }}>
+          <Text style={{ color: colors.gold, fontWeight: "800", textAlign: startAlign(), fontSize: 14 }}>{t("reader.khatma.title")}</Text>
+          <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 15 }}>
+            {t("khatma.fromTo", { from: num(khatmaPortion.fromPage), to: num(khatmaPortion.toPage) })}
+          </Text>
+          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+            {khatma?.portionDoneToday
+              ? t("reader.khatma.done")
+              : t("reader.khatma.progress", { read: num(khatma?.portionReadToday ?? 0), total: num(khatmaPortion.pages) })}
+          </Text>
+          <SulyButton title={t("reader.khatma.goto")} secondary onPress={() => goToPage(khatmaPortion.fromPage)} />
+        </SulyCard>
+      ) : null}
 
       <SulyCard style={{ backgroundColor: colors.card, paddingHorizontal: 18, paddingVertical: 24 }}>
         <View style={{ alignItems: "center", marginBottom: 16, gap: 4 }}>
