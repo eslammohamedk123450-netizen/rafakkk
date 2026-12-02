@@ -16,6 +16,7 @@ describe("تغطية البحث والاستكشاف", () => {
       const match = source.match(/<SectionBrowser[\s\S]*?sections=\{([A-Z0-9_]+)\}/);
       if (!match) continue;
       const route = "/" + file.replace(/\.tsx$/, "");
+      if (route === "/qisas") continue; // مخفي مؤقتًا بقرار المالك
       const entry = new RegExp(`route: "${route}", sections: ${match[1]}\\b`);
       if (!entry.test(search)) missing.push(`${route} (${match[1]})`);
     }
@@ -34,6 +35,7 @@ describe("تغطية البحث والاستكشاف", () => {
     for (const file of screens) {
       if (!/<SectionBrowser/.test(read("app/" + file))) continue;
       const route = "/" + file.replace(/\.tsx$/, "");
+      if (route === "/qisas") continue; // مخفي مؤقتًا بقرار المالك
       if (!explore.includes(`route: "${route}"`)) orphans.push(route);
     }
     expect(orphans, "شاشات لا يصل إليها المستخدم من الاستكشاف").toEqual([]);
