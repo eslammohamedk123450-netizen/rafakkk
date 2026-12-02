@@ -182,6 +182,27 @@ export function KidsArt({ kind, stroke, accent, width = 200 }: { kind: string; s
         </G>
       );
       break;
+    case "teacher":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 80 44 C 66 34 44 34 30 40 L 30 86 C 44 80 66 80 80 90 C 94 80 116 80 130 86 L 130 40 C 116 34 94 34 80 44 Z" />
+          <Path d="M 80 44 L 80 90" />
+          <Line x1={126} y1={20} x2={100} y2={46} stroke={accent} />
+          <Circle cx={128} cy={18} r={3} stroke={accent} />
+          <Line x1={24} y1={96} x2={136} y2={96} />
+        </G>
+      );
+      break;
+    case "exam":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 44 20 L 44 96 L 116 96 L 116 36 L 100 20 Z" />
+          <Path d="M 100 20 L 100 36 L 116 36" />
+          <Path d="M 56 50 L 68 62 L 92 38" stroke={accent} />
+          <Path d="M 56 76 L 104 76 M 56 86 L 92 86" />
+        </G>
+      );
+      break;
   }
   return (
     <Svg width={width} height={height} viewBox="0 0 160 110">

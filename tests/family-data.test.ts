@@ -71,13 +71,13 @@ describe("محتوى قسم الأسرة", () => {
     ]);
   });
 
-  it("يقسم قسمَا الزوجين والأبناء إلى أربعة موضوعات لكل قسم", () => {
+  it("يقسم قسمَا الزوجين والأبناء إلى موضوعات مسجلة لكل قسم", () => {
     const spouses = FAMILY_SECTIONS.find((section) => section.id === "spouses");
     const children = FAMILY_SECTIONS.find((section) => section.id === "children");
     expect(spouses?.topics).toBe(SPOUSES_TOPICS);
     expect(children?.topics).toBe(CHILDREN_TOPICS);
-    expect(SPOUSES_TOPICS).toHaveLength(4);
-    expect(CHILDREN_TOPICS).toHaveLength(4);
+    expect(SPOUSES_TOPICS).toHaveLength(6);
+    expect(CHILDREN_TOPICS).toHaveLength(6);
     const ids = [...SPOUSES_TOPICS, ...CHILDREN_TOPICS].map((topic) => topic.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const topic of [...SPOUSES_TOPICS, ...CHILDREN_TOPICS]) {
@@ -120,7 +120,7 @@ describe("محتوى قسم الأسرة", () => {
   it("يقسم قسم بر الوالدين إلى موضوعات بأيقونات وبين نصين وثمانية نصوص لكل موضوع", () => {
     const parents = FAMILY_SECTIONS.find((section) => section.id === "parents");
     expect(parents?.topics).toBe(PARENT_TOPICS);
-    expect(PARENT_TOPICS.length).toBe(6);
+    expect(PARENT_TOPICS.length).toBe(8);
     expect(new Set(PARENT_TOPICS.map((topic) => topic.id)).size).toBe(PARENT_TOPICS.length);
     for (const topic of PARENT_TOPICS) {
       expect(topic.title).not.toMatch(hasLatin);

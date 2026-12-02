@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PERSONALITIES_SECTIONS } from "../lib/content/personalities-sections";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS } from "../lib/content/personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS, FUQAHA_TOPICS, SHUARAA_TOPICS } from "../lib/content/personalities-data";
 
 // حارس قسم سير الأعلام: كل نص بين « » داخل الدروس موجود حرفيًا إما في بيانات المصحف
 // داخل التطبيق أو في النسخ المؤرشفة من صحيحي البخاري ومسلم (data/source/personalities-hadith.json).
@@ -46,11 +46,59 @@ describe("سير الأعلام والشخصيات", () => {
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("dawlatayn");
     expect(DAWLATAYN_TOPICS.map((t) => t.id)).toEqual(["muawiya", "abdul-malik", "umar-abdulaziz", "al-mansur", "harun", "al-mamun"]);
     for (const t of DAWLATAYN_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("ulama-dawlatayn");
+    expect(ULAMA_DAWLATAYN_TOPICS.map((t) => t.id)).toEqual(["hasan-basri", "al-awzai", "al-layth", "ibn-al-mubarak", "abu-yusuf"]);
+    for (const t of ULAMA_DAWLATAYN_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("andalus-mamalik");
+    expect(ANDALUS_MAMALIK_TOPICS.map((t) => t.id)).toEqual(["ibn-hazm", "al-izz", "al-nawawi", "ibn-al-qayyim", "ibn-al-nafis"]);
+    for (const t of ANDALUS_MAMALIK_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("futuhat");
+    expect(FUTUHAT_TOPICS.map((t) => t.id)).toEqual(["muhammad-qasim"]);
+    for (const t of FUTUHAT_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("tabiin");
+    expect(TABIIIN_TOPICS.map((t) => t.id)).toEqual(["ibn-sirin", "said-musayyib", "al-zuhri", "ata", "sufyan-thawri", "sufyan-uyayna"]);
+    for (const t of TABIIIN_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("muhaddithin");
+    expect(MUHADDITHIN_TOPICS.map((t) => t.id)).toEqual(["al-bukhari", "abu-dawud", "al-tirmidhi", "al-nasai", "ibn-majah"]);
+    for (const t of MUHADDITHIN_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("muarrikhun");
+    expect(MUARRIKHUN_TOPICS.map((t) => t.id)).toEqual(["al-tabari", "ibn-qutayba", "al-khatib", "al-bayhaqi", "ibn-al-jawzi", "ibn-al-athir"]);
+    for (const t of MUARRIKHUN_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("huffaz");
+    expect(HUFFAZ_TOPICS.map((t) => t.id)).toEqual(["ibn-khuzayma", "al-tahawi", "al-tabarani", "al-daraqutni", "al-baghawi", "al-mizzi"]);
+    for (const t of HUFFAZ_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("ashara");
+    expect(ASHARA_TOPICS.map((t) => t.id)).toEqual(["al-zubayr", "talha", "abdulrahman-awf", "saad-abiwaqqas", "saeed-zayd", "abu-ubayda"]);
+    for (const t of ASHARA_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("azwaj");
+    expect(AZWAJ_TOPICS.map((t) => t.id)).toEqual(["sawda", "hafsa", "zaynab-jahsh", "umm-habiba", "juwayriyya", "safiyya", "maymuna"]);
+    for (const t of AZWAJ_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("zuhhad");
+    expect(ZUHHAD_TOPICS.map((t) => t.id)).toEqual(["fudayl", "ibrahim-adham", "dawud-tai", "bishr-hafi", "maaruf-karkhi", "shaqiq-balkhi"]);
+    for (const t of ZUHHAD_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("lugha");
+    expect(LUGHA_TOPICS.map((t) => t.id)).toEqual(["al-zajjaj", "ibn-durayd", "al-mutanabbi", "ibn-sida", "ibn-zaydun", "al-hariri"]);
+    for (const t of LUGHA_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("aalam");
+    expect(AALAM_TOPICS.map((t) => t.id)).toEqual(["qadi-iyad", "baqi-makhlad", "al-baladhuri", "al-imad-asbahani", "al-suhrawardi", "ibn-al-adim"]);
+    for (const t of AALAM_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("nujaba");
+    expect(NUJABA_TOPICS.map((t) => t.id)).toEqual(["abu-al-darda", "muadh-jabal", "ibn-masud", "zayd-thabit", "hudhayfa", "abu-dharr"]);
+    for (const t of NUJABA_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("ruwat");
+    expect(RUWAT_TOPICS.map((t) => t.id)).toEqual(["anas-malik", "abu-musa", "ibn-umar", "ibn-abbas", "abu-said", "jabir"]);
+    for (const t of RUWAT_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("fuqaha-sabaa");
+    expect(FUQAHA_TOPICS.map((t) => t.id)).toEqual(["said-musayyib", "urwa-zubayr", "qasim-muhammad", "ubaydullah-utba", "kharija-zayd", "sulayman-yasar", "abubakr-abdurrahman"]);
+    for (const t of FUQAHA_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("shuaraa");
+    expect(SHUARAA_TOPICS.map((t) => t.id)).toEqual(["kaab-malik", "ibn-rawaha", "kaab-zuhayr"]);
+    for (const t of SHUARAA_TOPICS) expect(t.lecture, t.id).toBeDefined();
   });
 
   it("كل اقتباس بين « » موجود حرفيًا في المصحف أو في نسخ البخاري ومسلم المؤرشفة", () => {
     let quotes = 0;
-    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS]) {
+    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS, ...ULAMA_DAWLATAYN_TOPICS, ...ANDALUS_MAMALIK_TOPICS, ...TABIIIN_TOPICS, ...MUHADDITHIN_TOPICS, ...FUTUHAT_TOPICS, ...MUARRIKHUN_TOPICS, ...HUFFAZ_TOPICS, ...ASHARA_TOPICS, ...AZWAJ_TOPICS, ...ZUHHAD_TOPICS, ...LUGHA_TOPICS, ...AALAM_TOPICS, ...NUJABA_TOPICS, ...RUWAT_TOPICS, ...FUQAHA_TOPICS, ...SHUARAA_TOPICS]) {
       const texts = [t.lecture!.intro ?? "", ...t.lecture!.chapters.flatMap((c) => [c.title, ...c.paragraphs])];
       for (const text of texts) {
         for (const m of text.matchAll(QUOTE)) {
@@ -65,7 +113,7 @@ describe("سير الأعلام والشخصيات", () => {
   });
 
   it("المصادر المذكورة من البخاري ومسلم لها نسخة مؤرشفة", () => {
-    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS]) {
+    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS, ...ULAMA_DAWLATAYN_TOPICS, ...ANDALUS_MAMALIK_TOPICS, ...TABIIIN_TOPICS, ...MUHADDITHIN_TOPICS, ...FUTUHAT_TOPICS, ...MUARRIKHUN_TOPICS, ...HUFFAZ_TOPICS, ...ASHARA_TOPICS, ...AZWAJ_TOPICS, ...ZUHHAD_TOPICS, ...LUGHA_TOPICS, ...AALAM_TOPICS, ...NUJABA_TOPICS, ...RUWAT_TOPICS, ...FUQAHA_TOPICS, ...SHUARAA_TOPICS]) {
       for (const s of t.lecture!.sources) {
         if (s.startsWith("صحيح البخاري") || s.startsWith("صحيح مسلم")) {
           expect(HADITH.items[s], `${t.id}: ${s}`).toBeDefined();

@@ -26,13 +26,13 @@ function anchors(text: string, size = 3): Set<string> {
 const sentences = (t: string) => t.split(/[.!؟?\n:]+/).map((s) => s.trim()).filter((s) => s.length > 0);
 const ATTRIBUTION = /(قال الله|قال تعالى|قال النبي|قال رسول|روي|رواه|أمر الله|نهى الله|حرم الله|أوجب الله|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه)/;
 const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال النبي|قال رسول|رواه|روي عن|حرم الله|أوجب الله|حلال|حرام|واجب شرعًا|فرض عليك|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|تفسير)/;
-const SOURCE_KEY: Record<string, string[]> = {"quran-ala-mawta": ["dar-12527"], "ghusl-kafan": ["dar-17356"], "janaza-prayer": ["dar-17767"], "dafn": ["dar-17042"], "condolence": ["dar-17874"], "condolence-food": ["dar-13223"], "ihdad": ["dar-13047"], "grave-visit": ["dar-13492"], "benefit-dead": ["dar-18345"], "death-truth": ["ik-3-185"], "grave-life": ["dar-11399"], "mizan": ["ik-101-6"], "tawba": ["dar-11450"], "tawakkul": ["dar-art-5007"], "shukr": ["dar-art-5220"], "ikhlas": ["dar-art-5018"], "dhikr": ["ik-13-28"]};
+const SOURCE_KEY: Record<string, string[]> = {"adab-janaza": ["dar-17522"], "naql-mayt": ["dar-11416"], "salat-ghaib": ["dar-16704"], "quran-ala-mawta": ["dar-12527"], "ghusl-kafan": ["dar-17356"], "janaza-prayer": ["dar-17767"], "dafn": ["dar-17042"], "condolence": ["dar-17874"], "condolence-food": ["dar-13223"], "ihdad": ["dar-13047"], "grave-visit": ["dar-13492"], "benefit-dead": ["dar-18345"], "death-truth": ["ik-3-185"], "grave-life": ["dar-11399"], "mizan": ["ik-101-6"], "tawba": ["dar-11450"], "tawakkul": ["dar-art-5007"], "shukr": ["dar-art-5220"], "ikhlas": ["dar-art-5018"], "dhikr": ["ik-13-28"]};
 const ART = ["hands", "rinse", "face", "arms", "head", "ears", "feet", "pour", "wash", "earth", "pray"];
 
 describe("الجنائز والآخرة وأحوال القلب", () => {
-  it("القسم مسجل وفيه سبعة عشر موضوعًا موزعة على ثلاثة أقسام، والخطوات نصوص حرفية من الأحاديث المؤرشفة ولها رسوم معروفة", () => {
+  it("القسم مسجل وفيه تسعة عشر موضوعًا موزعة على ثلاثة أقسام، والخطوات نصوص حرفية من الأحاديث المؤرشفة ولها رسوم معروفة", () => {
     expect(AFTERLIFE_SECTIONS.length).toBe(3);
-    expect(AFTERLIFE_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(17);
+    expect(AFTERLIFE_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(20);
     for (const topic of AFTERLIFE_TOPICS) {
       for (const step of topic.steps ?? []) {
         expect(ART, step.title).toContain(step.art);

@@ -42,13 +42,23 @@ const SOURCE_KEY: Record<string, string[]> = {
   "salat-al-duha": ["dar-20135", "dar-18032"],
   "shak-waqt": ["dar-22009"],
   "witr-naqd": ["dar-21574"],
+  "eid-prayer": ["dar-18445"],
+  "ghusl-jumua": ["dar-17473"],
+  "sujud-dua": ["dar-12854"],
+  "jam-matar": ["dar-17678"],
+  "tabkir-jumua": ["dar-19994"],
+  "insat-khutba": ["dar-21862"],
+  "qasr-bidaya": ["dar-18697"],
+  "ziyarat-qubur-jumua": ["dar-17289"],
+  "salat-kusuf": ["dar-17674"],
+  "qunut-fajr": ["dar-16423"],
 };
 
 describe("الصلاة تفصيليًا", () => {
   it("القسم مسجل وفيه خمسة عشر موضوعًا موزعة على أربعة أقسام", () => {
-    expect(PRAYER_DETAIL_TOPICS.map((t) => t.id)).toEqual(["sahw-shak", "qasr", "jam", "sick-prayer", "jumua", "jamaa", "masbooq", "rawatib", "tumanina", "transport", "sujud-tilawa", "makraoh-times", "salat-al-duha", "shak-waqt", "witr-naqd"]);
+    expect(PRAYER_DETAIL_TOPICS.map((t) => t.id)).toEqual(["sahw-shak", "qasr", "jam", "sick-prayer", "jumua", "jamaa", "masbooq", "rawatib", "tumanina", "transport", "sujud-tilawa", "makraoh-times", "salat-al-duha", "shak-waqt", "witr-naqd", "eid-prayer", "ghusl-jumua", "sujud-dua", "jam-matar", "tabkir-jumua", "insat-khutba", "qasr-bidaya", "ziyarat-qubur-jumua", "salat-kusuf", "qunut-fajr"]);
     expect(PRAYER_DETAIL_SECTIONS.length).toBe(4);
-    expect(PRAYER_DETAIL_SECTIONS.reduce((n, sec) => n + (sec.topics?.length ?? 0), 0)).toBe(15);
+    expect(PRAYER_DETAIL_SECTIONS.reduce((n, sec) => n + (sec.topics?.length ?? 0), 0)).toBe(25);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {

@@ -75,7 +75,7 @@ describe("قسم أحكام المرأة", () => {
   });
 
   it("أرقام صحيح مسلم هي أرقام عبد الباقي المعروفة", () => {
-    const expected = new Set(["٣٣٥", "١١٤٦"]);
+    const expected = new Set(["٣٣٥", "١١٤٦", "٣٣٤", "٨٩٠", "١٤٤٤", "١٤٨٤"]);
     const got = WOMEN_TOPICS.flatMap((t) => t.items).filter((i) => /صحيح مسلم/.test(i.reference ?? ""));
     expect(got.length).toBe(expected.size);
     for (const i of got) expect(expected.has((i.reference ?? "").replace("صحيح مسلم، حديث ", "")), i.reference).toBe(true);

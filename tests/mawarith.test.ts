@@ -34,12 +34,19 @@ const SOURCE_KEY: Record<string, string[]> = {
   barriers: ["dar-15931", "dar-12257"],
   grandfather: ["dar-11691", "dar-14058"],
   willreq: ["dar-16352"],
+  wasiyya: ["dar-17869"],
+  waqf: ["dar-17274"],
+  awl: ["dar-13985"],
+  hajb: ["dar-15909"],
+  jadda: ["dar-14595"],
+  arham: ["dar-14923", "dar-12241"],
+  dayn: ["dar-13992"],
 };
 
 describe("شرح المواريث", () => {
-  it("القسم مسجل وفيه سبعة مواضيع", () => {
-    expect(MAWARITH_SECTIONS[0].topics?.length).toBe(7);
-    expect(MAWARITH_TOPICS.map((t) => t.id)).toEqual(["certain", "wisdom", "order", "deprive", "barriers", "grandfather", "willreq"]);
+  it("القسم مسجل وفيه أربعة عشر موضوعًا", () => {
+    expect(MAWARITH_SECTIONS[0].topics?.length).toBe(14);
+    expect(MAWARITH_TOPICS.map((t) => t.id)).toEqual(["certain", "wisdom", "order", "deprive", "barriers", "grandfather", "willreq", "wasiyya", "waqf", "awl", "hajb", "jadda", "arham", "dayn"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {

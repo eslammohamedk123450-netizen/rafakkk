@@ -59,13 +59,18 @@ const SOURCE_KEY: Record<string, string[]> = {
   "qatra-ayn": ["dar-12483"],
   "jumua-sawm": ["dar-19559"],
   "hijama-dam": ["dar-13036"],
+  "dukhan": ["dar-21802"],
+  "bakhakh": ["dar-18348"],
+  "madmada": ["dar-18354"],
+  "baqaya": ["dar-21748"],
+  "imsak-time": ["dar-18374", "dar-15916"], "fadl-sawm": ["dar-16798", "dar-20370"], "yaum-shakk": ["dar-16796", "dar-12667"], "shaaban-sawm": ["dar-22462"], "balal": ["dar-20170"], "sawm-dawud": ["dar-19651"], "ithnayn-khamis": ["dar-19840"],
 };
 
 describe("رمضان والصيام والأعياد", () => {
   it("القسم مسجل وفيه اثنان وثلاثون موضوعًا في خمسة مجالات", () => {
     expect(RAMADAN_SECTIONS.length).toBe(5);
-    expect(RAMADAN_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(32);
-    expect(RAMADAN_TOPICS.map((t) => t.id)).toEqual(["niyyah", "mufattirat", "sick-traveler", "qada-fidya", "intentional", "suhoor", "taraweeh", "qiyam-khatm", "qadr", "itikaf", "zakat-fitr", "eid-prayer", "takbeer", "eid-adab", "udhiya-hukm", "udhiya-shurut", "shawwal", "arafah", "traveler", "traveler-start", "ashura", "white-days", "nafl-qada", "siwak-fursha", "huqan", "tabarrud", "hayd", "hamil-murdi", "qay-balgham", "qatra-ayn", "jumua-sawm", "hijama-dam"]);
+    expect(RAMADAN_SECTIONS.flatMap((s) => s.topics ?? []).length).toBe(43);
+    expect(RAMADAN_TOPICS.map((t) => t.id)).toEqual(["niyyah", "mufattirat", "sick-traveler", "qada-fidya", "intentional", "suhoor", "taraweeh", "qiyam-khatm", "qadr", "itikaf", "zakat-fitr", "eid-prayer", "takbeer", "eid-adab", "udhiya-hukm", "udhiya-shurut", "shawwal", "arafah", "traveler", "traveler-start", "ashura", "white-days", "nafl-qada", "siwak-fursha", "huqan", "tabarrud", "hayd", "hamil-murdi", "qay-balgham", "qatra-ayn", "jumua-sawm", "hijama-dam", "dukhan", "bakhakh", "madmada", "baqaya", "balal", "imsak-time", "fadl-sawm", "yaum-shakk", "shaaban-sawm", "sawm-dawud", "ithnayn-khamis"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {

@@ -61,9 +61,15 @@ export function LectureArt({ kind, stroke, accent, width = 220 }: { kind: string
       break;
     case "swords":
       body = (
-        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinecap="round">
-          <Line x1={40} y1={24} x2={110} y2={88} /><Line x1={120} y1={24} x2={50} y2={88} />
-          <Line x1={96} y1={74} x2={112} y2={64} stroke={accent} /><Line x1={64} y1={74} x2={48} y2={64} stroke={accent} />
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">
+          <Path d="M 42 22 L 106 84 L 100 90 L 38 28 Z" />
+          <Path d="M 118 22 L 54 84 L 60 90 L 122 28 Z" />
+          <Line x1={94} y1={78} x2={110} y2={94} stroke={stroke} />
+          <Line x1={66} y1={78} x2={50} y2={94} stroke={stroke} />
+          <Line x1={88} y1={84} x2={100} y2={72} stroke={accent} strokeWidth={4} />
+          <Line x1={72} y1={84} x2={60} y2={72} stroke={accent} strokeWidth={4} />
+          <Circle cx={112} cy={96} r={3.5} stroke={accent} />
+          <Circle cx={48} cy={96} r={3.5} stroke={accent} />
         </G>
       );
       break;
@@ -163,11 +169,15 @@ export function LectureArt({ kind, stroke, accent, width = 220 }: { kind: string
       break;
     case "rivers":
       body = (
-        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinecap="round">
-          <Path d="M 8 26 C 40 16 58 46 80 56 C 102 66 124 40 152 30" />
-          <Path d="M 8 92 C 40 98 58 70 80 56 C 102 42 124 74 152 84" />
-          <Circle cx={80} cy={56} r={11} stroke={accent} /><Circle cx={80} cy={56} r={3} stroke={accent} />
-          <Path d="M 30 12 L 30 4 M 124 106 L 124 98" />
+        <G fill="none" stroke={accent} strokeLinecap="round">
+          <Path d="M 10 30 C 34 22 52 34 66 46 C 72 51 76 54 80 56" strokeWidth={7} />
+          <Path d="M 10 86 C 34 92 54 80 68 66 C 73 61 76 58 80 56" strokeWidth={7} />
+          <Path d="M 80 56 C 98 64 122 66 150 60" strokeWidth={9} />
+          <Path d="M 16 24 C 34 18 50 28 62 40" stroke={stroke} strokeWidth={1.6} opacity={0.7} />
+          <Path d="M 16 92 C 34 97 52 86 64 74" stroke={stroke} strokeWidth={1.6} opacity={0.7} />
+          <Path d="M 88 52 C 104 58 124 60 146 55" stroke={stroke} strokeWidth={1.6} opacity={0.7} />
+          <Circle cx={80} cy={56} r={5} stroke={stroke} strokeWidth={2.5} fill="#FFFFFF" />
+          <Path d="M 24 14 L 24 6 M 132 96 L 132 88" stroke={stroke} strokeWidth={2.5} />
         </G>
       );
       break;

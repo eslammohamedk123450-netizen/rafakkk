@@ -4,7 +4,10 @@ import { RELIGIONS_LECTURES as L1 } from "../lib/content/religions-lectures";
 import { RELIGIONS_LECTURES_2 } from "../lib/content/religions-lectures-2";
 import { RELIGIONS_LECTURES_3 } from "../lib/content/religions-lectures-3";
 import { RELIGIONS_LECTURES_4 } from "../lib/content/religions-lectures-4";
-const RELIGIONS_LECTURES = [...L1, ...RELIGIONS_LECTURES_2, ...RELIGIONS_LECTURES_3, ...RELIGIONS_LECTURES_4];
+import { RELIGIONS_LECTURES_5 } from "../lib/content/religions-lectures-5";
+import { RELIGIONS_LECTURES_6 } from "../lib/content/religions-lectures-6";
+import { RELIGIONS_LECTURES_7 } from "../lib/content/religions-lectures-7";
+const RELIGIONS_LECTURES = [...L1, ...RELIGIONS_LECTURES_2, ...RELIGIONS_LECTURES_3, ...RELIGIONS_LECTURES_4, ...RELIGIONS_LECTURES_5, ...RELIGIONS_LECTURES_6, ...RELIGIONS_LECTURES_7];
 
 // كل فقرة في دروس الأديان مقتطف حرفي متصل من نص الشهرستاني المؤرشف.
 const SOURCES: Record<string, string> = JSON.parse(readFileSync(new URL("../data/source/religions-lecture-sources.json", import.meta.url), "utf8"));

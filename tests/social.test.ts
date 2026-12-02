@@ -26,14 +26,14 @@ function anchors(text: string, size = 3): Set<string> {
 const sentences = (t: string) => t.split(/[.!؟?\n:]+/).map((s) => s.trim()).filter((s) => s.length > 0);
 const ATTRIBUTION = /(قال الله|قال تعالى|قال النبي|قال رسول|روي|رواه|أمر الله|نهى الله|حرم الله|أوجب الله|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه)/;
 const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال النبي|قال رسول|رواه|روي عن|حرم الله|أوجب الله|حلال|حرام|واجب شرعًا|فرض عليك|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|تفسير)/;
-const SOURCE_KEY: Record<string, string[]> = { "privacy-blackmail": ["dar-17133", "dar-24475", "dar-17736"], neighbors: ["dar-14485"], "colleagues-bullying": ["dar-17736"], music: ["dar-11420", "dar-17376", "dar-17313"], sabr: ["dar-4480"], "kids-duty": ["dar-17527", "dar-14441"] };
+const SOURCE_KEY: Record<string, string[]> = { "privacy-blackmail": ["dar-17133", "dar-24475", "dar-17736"], music: ["dar-11420", "dar-17376", "dar-17313"], sabr: ["dar-4480"], "kids-duty": ["dar-17527", "dar-14441"] };
 const ART = ["hands", "rinse", "face", "arms", "head", "ears", "feet", "pour", "wash", "earth", "pray"];
 
 describe("الجيران والزملاء والمجتمع", () => {
   it("الأقسام مسجلة وفيها اثني عشر موضوعًا، والخطوات نصوص حرفية من الأحاديث المؤرشفة ولها رسوم معروفة", () => {
     expect(FAMILY_SECTIONS.find((x) => x.id === "social")?.topics?.length).toBeGreaterThanOrEqual(6);
-    expect(FAMILY_SECTIONS.find((x) => x.id === "social")?.topics?.slice(0, 6).map((x) => x.id)).toEqual(SOCIAL_TOPICS.map((x) => x.id));
-    expect(SOCIAL_TOPICS.length).toBe(6);
+    expect(FAMILY_SECTIONS.find((x) => x.id === "social")?.topics?.slice(0, 4).map((x) => x.id)).toEqual(SOCIAL_TOPICS.map((x) => x.id));
+    expect(SOCIAL_TOPICS.length).toBe(4);
     for (const topic of SOCIAL_TOPICS) {
       for (const step of topic.steps ?? []) {
         expect(ART, step.title).toContain(step.art);

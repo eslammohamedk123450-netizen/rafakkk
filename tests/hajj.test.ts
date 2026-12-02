@@ -139,17 +139,38 @@ const SOURCE_KEY: Record<string, string[]> = {
   "fadl-makka": ["dar-19162"],
   "rakataa-tawaf": ["dar-18702"],
   "miqat-madina": ["dar-23958"],
+  "ihram-makka": ["dar-21699"],
+  "ihram-qabl-miqat": ["dar-16108"],
+  "miqat-niyaba": ["dar-23255"],
+  "hadiri-haram": ["dar-20681"],
   "qudum-arafa": ["dar-18817"],
   "tawaf-adwar": ["dar-18881"],
   "mal-ghayr": ["dar-11359"],
   "hajjatan": ["dar-23257"],
-  "hajj-umra-maytan": ["dar-20563"]
+  "hajj-umra-maytan": ["dar-20563"],
+  "umra-awqat": ["dar-19419"],
+  "umra-arkan": ["dar-20047"],
+  "mutamatti-bayn": ["dar-20684"],
+  "takrar-umra": ["dar-12703"],
+  "umra-baad-hajj": ["dar-20833"],
+  "tamattu-niyaba": ["dar-14339"],
+  "istitaa": ["dar-19630"],
+  "ziyarat-madina": ["dar-17257"],
+  "mawaqit": ["dar-23944"],
+  "hikam-hajj": ["dar-20554"],
+  "adab-hajj": ["dar-17243"],
+  "udhiya": ["dar-13002"],
+  "qasr-hajj": ["dar-16078"],
+  "tamattu-inqitaa": ["dar-20664"],
+  "taghyir-nusuk": ["dar-20822"],
+  "wada-haid": ["dar-20832"],
+  "anwaa-tawaf": ["dar-18882"]
 };
 
 describe("الحج والعمرة والمناسك", () => {
   it("القسم مسجل وفيه كل المواضيع", () => {
-    expect(HAJJ_SECTIONS.reduce((n, s) => n + (s.topics?.length ?? 0), 0)).toBe(44);
-    expect(HAJJ_TOPICS.map((t) => t.id)).toEqual(["types", "tarwiya", "arafa-day", "muzdalifa-steps", "nahr-day", "tashreeq", "umra-hukm", "umra-sunan", "ihram-clothes", "talbiya", "mahzurat", "tawaf", "tawaf-wajibat", "sai", "crowd", "wuquf", "mabit", "tawkil", "missed-ramy", "hady-time", "hady-eat", "tahallul", "wada", "fidya-time", "nasi", "cover-head", "multi-kaffara", "niqab", "hayd-tawaf", "shak", "safar", "hair", "niyaba", "loan", "ramy-sabaa", "ghusl-ihram", "fadl-makka", "rakataa-tawaf", "miqat-madina", "qudum-arafa", "tawaf-adwar", "mal-ghayr", "hajjatan", "hajj-umra-maytan"]);
+    expect(HAJJ_SECTIONS.reduce((n, s) => n + (s.topics?.length ?? 0), 0)).toBe(65);
+    expect(HAJJ_TOPICS.map((t) => t.id)).toEqual(["types", "tarwiya", "arafa-day", "muzdalifa-steps", "nahr-day", "tashreeq", "umra-hukm", "umra-sunan", "ihram-clothes", "talbiya", "mahzurat", "tawaf", "tawaf-wajibat", "sai", "crowd", "wuquf", "mabit", "tawkil", "missed-ramy", "hady-time", "hady-eat", "tahallul", "wada", "fidya-time", "nasi", "cover-head", "multi-kaffara", "niqab", "hayd-tawaf", "shak", "safar", "hair", "niyaba", "loan", "ramy-sabaa", "ghusl-ihram", "fadl-makka", "rakataa-tawaf", "miqat-madina", "qudum-arafa", "tawaf-adwar", "mal-ghayr", "hajjatan", "hajj-umra-maytan", "umra-awqat", "umra-arkan", "mutamatti-bayn", "takrar-umra", "umra-baad-hajj", "tamattu-niyaba", "istitaa", "ziyarat-madina", "mawaqit", "hikam-hajj", "adab-hajj", "udhiya", "qasr-hajj", "tamattu-inqitaa", "taghyir-nusuk", "wada-haid", "anwaa-tawaf", "ihram-makka", "ihram-qabl-miqat", "miqat-niyaba", "hadiri-haram"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {

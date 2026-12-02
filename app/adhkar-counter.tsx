@@ -1,0 +1,165 @@
+import { useMemo, useState } from "react";
+import { Pressable, Text, View } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import {
+  AppScreen,
+  ProgressBar,
+  ScreenHeading,
+  SectionTitle,
+  SulyButton,
+  SulyCard,
+  SulyInput,
+  useSulyTheme,
+} from "@/components/suly-ui";
+import { useAppStore, localDateKey } from "@/lib/app-store";
+import { ad } from "@/lib/arabic-digits";
+import {
+  CUSTOM_GOAL_MAX_TARGET,
+  DAILY_ADHKAR_GOALS,
+  countFor,
+  doneGoalsCount,
+  incrementCount,
+  isGoalDone,
+  makeCustomGoal,
+  remainingFor,
+  resetCount,
+  type DhikrGoal,
+} from "@/lib/adhkar/counter";
+
+const CUSTOM_CATEGORY = "adhkar-counter-goal";
+
+function GoalCard({ goal, counts, onTap, onReset, onRemove }: {
+  goal: DhikrGoal;
+  counts: Record<string, number>;
+  onTap: () => void;
+  onReset: () => void;
+  onRemove?: () => void;
+}) {
+  const { colors } = useSulyTheme();
+  const count = countFor(counts, goal.id);
+  const done = isGoalDone(counts, goal);
+  const remaining = remainingFor(counts, goal);
+  return (
+    <SulyCard>
+      <View style={{ flexDirection: "row-reverse", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+        <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right", flex: 1 }}>{goal.title}</Text>
+        {done ? (
+          <View style={{ flexDirection: "row-reverse", alignItems: "center", gap: 4 }}>
+            <MaterialCommunityIcons name="check-circle" size={18} color={colors.gold} />
+            <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800" }}>تمّ بحمد الله</Text>
+          </View>
+        ) : null}
+      </View>
+      <Text style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: "right", fontFamily: "Amiri" }}>{goal.phrase}</Text>
+      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 22, textAlign: "right", fontFamily: "Amiri" }}>{goal.reference}</Text>
+      <ProgressBar value={Math.min(count, goal.target)} max={goal.target} color={colors.gold} />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={"عدّاد " + goal.title}
+        onPress={onTap}
+        style={({ pressed }) => ({
+          backgroundColor: done ? colors.gold : colors.card,
+          borderColor: colors.gold,
+          borderWidth: 1.5,
+          borderRadius: 18,
+          paddingVertical: 18,
+          alignItems: "center",
+          gap: 4,
+          opacity: pressed ? 0.75 : 1,
+        })}
+      >
+        <Text style={{ color: done ? colors.background : colors.gold, fontSize: 30, fontWeight: "900" }}>
+          {ad(count)} / {ad(goal.target)}
+        </Text>
+        <Text style={{ color: done ? colors.background : colors.muted, fontSize: 13, fontFamily: "Amiri" }}>
+          {done ? "أتممت الهدف، ويمكنك الاستمرار" : "المس هنا بعد كل مرة، تبقّى " + ad(remaining)}
+        </Text>
+      </Pressable>
+      <View style={{ flexDirection: "row-reverse", gap: 16 }}>
+        <Pressable accessibilityRole="button" onPress={onReset}>
+          <Text style={{ color: colors.muted, fontSize: 13, fontWeight: "700" }}>إعادة من الصفر</Text>
+        </Pressable>
+        {onRemove ? (
+          <Pressable accessibilityRole="button" onPress={onRemove}>
+            <Text style={{ color: colors.muted, fontSize: 13, fontWeight: "700" }}>حذف الهدف</Text>
+          </Pressable>
+        ) : null}
+      </View>
+    </SulyCard>
+  );
+}
+
+export default function AdhkarCounterScreen() {
+  const { colors } = useSulyTheme();
+  const { store, updateStore } = useAppStore();
+  const [phrase, setPhrase] = useState("");
+  const [target, setTarget] = useState("");
+  const today = localDateKey();
+
+  const customGoals = useMemo<DhikrGoal[]>(() =>
+    store.customDhikr
+      .filter((item) => item.category === CUSTOM_CATEGORY)
+      .map((item) => ({ id: item.id, title: item.title, phrase: item.body, target: item.target, reference: "هدف مخصص أضفته بنفسك", custom: true })),
+  [store.customDhikr]);
+  const goals = useMemo(() => [...DAILY_ADHKAR_GOALS, ...customGoals], [customGoals]);
+  const counts = store.dhikrCounts[today] ?? {};
+  const doneCount = doneGoalsCount(counts, goals);
+
+  const writeCounts = (next: Record<string, number>) =>
+    updateStore((current) => ({ ...current, dhikrCounts: { ...current.dhikrCounts, [today]: next } }));
+
+  const addCustom = () => {
+    const parsedTarget = Number(target.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))));
+    const goal = makeCustomGoal(String(Date.now()), phrase, parsedTarget);
+    if (!goal) return;
+    updateStore((current) => ({
+      ...current,
+      customDhikr: [...current.customDhikr, { id: goal.id, title: goal.title, body: goal.phrase, target: goal.target, category: CUSTOM_CATEGORY }],
+    }));
+    setPhrase("");
+    setTarget("");
+  };
+
+  return (
+    <AppScreen>
+      <ScreenHeading
+        title="عدّاد الأذكار اليومي"
+        subtitle="أهداف يومية من السنة الصحيحة بعدّاد يلمسه إصبعك، ويصفَّر كل يوم من تلقاء نفسه."
+        showBack
+      />
+      <SulyCard>
+        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: "right", fontFamily: "Amiri" }}>
+          أتممت اليوم {ad(doneCount)} من {ad(goals.length)} أهداف
+        </Text>
+        <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 24, textAlign: "right", fontFamily: "Amiri" }}>
+          الأعداد مأخوذة من أحاديث صحيحة مذكورة مراجعها تحت كل ذكر، والزيادة على الهدف مستحبة ولا تُحسب نقصًا.
+        </Text>
+      </SulyCard>
+
+      <SectionTitle>أهداف اليوم</SectionTitle>
+      {goals.map((goal) => (
+        <GoalCard
+          key={goal.id}
+          goal={goal}
+          counts={counts}
+          onTap={() => writeCounts(incrementCount(counts, goal.id))}
+          onReset={() => writeCounts(resetCount(counts, goal.id))}
+          onRemove={goal.custom ? () => updateStore((current) => ({
+            ...current,
+            customDhikr: current.customDhikr.filter((item) => item.id !== goal.id),
+          })) : undefined}
+        />
+      ))}
+
+      <SectionTitle>هدف مخصص</SectionTitle>
+      <SulyCard>
+        <SulyInput label="نص الذكر" value={phrase} onChangeText={setPhrase} placeholder="مثال: اللهم صلِّ على محمد" />
+        <SulyInput label={"الهدف اليومي (من ١ إلى " + ad(CUSTOM_GOAL_MAX_TARGET) + ")"} value={target} onChangeText={setTarget} placeholder="مثال: ١٠٠" keyboardType="number-pad" />
+        <SulyButton title="أضِف الهدف" onPress={addCustom} disabled={!phrase.trim() || !target.trim()} />
+        <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 22, textAlign: "right", fontFamily: "Amiri" }}>
+          الهدف المخصص نصٌّ تضيفه بنفسك ولم تتم مراجعته كمصدر ديني.
+        </Text>
+      </SulyCard>
+    </AppScreen>
+  );
+}

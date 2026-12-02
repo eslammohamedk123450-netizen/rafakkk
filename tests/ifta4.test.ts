@@ -38,10 +38,21 @@ describe("المجتمع والصحة: دروس من فتاوى مسماة", () 
     const elderly = FAMILY_SECTIONS.find((x) => x.id === "elderly");
     expect(elderly?.topics?.length).toBe(ELDERS_TOPICS.length);
     expect(new Set(IFTA_TOPICS.map((t) => t.id)).size).toBe(IFTA_TOPICS.length);
+    const normDigits = (v: string) => v.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
     for (const topic of IFTA_TOPICS) {
       expect(topic.items.length + 0, topic.id).toBeGreaterThan(0);
-      expect(topic.lesson.reference, topic.id).toMatch(/^دار الإفتاء المصرية، فتوى رقم [٠-٩]+ بعنوان «.+» بتاريخ /);
+      expect(topic.lesson.reference, topic.id).toMatch(/^دار الإفتاء المصرية، فتوى (رقم [٠-٩]+ )?بعنوان «.+» بتاريخ /);
       expect(topic.lesson.text, topic.id).not.toMatch(/الإفتاء|[A-Za-z]/);
+      const m = topic.lesson.reference.match(/^دار الإفتاء المصرية، فتوى (?:رقم ([٠-٩]+) )?بعنوان «(.+)» بتاريخ (.+)$/);
+      expect(m, topic.id).not.toBeNull();
+      for (const b of LESSONS.topics[topic.id].blocks) {
+        const full = normDigits(SOURCES.tafsir[b.source] ?? "");
+        expect(full.includes(normDigits(m![2])), `${topic.id}: العنوان غير موجود في الصفحة المؤرشفة`).toBe(true);
+        if (full.includes("تاريخ الفتوى")) {
+          expect(full.includes(normDigits(m![3])), `${topic.id}: التاريخ غير موجود في الصفحة المؤرشفة`).toBe(true);
+          if (m![1]) expect(full.includes(normDigits(m![1])), `${topic.id}: رقم الفتوى غير موجود في الصفحة المؤرشفة`).toBe(true);
+        }
+      }
     }
   });
 

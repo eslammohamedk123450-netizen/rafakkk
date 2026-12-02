@@ -13,8 +13,8 @@ export const MARRIAGE_SECTIONS: FamilySection[] = [
   {
     id: "khitba",
     title: "الخطوبة وقراءة الفاتحة",
-    description: "حدود الخاطب والمخطوبة، والثقة بين الخطيبين، وقراءة الفاتحة.",
-    topics: pick(["khitba-limits", "khitba-trust", "fatiha"]),
+    description: "حدود الخاطب والمخطوبة، والثقة بين الخطيبين، وقراءة الفاتحة، ورضا البنت والولي ورضا الأهل من الجهتين.",
+    topics: pick(["khitba-limits", "khitba-trust", "fatiha", "girl-guardian", "families-consent"]),
   },
   {
     id: "contract",
@@ -25,13 +25,19 @@ export const MARRIAGE_SECTIONS: FamilySection[] = [
   {
     id: "mahr",
     title: "المهر",
-    description: "من يحدده ولمن هو، وأشكاله، وبدائل الشبكة، والتيسير فيه، وقائمة العفش، ورضا البنت والولي.",
-    topics: pick(["mahr-basics", "mahr-forms", "shabka-alternatives", "mahr-ease", "qaima", "girl-guardian"]),
+    description: "من يحدده ولمن هو، وأشكاله، وبدائل الشبكة، والتيسير فيه، وقائمة العفش.",
+    topics: pick(["mahr-basics", "mahr-forms", "shabka-alternatives", "mahr-ease", "qaima"]),
   },
   {
     id: "married-life",
     title: "الحياة الزوجية",
     description: "الحقوق المتبادلة بين الزوجين، وعلاج الخلاف والنشوز، وأحكام الطلاق.",
     topics: pick(["spouses-rights", "nushuz-shiqaq", "talaq-rules"]),
+  },
+  {
+    id: "marriage-rulings",
+    title: "أحكام العقد والنفقة والعدة",
+    description: "الإشهاد في عقد الزواج، ونفقة الزوجة وما تشمله، وعدة المطلقة التي تحيض.",
+    topics: pick(["m-witness", "m-nafaqa", "m-idda"]),
   },
 ];

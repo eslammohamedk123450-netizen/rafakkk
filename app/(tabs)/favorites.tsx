@@ -1,3 +1,4 @@
+import { HadithSharhButton } from "@/components/hadith-sharh";
 import { useCallback, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -87,6 +88,7 @@ export default function FavoritesScreen() {
               <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: "right" }}>{hadith.text}</Text>
               <Text style={{ color: colors.muted, fontSize: 12, textAlign: "right" }}>الراوي: {hadith.narrator}</Text>
               <Text style={{ color: colors.gold, fontSize: 12, textAlign: "right" }}>{formatHadithReference(hadith)}</Text>
+              <HadithSharhButton book={hadith.book} number={hadith.number} />
               <SulyButton title="إزالة من المفضلة" secondary onPress={() => removeFavorite("حديث-" + hadith.id)} />
             </SulyCard>
           ))}

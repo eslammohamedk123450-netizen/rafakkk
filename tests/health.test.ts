@@ -33,12 +33,25 @@ const SOURCE_KEY: Record<string, string[]> = {
   epilepsy: ["moh-epilepsy"],
   head: ["moh-head"],
   wounds: ["moh-wounds"],
+  fractures: ["moh-fractures"],
+  poisoning: ["moh-poisoning"],
+  allergy: ["moh-allergy"],
+  nosebleed: ["moh-nosebleed"],
+  stings: ["moh-stings"],
+  heatstroke: ["moh-heatstroke"],
+  fitra: ["ifta-fitra"],
+  "fasting-sick": ["ifta-fasting-sick"],
+  dental: ["moh-011"],
+  eye: ["moh-013"],
+  "animal-bites": ["moh-016"],
+  sunburn: ["moh-020"],
+  cpr: ["moh-cpr"],
 };
 
 describe("الصحة والإسعافات", () => {
   it("القسم مسجل وفيه ستة مواضيع", () => {
-    expect(HEALTH_SECTIONS[0].topics?.length).toBe(6);
-    expect(HEALTH_TOPICS.map((t) => t.id)).toEqual(["burns", "choking", "drowning", "epilepsy", "head", "wounds"]);
+    expect(HEALTH_SECTIONS[0].topics?.length).toBe(19);
+    expect(HEALTH_TOPICS.map((t) => t.id)).toEqual(["burns", "choking", "drowning", "epilepsy", "head", "wounds", "fractures", "poisoning", "allergy", "nosebleed", "stings", "heatstroke", "cpr", "fitra", "fasting-sick", "dental", "eye", "animal-bites", "sunburn"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {

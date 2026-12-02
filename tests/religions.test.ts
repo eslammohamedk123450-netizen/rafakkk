@@ -31,7 +31,7 @@ describe("الأديان والملل", () => {
   it("القسم مسجل وفيه كل المواضيع المتوقعة وكل موضوع له درس ودليل", () => {
     const all = RELIGIONS_SECTIONS.flatMap((s) => s.topics ?? []);
     expect(RELIGIONS_SECTIONS.length).toBe(3);
-    expect(all.length).toBe(18);
+    expect(all.length).toBe(22);
     expect(new Set(all.map((t) => t.id)).size).toBe(all.length);
     for (const topic of all) expect(topic.lecture ? topic.lecture.chapters.length : topic.items.length, topic.id).toBeGreaterThan(0);
   });
