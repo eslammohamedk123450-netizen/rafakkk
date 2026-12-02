@@ -2,7 +2,7 @@
 // Chapter, paragraph, source and evidence-item counts match the Arabic file.
 // Sources for the English wording:
 // - Qur'an: Marmaduke Pickthall (public domain), read from the Quran.com edition (translation id 19).
-// - Hadith: Sunnah.com (Sahih al-Bukhari 7280 and 7257, Muhsin Khan translation), followed word for word where quoted from Sunnah.com (checked against the pages on 2 Dec 2026); the Dar al-Ifta lesson texts are translated from the app's Arabic.
+// - Hadith: Sunnah.com (Sahih al-Bukhari 7280, 7257, 6306, 39, 1469, 2856, 635, 1671, 7507; Sahih Muslim 38, 571, 1031, 2963, 2965; Muhsin Khan and Abdul Hamid Siddiqui translations), followed word for word where quoted from Sunnah.com (checked against the pages on 2 Dec 2026); the Dar al-Ifta lesson texts are translated from the app's Arabic.
 // - The lesson text is translated from the app's Arabic, which excerpts the Egyptian Dar al-Ifta article "Obedience" (26 Sep 2017).
 import type { FamilyTopic } from "../family-parents-data";
 import type { DeepPartial } from "@/lib/i18n/localize";
