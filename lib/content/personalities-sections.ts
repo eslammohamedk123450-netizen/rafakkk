@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -55,5 +55,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "أئمة الحديث أصحاب الكتب",
     description: "سير البخاري وأبي داود والترمذي والنسائي وابن ماجة رحمهم الله: الرحلة في طلب الحديث وتصنيف الصحاح والسنن، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: MUHADDITHIN_TOPICS,
+  },
+  {
+    id: "futuhat",
+    title: "قادة الفتوح",
+    description: "سيرة طارق بن زياد فاتح الأندلس: العبور ووادي لكة وفتح طليطلة، دروس مقسمة إلى فصول من كتب التاريخ.",
+    topics: FUTUHAT_TOPICS,
   },
 ];
