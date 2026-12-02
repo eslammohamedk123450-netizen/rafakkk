@@ -47,7 +47,6 @@ export function SceneSvg({ scene, width = 220, label = "رسم توضيحي" }: 
 const PHOTOS: Record<string, number> = {
   face: require("@/assets/art/tahara/face.webp"),
   head: require("@/assets/art/tahara/head.webp"),
-  wash: require("@/assets/art/tahara/wash.webp"),
   earth: require("@/assets/art/tahara/earth.webp"),
   hands: require("@/assets/art/tahara/hands.webp"),
   rinse: require("@/assets/art/tahara/rinse.webp"),
