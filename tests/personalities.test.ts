@@ -59,7 +59,7 @@ describe("سير الأعلام والشخصيات", () => {
     expect(TABIIIN_TOPICS.map((t) => t.id)).toEqual(["ibn-sirin", "sufyan-thawri", "sufyan-uyayna"]);
     for (const t of TABIIIN_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("muhaddithin");
-    expect(MUHADDITHIN_TOPICS.map((t) => t.id)).toEqual(["al-bukhari", "abu-dawud", "al-tirmidhi", "al-nasai", "ibn-majah"]);
+    expect(MUHADDITHIN_TOPICS.map((t) => t.id)).toEqual(["al-bukhari", "muslim-hajjaj", "abu-dawud", "al-tirmidhi", "al-nasai", "ibn-majah"]);
     for (const t of MUHADDITHIN_TOPICS) expect(t.lecture, t.id).toBeDefined();
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("muarrikhun");
     expect(MUARRIKHUN_TOPICS.map((t) => t.id)).toEqual(["al-tabari", "ibn-qutayba", "al-khatib", "al-bayhaqi", "ibn-al-jawzi", "ibn-al-athir", "ibn-khaldun"]);
