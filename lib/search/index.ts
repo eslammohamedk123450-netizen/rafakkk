@@ -58,6 +58,7 @@ export type SearchEntry = {
   params?: Record<string, string>;
   haystack: string;
   titleKey: string;
+  ownTitleKey?: string;
 };
 
 const SCREENS: { route: string; sections: FamilySection[] }[] = [
@@ -131,6 +132,7 @@ export function buildSearchEntries(): SearchEntry[] {
           params: { section: section.id, topic: topic.id },
           haystack: normalizeArabic(topic.title + " " + section.title + " " + body),
           titleKey: normalizeArabic(topic.title + " " + section.title),
+          ownTitleKey: normalizeArabic(topic.title),
         });
       }
     }
@@ -171,7 +173,9 @@ export function searchAll(query: string, limit = 40): SearchEntry[] {
   for (const entry of buildSearchEntries()) {
     if (!words.every((word) => entry.haystack.includes(word))) continue;
     const inTitle = words.filter((word) => entry.titleKey.includes(word)).length;
-    scored.push({ entry, score: inTitle * 10 + (entry.kind === "topic" ? 2 : 0) });
+    // عنوان الموضوع نفسه أولى من عنوان القسم الذي يحويه.
+    const inOwnTitle = entry.ownTitleKey ? words.filter((word) => entry.ownTitleKey!.includes(word)).length : 0;
+    scored.push({ entry, score: inOwnTitle * 20 + inTitle * 10 + (entry.kind === "topic" ? 2 : 0) });
   }
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, limit).map((item) => item.entry);
