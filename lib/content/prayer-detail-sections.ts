@@ -7,5 +7,5 @@ export const PRAYER_DETAIL_SECTIONS: FamilySection[] = [
   { id: "pd-mistakes", title: "السهو والطمأنينة", description: "الشك في عدد الركعات وسجود السهو، والطمأنينة وعدم الإسراع في أركان الصلاة.", topics: byId(["sahw-shak", "tumanina"]) },
   { id: "pd-travel", title: "السفر والمرض والأعذار", description: "قصر الصلاة في السفر، والجمع بين الصلاتين، وصلاة المريض، والصلاة في القطار والطائرة.", topics: byId(["qasr", "jam", "sick-prayer", "transport"]) },
   { id: "pd-group", title: "الجماعة والجمعة", description: "حكم صلاة الجماعة، والمسبوق وإدراك الركعة، وصلاة الجمعة لمن أدركها أو فاتته.", topics: byId(["jamaa", "masbooq", "jumua"]) },
-  { id: "pd-sunan", title: "السنن والنوافل", description: "السنن الرواتب وفضلها، وسجود التلاوة حكمه وهيئته، والأوقات التي تكره فيها الصلاة.", topics: byId(["rawatib", "sujud-tilawa", "makraoh-times"]) },
+  { id: "pd-sunan", title: "السنن والنوافل", description: "السنن الرواتب وفضلها، وسجود التلاوة حكمه وهيئته، والأوقات التي تكره فيها الصلاة، وصلاة الضحى حكمها ووقتها ومكانها.", topics: byId(["rawatib", "sujud-tilawa", "makraoh-times", "salat-al-duha"]) },
 ];
