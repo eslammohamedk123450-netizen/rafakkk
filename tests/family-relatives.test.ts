@@ -37,7 +37,7 @@ describe("قسم علاقات أسرية خاصة", () => {
     const expected: Record<string, [number, number][]> = {
       "rel-inlaws": [[30, 21], [4, 19]],
       "rel-qudwa": [[66, 6], [25, 74]],
-      "rel-visit": [[30, 21], [2, 228]],
+      "rel-visit": [[30, 21], [2, 228], [4, 36]],
       "rel-nafaqa": [[2, 233], [2, 83]],
     };
     for (const t of RELATIVES_TOPICS) {
