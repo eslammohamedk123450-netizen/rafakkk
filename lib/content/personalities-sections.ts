@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS, NUJABA_TOPICS, RUWAT_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -109,5 +109,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "نجباء الصحابة",
     description: "سير أبي الدرداء ومعاذ بن جبل وعبد الله بن مسعود وزيد بن ثابت وحذيفة بن اليمان وأبي ذر الغفاري رضي الله عنهم: حملة القرآن والفقه والسر والزهد، دروس مقسمة إلى فصول من كتب التراجم.",
     topics: NUJABA_TOPICS,
+  },
+  {
+    id: "ruwat",
+    title: "رواة الحديث من الصحابة",
+    description: "سير أنس بن مالك وأبي موسى الأشعري وعبد الله بن عمر وعبد الله بن عباس وأبي سعيد الخدري وجابر بن عبد الله رضي الله عنهم: حملة السنة ورواتها، دروس مقسمة إلى فصول من كتب التراجم.",
+    topics: RUWAT_TOPICS,
   },
 ];
