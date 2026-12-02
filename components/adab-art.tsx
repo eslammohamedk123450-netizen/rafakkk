@@ -65,12 +65,16 @@ export function AdabArt({ kind, stroke, accent, width = 200 }: { kind: string; s
     case "majlis":
       body = (
         <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
-          <Rect x={16} y={64} width={58} height={22} rx={10} />
-          <Path d="M 24 75 L 66 75" stroke={accent} />
-          <Line x1={94} y1={62} x2={148} y2={62} />
-          <Path d="M 102 62 L 98 92 M 140 62 L 144 92" />
-          <Path d="M 112 62 L 112 48 C 112 42 130 42 130 48 L 130 62" stroke={accent} />
-          <Path d="M 130 50 C 138 50 138 58 131 58" stroke={accent} />
+          <Rect x={14} y={66} width={54} height={20} rx={10} />
+          <Rect x={92} y={66} width={54} height={20} rx={10} />
+          <Line x1={46} y1={94} x2={114} y2={94} />
+          <Path d="M 70 60 L 90 60 L 88 66 L 72 66 Z" />
+          <Path d="M 74 62 C 68 56 68 44 74 38 C 78 34 84 34 88 38 C 94 44 94 56 88 62 Z" stroke={accent} />
+          <Path d="M 78 36 L 76 29 C 79 25 84 25 86 29 L 84 36" stroke={accent} />
+          <Path d="M 73 42 C 65 44 63 54 68 59" stroke={accent} />
+          <Path d="M 89 42 C 96 44 96 54 89 56" stroke={accent} />
+          <Path d="M 98 50 L 104 50 L 103 58 L 99 58 Z" />
+          <Path d="M 58 52 L 64 52 L 63 60 L 59 60 Z" />
         </G>
       );
       break;
