@@ -38,6 +38,8 @@ export type FamilyTopic = {
   id: string;
   title: string;
   icon: string;
+  // رسمة أصلية اختيارية تظهر أعلى صفحة الموضوع (مثل components/adab-art.tsx).
+  art?: string;
   // درس مبسط بلغة سهلة مأخوذ من شرح الموضوع نفسه فقط، يظهر أولا في الصفحة.
   plainLesson: {
     text: string;

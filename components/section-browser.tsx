@@ -8,6 +8,7 @@ import type { FamilyEvidence, FamilyLecture, FamilyStep, FamilyTopic } from "@/l
 import { DISPUTED_HADITH_LABEL, isDisputedHadith } from "@/lib/content/hadith-disputed";
 import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
+import { AdabArt } from "@/components/adab-art";
 import { TaharaArt } from "@/components/tahara-art";
 import { LectureArt } from "@/components/lecture-art";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme } from "@/components/suly-ui";
@@ -264,6 +265,11 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
           <LectureView lecture={activeTopic.lecture} />
         ) : activeTopic ? (
           <>
+            {activeTopic.art ? (
+              <View style={{ alignItems: "center", backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, paddingVertical: 10 }}>
+                <AdabArt kind={activeTopic.art} stroke={colors.text} accent={colors.gold} />
+              </View>
+            ) : null}
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الدرس</Text>
               {activeTopic.plainLesson.text.split("\n\n").map((paragraph, index) => (
