@@ -1,7 +1,9 @@
 import { Linking, Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import type { AdhanSoundId } from "@/lib/app-store";
-import { adhanChannelId, adhanSoundFile, prepareNotificationChannel } from "@/lib/notifications";
+import { buildPrayerScheduleDays } from "@/lib/prayer/dates";
+import type { AppStore } from "@/lib/app-store";
+import { adhanChannelId, adhanSoundFile, prepareNotificationChannel, reschedulePrayerNotifications } from "@/lib/notifications";
 
 export const ADHAN_TEST_DELAY_SECONDS = 20;
 
@@ -82,4 +84,34 @@ export async function openAppSettings() {
 export async function openNotificationChannelSettings() {
   if (await openIntent("android.settings.APP_NOTIFICATION_SETTINGS")) return true;
   return openAppSettings();
+}
+
+export type ScheduledAlert = { prayerId: string; phase: string; at: Date };
+
+/** كل تنبيهات الصلاة المسجلة فعلًا في النظام مرتبة بالوقت، لعرضها كتشخيص. */
+export async function listScheduledPrayerAlerts(now = Date.now()): Promise<ScheduledAlert[]> {
+  if (Platform.OS !== "android") return [];
+  const all = await Notifications.getAllScheduledNotificationsAsync();
+  const out: ScheduledAlert[] = [];
+  for (const item of all) {
+    const data = item.content.data as { kind?: string; phase?: string; prayerId?: string } | undefined;
+    if (data?.kind !== "suly-prayer") continue;
+    const at = triggerTime(item.trigger);
+    if (at === null || at <= now) continue;
+    out.push({ prayerId: data.prayerId ?? "", phase: data.phase ?? "", at: new Date(at) });
+  }
+  return out.sort((a, b) => a.at.getTime() - b.at.getTime());
+}
+
+/** يعيد جدولة تنبيهات الصلاة الآن من الإعدادات الحالية دون انتظار فتح التطبيق. */
+export async function rescheduleNow(store: AppStore) {
+  const location = store.location;
+  const days = location ? buildPrayerScheduleDays(location, store.calculationMethod, store.asrSchool, 8) : [];
+  await reschedulePrayerNotifications(
+    Boolean(location && store.notificationPrefs.enabled),
+    store.notificationPrefs.prayers,
+    days,
+    store.prayerLogs,
+    { beforeMinutes: store.notificationPrefs.beforeMinutes, adhanMode: store.notificationPrefs.adhanMode, adhanSound: store.notificationPrefs.adhanSound },
+  );
 }
