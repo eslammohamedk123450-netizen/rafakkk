@@ -2,6 +2,7 @@ import type { FamilySection } from "./family-data";
 import { HEALTH_TOPICS } from "./health-data";
 import { HEALTH2_TOPICS } from "./health2-data";
 import { MENTAL_TOPICS } from "./mental-data";
+import { MENTAL2_TOPICS } from "./mental2-data";
 
 export const HEALTH_SECTIONS: FamilySection[] = [
   {
@@ -19,7 +20,7 @@ export const HEALTH_SECTIONS: FamilySection[] = [
   {
     id: "mental-health",
     title: "الصحة النفسية",
-    description: "الهم والحزن، والتشاؤم واليأس، والعلاج النفسي، وعدم وصم المريض، والحزن على الفقد، والغضب، والصيام مع المرض النفسي.",
-    topics: MENTAL_TOPICS,
+    description: "الهم والحزن، والتشاؤم واليأس، والعلاج النفسي، وعدم وصم المريض، والحزن على الفقد، والغضب، والصيام مع المرض النفسي، والقلق والوسواس والأرق، والرضا والقناعة، وضغط العمل والدراسة، والخوف من الفشل، والعزلة والوحدة، واحترام الذات وتقبل النقد",
+    topics: [...MENTAL_TOPICS, ...MENTAL2_TOPICS],
   },
 ];
