@@ -5,5 +5,6 @@ const byId = (ids: string[]) => ids.map((id) => ADAB_TOPICS.find((topic) => topi
 
 export const ADAB_SECTIONS: FamilySection[] = [
   { id: "adab-food", title: "الطعام والشراب", description: "آداب الأكل والشرب كما علّمها النبي صلى الله عليه وسلم.", topics: byId(["adab-eating", "adab-drinking"]) },
+  { id: "adab-social", title: "السلام والبيت والمجلس", description: "السلام والاستئذان ودخول البيت والعطاس والجلوس مع الناس وإجابة الدعوة.", topics: byId(["adab-salam", "adab-entering-home", "adab-majlis"]) },
   { id: "adab-sleep", title: "النوم والاستيقاظ", description: "ما يفعله الإنسان قبل أن ينام وعند أن يستيقظ.", topics: byId(["adab-sleep"]) },
 ];
