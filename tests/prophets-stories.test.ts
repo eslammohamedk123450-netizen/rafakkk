@@ -4,7 +4,7 @@ import { PROPHETS_STORIES } from "../lib/content/prophets-stories-data";
 const CHAPTER_RE = /^([a-z-]+)-ch(\d{2})$/;
 const ORDINALS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
 // الأنبياء المطلوب أن يغطى كل منهم بقصة كاملة من ٤ إلى ٦ فصول
-const REQUIRED_FULL = ["adam", "nuh", "ibrahim", "yusuf", "sulayman", "musa", "ilyas", "idris"];
+const REQUIRED_FULL = ["adam", "nuh", "ibrahim", "yusuf", "sulayman", "musa", "ilyas", "idris", "alyasa"];
 
 describe("قصص الأنبياء: بنية الفصول المرقمة", () => {
   const chapters = new Map<string, typeof PROPHETS_STORIES>();
