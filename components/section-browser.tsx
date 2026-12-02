@@ -8,11 +8,7 @@ import type { FamilyEvidence, FamilyLecture, FamilyStep, FamilyTopic } from "@/l
 import { DISPUTED_HADITH_LABEL, isDisputedHadith } from "@/lib/content/hadith-disputed";
 import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
-import { AdabArt } from "@/components/adab-art";
-import { KidsArt } from "@/components/kids-art";
 import { HadithSharhButton } from "@/components/hadith-sharh";
-import { TaharaArt } from "@/components/tahara-art";
-import { LectureArt } from "@/components/lecture-art";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme, contentColumn } from "@/components/suly-ui";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
@@ -149,9 +145,6 @@ function StepCard({ step, index }: { step: FamilyStep; index: number }) {
         </View>
         <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: "right", flex: 1, fontFamily: "Amiri-Bold" }}>{step.title}</Text>
       </View>
-      <View style={{ alignItems: "center", backgroundColor: colors.card, borderRadius: 16, paddingVertical: 8 }}>
-        <TaharaArt kind={step.art} stroke={colors.text} accent={colors.gold} />
-      </View>
       <Text style={{ color: colors.text, textAlign: "right", fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{step.text}</Text>
       <Text style={{ color: colors.muted, textAlign: "right", fontSize: 12, fontWeight: "700" }}>{step.reference}</Text>
     </View>
@@ -180,11 +173,6 @@ function LectureView({ lecture }: { lecture: FamilyLecture }) {
               <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: "right", lineHeight: 30, fontFamily: "Amiri-Bold" }}>{chapter.title}</Text>
             </View>
           </View>
-          {chapter.art ? (
-            <View style={{ alignItems: "center", backgroundColor: colors.card, borderRadius: 16, paddingVertical: 8 }}>
-              <LectureArt kind={chapter.art} stroke={colors.text} accent={colors.gold} />
-            </View>
-          ) : null}
           {chapter.paragraphs.map((paragraph, i) => (
             <Text key={i} style={{ color: colors.text, textAlign: "right", fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
           ))}
@@ -277,15 +265,6 @@ export function SectionBrowser({ sections, title, subtitle, footer, topActions }
           <LectureView lecture={activeTopic.lecture} />
         ) : activeTopic ? (
           <>
-            {activeTopic.art ? (
-              <View style={{ alignItems: "center", backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, paddingVertical: 10 }}>
-                {activeSection?.id === "kids-adab" ? (
-                  <KidsArt kind={activeTopic.art} stroke={colors.text} accent={colors.gold} />
-                ) : (
-                  <AdabArt kind={activeTopic.art} stroke={colors.text} accent={colors.gold} />
-                )}
-              </View>
-            ) : null}
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: "right" }}>الدرس</Text>
               {activeTopic.plainLesson.text.split("\n\n").map((paragraph, index) => (
