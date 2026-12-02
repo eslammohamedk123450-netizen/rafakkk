@@ -3,8 +3,8 @@ import { STATES_TOPICS } from "../lib/content/states-data";
 import { STATES_SECTIONS } from "../lib/content/states-sections";
 
 describe("الدول الإسلامية عبر التاريخ", () => {
-  it("ثمانية دروس كلها مسجلة في أقسام", () => {
-    expect(STATES_TOPICS.length).toBe(8);
+  it("تسعة دروس كلها مسجلة في أقسام", () => {
+    expect(STATES_TOPICS.length).toBe(9);
     const ids = STATES_SECTIONS.flatMap((s) => s.topics!.map((t) => t.id));
     expect(ids.sort()).toEqual(STATES_TOPICS.map((t) => t.id).sort());
   });
