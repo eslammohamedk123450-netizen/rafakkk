@@ -79,6 +79,7 @@ const groups: ExploreGroup[] = [
     { title: "التعامل مع الناس وحل المشكلات", subtitle: "الديون والحسد والخصام وسوء الظن والأمانة والعهد من فتاوى دار الإفتاء", icon: "account-multiple-outline", route: "/people" },
     { title: "شرح المواريث", subtitle: "آيات المواريث وموانع الإرث وما يخرج من التركة والخلاف بين العلماء", icon: "scale-balance", route: "/mawarith" },
     { title: "الأيمان والنذور", subtitle: "حكم اليمين وأنواعها وكفارتها واليمين الغموس والنذر والوفاء به", icon: "hand-heart-outline", route: "/aiman" },
+    { title: "قضايا وفتاوى معاصرة", subtitle: "العملات الرقمية والبنوك والتأمين والعمل أونلاين والألعاب الإلكترونية وغيرها من فتاوى دار الإفتاء", icon: "scale-balance", route: "/muasara" },
     { title: "الصحة والإسعافات", subtitle: "الحروق والغصة والغرق ونوبة الصرع وإصابات الرأس", icon: "medical-bag", route: "/health" },
     { title: "مشكلتك", subtitle: "اختر مشكلتك ويظهر لك الجواب", icon: "lifebuoy", route: "/problems" },
     ],
