@@ -97,6 +97,7 @@ const groups: ExploreGroup[] = [
     { title: "السيرة النبوية", subtitle: "دروس مقسمة إلى فصول في سيرة النبي صلى الله عليه وسلم من المولد إلى الوفاة", icon: "book-open-page-variant-outline", route: "/seerah" },
     { title: "سير الأعلام والشخصيات", subtitle: "دروس مقسمة إلى فصول في سير الخلفاء الراشدين وكبار الصحابة والأئمة", icon: "account-star-outline", route: "/personalities" },
     { title: "الدول الإسلامية عبر التاريخ", subtitle: "الأمويون والعباسيون والفاطميون والسلاجقة والأيوبيون والمغول والعثمانيون والحروب الصليبية", icon: "castle", route: "/states" },
+    { title: "معارك ومحطات فاصلة", subtitle: "مؤتة وتبوك واليمامة والقادسية واليرموك وفتح مصر وفتح الأندلس وحطين وعين جالوت وفتح القسطنطينية", icon: "sword-cross", route: "/battles" },
     { title: "الثقافات والحضارات", subtitle: "مراكز العلم وعلماء الأمم ومقارنات بين الثقافات", icon: "earth", route: "/cultures" },
     { title: "الدول والحضارات", subtitle: "محاضرات تاريخية في فصول: اليونان وغيرها", icon: "bank", route: "/civilizations" },
     { title: "الأديان والملل", subtitle: "تعريفات ثقافية محايدة من تفسير ابن كثير وفهرست ابن النديم", icon: "book-open-variant", route: "/religions" },
