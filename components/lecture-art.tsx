@@ -335,6 +335,17 @@ export function LectureArt({ kind, stroke, accent, width = 220 }: { kind: string
         </G>
       );
       break;
+    case "caravan":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 12 98 L 148 98" />
+          <Path d="M 22 82 C 22 70 34 62 40 74 C 46 60 58 60 62 74 L 68 74 L 68 98 M 28 98 L 28 82 M 44 98 L 44 80 M 56 98 L 56 80" />
+          <Path d="M 88 82 C 88 70 100 62 106 74 C 112 60 124 60 128 74 L 134 74 L 134 98 M 94 98 L 94 82 M 110 98 L 110 80 M 122 98 L 122 80" stroke={accent} />
+          <Path d="M 62 74 L 66 56 L 72 52 M 128 74 L 132 56 L 138 52" />
+          <Circle cx={140} cy={22} r={6} stroke={accent} />
+        </G>
+      );
+      break;
   }
   return (
     <Svg width={width} height={height} viewBox="0 0 160 110">
