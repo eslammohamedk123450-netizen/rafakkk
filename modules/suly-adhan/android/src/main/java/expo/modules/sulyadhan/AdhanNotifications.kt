@@ -6,6 +6,8 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.net.Uri
 import android.os.Build
 
@@ -36,6 +38,27 @@ object AdhanNotifications {
     return if (id != 0) id else ctx.applicationInfo.icon
   }
 
+  private const val ACCENT = 0xFF188D7F.toInt()
+
+  /** شعار التطبيق كأيقونة كبيرة (من أيقونة التشغيل). */
+  private fun largeIcon(ctx: Context): Bitmap? = try {
+    val d = ctx.packageManager.getApplicationIcon(ctx.packageName)
+    val size = 192
+    val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(bmp)
+    d.setBounds(0, 0, size, size)
+    d.draw(canvas)
+    bmp
+  } catch (e: Exception) {
+    null
+  }
+
+  private fun branded(ctx: Context, b: Notification.Builder): Notification.Builder {
+    b.setSmallIcon(smallIcon(ctx)).setColor(ACCENT)
+    largeIcon(ctx)?.let { b.setLargeIcon(it) }
+    return b
+  }
+
   private fun actionPending(ctx: Context, action: String, alarm: AdhanAlarm): PendingIntent {
     val intent = Intent(ctx, AdhanReceiver::class.java)
       .setAction(action)
@@ -56,8 +79,7 @@ object AdhanNotifications {
    */
   @Suppress("DEPRECATION")
   fun playing(ctx: Context, a: AdhanAlarm): Notification {
-    val b = base(ctx)
-      .setSmallIcon(smallIcon(ctx))
+    val b = branded(ctx, base(ctx))
       .setContentTitle(a.title)
       .setContentText(a.body)
       .setOngoing(true)
@@ -75,8 +97,7 @@ object AdhanNotifications {
   /** إشعار يبقى بعد انتهاء الأذان أو إيقافه، قابل للإزالة بالسحب، وبلا فتح للتطبيق. */
   @Suppress("DEPRECATION")
   fun ended(ctx: Context, a: AdhanAlarm): Notification =
-    base(ctx)
-      .setSmallIcon(smallIcon(ctx))
+    branded(ctx, base(ctx))
       .setContentTitle(a.title)
       .setContentText(a.endedBody)
       .setOngoing(false)
@@ -95,7 +116,7 @@ object AdhanNotifications {
     val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
     val b = if (Build.VERSION.SDK_INT >= 26 && a.fallbackChannelId.isNotEmpty() && nm.getNotificationChannel(a.fallbackChannelId) != null)
       Notification.Builder(ctx, a.fallbackChannelId) else base(ctx)
-    nm.notify(a.notificationId, b.setSmallIcon(smallIcon(ctx)).setContentTitle(a.title).setContentText(a.body).setAutoCancel(true).build())
+    nm.notify(a.notificationId, branded(ctx, b).setContentTitle(a.title).setContentText(a.body).setAutoCancel(true).build())
   }
 
   fun cancel(ctx: Context, a: AdhanAlarm) {
