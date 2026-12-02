@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PERSONALITIES_SECTIONS } from "../lib/content/personalities-sections";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS } from "../lib/content/personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS } from "../lib/content/personalities-data";
 
 // حارس قسم سير الأعلام: كل نص بين « » داخل الدروس موجود حرفيًا إما في بيانات المصحف
 // داخل التطبيق أو في النسخ المؤرشفة من صحيحي البخاري ومسلم (data/source/personalities-hadith.json).
@@ -79,11 +79,14 @@ describe("سير الأعلام والشخصيات", () => {
     expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("lugha");
     expect(LUGHA_TOPICS.map((t) => t.id)).toEqual(["al-zajjaj", "ibn-durayd", "al-mutanabbi", "ibn-sida", "ibn-zaydun", "al-hariri"]);
     for (const t of LUGHA_TOPICS) expect(t.lecture, t.id).toBeDefined();
+    expect(PERSONALITIES_SECTIONS.map((s) => s.id)).toContain("aalam");
+    expect(AALAM_TOPICS.map((t) => t.id)).toEqual(["qadi-iyad", "baqi-makhlad", "al-baladhuri", "al-imad-asbahani", "al-suhrawardi", "ibn-al-adim"]);
+    for (const t of AALAM_TOPICS) expect(t.lecture, t.id).toBeDefined();
   });
 
   it("كل اقتباس بين « » موجود حرفيًا في المصحف أو في نسخ البخاري ومسلم المؤرشفة", () => {
     let quotes = 0;
-    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS, ...ULAMA_DAWLATAYN_TOPICS, ...ANDALUS_MAMALIK_TOPICS, ...TABIIIN_TOPICS, ...MUHADDITHIN_TOPICS, ...FUTUHAT_TOPICS, ...MUARRIKHUN_TOPICS, ...HUFFAZ_TOPICS, ...ASHARA_TOPICS, ...AZWAJ_TOPICS, ...ZUHHAD_TOPICS, ...LUGHA_TOPICS]) {
+    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS, ...ULAMA_DAWLATAYN_TOPICS, ...ANDALUS_MAMALIK_TOPICS, ...TABIIIN_TOPICS, ...MUHADDITHIN_TOPICS, ...FUTUHAT_TOPICS, ...MUARRIKHUN_TOPICS, ...HUFFAZ_TOPICS, ...ASHARA_TOPICS, ...AZWAJ_TOPICS, ...ZUHHAD_TOPICS, ...LUGHA_TOPICS, ...AALAM_TOPICS]) {
       const texts = [t.lecture!.intro ?? "", ...t.lecture!.chapters.flatMap((c) => [c.title, ...c.paragraphs])];
       for (const text of texts) {
         for (const m of text.matchAll(QUOTE)) {
@@ -98,7 +101,7 @@ describe("سير الأعلام والشخصيات", () => {
   });
 
   it("المصادر المذكورة من البخاري ومسلم لها نسخة مؤرشفة", () => {
-    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS, ...ULAMA_DAWLATAYN_TOPICS, ...ANDALUS_MAMALIK_TOPICS, ...TABIIIN_TOPICS, ...MUHADDITHIN_TOPICS, ...FUTUHAT_TOPICS, ...MUARRIKHUN_TOPICS, ...HUFFAZ_TOPICS, ...ASHARA_TOPICS, ...AZWAJ_TOPICS, ...ZUHHAD_TOPICS, ...LUGHA_TOPICS]) {
+    for (const t of [...RASHIDUN_TOPICS, ...IMAMS_TOPICS, ...MOTHERS_TOPICS, ...SAHABA_TOPICS, ...DAWLATAYN_TOPICS, ...ULAMA_DAWLATAYN_TOPICS, ...ANDALUS_MAMALIK_TOPICS, ...TABIIIN_TOPICS, ...MUHADDITHIN_TOPICS, ...FUTUHAT_TOPICS, ...MUARRIKHUN_TOPICS, ...HUFFAZ_TOPICS, ...ASHARA_TOPICS, ...AZWAJ_TOPICS, ...ZUHHAD_TOPICS, ...LUGHA_TOPICS, ...AALAM_TOPICS]) {
       for (const s of t.lecture!.sources) {
         if (s.startsWith("صحيح البخاري") || s.startsWith("صحيح مسلم")) {
           expect(HADITH.items[s], `${t.id}: ${s}`).toBeDefined();

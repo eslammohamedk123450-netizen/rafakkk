@@ -1,5 +1,5 @@
 import type { FamilySection } from "./family-data";
-import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS } from "./personalities-data";
+import { RASHIDUN_TOPICS, IMAMS_TOPICS, MOTHERS_TOPICS, SAHABA_TOPICS, DAWLATAYN_TOPICS, ULAMA_DAWLATAYN_TOPICS, ANDALUS_MAMALIK_TOPICS, TABIIIN_TOPICS, MUHADDITHIN_TOPICS, FUTUHAT_TOPICS, MUARRIKHUN_TOPICS, HUFFAZ_TOPICS, ASHARA_TOPICS, AZWAJ_TOPICS, ZUHHAD_TOPICS, LUGHA_TOPICS, AALAM_TOPICS } from "./personalities-data";
 
 export const PERSONALITIES_SECTIONS: FamilySection[] = [
   {
@@ -97,5 +97,11 @@ export const PERSONALITIES_SECTIONS: FamilySection[] = [
     title: "أئمة اللغة والأدب",
     description: "سير الزجاج وابن دريد والمتنبي وابن سيده وابن زيدون والحريري رحمهم الله: النحو واللغة والشعر والمقامات، دروس مقسمة إلى فصول من كتب التاريخ.",
     topics: LUGHA_TOPICS,
+  },
+  {
+    id: "aalam",
+    title: "أعلام من المشرق والمغرب",
+    description: "سير القاضي عياض وبقي بن مخلد والبلاذري والعماد الأصبهاني وشهاب الدين السهروردي وابن العديم رحمهم الله: الحديث والتاريخ والإنشاء والزهد، دروس مقسمة إلى فصول من كتب التاريخ.",
+    topics: AALAM_TOPICS,
   },
 ];
