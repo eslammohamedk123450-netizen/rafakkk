@@ -142,6 +142,7 @@ const SOURCE_KEY: Record<string, string[]> = {
   "ihram-makka": ["dar-21699"],
   "ihram-qabl-miqat": ["dar-16108"],
   "miqat-niyaba": ["dar-23255"],
+  "hadiri-haram": ["dar-20681"],
   "qudum-arafa": ["dar-18817"],
   "tawaf-adwar": ["dar-18881"],
   "mal-ghayr": ["dar-11359"],
@@ -168,8 +169,8 @@ const SOURCE_KEY: Record<string, string[]> = {
 
 describe("الحج والعمرة والمناسك", () => {
   it("القسم مسجل وفيه كل المواضيع", () => {
-    expect(HAJJ_SECTIONS.reduce((n, s) => n + (s.topics?.length ?? 0), 0)).toBe(64);
-    expect(HAJJ_TOPICS.map((t) => t.id)).toEqual(["types", "tarwiya", "arafa-day", "muzdalifa-steps", "nahr-day", "tashreeq", "umra-hukm", "umra-sunan", "ihram-clothes", "talbiya", "mahzurat", "tawaf", "tawaf-wajibat", "sai", "crowd", "wuquf", "mabit", "tawkil", "missed-ramy", "hady-time", "hady-eat", "tahallul", "wada", "fidya-time", "nasi", "cover-head", "multi-kaffara", "niqab", "hayd-tawaf", "shak", "safar", "hair", "niyaba", "loan", "ramy-sabaa", "ghusl-ihram", "fadl-makka", "rakataa-tawaf", "miqat-madina", "qudum-arafa", "tawaf-adwar", "mal-ghayr", "hajjatan", "hajj-umra-maytan", "umra-awqat", "umra-arkan", "mutamatti-bayn", "takrar-umra", "umra-baad-hajj", "tamattu-niyaba", "istitaa", "ziyarat-madina", "mawaqit", "hikam-hajj", "adab-hajj", "udhiya", "qasr-hajj", "tamattu-inqitaa", "taghyir-nusuk", "wada-haid", "anwaa-tawaf", "ihram-makka", "ihram-qabl-miqat", "miqat-niyaba"]);
+    expect(HAJJ_SECTIONS.reduce((n, s) => n + (s.topics?.length ?? 0), 0)).toBe(65);
+    expect(HAJJ_TOPICS.map((t) => t.id)).toEqual(["types", "tarwiya", "arafa-day", "muzdalifa-steps", "nahr-day", "tashreeq", "umra-hukm", "umra-sunan", "ihram-clothes", "talbiya", "mahzurat", "tawaf", "tawaf-wajibat", "sai", "crowd", "wuquf", "mabit", "tawkil", "missed-ramy", "hady-time", "hady-eat", "tahallul", "wada", "fidya-time", "nasi", "cover-head", "multi-kaffara", "niqab", "hayd-tawaf", "shak", "safar", "hair", "niyaba", "loan", "ramy-sabaa", "ghusl-ihram", "fadl-makka", "rakataa-tawaf", "miqat-madina", "qudum-arafa", "tawaf-adwar", "mal-ghayr", "hajjatan", "hajj-umra-maytan", "umra-awqat", "umra-arkan", "mutamatti-bayn", "takrar-umra", "umra-baad-hajj", "tamattu-niyaba", "istitaa", "ziyarat-madina", "mawaqit", "hikam-hajj", "adab-hajj", "udhiya", "qasr-hajj", "tamattu-inqitaa", "taghyir-nusuk", "wada-haid", "anwaa-tawaf", "ihram-makka", "ihram-qabl-miqat", "miqat-niyaba", "hadiri-haram"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {
