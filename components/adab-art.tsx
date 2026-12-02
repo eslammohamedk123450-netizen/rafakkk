@@ -111,17 +111,6 @@ export function AdabArt({ kind, stroke, accent, width = 200 }: { kind: string; s
         </G>
       );
       break;
-    case "neighbors":
-      body = (
-        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
-          <Path d="M 14 96 L 14 60 L 42 42 L 70 60 L 70 96 Z" />
-          <Path d="M 34 96 L 34 76 L 50 76 L 50 96" stroke={accent} />
-          <Path d="M 90 96 L 90 60 L 118 42 L 146 60 L 146 96 Z" />
-          <Path d="M 110 96 L 110 76 L 126 76 L 126 96" stroke={accent} />
-          <Path d="M 80 16 C 76 10 67 12 67 19 C 67 25 76 30 80 34 C 84 30 93 25 93 19 C 93 12 84 10 80 16 Z" stroke={accent} />
-        </G>
-      );
-      break;
     case "dress":
       body = (
         <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
