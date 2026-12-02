@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PROPHETS_DUAS_TOPICS } from "../lib/content/prophets-duas-data";
+import { BELIEVERS_DUAS_TOPICS, PROPHETS_DUAS_TOPICS } from "../lib/content/prophets-duas-data";
 import { PROPHETS_DUAS_SECTIONS } from "../lib/content/prophets-duas-sections";
 
 // حارس قسم الطهارة: الدرس الأساسي مقتطف حرفي من تفسير ابن كثير المؤرشف، والأحاديث مطابقة لنسخ الكتب المؤرشفة،
@@ -15,6 +15,7 @@ function letters(value: string): string {
     .replace(/[ً-ْ]/g, "").replace(/ٰ/g, "ا").replace(/ـ/g, "").replace(/ٱ/g, "ا")
     .replace(/[^ء-ي]/g, "").replace(/[ءأإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
 }
+const ALL = [...PROPHETS_DUAS_TOPICS, ...BELIEVERS_DUAS_TOPICS];
 const words = (v: string) => v.split(/\s+/).map(letters).filter((w) => w.length > 0);
 function anchors(text: string, size = 3): Set<string> {
   const ws = words(text);
@@ -27,12 +28,12 @@ const ATTRIBUTION = /(قال الله|قال تعالى|قال النبي|قال
 const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال النبي|قال رسول|رواه|روي عن|حرم الله|أوجب الله|حلال|حرام|واجب شرعًا|فرض عليك|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|تفسير)/;
 
 describe("أدعية الأنبياء", () => {
-  it("القسم مسجل وفيه ثلاثة عشر موضوعًا", () => {
-    expect(PROPHETS_DUAS_SECTIONS[0].topics?.length).toBe(13);
+  it("القسم مسجل وفيه قسمان و٢٦ موضوعًا", () => {
+    expect(PROPHETS_DUAS_SECTIONS.map((x) => x.topics?.length)).toEqual([19, 7]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نص ابن كثير المؤرشف", () => {
-    for (const topic of PROPHETS_DUAS_TOPICS) {
+    for (const topic of ALL) {
       const excerpts = LESSONS.topics[topic.id].excerpts;
       expect(topic.lesson.text, topic.id).toBe(excerpts.join("  "));
       const full = Object.values(TAFSIR.tafsir).join("\n");
@@ -41,7 +42,7 @@ describe("أدعية الأنبياء", () => {
   });
 
   it("النص المعروض هو فقرات الأرشيف بالضبط وخالٍ من الإنجليزية والروابط", () => {
-    for (const topic of PROPHETS_DUAS_TOPICS) {
+    for (const topic of ALL) {
       const joined = LESSONS.topics[topic.id].paragraphs.map((p) => p.text).join("\n\n");
       expect(topic.plainLesson.text, topic.id).toBe(joined);
       expect(topic.plainLesson.text).not.toMatch(/[A-Za-z]|https?:|www\./);
@@ -50,7 +51,7 @@ describe("أدعية الأنبياء", () => {
   });
 
   it("فقرات المصدر تحمل مراسي حرفية، والجمل المنسوبة تحمل مرساة في نفس الجملة", () => {
-    for (const topic of PROPHETS_DUAS_TOPICS) {
+    for (const topic of ALL) {
       const lessonAnchors = anchors(topic.lesson.text);
       const evAnchors = anchors(topic.items.map((i) => i.text).join(" "));
       for (const p of LESSONS.topics[topic.id].paragraphs) {
@@ -68,7 +69,7 @@ describe("أدعية الأنبياء", () => {
   });
 
   it("فقرات الإرشاد العام بلا تنسبة ولا ألفاظ حكم", () => {
-    for (const topic of PROPHETS_DUAS_TOPICS)
+    for (const topic of ALL)
       for (const p of LESSONS.topics[topic.id].paragraphs)
         if (p.basis === "guidance") expect(FORBIDDEN_IN_GUIDANCE.test(p.text), `${topic.id}: ${p.text.slice(0, 60)}`).toBe(false);
   });
