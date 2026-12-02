@@ -222,3 +222,18 @@ describe("pack-aware screens, search and daily lesson", () => {
     expect(buildDailyLessonCatalog().length).toBe(baseLessons);
   });
 });
+
+describe("motivation and hijri occasion packs", () => {
+  it("builtin data validates; bad shapes are rejected", async () => {
+    const { validatePackFile } = await import("../lib/content-packs/core");
+    const { MOTIVATION_MESSAGES } = await import("../lib/content/motivation-messages");
+    const { HIJRI_OCCASIONS, monthOccasions } = await import("../lib/content/hijri-occasions");
+    const f = (id: string, data: unknown) => validatePackFile({ schema: PACK_SCHEMA, id, kind: "data", revision: 2, data });
+    expect(f("motivation", MOTIVATION_MESSAGES)).not.toBeNull();
+    expect(f("motivation", { prayer: ["x"] })).toBeNull();
+    expect(f("hijri-occasions", HIJRI_OCCASIONS)).not.toBeNull();
+    expect(f("hijri-occasions", [{ month: 13, day: 1, ar: "a", en: "b" }])).toBeNull();
+    expect(monthOccasions(HIJRI_OCCASIONS, 9, 30, "ar").find((o) => o.endDay)).toMatchObject({ day: 21, endDay: 30 });
+    expect(monthOccasions(HIJRI_OCCASIONS, 9, 29, "en")[0].title).toBe("First of Ramadan");
+  });
+});

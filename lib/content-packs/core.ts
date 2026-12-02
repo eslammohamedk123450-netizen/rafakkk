@@ -186,6 +186,15 @@ const FACT_CATS = ["quran-verses", "quran-pages", "quran-totals", "adhkar-counts
 DATA_VALIDATORS.facts = (d) => arrOf(d, (f) =>
   isStr(f.id) && isStr(f.question) && isStr(f.answer) && isStr(f.source) && FACT_CATS.includes(f.category as string));
 
+const MOTIVATION_CATS = ["prayer", "repentance", "istighfar", "quran", "dhikr", "encouragement"];
+DATA_VALIDATORS.motivation = (d) =>
+  isObj(d) && MOTIVATION_CATS.every((k) => Array.isArray(d[k]) && (d[k] as unknown[]).length > 0 && strArr(d[k]) && (d[k] as string[]).every((m) => m.trim().length > 0 && m.length <= 200));
+DATA_VALIDATORS["hijri-occasions"] = (d) => arrOf(d, (o) =>
+  Number.isInteger(o.month) && (o.month as number) >= 1 && (o.month as number) <= 12 &&
+  Number.isInteger(o.day) && (o.day as number) >= 1 && (o.day as number) <= 30 &&
+  (o.endDay === undefined || o.endDay === "end" || (Number.isInteger(o.endDay) && (o.endDay as number) >= (o.day as number) && (o.endDay as number) <= 30)) &&
+  isStr(o.ar) && isStr(o.en));
+
 /** معرّفات حزم data التي تُحمَّل مسبقًا عند التشغيل لأن كودها غير مرتبط بالواجهة. */
 export const DATA_PACK_IDS = Object.keys(DATA_VALIDATORS);
 

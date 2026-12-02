@@ -83,6 +83,10 @@
     "revision": 1,
     "key": "089b5634f69950c27e4cf28d4ed7a49e7dd5db9b0aa5fc8e6da412de6c4e56ce"
   },
+  "hijri-occasions": {
+    "revision": 1,
+    "key": "c9fd7488f664927eeaeef3c8576d45e93cb635e032f741d7debbfa2244ae1de6"
+  },
   "home-ethics": {
     "revision": 1,
     "key": "849f42178116a7b4fc395c33d4dce7a5ee5f2b240c07293e5d24d3c71947c252"
@@ -114,6 +118,10 @@
   "modern-money": {
     "revision": 1,
     "key": "72ad77deaf4c9b677e76b32f42895fa09df8e8aa42b18936c8de19d7a5fefc76"
+  },
+  "motivation": {
+    "revision": 1,
+    "key": "b29f3e13d802ea5120fdb1ded8403bd68055f193cd32c04f51ba3c81d1558715"
   },
   "muasara": {
     "revision": 1,
