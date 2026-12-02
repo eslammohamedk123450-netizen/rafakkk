@@ -3,13 +3,13 @@ import { Platform, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSulyTheme } from "@/components/suly-ui";
 import { canInstall, isIosBrowser, isStandalone, promptInstall, subscribeInstall } from "@/lib/pwa";
-import { rowDir, startAlign } from "@/lib/i18n";
+import { rowDir, startAlign, t } from "@/lib/i18n";
 
-export const INSTALL_LABEL = "أضف Rafeeq Suly إلى الشاشة الرئيسية";
-export const INSTALL_IOS_HINT = "للتثبيت على الآيفون: اضغط زر المشاركة في المتصفح ثم اختر إضافة إلى الشاشة الرئيسية.";
 
 export function PwaInstallButton() {
   const { colors } = useSulyTheme();
+  const INSTALL_LABEL = t("pwa.install");
+  const INSTALL_IOS_HINT = t("pwa.iosHint");
   const [, force] = useState(0);
   useEffect(() => subscribeInstall(() => force((n) => n + 1)), []);
   if (Platform.OS !== "web" || isStandalone()) return null;

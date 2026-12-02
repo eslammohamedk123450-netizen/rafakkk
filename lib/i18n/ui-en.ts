@@ -514,4 +514,6 @@ export const uiEn: Record<UiKey, string> = {
   "sb.chapter": "Chapter {n}",
   "sb.disputed": "Grade disputed",
   "sb.footer": "General guidance for reminder. For personal questions, ask people of knowledge.",
+  "pwa.install": "Add Rafeeq Suly to your home screen",
+  "pwa.iosHint": "To install on iPhone: tap the Share button in the browser, then choose Add to Home Screen.",
 };
