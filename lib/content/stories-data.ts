@@ -1,8 +1,9 @@
 import { SIRA_CHAPTERS } from "./story-sira";
 import { PROPHETS_STORIES } from "./prophets-stories-data";
 import { HADITH_STORIES } from "./hadith-stories-data";
+import { SAHABIYAT_STORIES } from "./sahabiyat-stories-data";
 
-export type StoryGroupId = "sira" | "prophets" | "quran" | "companions" | "imams" | "hadith";
+export type StoryGroupId = "sira" | "prophets" | "quran" | "companions" | "imams" | "hadith" | "sahabiyat";
 
 export type StoryGroup = {
   id: StoryGroupId;
@@ -45,6 +46,7 @@ export const STORY_GROUPS: StoryGroup[] = [
   { id: "companions", title: "الصحابة", icon: "account-group-outline" },
   { id: "imams", title: "الأئمة", icon: "book-education-outline" },
   { id: "hadith", title: "قصص من السنة", icon: "book-heart" },
+  { id: "sahabiyat", title: "الصحابيات وأمهات المؤمنين", icon: "human-female" },
 ];
 
 export const STORIES: QuranStory[] = [
@@ -328,4 +330,5 @@ export const STORIES: QuranStory[] = [
     ],
   },
   ...HADITH_STORIES,
+  ...SAHABIYAT_STORIES,
 ];
