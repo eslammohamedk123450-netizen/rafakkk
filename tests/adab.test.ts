@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { ADAB_ART_KINDS } from "../lib/adab-art-kinds";
 import { ADAB_TOPICS } from "../lib/content/adab-data";
 import { ADAB_SECTIONS } from "../lib/content/adab-sections";
 
@@ -26,6 +27,16 @@ function anchors(text: string, size = 3): Set<string> {
 const sentences = (t: string) => t.split(/[.!؟?\n:]+/).map((s) => s.trim()).filter((s) => s.length > 0);
 const ATTRIBUTION = /(قال الله|قال تعالى|قال النبي|قال رسول|روي|رواه|أمر الله|نهى الله|حرم الله|أوجب الله|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه)/;
 const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال النبي|قال رسول|رواه|روي عن|حرم الله|أوجب الله|حلال|حرام|واجب شرعًا|فرض عليك|ابن كثير|البخاري|مسلم|الترمذي|أبو داود|النسائي|ابن ماجه|تفسير)/;
+
+describe("رسمات الآداب", () => {
+  it("لكل موضوع رسمة أصلية معروفة النوع، وكل الأنواع مستخدمة", () => {
+    for (const topic of ADAB_TOPICS) {
+      expect(topic.art, topic.id).toBeTruthy();
+      expect(ADAB_ART_KINDS as readonly string[], topic.id).toContain(topic.art);
+    }
+    expect(new Set(ADAB_TOPICS.map((t) => t.art)).size).toBe(ADAB_ART_KINDS.length);
+  });
+});
 
 describe("الآداب", () => {
   it("القسم مسجل وكل موضوع له درس ودليل، ولا يتكرر معرّف", () => {
