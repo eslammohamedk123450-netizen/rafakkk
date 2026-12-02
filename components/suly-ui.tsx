@@ -68,13 +68,16 @@ export function FloatingBackButton({ visible, onPress }: { visible: boolean; onP
   );
 }
 
-export function AppScreen({ children, noBottomSpace = false, floatingBackOnPress, scrollTopKey }: { children: ReactNode; noBottomSpace?: boolean; floatingBackOnPress?: (() => void) | null; scrollTopKey?: string | number }) {
+export function AppScreen({ children, noBottomSpace = false, floatingBackOnPress, scrollTopKey, scrollToY }: { children: ReactNode; noBottomSpace?: boolean; floatingBackOnPress?: (() => void) | null; scrollTopKey?: string | number; scrollToY?: number | null }) {
   const { colors } = useSulyTheme();
   const floating = useFloatingBack();
   const scrollRef = useRef<ScrollView>(null);
   useEffect(() => {
     if (scrollTopKey !== undefined) scrollRef.current?.scrollTo({ y: 0, animated: false });
   }, [scrollTopKey]);
+  useEffect(() => {
+    if (typeof scrollToY === "number") scrollRef.current?.scrollTo({ y: Math.max(0, scrollToY), animated: false });
+  }, [scrollToY]);
   const withFloatingBack = floatingBackOnPress !== undefined;
   return (
     <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1, backgroundColor: colors.background }}>
