@@ -33,7 +33,7 @@ describe("المعاملات والمال", () => {
   it("المواضيع مسجلة داخل قسم المعاملات والمال ومعرفاتها فريدة وكل موضوع له دليل", () => {
     const section = SCHOOL_SECTIONS.find((s) => s.id === "sch-money");
     expect(section?.topics?.length).toBe(MONEY_TOPICS.length + 1);
-    expect(MONEY_TOPICS.length).toBe(29);
+    expect(MONEY_TOPICS.length).toBe(31);
     for (const topic of MONEY_TOPICS) expect(section?.topics?.some((t) => t.id === topic.id), topic.id).toBe(true);
     expect(new Set(MONEY_TOPICS.map((t) => t.id)).size).toBe(MONEY_TOPICS.length);
     for (const topic of MONEY_TOPICS) expect(topic.items.length, topic.id).toBeGreaterThan(0);
@@ -89,7 +89,7 @@ describe("المعاملات والمال", () => {
   });
 
   it("أرقام صحيح مسلم هي أرقام عبد الباقي المعروفة", () => {
-    const expected = new Set(["١٥٩٨", "١٠١", "١٠٢", "١٦٠٥", "٢٦٩٩", "١٠١٥"]);
+    const expected = new Set(["١٥٩٨", "١٠١", "١٠٢", "١٦٠٥", "٢٦٩٩", "١٠١٥", "١٥٦٣"]);
     const got = MONEY_TOPICS.flatMap((t) => t.items).filter((i) => /صحيح مسلم/.test(i.reference ?? ""));
     for (const i of got) expect(expected.has((i.reference ?? "").replace("صحيح مسلم، حديث ", "")), i.reference).toBe(true);
   });

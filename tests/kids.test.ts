@@ -79,7 +79,7 @@ describe("قسم الصغار", () => {
   });
 
   it("أرقام صحيح مسلم هي أرقام عبد الباقي المعروفة", () => {
-    const expected = new Set(["٢٥٥١", "٢٦٠٧", "٢٦٢٨", "٢٢٣"]);
+    const expected = new Set(["٢٥٥١", "٢٦٠٧", "٢٦٢٨", "٢٢٣", "١٠١"]);
     const got = KIDS_TOPICS.flatMap((t) => t.items).filter((i) => /صحيح مسلم/.test(i.reference ?? ""));
     expect(got.length).toBe(expected.size);
     for (const i of got) expect(expected.has((i.reference ?? "").replace("صحيح مسلم، حديث ", "")), i.reference).toBe(true);

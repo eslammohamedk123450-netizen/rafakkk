@@ -118,6 +118,17 @@ export function AdabArt({ kind, stroke, accent, width = 200 }: { kind: string; s
         </G>
       );
       break;
+    case "dress":
+      body = (
+        <G fill="none" stroke={stroke} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round">
+          <Path d="M 80 22 C 80 14 88 14 88 20" stroke={accent} />
+          <Path d="M 80 22 L 80 30" />
+          <Path d="M 80 30 L 48 44 L 34 62 L 46 68 L 54 56 L 54 96 L 106 96 L 106 56 L 114 68 L 126 62 L 112 44 Z" />
+          <Path d="M 72 44 C 76 48 84 48 88 44" stroke={accent} />
+          <Line x1={20} y1={96} x2={140} y2={96} />
+        </G>
+      );
+      break;
   }
   return (
     <Svg width={width} height={height} viewBox="0 0 160 110">
