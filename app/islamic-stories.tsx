@@ -1,15 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppScreen, ScreenHeading, SulyCard, useSulyTheme } from "@/components/suly-ui";
 import { useInnerBack } from "@/hooks/use-inner-back";
 import { arabicCount } from "@/lib/arabic-digits";
-import { STORIES, STORY_GROUPS, type QuranStory, type StoryGroupId } from "@/lib/content/stories-data";
+import { STORIES as STORIES_AR, STORY_GROUPS, type QuranStory, type StoryGroupId } from "@/lib/content/stories-data";
 import { rowDir, startAlign, useLanguage } from "@/lib/i18n";
 import { ShareExcerptButton } from "@/components/share-excerpt-button";
 import { clipLine } from "@/lib/share-card";
-import { pick } from "@/lib/i18n/localize";
+import { pick, localize } from "@/lib/i18n/localize";
+import { STORIES_EN } from "@/lib/content/stories-en";
 import { getLang } from "@/lib/i18n/core";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
@@ -118,7 +119,8 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
 
 export default function IslamicStoriesScreen() {
   const { colors } = useSulyTheme();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const STORIES = useMemo(() => localize(STORIES_AR, STORIES_EN, lang), [lang]);
   const [activeGroupId, setActiveGroupId] = useState<StoryGroupId | null>(null);
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
