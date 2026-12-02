@@ -11,6 +11,9 @@ import {
 import { getAyahTafsir, TAFSIR_SOURCE_LABEL } from "@/lib/quran/tafsir";
 import { khatmaStatus } from "@/lib/quran/khatma-plan";
 import { rowDir, startAlign, useLanguage, writingDir } from "@/lib/i18n";
+import { ShareCardModal } from "@/components/share-card-modal";
+import { canShareAsCard, type ShareCardData } from "@/lib/share-card";
+import { getQuranVerse } from "@/lib/quran";
 import { searchQuran, QURAN_SEARCH_MIN_CHARS } from "@/lib/quran/search";
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
@@ -33,6 +36,7 @@ export default function QuranReaderScreen() {
   const [surahPickerVisible, setSurahPickerVisible] = useState(false);
   const [fontSize, setFontSize] = useState(27);
   const [notice, setNotice] = useState("");
+  const [shareCard, setShareCard] = useState<ShareCardData | null>(null);
   const [searchText, setSearchText] = useState("");
   const [foundAyah, setFoundAyah] = useState<{ surah: number; ayah: number } | null>(null);
   const searchResult = useMemo(() => searchQuran(searchText), [searchText]);
@@ -225,6 +229,23 @@ export default function QuranReaderScreen() {
               {getAyahTafsir(selectedAyah.surah, selectedAyah.ayah) ?? "لا يتوفر تفسير لهذه الآية."}
             </Text>
             <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>المصدر: {TAFSIR_SOURCE_LABEL}</Text>
+            {(() => {
+              const verse = getQuranVerse(selectedAyah.surah, selectedAyah.ayah);
+              if (!verse) return null;
+              if (!canShareAsCard(verse.text)) return <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{t("shareCard.tooLong")}</Text>;
+              return (
+                <SulyButton
+                  title={t("shareCard.button")}
+                  secondary
+                  onPress={() => setShareCard({
+                    kind: "ayah",
+                    text: verse.text,
+                    heading: t("shareCard.heading.ayah"),
+                    reference: t("shareCard.ref.ayah", { surah: QURAN_SURAHS.find((x) => x.id === verse.surah)?.name ?? "", ayah: arabicNumber(verse.ayah) }),
+                  })}
+                />
+              );
+            })()}
             <Pressable onPress={() => setSelectedAyah(null)} accessibilityRole="button" style={{ alignSelf: "flex-start", padding: 6 }}>
               <Text style={{ color: colors.gold, fontWeight: "700" }}>إغلاق</Text>
             </Pressable>
@@ -265,6 +286,7 @@ export default function QuranReaderScreen() {
           </View>
         </View>
       </Modal>
+      <ShareCardModal card={shareCard} onClose={() => setShareCard(null)} />
     </AppScreen>
   );
 }
