@@ -1,4 +1,5 @@
 import { Image } from "react-native";
+import { pick } from "@/lib/i18n/localize";
 import Svg, { Circle, Defs, Ellipse, Line, LinearGradient, Path, Rect, Stop, Text as SvgText } from "react-native-svg";
 import { TAHARA_SCENES, type SceneEl } from "@/lib/tahara-art-scenes";
 
@@ -33,10 +34,10 @@ function SceneElement({ el, k }: { el: SceneEl; k: number }) {
   }
 }
 
-export function SceneSvg({ scene, width = 220, label = "رسم توضيحي" }: { scene: SceneEl[]; width?: number; label?: string }) {
+export function SceneSvg({ scene, width = 220, label }: { scene: SceneEl[]; width?: number; label?: string }) {
   const height = (width * 110) / 160;
   return (
-    <Svg width={width} height={height} viewBox="0 0 160 110" accessibilityLabel={label}>
+    <Svg width={width} height={height} viewBox="0 0 160 110" accessibilityLabel={label ?? pick("رسم توضيحي", "Illustration")}>
       <Defs>{scene.filter((e) => e.t === "grad").map((e, i) => <SceneElement key={i} el={e} k={i} />)}</Defs>
       {scene.map((e, i) => (e.t === "grad" ? null : <SceneElement key={i} el={e} k={i} />))}
     </Svg>
@@ -63,8 +64,8 @@ export function TaharaArt({ kind, stroke, accent, width = 220 }: { kind: string;
   const photo = PHOTOS[kind];
   if (photo) {
     const size = Math.max(width, 280);
-    return <Image source={photo} resizeMode="cover" accessibilityLabel="صورة توضيحية لخطوة من خطوات الطهارة" style={{ width: size, height: size, maxWidth: "100%", borderRadius: 14 }} />;
+    return <Image source={photo} resizeMode="cover" accessibilityLabel={pick("صورة توضيحية لخطوة من خطوات الطهارة", "Illustration of a step of purification")} style={{ width: size, height: size, maxWidth: "100%", borderRadius: 14 }} />;
   }
   const scene = TAHARA_SCENES[kind] ?? TAHARA_SCENES.pray;
-  return <SceneSvg scene={scene} width={width} label="رسم توضيحي لخطوة من خطوات الطهارة" />;
+  return <SceneSvg scene={scene} width={width} label={pick("رسم توضيحي لخطوة من خطوات الطهارة", "Drawing of a step of purification")} />;
 }
