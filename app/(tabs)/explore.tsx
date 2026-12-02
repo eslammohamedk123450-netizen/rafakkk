@@ -24,10 +24,10 @@ const groups: ExploreGroup[] = [
     items: [
       { title: "المسلم الجديد: أول خطوات في الإسلام", subtitle: "معنى الشهادتين وأول وضوء وأول صلاة وأول رمضان والتعامل مع الأهل، دروس كاملة مرتبة", icon: "star-crescent", route: "/new-muslim" },
     { title: "مكتبة الأحاديث", subtitle: "أحاديث موثقة حسب الموضوع مع البحث", icon: "book-open-page-variant", route: "/hadith" },
-    { title: "القصص الإسلامية", subtitle: "قصص قرآنية مختصرة مع مراجع الآيات", icon: "book-heart-outline", route: "/islamic-stories" },
+    { title: "القصص الإسلامية", subtitle: "قصص الأنبياء والسيرة والصحابة والأئمة وقصص من السنة", icon: "book-heart-outline", route: "/islamic-stories" },
     { title: "أسماء الله الحسنى", subtitle: "معنى كل اسم مع دليله من القرآن والسنة", icon: "star-crescent", route: "/asma" },
     { title: "دعاء الأنبياء", subtitle: "أدعية الأنبياء وأدعية المؤمنين في القرآن مع معناها من تفسير ابن كثير", icon: "message-star-outline", route: "/prophets-duas" },
-    { title: "قصص قرآنية", subtitle: "قصص ليست للأنبياء: صاحب الجنتين وأصحاب الفيل وغيرهم", icon: "book-open-page-variant", route: "/qisas-quran" },
+    { title: "قصص القرآن من غير الأنبياء", subtitle: "قصص ليست للأنبياء: صاحب الجنتين وأصحاب الفيل وغيرهم", icon: "book-open-page-variant", route: "/qisas-quran" },
     { title: "قصص للأطفال", subtitle: "قصص قصيرة بلغة بسيطة يقرؤها الأب أو الأم لأطفالهم، من القرآن والسنة", icon: "teddy-bear", route: "/kids-stories" },
     { title: "الحج والعمرة من القرآن", subtitle: "بيت الله والمناسك والشعائر وحكمتها، من القرآن", icon: "map-marker-path", route: "/hajj-quran" },
     { title: "الزكاة وتزكية المال", subtitle: "آيات الإنفاق والزكاة والصدقة وتزكية المال، من القرآن", icon: "cash-multiple", route: "/zakat-quran" },
