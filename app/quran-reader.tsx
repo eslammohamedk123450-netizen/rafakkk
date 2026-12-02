@@ -337,7 +337,7 @@ export default function QuranReaderScreen() {
             {lang === "en" && PICKTHALL[selectedAyah.surah - 1]?.[selectedAyah.ayah - 1] ? (
               <>
                 <Text style={{ color: colors.text, textAlign: "left", writingDirection: "ltr", fontSize: 16, lineHeight: 26 }}>{PICKTHALL[selectedAyah.surah - 1][selectedAyah.ayah - 1]}</Text>
-                <Text style={{ color: colors.muted, textAlign: "left", fontSize: 12 }}>Translation: Marmaduke Pickthall (public domain), as published on api.quran.com.</Text>
+                <Text style={{ color: colors.muted, textAlign: "left", fontSize: 12 }}>Translation: Marmaduke Pickthall (public domain).</Text>
               </>
             ) : null}
             <Text style={{ color: colors.text, textAlign: "right", writingDirection: "rtl", fontSize: 17, lineHeight: 30 }}>
