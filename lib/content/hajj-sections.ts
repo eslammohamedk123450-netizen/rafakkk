@@ -1,5 +1,6 @@
 import type { FamilySection } from "./family-data";
 import { HAJJ_TOPICS } from "./hajj-data";
+import { HAJJ_FIQH_TOPICS } from "./hajj-fiqh-data";
 
 const byId = (ids: string[]) => ids.map((id) => HAJJ_TOPICS.find((topic) => topic.id === id)!);
 
@@ -15,4 +16,5 @@ export const HAJJ_SECTIONS: FamilySection[] = [
   { id: "hajj-fidya", title: "الفدية والأخطاء", description: "وقت دم الفدية، واللبس نسيانًا، وتغطية الرأس للبرد، وتعدد الكفارات.", topics: byId(["fidya-time", "nasi", "cover-head", "multi-kaffara"]) },
   { id: "hajj-women", title: "المرأة والحج", description: "النقاب، والحيض أثناء الطواف، وسفر المرأة، وحلق شعر المرأة.", topics: byId(["niqab", "hayd-tawaf", "shak", "safar", "hair", "wada-haid"]) },
   { id: "hajj-problems", title: "مشكلات شائعة", description: "الحج عن الغير ومن مال غير الميت، وتعدد الحج عن ميت واحد، والجمع بين الحج والعمرة عن ميتين، والاقتراض أو الدين قبل الحج.", topics: byId(["niyaba", "loan", "mal-ghayr", "hajjatan", "hajj-umra-maytan", "tamattu-niyaba", "qasr-hajj"]) },
+  { id: "hajj-fiqh", title: "مسائل الحج", description: "مسائل مفصلة في الحج من فتاوى دار الإفتاء المصرية", topics: HAJJ_FIQH_TOPICS },
 ];

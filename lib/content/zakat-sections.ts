@@ -1,6 +1,7 @@
 import type { FamilySection } from "./family-data";
 import { ZAKAT_TOPICS } from "./zakat-data";
 import { TAZKIYA_TOPICS } from "./zakat-tazkiya-data";
+import { ZAKAT_FIQH_TOPICS } from "./zakat-fiqh-data";
 
 
 export const ZAKAT_SECTIONS: FamilySection[] = [
@@ -16,4 +17,5 @@ export const ZAKAT_SECTIONS: FamilySection[] = [
     description: "نصان طويلان: تزكية المال في القرآن الكريم، والإنفاق والبخل في السنة النبوية، بآيات محكمة وأحاديث صحيحة.",
     topics: TAZKIYA_TOPICS,
   },
+  { id: "zakat-fiqh", title: "مسائل الزكاة", description: "مسائل مفصلة في الزكاة من فتاوى دار الإفتاء المصرية", topics: ZAKAT_FIQH_TOPICS },
 ];

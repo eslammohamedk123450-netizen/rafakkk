@@ -1,11 +1,13 @@
 import { SectionBrowser } from "@/components/section-browser";
 import { FAMILY_SECTIONS } from "@/lib/content/family-data";
 import { pick } from "@/lib/i18n/localize";
+import { FAMILY_SECTION_EN } from "@/lib/content/en/sections-meta";
 
 export default function FamilyScreen() {
   return (
     <SectionBrowser
       sections={FAMILY_SECTIONS}
+      sectionEn={FAMILY_SECTION_EN}
       title={pick("الأسرة والمجتمع", "Family and Community")}
       subtitle={pick("إرشادات من القرآن الكريم والسنة لبناء المودة والرحمة وحسن المعاملة في البيت ومع الناس.", "Guidance from the Quran and Sunnah for building affection, mercy and good treatment at home and with people.")}
       topActions={[

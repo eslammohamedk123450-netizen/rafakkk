@@ -17,7 +17,7 @@ const archive = ["hadith"].flatMap((n) => {
 
 describe("قسم شمائل النبي وأخلاقه", () => {
   it("عشرة مواضيع مسجلة في الأقسام", () => {
-    expect(SHAMAIL_TOPICS.length).toBe(10);
+    expect(SHAMAIL_TOPICS.length).toBe(16);
     const ids = SHAMAIL_SECTIONS.flatMap((s) => s.topics ?? []).map((t) => t.id);
     for (const t of SHAMAIL_TOPICS) expect(ids, t.id).toContain(t.id);
   });

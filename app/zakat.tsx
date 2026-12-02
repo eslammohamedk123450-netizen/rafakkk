@@ -1,11 +1,13 @@
 import { SectionBrowser } from "@/components/section-browser";
 import { ZAKAT_SECTIONS } from "@/lib/content/zakat-sections";
 import { pick } from "@/lib/i18n/localize";
+import { ZAKAT_SECTION_EN } from "@/lib/content/en/sections-meta";
 
 export default function ZakatScreen() {
   return (
     <SectionBrowser
       sections={ZAKAT_SECTIONS}
+      sectionEn={ZAKAT_SECTION_EN}
       title={pick("دليل الزكاة", "Zakat Guide")}
       subtitle={pick("على من تجب الزكاة وشروطها وزكاة الزروع ومصارفها، مع الآيات والأحاديث.", "Who must pay zakat, its conditions, zakat on crops and who receives it, with verses and hadiths.")}
       footer={pick("إرشادات عامة للتعلم، وفي الحالات الخاصة اسأل عالمًا أو دار الإفتاء المصرية", "General guidance for learning. For individual cases, ask a scholar or Egypt's Dar al-Ifta.")}

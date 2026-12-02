@@ -8,7 +8,7 @@ export const SHAMAIL_SECTIONS: FamilySection[] = [
     id: "shamail-character",
     title: "أخلاقه صلى الله عليه وسلم",
     description: "كرمه وحلمه وتواضعه ووفاؤه ومزاحه، مشاهد من حياته من الصحيحين والترمذي.",
-    topics: byId(["shamail-karam", "shamail-hilm", "shamail-tawadu", "shamail-wafa", "shamail-humor"]),
+    topics: byId(["shamail-karam", "shamail-hilm", "shamail-tawadu", "shamail-wafa", "shamail-humor", "shamail-khalq", "shamail-tabassum", "shamail-haya", "shamail-shaja", "shamail-khashya", "shamail-kalam"]),
   },
   {
     id: "shamail-people",

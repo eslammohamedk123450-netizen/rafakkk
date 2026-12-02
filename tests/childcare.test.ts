@@ -29,7 +29,6 @@ const FORBIDDEN_IN_GUIDANCE = /(قال الله|قال تعالى|قال الن�
 const SOURCE_KEY: Record<string, string[]> = {
   rights: ["dar-14441"],
   nursing: ["dar-19103"],
-  adhan: ["dar-17920"],
   gifts: ["dar-16636"],
   teaching: ["dar-19729"],
   custody: ["dar-14806", "dar-13083"],
@@ -39,9 +38,9 @@ const SOURCE_KEY: Record<string, string[]> = {
 };
 
 describe("رعاية الطفل", () => {
-  it("القسم مسجل وفيه تسعة موضوعات", () => {
-    expect(CHILDCARE_SECTIONS[0].topics?.length).toBe(9);
-    expect(CHILDCARE_TOPICS.map((t) => t.id)).toEqual(["rights", "nursing", "adhan", "gifts", "teaching", "custody", "nafaqa", "tarbiya", "taawwud"]);
+  it("القسم مسجل وفيه ثمانية موضوعات", () => {
+    expect(CHILDCARE_SECTIONS[0].topics?.length).toBe(8);
+    expect(CHILDCARE_TOPICS.map((t) => t.id)).toEqual(["rights", "nursing", "gifts", "teaching", "custody", "nafaqa", "tarbiya", "taawwud"]);
   });
 
   it("الدرس الأساسي مقتطف حرفي من نصوص دار الإفتاء المؤرشفة", () => {

@@ -3779,10 +3779,6 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
       {
         title: "Chapter 2: The tremendous sacrifice and the keeping of the promise - The obedient son's answer",
         text: "Ismail said: O my father, do what you are commanded; you will find me, Allah willing, among the patient. He submitted to Allah's command and his father's command completely.",
-        ayah: {
-          text: "And when (his son) was old enough to walk with him, (Abraham) said: O my dear son, I have seen in a dream that I must sacrifice thee. So look, what thinkest thou? He said: O my father! Do that which thou art commanded. Allah willing, thou shalt find me of the steadfast.",
-          reference: "Surah As-Saffat · verse 102 · Pickthall translation",
-        },
       },
       {
         title: "Chapter 2: The tremendous sacrifice and the keeping of the promise - The submission",
@@ -3819,10 +3815,6 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
       {
         title: "Chapter 3: Raising the foundations of the House - Work with supplication",
         text: "Ibrahim and Ismail combined building and supplication, working and asking Allah for acceptance: Our Lord, accept from us; You, only You, are the Hearer, the Knower. This teaches us that the worker asks Allah to accept his work.",
-        ayah: {
-          text: "And when Abraham and Ishmael were raising the foundations of the House, (Abraham prayed): Our Lord! Accept from us (this duty). Lo! Thou, only Thou, art the Hearer, the Knower.",
-          reference: "Surah Al-Baqarah · verse 127 · Pickthall translation",
-        },
       },
       {
         title: "Chapter 3: Raising the foundations of the House - Make us submissive to You",
@@ -3835,10 +3827,6 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
       {
         title: "Chapter 3: Raising the foundations of the House - Show us our rites",
         text: "They said: And show us our ways of worship and relent toward us; You, only You, are the Relenting, the Merciful. They asked Allah to teach them the rites of Hajj and worship and to relent toward them.",
-        ayah: {
-          text: "Our Lord! And make us submissive unto Thee and of our seed a nation submissive unto Thee, and show us our ways of worship, and relent toward us. Lo! Thou, only Thou, art the Relenting, the Merciful.",
-          reference: "Surah Al-Baqarah · verse 128 · Pickthall translation",
-        },
       },
       {
         title: "Chapter 3: Raising the foundations of the House - An answered prayer",
@@ -3859,10 +3847,6 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
       {
         title: "Chapter 4: Purifying the House and proclaiming the Hajj - Purify My House",
         text: "And purify My House for those who make the round, those who stand, and those who bow and prostrate. Allah commanded Ibrahim to purify the House from idols and impurities so that Allah alone would be worshipped in it.",
-        ayah: {
-          text: "And (remember) when We prepared for Abraham the place of the (holy) House, saying: Ascribe thou no thing as partner unto Me, and purify My House for those who make the round (thereof) and those who stand and those who bow and make prostration.",
-          reference: "Surah Al-Hajj · verse 26 · Pickthall translation",
-        },
       },
       {
         title: "Chapter 4: Purifying the House and proclaiming the Hajj - Proclaim among mankind",
@@ -3875,10 +3859,6 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
       {
         title: "Chapter 4: Purifying the House and proclaiming the Hajj - They will come to you on foot",
         text: "Ibrahim stood and called out: O people, your Lord has taken a House, so make pilgrimage to it. It is said that the mountains humbled themselves until the voice reached the ends of the earth: they will come to you on foot and on every lean camel; they will come from every deep ravine.",
-        ayah: {
-          text: "And proclaim unto mankind the pilgrimage. They will come unto thee on foot and on every lean camel; they will come from every deep ravine,",
-          reference: "Surah Al-Hajj · verse 27 · Pickthall translation",
-        },
       },
       {
         title: "Chapter 4: Purifying the House and proclaiming the Hajj - A House of resort for people",
@@ -4327,10 +4307,6 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
       {
         title: "Chapter 1: The great trial - Nothing sound remained but his heart",
         text: "He was afflicted in his body until no spot the size of a needle's prick remained sound except his heart and tongue; he remembered Allah with his heart and kept mentioning Him with his tongue.",
-        ayah: {
-          text: "And Job, when he cried unto his Lord, (saying): Lo! adversity afflicteth me, and Thou art Most Merciful of all who show mercy.",
-          reference: "Surah Al-Anbiya · verse 83 · Pickthall translation",
-        },
       },
       {
         title: "Chapter 1: The great trial - Abandoned by near and far",
@@ -4343,10 +4319,6 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
       {
         title: "Chapter 1: The great trial - A wife who kept his affection",
         text: "His wife kept her affection for him because of her faith in Allah and His messenger; she served people for wages, fed him and tended him for about eighteen years.",
-        ayah: {
-          text: "And make mention (O Muhammad) of Our bondman Job, when he cried unto his Lord (saying): Lo! the devil doth afflict me with distress and torment.",
-          reference: "Surah Sad · verse 41 · Pickthall translation",
-        },
       },
       {
         title: "Chapter 2: The length of the trial and his patience - How long did the trial last?",
@@ -4407,18 +4379,10 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
       {
         title: "Chapter 4: The praise and the reward - We found him steadfast",
         text: "Allah bore witness to Ayyub's patience in His Book, saying: We found him steadfast; He praised him and confirmed for him the testimony of patience.",
-        ayah: {
-          text: "And (it was said unto him): Take in thine hand a branch and smite therewith, and break not thine oath. Lo! We found him steadfast, how excellent a slave! Lo! he was ever turning in repentance (to his Lord).",
-          reference: "Surah Sad · verse 44 · Pickthall translation",
-        },
       },
       {
         title: "Chapter 4: The praise and the reward - An excellent servant, ever returning",
         text: "How excellent a servant! He was ever turning in repentance - returning to Allah constantly, much in remembrance, repentance and turning back, in prosperity and adversity.",
-        ayah: {
-          text: "And (it was said unto him): Take in thine hand a branch and smite therewith, and break not thine oath. Lo! We found him steadfast, how excellent a slave! Lo! he was ever turning in repentance (to his Lord).",
-          reference: "Surah Sad · verse 44 · Pickthall translation",
-        },
       },
       {
         title: "Chapter 4: The praise and the reward - Among the good-doers",

@@ -13,7 +13,7 @@ describe("موضع أزرار الرجوع والتنقل", () => {
 
   it("المصحف: أزرار السابقة والتالية في أسفل الصفحة والرجوع في الأعلى", () => {
     const source = read("app/quran-reader.tsx");
-    const lastNext = source.lastIndexOf('title="التالية"');
+    const lastNext = source.lastIndexOf('pick("التالية"');
     const textEnd = source.indexOf("حجم الخط");
     expect(lastNext).toBeGreaterThan(textEnd);
     expect(source).toContain("showBack");

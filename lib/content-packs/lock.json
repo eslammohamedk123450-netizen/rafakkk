@@ -40,16 +40,16 @@
     "key": "be213ebd5e9cb88652dcfcdb4e4f53d9afdd23566f406b550a4b6ed709452048"
   },
   "childcare": {
-    "revision": 1,
-    "key": "7a95389fb1ba43a8ceac086965b399fe55c8f7281a2615eeb18ef4be5e806380"
+    "revision": 2,
+    "key": "6425447c22b360f178d339ac6c24bb3070b898dbc80852c5f25fa005eea33dac"
   },
   "civilizations": {
     "revision": 1,
     "key": "5c562c2194385f97325d1b2e760f20041642cc9cae72b33a75b1d1fa28b2fe8a"
   },
   "cultures": {
-    "revision": 1,
-    "key": "4876bed6ba2760a67569d1570fc27b84d0ae79fe3a94ba0683c3fc8da5bb1e07"
+    "revision": 3,
+    "key": "3f163c831bb8042894a020520db3b1d64da9eb98fb24fb54a8ec8d666604677d"
   },
   "divorce": {
     "revision": 3,
@@ -76,8 +76,8 @@
     "key": "a096623f60bf62e1f43096fbfa1ffd2f9719dacbfb73fb41cd16a6b494f1482f"
   },
   "hajj": {
-    "revision": 1,
-    "key": "3240f497870b0541d1b1faa25c04c25debafe94492485fa341c4f0b3bb47d7a0"
+    "revision": 2,
+    "key": "7202715cfb529a0265676c66a677cce97329d733d12501922c1d204b57d663ed"
   },
   "hajj-quran": {
     "revision": 1,
@@ -88,8 +88,8 @@
     "key": "6dd892dea2e62250a642d16a83e026b575bf8bd69a7c85e483473eb6f8d290c2"
   },
   "health": {
-    "revision": 1,
-    "key": "496614889a517423ee292e5375d4319fc93c5c544a6f288570097b96093f2b24"
+    "revision": 2,
+    "key": "efb2d3173d035a9f1f2ee2440b56b8740b1e81968c12983cc6a5a3e6b83e3bfd"
   },
   "heart": {
     "revision": 1,
@@ -104,8 +104,8 @@
     "key": "849f42178116a7b4fc395c33d4dce7a5ee5f2b240c07293e5d24d3c71947c252"
   },
   "islamic-stories": {
-    "revision": 3,
-    "key": "c01590fbbe4d12bd3a2db28eef05cd68796e8e8c08cc4e24559de33e6afbca08"
+    "revision": 7,
+    "key": "0b3870eb2ccf1e79e08129969093c2fd19f9ba3e6243286ae5163cc952e2213f"
   },
   "kids-stories": {
     "revision": 1,
@@ -156,24 +156,24 @@
     "key": "334231557b008bfe6ad5960dd516d87d0b9b7c3875e0882e2b16bd235b478544"
   },
   "newborn": {
-    "revision": 1,
-    "key": "086346a0f9fb78912eca904235abd068b6244b64f377c85ba3a19a567f5d1331"
+    "revision": 2,
+    "key": "5a5eeb38f2e8f26e0f3784f20832c9e63a4a28cd1b8983126821607ecf74487b"
   },
   "people": {
     "revision": 1,
     "key": "ce43c137e242d7504727a007d058ef5791d5c75d85d300cded3da28e9d86ca0b"
   },
   "personalities": {
-    "revision": 1,
-    "key": "3e80a6abb98467a92ef129d4d8a23f907a04c794db648d361cf80c37871a328c"
+    "revision": 2,
+    "key": "39846597f7368e88f7994a416506ec48c1a11a4391c735d4e948f9f0eda8c5ad"
   },
   "prayer-detail": {
-    "revision": 1,
-    "key": "2ee8ca2883656fcd51401e2c2a7dba25baec11af4c78fbda8b985b9efcd66ab4"
+    "revision": 3,
+    "key": "57e047d7f135710038e4b8047a241f1e6731a058b9487fd7f8aaa55859dbac8b"
   },
   "problems": {
-    "revision": 1,
-    "key": "5b9f403a32b7bc858be395bce7cd7a7dedebc6f3108b71f96302e3b0a12e6edd"
+    "revision": 7,
+    "key": "52656ba004889fe5c85142626b7c94f751ca2b083a86d4c72d6aa7f5f22b5604"
   },
   "prophets-duas": {
     "revision": 1,
@@ -200,8 +200,8 @@
     "key": "58c2b46b4d0c902640955cfb28cb216b23f0b0fff6db17df02356f3a8b9bf370"
   },
   "ramadan": {
-    "revision": 1,
-    "key": "7d63cfa832ae6cd7fe53756cbdf4ba3642816061bc1c09636eaef4ff2aa2730b"
+    "revision": 2,
+    "key": "aceb89dbc5314f8d2da9f8d26612614ef2904e3974e4338b3b70c457040f49e7"
   },
   "religions": {
     "revision": 1,
@@ -232,12 +232,12 @@
     "key": "b2475734d1b9d80ad9deed2ed9f76afd3b978ca9bcc75f19e4636333e8d81d6f"
   },
   "seerah": {
-    "revision": 1,
-    "key": "8b4af3df0f4c6ad2861875b48e3f5047cbf3041aa0486fa85f6958f6463df3e9"
+    "revision": 4,
+    "key": "1ce10b0131b9935582b68ac22838436bc907b2a8b29f1395bae5a3843b84534f"
   },
   "shamail": {
-    "revision": 1,
-    "key": "89dc405dcca8a105e6c6eaa9f14a7f732da5c16df7a3e368c231187dce04096b"
+    "revision": 2,
+    "key": "5d8d875b32b5d6ea432c62d6d728a1c0c14821553003d313e00d68d5d47a957c"
   },
   "signs": {
     "revision": 1,
@@ -260,12 +260,12 @@
     "key": "4c8cc2ac064f0bc74e025fbb3fd55508892fd837bd91a48e18fb0c836bb44bb4"
   },
   "surah-intros": {
-    "revision": 3,
-    "key": "b122b308d809b04781ef296d6dc772339b402f7e5bc6d84684b0ea39206fcade"
+    "revision": 5,
+    "key": "60d63eb1da92faf84cacf56f82ea4250d321d12b11b3b7596aceea824642477b"
   },
   "tahara": {
-    "revision": 1,
-    "key": "7c7529a4e129a05655e7b84e544c3403e7cf7318a1e6a64fe5f68e8ca5e15aa2"
+    "revision": 2,
+    "key": "0ac1fa10c460f33500dadba981d3a794c99a95a800d697379be583e64da327f9"
   },
   "tech": {
     "revision": 1,
@@ -284,12 +284,12 @@
     "key": "347992be8197365b914f1f54f7523753e49a3cc76e9a36726a4607f52c3a68d8"
   },
   "youth": {
-    "revision": 1,
-    "key": "5ade574e61e99d4849ccef2ee26b7f57dfdaa336832b755d68ab7f6c917febdd"
+    "revision": 2,
+    "key": "7a4c090b9da637d7604e299971c8142a134b93473e786d2001a96e35c00b9c61"
   },
   "zakat": {
-    "revision": 1,
-    "key": "3d8ad3eec19fa2cc98760b5823114bab41a9b894dbc815165c4578ac10564faf"
+    "revision": 2,
+    "key": "57a4704fd1c6b7e809879225422ba042c2569325d67484d9a72fb638eb7034e1"
   },
   "zakat-quran": {
     "revision": 1,
