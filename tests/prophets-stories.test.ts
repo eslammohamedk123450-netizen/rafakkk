@@ -7,7 +7,7 @@ const CHAPTER_LABEL_RE = /^الفصل (الأول|الثاني|الثالث|ال
 // أنبياء دُمجت فصولهم في قصة واحدة كاملة: مدخل واحد لكل نبي، صفحاته فصول مرقمة ٤–٦
 const MERGED_FULL = ["adam", "idris", "nuh", "hud", "salih", "ibrahim", "shuaib", "musa", "harun", "dhulkifl", "dawud", "sulayman", "yusuf", "lut", "ismail", "ishaq", "yaqub", "ayyub"];
 // الأنبياء المطلوب أن يغطى كل منهم بقصة كاملة من ٤ إلى ٦ فصول (بنية الفصول المرقمة، بانتظار الدمج)
-const REQUIRED_FULL = ["ilyas", "alyasa", "zakariya-yahya", "yunus"];
+const REQUIRED_FULL: string[] = [];
 
 describe("قصص الأنبياء المدموجة: مدخل واحد لكل نبي", () => {
   it("لكل نبي مدخل واحد لا يتكرر، وعنوانه اسمه بلا رقم فصل", () => {
@@ -113,5 +113,44 @@ describe("قصص الأنبياء: بنية الفصول المرقمة", () => 
   it("شعيب: لا يُنسب لقب خطيب الأنبياء إلى النبي صلى الله عليه وسلم بلا تضعيف", () => {
     const first = PROPHETS_STORIES.find((story) => story.id === "shuaib")!.pages[0].text;
     expect(first).toContain("ضعف");
+  });
+});
+
+// نبي واحد بإدخال واحد: صفحات الإدخال فصوله بالترتيب، وعنوان كل صفحة يبدأ باسم الفصل
+const SINGLE_ENTRY: Record<string, string> = {
+  ilyas: "إلياس عليه السلام",
+  alyasa: "اليسع عليه السلام",
+  yunus: "يونس عليه السلام",
+  zakariya: "زكريا عليه السلام",
+  yahya: "يحيى عليه السلام",
+  isa: "عيسى عليه السلام",
+};
+
+describe("قصص الأنبياء: إدخال واحد لكل نبي (المجموعة د)", () => {
+  for (const [id, title] of Object.entries(SINGLE_ENTRY)) {
+    it(`${id}: إدخال واحد بعنوان الاسم فقط وفصوله من أربعة إلى ستة بالترتيب`, () => {
+      const entries = PROPHETS_STORIES.filter((story) => story.id === id);
+      expect(entries).toHaveLength(1);
+      const story = entries[0];
+      expect(story.title).toBe(title);
+      expect(story.pages.length).toBeGreaterThanOrEqual(5);
+      expect((story.lessons ?? []).length).toBeGreaterThanOrEqual(3);
+      const chapterNames: string[] = [];
+      for (const page of story.pages) {
+        const match = /^الفصل (\S+): (.+?) — /.exec(page.title ?? "");
+        expect(match, page.title).not.toBeNull();
+        if (chapterNames[chapterNames.length - 1] !== match![2]) chapterNames.push(match![2]);
+        expect(ORDINALS.indexOf(match![1]), page.title).toBe(chapterNames.length - 1);
+      }
+      expect(chapterNames.length).toBeGreaterThanOrEqual(4);
+      expect(chapterNames.length).toBeLessThanOrEqual(6);
+      expect(new Set(chapterNames).size).toBe(chapterNames.length);
+    });
+  }
+
+  it("لا بقايا من الإدخالات القديمة المتفرقة لهذه المجموعة", () => {
+    for (const story of PROPHETS_STORIES) {
+      expect(story.id).not.toMatch(/^(ilyas|alyasa|yunus|isa|zakariya-yahya)-ch\d{2}$/);
+    }
   });
 });
