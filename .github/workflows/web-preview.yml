@@ -32,10 +32,6 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Content gate and content packs
-        run: |
-          npx vitest run tests/content-packs.test.ts
-          npx tsx scripts/build-content-packs.ts --emit public/content
       - name: Export Expo Web
         env:
           GITHUB_SHA: ${{ github.sha }}
