@@ -92,7 +92,7 @@ export default function PrayerScreen() {
     const timer = setTimeout(() => setBoundary((value) => value + 1), Math.min(2_000_000_000, Math.max(1000, nextTime - Date.now() + 500)));
     return () => clearTimeout(timer);
   }, [nextTime]);
-  const dateLabel = new Intl.DateTimeFormat("ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(dateFromKey(selectedDay));
+  const dateLabel = new Intl.DateTimeFormat(getLang() === "en" ? "en-US" : "ar-EG-u-nu-arab", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(dateFromKey(selectedDay));
 
   const togglePrayer = (id: PrayerId) => {
     const next = { ...log };
@@ -197,10 +197,12 @@ export default function PrayerScreen() {
         </View>
       ) : null}
 
+      {Platform.OS !== "web" ? (
       <Pressable onPress={() => router.push("/permissions" as never)} accessibilityRole="button" style={{ minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.card, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <MaterialCommunityIcons name="shield-check-outline" size={22} color={colors.gold} />
         <Text style={{ color: colors.text, fontWeight: "800", fontSize: 15 }}>{t("adhanGuard.title")}</Text>
       </Pressable>
+      ) : null}
       <SulyCard>
         <Pressable onPress={() => setSoundPickerOpen((open) => !open)} style={{ minHeight: 42, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -225,6 +227,7 @@ export default function PrayerScreen() {
             </View>
           );
         }) : null}
+        {Platform.OS !== "web" ? (
         <Pressable onPress={toggleLoudAdhan} accessibilityRole="switch" accessibilityState={{ checked: loudAdhan }} style={{ minHeight: 54, borderTopWidth: 1, borderTopColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
           <MaterialCommunityIcons name={loudAdhan ? "toggle-switch" : "toggle-switch-off-outline"} size={34} color={loudAdhan ? colors.gold : colors.muted} />
           <View style={{ flex: 1 }}>
@@ -232,6 +235,9 @@ export default function PrayerScreen() {
             <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 18, textAlign: startAlign() }}>{t("adhanLoud.hint")}</Text>
           </View>
         </Pressable>
+        ) : (
+          <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 18, textAlign: startAlign() }}>{pick("هنا تستمع إلى الأصوات فقط. الأذان وتنبيهات الصلاة تعمل في تطبيق أندرويد.", "Here you can only listen to the voices. The adhan and prayer alerts work in the Android app.")}</Text>
+        )}
       </SulyCard>
 
       {alertNotice ? <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: 21 }}>{alertNotice}</Text> : null}

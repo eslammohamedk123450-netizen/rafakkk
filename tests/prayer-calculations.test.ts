@@ -33,3 +33,18 @@ describe("local prayer-time calculations", () => {
   });
 
 });
+
+describe("English mode clock", () => {
+  it("uses Latin digits and AM/PM, and restores Arabic afterwards", async () => {
+    const { setCurrentLang } = await import("../lib/i18n/core");
+    const d = new Date("2026-12-03T09:46:00Z");
+    setCurrentLang("en");
+    try {
+      expect(formatPrayerTime(d, "Africa/Cairo")).toMatch(/^11:46\s?AM$/);
+      expect(formatPrayerCountdown(new Date(d.getTime() + 3661000), d)).toBe("01:01:01");
+    } finally {
+      setCurrentLang("ar");
+    }
+    expect(formatPrayerTime(d, "Africa/Cairo")).toMatch(/[٠-٩]/);
+  });
+});

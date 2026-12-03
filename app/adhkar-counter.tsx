@@ -168,13 +168,17 @@ export default function AdhkarCounterScreen() {
       <SulyCard>
         <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{t("dhikrReminders.title")}</Text>
         <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 22, textAlign: startAlign() }}>{t("dhikrReminders.hint")}</Text>
+        {Platform.OS !== "web" ? (
         <SulyButton
           title={reminders.enabled ? t("dhikrReminders.off") : t("dhikrReminders.on")}
           secondary={reminders.enabled}
           onPress={() => void toggleReminders(!reminders.enabled)}
         />
+        ) : (
+          <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 22, textAlign: startAlign() }}>{pick("التذكيرات تعمل في تطبيق أندرويد فقط.", "Reminders work in the Android app only.")}</Text>
+        )}
         {reminderDenied ? <Text style={{ color: colors.muted, fontSize: 13, textAlign: startAlign() }}>{t("dhikrReminders.denied")}</Text> : null}
-        {reminders.enabled ? (
+        {reminders.enabled && Platform.OS !== "web" ? (
           <View style={{ gap: 8 }}>
             <Text style={{ color: colors.muted, fontSize: 13, fontWeight: "800", textAlign: startAlign() }}>
               {t("dhikrReminders.times", { n: lang === "ar" ? ad(ADHKAR_REMINDER_MAX_TIMES) : String(ADHKAR_REMINDER_MAX_TIMES) })}
