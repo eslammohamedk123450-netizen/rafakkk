@@ -1,0 +1,379 @@
+{
+  "id": "68d376a1ef38df1f7ba20b8f0217a68e7b4e14023d57a0d2e7aebb9c40dc5c80",
+  "createdAt": "2026-12-03T09:29:25.270Z",
+  "runtimeVersion": "2.1.0",
+  "launchAsset": {
+    "key": "bundle",
+    "contentType": "application/javascript",
+    "url": "https://rafeeq.suly.cloud/updates/2.1.0/_expo/static/js/android/index-9d3c491e87fc690008ef14dd14b99b0b.hbc",
+    "hash": "aNN2oe843x97oguPAhemjntOFAI9V6DS5667nEDcXIA="
+  },
+  "assets": [
+    {
+      "key": "MZ9rl7MZebkt773pfEEZ7oKPRVGb0bWXz9315pCO+Nk=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/e45456f641d122dacce5d620f0f8be96",
+      "fileExtension": ".ttf",
+      "hash": "MZ9rl7MZebkt773pfEEZ7oKPRVGb0bWXz9315pCO+Nk="
+    },
+    {
+      "key": "mtuMXvypMuK3MrKT2oE70uMZUiYwVrzp4lF/7A8LanY=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/0a328cd9c1afd0afe8e3b1ec5165b1b4",
+      "fileExtension": ".png",
+      "hash": "mtuMXvypMuK3MrKT2oE70uMZUiYwVrzp4lF/7A8LanY="
+    },
+    {
+      "key": "i2Gkx+9w3JJ1PwSUl2SC9m/UFQ7CPfx3KrZeEDc6+lU=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/778ffc9fe8773a878e9c30a6304784de",
+      "fileExtension": ".png",
+      "hash": "i2Gkx+9w3JJ1PwSUl2SC9m/UFQ7CPfx3KrZeEDc6+lU="
+    },
+    {
+      "key": "kGZm3WiTRq2iMs42ia3vkHtCV/obWT8DY40rlJf2SIQ=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/c79c3606a1cf168006ad3979763c7e0c",
+      "fileExtension": ".png",
+      "hash": "kGZm3WiTRq2iMs42ia3vkHtCV/obWT8DY40rlJf2SIQ="
+    },
+    {
+      "key": "/6fuRbdkBbpzkhSVAI99aMneY5X0tpQdsGNGX244IyA=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/02bc1fa7c0313217bde2d65ccbff40c9",
+      "fileExtension": ".png",
+      "hash": "/6fuRbdkBbpzkhSVAI99aMneY5X0tpQdsGNGX244IyA="
+    },
+    {
+      "key": "hM9es7ICUPaeDkczvrTaX0F/BoKJKlrRteYlcHU8IbE=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/35ba0eaec5a4f5ed12ca16fabeae451d",
+      "fileExtension": ".png",
+      "hash": "hM9es7ICUPaeDkczvrTaX0F/BoKJKlrRteYlcHU8IbE="
+    },
+    {
+      "key": "yGu0he7mh+BsUA/EI09RpnhLRTDCrhHQx2SBEQvOMQU=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/3cd68ccdb8938e3711da2e8831b85493",
+      "fileExtension": ".png",
+      "hash": "yGu0he7mh+BsUA/EI09RpnhLRTDCrhHQx2SBEQvOMQU="
+    },
+    {
+      "key": "0Dpc16Zu8QxRR5FvnVh4stCgpa1G9AWjHNmWfvqlWv0=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/61ca7e64b7d605716c57706cef640b9a",
+      "fileExtension": ".png",
+      "hash": "0Dpc16Zu8QxRR5FvnVh4stCgpa1G9AWjHNmWfvqlWv0="
+    },
+    {
+      "key": "q1YT0s5w+mfFkm6DE1NmSUUZn8GV+m/nbF/jzsRS4xo=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/aff2c65b39a296d4f7e96d0f58169170",
+      "fileExtension": ".png",
+      "hash": "q1YT0s5w+mfFkm6DE1NmSUUZn8GV+m/nbF/jzsRS4xo="
+    },
+    {
+      "key": "xOVOagp95jaqFTN4+8YupKQWlb/t+Af5Dfexj/1zP2c=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/d8e7601e3df962f83c62371ac14964d8",
+      "fileExtension": ".png",
+      "hash": "xOVOagp95jaqFTN4+8YupKQWlb/t+Af5Dfexj/1zP2c="
+    },
+    {
+      "key": "IyXFOnPlTEOMu8YN/92LUT1HG6QuL1ZxPvQEuV4Mofw=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/0747a1317bbe9c6fc340b889ef8ab3ae",
+      "fileExtension": ".png",
+      "hash": "IyXFOnPlTEOMu8YN/92LUT1HG6QuL1ZxPvQEuV4Mofw="
+    },
+    {
+      "key": "sbwYEMoj4sOM12lxxDWR1yYWEGEkDYt5KwV1cZbdtSg=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/d84e297c3b3e49a614248143d53e40ca",
+      "fileExtension": ".png",
+      "hash": "sbwYEMoj4sOM12lxxDWR1yYWEGEkDYt5KwV1cZbdtSg="
+    },
+    {
+      "key": "y9+SE+VfZcSNB2rNhCO3ya7k8bgRAf9slaOMTNioZGE=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/1190ab078c57159f4245a328118fcd9a",
+      "fileExtension": ".png",
+      "hash": "y9+SE+VfZcSNB2rNhCO3ya7k8bgRAf9slaOMTNioZGE="
+    },
+    {
+      "key": "0FydMNefRaeOVYWi5+xnxqBqiD3ZE34dUFnoyHszznY=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/78c625386b4d0690b421eb0fc78f7b9c",
+      "fileExtension": ".png",
+      "hash": "0FydMNefRaeOVYWi5+xnxqBqiD3ZE34dUFnoyHszznY="
+    },
+    {
+      "key": "unIvskv/CkxS5lbN8gXerFxd+F5briv20wcTvVDG1fc=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/4403c6117ec30c859bc95d70ce4a71d3",
+      "fileExtension": ".png",
+      "hash": "unIvskv/CkxS5lbN8gXerFxd+F5briv20wcTvVDG1fc="
+    },
+    {
+      "key": "UwD1C+NlnRfYzuho7E5sDT9OiZRP1YmdPCD2p2egRfU=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/069d99eb1fa6712c0b9034a58c6b57dd",
+      "fileExtension": ".png",
+      "hash": "UwD1C+NlnRfYzuho7E5sDT9OiZRP1YmdPCD2p2egRfU="
+    },
+    {
+      "key": "bI8Rv9HH4idp3BNcFuzQ4FO7VVVNqIuWEdnPcdEhNvE=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/c3273c9e5321f20d1e42c2efae2578c4",
+      "fileExtension": ".png",
+      "hash": "bI8Rv9HH4idp3BNcFuzQ4FO7VVVNqIuWEdnPcdEhNvE="
+    },
+    {
+      "key": "XQdeDCh8T0RBtbXI/H6lzSfBG7YX7OoJdVlVvLGIkIM=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/286d67d3f74808a60a78d3ebf1a5fb57",
+      "fileExtension": ".png",
+      "hash": "XQdeDCh8T0RBtbXI/H6lzSfBG7YX7OoJdVlVvLGIkIM="
+    },
+    {
+      "key": "wV7HKnTROVchGAgxPVw13rf3YGxtItvdzrAADU4FR60=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/d1ea1496f9057eb392d5bbf3732a61b7",
+      "fileExtension": ".png",
+      "hash": "wV7HKnTROVchGAgxPVw13rf3YGxtItvdzrAADU4FR60="
+    },
+    {
+      "key": "ppou21tsYLhDPVttI8afUgzNimAvP2DnmW5Ilxi8F1w=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/19eeb73b9593a38f8e9f418337fc7d10",
+      "fileExtension": ".png",
+      "hash": "ppou21tsYLhDPVttI8afUgzNimAvP2DnmW5Ilxi8F1w="
+    },
+    {
+      "key": "J/TSKdRAklv3IS1d//pF1Zayx7O7KQXJa4ObIIGh2+s=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/ab19f4cbc543357183a20571f68380a3",
+      "fileExtension": ".png",
+      "hash": "J/TSKdRAklv3IS1d//pF1Zayx7O7KQXJa4ObIIGh2+s="
+    },
+    {
+      "key": "cIp5z1YbiipIUM4CVFhNOlIxBGvgj7f630tu39sxF4s=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/d8b800c443b8972542883e0b9de2bdc6",
+      "fileExtension": ".png",
+      "hash": "cIp5z1YbiipIUM4CVFhNOlIxBGvgj7f630tu39sxF4s="
+    },
+    {
+      "key": "rPaRlXo7zOfRlYVtzpilzxTc4QvqKKpcELNVDAeOI7U=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/412dd9275b6b48ad28f5e3d81bb1f626",
+      "fileExtension": ".png",
+      "hash": "rPaRlXo7zOfRlYVtzpilzxTc4QvqKKpcELNVDAeOI7U="
+    },
+    {
+      "key": "beyjK1a5f6H6h/rNaZa0bMRRkKVTQA5/698dIJMJm1c=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/017bc6ba3fc25503e5eb5e53826d48a8",
+      "fileExtension": ".png",
+      "hash": "beyjK1a5f6H6h/rNaZa0bMRRkKVTQA5/698dIJMJm1c="
+    },
+    {
+      "key": "78edo8TJffsVcb/2IClYqwUpxaox6DkmAFeLPjWdFEc=",
+      "contentType": "image/png",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/20e71bdf79e3a97bf55fd9e164041578",
+      "fileExtension": ".png",
+      "hash": "78edo8TJffsVcb/2IClYqwUpxaox6DkmAFeLPjWdFEc="
+    },
+    {
+      "key": "5T8eafhi5ZX10RnAQoY/8qRE/kKZbSK7q4drMAc9D7o=",
+      "contentType": "application/octet-stream",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/98a4e3d00dbf5d65da99a69b38a7def2",
+      "fileExtension": ".xml",
+      "hash": "5T8eafhi5ZX10RnAQoY/8qRE/kKZbSK7q4drMAc9D7o="
+    },
+    {
+      "key": "/aPxg66F5jvLznCnQnbqIgMyroQfdGw3CwsqtANVo1c=",
+      "contentType": "application/octet-stream",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/9b5cb09b4e669ed0f28f3b3f2871a0a5",
+      "fileExtension": ".xml",
+      "hash": "/aPxg66F5jvLznCnQnbqIgMyroQfdGw3CwsqtANVo1c="
+    },
+    {
+      "key": "CKnVtRPPlH4i7egemoQ72Nd2OmNETNIUhL/edmLMZUM=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/3f78af31cca60105799838a1a7a59fbd",
+      "fileExtension": ".ttf",
+      "hash": "CKnVtRPPlH4i7egemoQ72Nd2OmNETNIUhL/edmLMZUM="
+    },
+    {
+      "key": "FvkimFh7qytGm8E8DfxtXRcbyhC60MkFOtFrwCO/cX0=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/31b5ffea3daddc69dd01a1f3d6cf63c5",
+      "fileExtension": ".ttf",
+      "hash": "FvkimFh7qytGm8E8DfxtXRcbyhC60MkFOtFrwCO/cX0="
+    },
+    {
+      "key": "pcrrTTlcXjLx1aMKyzgq68Zk8brf0UkxmQfyIV5OPiY=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/140c53a7643ea949007aa9a282153849",
+      "fileExtension": ".ttf",
+      "hash": "pcrrTTlcXjLx1aMKyzgq68Zk8brf0UkxmQfyIV5OPiY="
+    },
+    {
+      "key": "AriOrZGt5XENfKGO20Omllpx2TcywG8pDMB6bdJJ6Yc=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/ca4b48e04dc1ce10bfbddb262c8b835f",
+      "fileExtension": ".ttf",
+      "hash": "AriOrZGt5XENfKGO20Omllpx2TcywG8pDMB6bdJJ6Yc="
+    },
+    {
+      "key": "lNq58dWxPqB2nRJKLaDQJDPzuZ1t6loHwERqdxWBAMA=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/b49ae8ab2dbccb02c4d11caaacf09eab",
+      "fileExtension": ".ttf",
+      "hash": "lNq58dWxPqB2nRJKLaDQJDPzuZ1t6loHwERqdxWBAMA="
+    },
+    {
+      "key": "qljzPyOaD7AvXHpsRcBD16msmgkzNYBmlOzW1O3A1qg=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/b06871f281fee6b241d60582ae9369b9",
+      "fileExtension": ".ttf",
+      "hash": "qljzPyOaD7AvXHpsRcBD16msmgkzNYBmlOzW1O3A1qg="
+    },
+    {
+      "key": "xlG4pn0xkyBvYiw8Ow+8pKLycnEIxCErUsHiouhMmzE=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/1f77739ca9ff2188b539c36f30ffa2be",
+      "fileExtension": ".ttf",
+      "hash": "xlG4pn0xkyBvYiw8Ow+8pKLycnEIxCErUsHiouhMmzE="
+    },
+    {
+      "key": "PQavHzHNg6znomWgFLj7Xe4Vdw7KyPelVVUZDmJ+A8I=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/605ed7926cf39a2ad5ec2d1f9d391d3d",
+      "fileExtension": ".ttf",
+      "hash": "PQavHzHNg6znomWgFLj7Xe4Vdw7KyPelVVUZDmJ+A8I="
+    },
+    {
+      "key": "BvTQCSPqJGl99d8LkphBdZkdi9JXdqAtUxu0AeOT7EI=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/3b89dd103490708d19a95adcae52210e",
+      "fileExtension": ".ttf",
+      "hash": "BvTQCSPqJGl99d8LkphBdZkdi9JXdqAtUxu0AeOT7EI="
+    },
+    {
+      "key": "ZPn7YjaB8RImHpovl4JngkOfOSXeqPRKV9Hk25W6bP0=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/370dd5af19f8364907b6e2c41f45dbbf",
+      "fileExtension": ".ttf",
+      "hash": "ZPn7YjaB8RImHpovl4JngkOfOSXeqPRKV9Hk25W6bP0="
+    },
+    {
+      "key": "MfCZwT9uS6BfG0cb8XDLVJMklHQiKRc3LePKXPKeaho=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/adec7d6f310bc577f05e8fe06a5daccf",
+      "fileExtension": ".ttf",
+      "hash": "MfCZwT9uS6BfG0cb8XDLVJMklHQiKRc3LePKXPKeaho="
+    },
+    {
+      "key": "vIRLWwLT862rtRTeTgwCCCUtMSNBO9A/Yof6RGrO6Fk=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/56c8d80832e37783f12c05db7c8849e2",
+      "fileExtension": ".ttf",
+      "hash": "vIRLWwLT862rtRTeTgwCCCUtMSNBO9A/Yof6RGrO6Fk="
+    },
+    {
+      "key": "fh3QPdTOkLZYBSVUzXRZ3xZxZxc4mlUvpMbVal+JM+Y=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/e20945d7c929279ef7a6f1db184a4470",
+      "fileExtension": ".ttf",
+      "hash": "fh3QPdTOkLZYBSVUzXRZ3xZxZxc4mlUvpMbVal+JM+Y="
+    },
+    {
+      "key": "+iq30lV4GbK/5QCeRoRO+nFwzxd753NdQ6oqwSlfHVQ=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/b4eb097d35f44ed943676fd56f6bdc51",
+      "fileExtension": ".ttf",
+      "hash": "+iq30lV4GbK/5QCeRoRO+nFwzxd753NdQ6oqwSlfHVQ="
+    },
+    {
+      "key": "YeirpaTpgf4iz3yOi82+oAR251xiw38Bv37jM2HWhCg=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/6e435534bd35da5fef04168860a9b8fa",
+      "fileExtension": ".ttf",
+      "hash": "YeirpaTpgf4iz3yOi82+oAR251xiw38Bv37jM2HWhCg="
+    },
+    {
+      "key": "7xSfCL3S/wmk4shXNHa3sPP7sVtiOVSt5ZiZ5xdb7do=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/4e85bc9ebe07e0340c9c4fc2f6c38908",
+      "fileExtension": ".ttf",
+      "hash": "7xSfCL3S/wmk4shXNHa3sPP7sVtiOVSt5ZiZ5xdb7do="
+    },
+    {
+      "key": "m8TZ9emU53S9w++amofadJr19QuGFHPvfRzD1vgikmc=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/871378c6eab492a3e689a9385dc45a12",
+      "fileExtension": ".ttf",
+      "hash": "m8TZ9emU53S9w++amofadJr19QuGFHPvfRzD1vgikmc="
+    },
+    {
+      "key": "P1Ad2wXHCCm7tRz+nKn/9X854GBFfCV7PM8l33Z/CHA=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/d2285965fe34b05465047401b8595dd0",
+      "fileExtension": ".ttf",
+      "hash": "P1Ad2wXHCCm7tRz+nKn/9X854GBFfCV7PM8l33Z/CHA="
+    },
+    {
+      "key": "3Y7kA7vL9eWLd9ykrAPrr6E6KEo9h9jqnKSQQ1qG+kg=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/1681f34aaca71b8dfb70756bca331eb2",
+      "fileExtension": ".ttf",
+      "hash": "3Y7kA7vL9eWLd9ykrAPrr6E6KEo9h9jqnKSQQ1qG+kg="
+    },
+    {
+      "key": "xV/+FfUCfP+r7RNS2G+oKVZ3/Mryl6mk/OTMfV1tDyw=",
+      "contentType": "audio/mpeg",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/f2005dd673d3a86e5c7128fd0c92a3a0",
+      "fileExtension": ".mp3",
+      "hash": "xV/+FfUCfP+r7RNS2G+oKVZ3/Mryl6mk/OTMfV1tDyw="
+    },
+    {
+      "key": "HzktW6Tb18DfUtcWmNxvy6N8t+hJ5nts15RVDr9kTMA=",
+      "contentType": "audio/mp4",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/4ce618fbd76e96622127629cae13b21c",
+      "fileExtension": ".m4a",
+      "hash": "HzktW6Tb18DfUtcWmNxvy6N8t+hJ5nts15RVDr9kTMA="
+    },
+    {
+      "key": "kWKvphN0QXlKWBi2eGu/h7U/GRemb9fOjohIErhZJ+Q=",
+      "contentType": "audio/mpeg",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/340f8193c1f35db057053c69fd82bd35",
+      "fileExtension": ".mp3",
+      "hash": "kWKvphN0QXlKWBi2eGu/h7U/GRemb9fOjohIErhZJ+Q="
+    },
+    {
+      "key": "qzkcQUfQVMSJdumDIq0O7+FCeqDgUCoSpMddgKcM/Nc=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/ec11e84334894cf790512622f57e3190",
+      "fileExtension": ".ttf",
+      "hash": "qzkcQUfQVMSJdumDIq0O7+FCeqDgUCoSpMddgKcM/Nc="
+    },
+    {
+      "key": "z8y3lCaOfVc9hX5tamf4nPigU+j/2F36DI7Buzb8SCc=",
+      "contentType": "font/ttf",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/9d358a17fee722a979ee2f314e342937",
+      "fileExtension": ".ttf",
+      "hash": "z8y3lCaOfVc9hX5tamf4nPigU+j/2F36DI7Buzb8SCc="
+    },
+    {
+      "key": "6ObBDd+n2YobiqwjlApBOvG45smjIcvrRAMHDBpThcE=",
+      "contentType": "audio/mp4",
+      "url": "https://rafeeq.suly.cloud/updates/2.1.0/assets/7595a19dd954d98c83303ef1f6c731a6",
+      "fileExtension": ".m4a",
+      "hash": "6ObBDd+n2YobiqwjlApBOvG45smjIcvrRAMHDBpThcE="
+    }
+  ],
+  "metadata": {},
+  "extra": {}
+}

@@ -39,10 +39,20 @@ const publicRuntime = {
       : process.env.SULY_PUBLIC_ORIGIN ?? "https://rafeeq.suly.cloud",
 };
 
+const APP_VERSION = "2.1.0";
+
 const config: ExpoConfig = {
   name: env.appName,
   slug: env.appSlug,
-  version: "2.1.0",
+  version: APP_VERSION,
+  // تحديثات OTA مستضافة على موقعنا (بدون EAS): مجلد ثابت لكل إصدار أصلي.
+  runtimeVersion: { policy: "appVersion" },
+  updates: {
+    url: `https://rafeeq.suly.cloud/updates/${APP_VERSION}/manifest.json`,
+    enabled: true,
+    checkAutomatically: "ON_LOAD",
+    fallbackToCacheTimeout: 0,
+  },
   extra: publicRuntime,
   orientation: "portrait",
   icon: "./assets/images/icon.png",
