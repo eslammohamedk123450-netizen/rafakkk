@@ -7990,4 +7990,199 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
       sources: ["Ibn Kathir, al-Bidaya wa-l-Nihaya"],
     },
   },
+  "khadija": {
+    title: "Khadija bint Khuwaylid: the First of the Believers",
+    plainLesson: { text: "Khadija bint Khuwaylid, the Mother of the Believers, the first to believe in the Prophet, peace and blessings be upon him, and to affirm him. His wife before the mission and the mother of most of his children, she stood with him at the start of the call until she died about three years before the hijra." },
+    lesson: { text: "The life of Khadija bint Khuwaylid: the merchant of Quraysh who believed first and supported the call with her wealth and her self.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Khadija bint Khuwaylid ibn Asad al-Qurashiyya al-Asadiyya, the Mother of the Believers and the first of the Prophet's wives, peace and blessings be upon him. In the days of ignorance she was called al-Tahira, the pure one, and her mother was Fatima bint Za'ida al-Amiriyya. She was sensible, dignified, devout, sheltered and generous, among the women who attained perfection, and the first to believe in the Prophet, peace and blessings be upon him, and affirm him before anyone else.",
+      chapters: [
+        {
+          title: "The Merchant of Quraysh",
+          paragraphs: [
+            "Khadija was of the noblest houses of Quraysh, a woman of wealth and reason. She had a trade in which men traded for her on a profit-sharing basis. Before the Prophet, peace and blessings be upon him, she married Abu Hala ibn Zurara al-Tamimi, and after him Atiq ibn Abid al-Makhzumi.",
+            "When word reached her of Muhammad ibn Abd Allah's truthfulness and trustworthiness, she sent to him, and he married her when he was twenty-five years old; she was fifteen years older than him, and she was the best of companions.",
+          ],
+        },
+        {
+          title: "The First to Believe",
+          paragraphs: [
+            "When the revelation came down upon the Prophet, peace and blessings be upon him, he returned to Khadija with his heart trembling, and she steadied him, comforted him and believed him, and took him to her cousin Waraqa ibn Nawfal. She was the first to believe in him and affirm him before anyone else.",
+            "The Prophet, peace and blessings be upon him, would praise her and prefer her over the rest of the Mothers of the Believers. He married no woman before her, and his children came from her.",
+          ],
+        },
+        {
+          title: "Support with Wealth and Self",
+          paragraphs: [
+            "Khadija stood with the Prophet, peace and blessings be upon him, through the first years of the call. She spent on him from her wealth while he traded for her, and she bore with him the harm of Quraysh and their siege of the Muslims in the ravine, until she grew weak and worn in the cause of the call.",
+            "And Allah commanded him to give her glad tidings of a house in Paradise of qasab, in which there is no noise and no toil.",
+          ],
+        },
+        {
+          title: "Her Death",
+          paragraphs: [
+            "Khadija died about three years before the hijra, in Ramadan on one saying, and was buried in al-Hujun at sixty-five years of age. Shortly after her died Abu Talib, the Prophet's uncle, and that was among the hardest things to befall him.",
+            "Her place remained in his heart after her: Aisha says she was never jealous of any woman as she was of Khadija, because of how much the Prophet, peace and blessings be upon him, mentioned her and praised her, and that he only married Aisha three years after Khadija's death.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "aisha": {
+    title: "Aisha bint Abi Bakr: the Mother of the Believers",
+    plainLesson: { text: "Aisha bint Abi Bakr al-Siddiq, the Mother of the Believers, was born into Islam and the Prophet, peace and blessings be upon him, married her after Khadija. She related abundant knowledge from him until she became one of the most learned of the Mothers of the Believers and the most prolific of them in hadith. She died in 58 AH in Ramadan." },
+    lesson: { text: "The life of Aisha, the Mother of the Believers: her knowledge, her narration, and her place with the Prophet, peace and blessings be upon him, until her death.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Aisha bint Abi Bakr al-Siddiq, the Mother of the Believers; her mother was Umm Ruman. She was born into Islam and used to say: I never knew my parents except professing the religion. She was eight years younger than Fatima, the Prophet's daughter, and the Prophet, peace and blessings be upon him, married no virgin but her. She was a fair, beautiful woman, and so she was called al-Humayra.",
+      chapters: [
+        {
+          title: "Her Marriage and Upbringing",
+          paragraphs: [
+            "When Khadija died, Khawla bint Hakim came to the Prophet, peace and blessings be upon him, mentioning marriage, and she named Aisha, the daughter of the most beloved of Allah's creation to him. He betrothed her some eleven months before his hijra and consummated the marriage in Shawwal of the year two, on his return from the battle of Badr.",
+            "Her mother and father emigrated with her to Medina while the mosque was being built, and she grew up in the house of prophethood, hearing, asking and memorizing, and the Prophet, peace and blessings be upon him, loved her and took comfort in her.",
+          ],
+        },
+        {
+          title: "The Affair of the Slander and Her Vindication",
+          paragraphs: [
+            "The affair of the slander took place in the expedition of al-Muraysi in the year five of the hijra. When the Prophet, peace and blessings be upon him, intended a journey he would draw lots among his wives, and her lot came out in that expedition. The people of suspicion were cast into what they are innocent of, until Allah sent down her vindication from above the seven heavens, in verses recited until the Day of Resurrection.",
+            "That ordeal was a trial and a purification, and she came out of it absolved before Allah, before her Prophet and before her family. When her vindication was revealed the Prophet, peace and blessings be upon him, told her, in meaning: rejoice, Aisha, for Allah has sent down your vindication.",
+          ],
+        },
+        {
+          title: "Her Knowledge and Narration",
+          paragraphs: [
+            "Aisha related from the Prophet, peace and blessings be upon him, abundant, good and blessed knowledge, until the scholars said: two thousand two hundred and ten hadiths were related from her; al-Bukhari and Muslim agreed on one hundred and seventy-four of them, al-Bukhari alone had fifty-four and Muslim alone had sixty-nine.",
+            "The senior Companions would ask her about the lawful and the unlawful, the obligations, and the Prophet's way in his house, and she became the nation's reference in much of its religion after his death.",
+          ],
+        },
+        {
+          title: "Her Death",
+          paragraphs: [
+            "Aisha remained after the Prophet, peace and blessings be upon him, for a long era, teaching and giving fatwa, until she died on the seventeenth night of Ramadan in the year fifty-eight, after the witr prayer, and she ordered that she be buried that same night.",
+            "The people gathered and attended her funeral; no night was seen with more people than it, and she was buried at night, may Allah be pleased with her and content her.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "fatima": {
+    title: "Fatima al-Zahra: the Prophet's Daughter",
+    plainLesson: { text: "Fatima, the daughter of the Messenger of Allah, peace and blessings be upon him, the mistress of the women of the worlds, mother of al-Hasan and al-Husayn; Ali ibn Abi Talib married her in 2 AH. Patient and content, she grieved deeply for her father and died about six months after him, in 11 AH." },
+    lesson: { text: "The life of Fatima al-Zahra, daughter of the Messenger of Allah, peace and blessings be upon him, wife of Ali ibn Abi Talib and mother of the two Hasans.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Fatima, daughter of the Messenger of Allah, peace and blessings be upon him, the mistress of the women of the worlds in her time, the piece of the Prophet, her father's mother as she was called, and the mother of the two Hasans. She was born shortly before the mission, and grew up in the house of prophethood, seeing the revelation come down and seeing Quraysh's harm of her father.",
+      chapters: [
+        {
+          title: "The Prophet's Daughter",
+          paragraphs: [
+            "Fatima grew up in her father's house before the mission and after it, and she was the most resembling of his daughters to him. The Prophet, peace and blessings be upon him, loved her, honored her and confided in her, and her virtues among the people of knowledge are abundant.",
+            "She was patient, devout, excellent, chaste, content and thankful to Allah, serving her house with her own hand and bearing the narrowness of living. She related from her father, and from her related her son al-Husayn, Aisha, Umm Salama and Anas ibn Malik, and her narration is in the six books.",
+          ],
+        },
+        {
+          title: "Her Marriage to Ali",
+          paragraphs: [
+            "Imam Ali ibn Abi Talib married her in Dhu al-Qa'da or just before it, in the year two, after the battle of Badr, and she bore him al-Hasan, al-Husayn, Muhsin, Umm Kulthum and Zaynab.",
+            "The Prophet, peace and blessings be upon him, grew angry for her when word reached him that Ali had intended to propose to the daughter of Abu Jahl, until Ali left the proposal out of regard for her; he never married over her nor took a concubine until she died, may Allah be pleased with them both.",
+          ],
+        },
+        {
+          title: "Her Grief for Her Father",
+          paragraphs: [
+            "When the Prophet, peace and blessings be upon him, fell ill with the illness in which he died, he confided to her that he would be taken in that illness, and she wept; then he told her she would be the first of his family to follow him, and she smiled.",
+            "When he died she grieved for him deeply and mourned him, saying: O father, to Gabriel we announce his death. O father, he answered a Lord who called him. O father, the Garden of Firdaws is his shelter.",
+          ],
+        },
+        {
+          title: "Her Death",
+          paragraphs: [
+            "Fatima remained after her father only a short while; she stayed about six months after him, melting away with grief, and she died on the night of Tuesday, three nights into Ramadan of the year eleven, at twenty-seven years of age or thereabouts.",
+            "She was buried at night, and al-Abbas, Ali and al-Fadl went down into her grave, may Allah be pleased with them.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "asma": {
+    title: "Asma bint Abi Bakr: Dhat al-Nitaqayn",
+    plainLesson: { text: "Asma bint Abi Bakr al-Siddiq, the sister of Aisha and mother of Abd Allah ibn al-Zubayr, known as Dhat al-Nitaqayn. She emigrated while pregnant and gave birth to her son at Quba, witnessed the Yarmuk with her husband al-Zubayr, and was the last of the emigrant women to die, in 73 AH." },
+    lesson: { text: "The life of Asma bint Abi Bakr, Dhat al-Nitaqayn: her emigration, her companionship and her patience until she reached old age.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Asma bint Abi Bakr al-Siddiq, the mother of the caliph Abd Allah ibn al-Zubayr and sister of the Mother of the Believers Aisha; her mother was Qutayla bint Abd al-Uzza al-Amiriyya. She is known as Dhat al-Nitaqayn, she was the last of the emigrant women to die, and she was some ten-odd years older than her sister Aisha.",
+      chapters: [
+        {
+          title: "The House of al-Siddiq",
+          paragraphs: [
+            "Asma grew up in the house of siddiqhood and embraced Islam early alongside her father. She, her father, her grandfather and her son Ibn al-Zubayr, all four of them Companions, and that rarely comes together for one house.",
+            "She was among the people of trade and of support for the call from the first day, and she related several hadiths from the Prophet, peace and blessings be upon him; her two sons Abd Allah and Urwa and a number of the Successors related from her.",
+          ],
+        },
+        {
+          title: "Her Emigration While Pregnant",
+          paragraphs: [
+            "Asma emigrated to Medina pregnant with Abd Allah ibn al-Zubayr and gave birth to him upon her arrival; it is said she never miscarried.",
+            "She witnessed the Yarmuk with her husband al-Zubayr ibn al-Awwam, and she was among those who witnessed the battles and carried with the men, in the path of Allah, what believing women can bear.",
+          ],
+        },
+        {
+          title: "Her Patience and Steadfastness",
+          paragraphs: [
+            "Asma lived long until she grew old, and in her old age she would stand in prayer; a woman would say to her: get up, sit down, and she would refuse and pray on.",
+            "She was stricken by her son Abd Allah ibn al-Zubayr when he was besieged in Mecca and killed, and she died nights after him.",
+          ],
+        },
+        {
+          title: "Her Death",
+          paragraphs: [
+            "Asma died days after her son Abd Allah ibn al-Zubayr; he was killed when seventeen nights remained of Jumada al-Ula in the year seventy-three, and she was the last of the emigrant men and women to die.",
+            "May Allah be pleased with her: a woman of truthfulness and steadfastness, raised in the house of the first of the believers, and she raised a son among the heroes of Islam.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "umm-salama": {
+    title: "Umm Salama: the First of the Emigrant Women",
+    plainLesson: { text: "Umm Salama, Hind bint Abi Umayya al-Makhzumiyya, the Mother of the Believers, the first woman to enter Medina as an emigrant in her howdah. Her husband Abu Salama died of his wound, and the Prophet, peace and blessings be upon him, taught her the supplication of istirja, so Allah replaced him for her with better. She died in 59 AH." },
+    lesson: { text: "The life of Umm Salama, the Mother of the Believers: her emigration, her marriage and her knowledge until her death.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Umm Salama, Hind bint Abi Umayya ibn al-Mughira al-Makhzumiyya, the Mother of the Believers. She was of a house of nobility and generosity in Quraysh, and she was the first woman to enter Medina as an emigrant, the first to come to it in her howdah.",
+      chapters: [
+        {
+          title: "The First Emigration",
+          paragraphs: [
+            "Umm Salama and her husband Abu Salama Abd Allah ibn Abd al-Asad embraced Islam early, bore what the Muslims met with in Mecca, then emigrated to Medina.",
+            "Abu Salama witnessed Badr and Uhud, and Umm Salama bore him Umar, Salama, Zaynab and Durra.",
+          ],
+        },
+        {
+          title: "The Supplication of Calamity",
+          paragraphs: [
+            "Abu Salama was wounded on the day of Uhud, then the wound broke open again and he died of it when eight nights had passed of Jumada al-Akhira. Umm Salama came to the Prophet, peace and blessings be upon him, and said: what shall I say? And he taught her to say: O Allah, forgive us our sins, and grant me after him a goodly succession.",
+            "She said: I said it, and Allah granted me after him Muhammad, peace and blessings be upon him, and he was a better replacement for her than her husband.",
+          ],
+        },
+        {
+          title: "In the House of Prophethood",
+          paragraphs: [
+            "When her waiting period ended in Shawwal, the Messenger of Allah, peace and blessings be upon him, married her. She was among the most sensible of his wives and the most prolific of them in narrating from him, and people would turn to her regarding the hadith of the Prophet, peace and blessings be upon him, and his Sunna.",
+            "She lived on after him, witnessing events and relating knowledge, and the Successors related from her through a long and blessed life.",
+          ],
+        },
+        {
+          title: "Her Death",
+          paragraphs: [
+            "Umm Salama died in the year fifty-nine, in Dhu al-Qa'da, after her life grew long and her knowledge wide.",
+            "May Allah be pleased with her: she was the model of the patient believing woman who said at calamity what her Prophet taught her, and Allah exchanged for her better than what she lost.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
 };
