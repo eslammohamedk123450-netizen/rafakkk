@@ -1,12 +1,12 @@
 {
-  "id": "bbfb135c717cd45207bd951a9b83bb6003968be8c186b8e3319ae848bc6252e9",
-  "createdAt": "2026-12-03T11:21:19.960Z",
+  "id": "db9839bc822ae9a6b0fd35c626687780ae837be3f4e040a6634a8cc34e6c6e91",
+  "createdAt": "2026-12-03T11:39:25.604Z",
   "runtimeVersion": "2.1.0",
   "launchAsset": {
     "key": "bundle",
     "contentType": "application/javascript",
-    "url": "https://rafeeq.suly.cloud/updates/2.1.0/_expo/static/js/android/index-63c17f5d44b5ad23356d307ea00559d0.hbc",
-    "hash": "u/sTXHF81FIHvZUam4O7YAOWi+jBhrjjMZroSLxiUuk="
+    "url": "https://rafeeq.suly.cloud/updates/2.1.0/_expo/static/js/android/db9839bc822ae9a6b0fd35c626687780ae837be3f4e040a6634a8cc34e6c6e91.hbc",
+    "hash": "25g5vIIq6aaw/TXGJmh3gK6De+P04ECmY0qMw05sbpE="
   },
   "assets": [
     {

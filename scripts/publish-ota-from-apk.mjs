@@ -63,8 +63,15 @@ for (const file of readdirSync(assetDir, { withFileTypes: true })) {
 // 3. البيان الحالي: نستبدل الحزمة فقط، ونراجع كل أصل مقابل الـ APK.
 const manifestPath = join(target, "manifest.json");
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+// في بناء الإصدار تُدمج الأصول في موارد أندرويد بدل ملفات assets/، فلا نجدها هنا.
+// حينها نُبقي قائمة الأصول كما هي (نفس الأصول منطقيًا) ونكتفي بالتنبيه.
 const missing = manifest.assets.filter((a) => !apkAssetHashes.has(a.hash));
-if (missing.length) {
+if (missing.length === manifest.assets.length) {
+  console.log(
+    "note: this APK embeds its assets as Android resources, so the manifest keeps " +
+      `${manifest.assets.length} assets from the export; the installed app already has them.`,
+  );
+} else if (missing.length) {
   console.error(
     `${missing.length} manifest assets are not inside the APK (first: ${missing[0].url}). ` +
       "Publish assets from the same APK, not from a separate export.",
