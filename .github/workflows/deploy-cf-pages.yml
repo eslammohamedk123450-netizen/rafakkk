@@ -20,7 +20,8 @@ jobs:
       - name: Install
         run: pnpm install --no-frozen-lockfile
       - name: Patch baseUrl for root hosting
-        run: sed -i 's#baseUrl: "/rafakkk"#baseUrl: "/"#' app.config.ts
+        run: |
+          sed -i 's#baseUrl: "/rafakkk"#baseUrl: "/"#' app.config.ts
       - name: Export web build
         run: npx expo export --platform web --output-dir dist
       - run: touch dist/.nojekyll
