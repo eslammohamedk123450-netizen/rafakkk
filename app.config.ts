@@ -109,6 +109,7 @@ const config: ExpoConfig = {
     favicon: "./assets/images/favicon.png",
   },
   plugins: [
+    "./plugins/with-android-no-lint",
     "expo-asset",
     [
       "expo-audio",
