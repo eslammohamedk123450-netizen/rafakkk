@@ -29,7 +29,12 @@ export type Plan = {
   spaced?: SpacedReviewState | null;
   /** صحيح إذا أتم المستخدم دورة المراجعات المتباعدة كاملة. */
   spacedFinished?: boolean;
+  /** تسجيلات التسميع (من الحفظ دون النظر): كل تسجيل لوحدة في تاريخ ونتيجة. */
+  recitations?: Recitation[];
 };
+
+export type RecitationResult = "clean" | "hesitant" | "redo";
+export type Recitation = { unit: number; date: string; result: RecitationResult };
 
 export type MemorizeReminders = { enabled: boolean; mode: "auto" | "manual"; times: string[] };
 export type MemorizeState = { plans: Plan[]; reminders: MemorizeReminders };
@@ -41,8 +46,9 @@ export const MAX_REMINDER_TIMES = 6;
 export const MAX_UNITS = 60;
 export const STEP_CHOICES = [1, 2, 3, 7] as const;
 export const DEFAULT_CHUNK: Record<MemorizeKind, number> = { quran: 3, hadith: 6, dhikr: 8 };
-export const CHUNK_CHOICES: Record<MemorizeKind, number[]> = { quran: [1, 2, 3, 5, 7, 10], hadith: [4, 6, 8, 12], dhikr: [4, 6, 8, 12] };
+export const CHUNK_CHOICES: Record<MemorizeKind, number[]> = { quran: [1, 2, 3, 5, 7, 10, 15, 20, 30, 50], hadith: [4, 6, 8, 12], dhikr: [4, 6, 8, 12] };
 export const MAX_QURAN_VERSES = 300;
+export const RECITATION_LABEL: Record<RecitationResult, string> = { clean: "سمّعت بلا خطأ", hesitant: "سمّعت مع تعثر", redo: "أحتاج إلى إعادة الحفظ" };
 
 export const DEFAULT_MEMORIZE_STATE: MemorizeState = { plans: [], reminders: { enabled: false, mode: "auto", times: ["20:30"] } };
 
@@ -77,7 +83,19 @@ export function defaultChunk(kind: MemorizeKind, total: number): number {
   return Math.max(1, Math.min(Math.max(DEFAULT_CHUNK[kind], Math.ceil(total / MAX_UNITS)), total));
 }
 
-export function createPlan(input: { kind: MemorizeKind; ref: string; title: string; total: number }, today: string, id?: string): Plan {
+/** الكمية اليومية التي توزع المجموع على عدد الأيام المطلوب (تقريبًا، فقد يقل العدد الفعلي عن المطلوب). */
+export function chunkForDays(total: number, days: number): number {
+  const t = Math.max(1, Math.floor(total));
+  const d = Math.max(1, Math.floor(days));
+  return Math.max(1, Math.min(t, Math.ceil(t / d)));
+}
+
+/** عدد أيام التعلم الفعلي لكمية يومية معينة. */
+export function daysForChunk(total: number, chunk: number): number {
+  return Math.ceil(Math.max(1, total) / Math.max(1, chunk));
+}
+
+export function createPlan(input: { kind: MemorizeKind; ref: string; title: string; total: number; chunk?: number }, today: string, id?: string): Plan {
   const total = Math.max(1, Math.floor(input.total));
   return {
     id: id ?? `${input.kind}:${input.ref}:${today}`,
@@ -86,7 +104,7 @@ export function createPlan(input: { kind: MemorizeKind; ref: string; title: stri
     title: input.title,
     startDate: today,
     stepDays: 1,
-    chunk: defaultChunk(input.kind, total),
+    chunk: input.chunk ? Math.max(1, Math.min(Math.floor(input.chunk), total)) : defaultChunk(input.kind, total),
     total,
     done: [],
     reciter: "Alafasy_128kbps",
@@ -240,4 +258,37 @@ export function dueCountOn(plans: Plan[], dateKey: string, today: string): numbe
 export function reminderTimes(reminders: MemorizeReminders): string[] {
   const raw = reminders.mode === "auto" ? [...AUTO_REMINDER_TIMES] : reminders.times;
   return [...new Set(raw.filter(isValidClock))].sort().slice(0, MAX_REMINDER_TIMES);
+}
+
+// ---- التسميع: تسجيل بسيط بعد كل وحدة. الافتراضي: ثلاث نتائج، وما كانت نتيجته «إعادة» يعود إلى قائمة ما يحتاج تسميعًا.
+export function recitationsOf(plan: Plan): Recitation[] {
+  return Array.isArray(plan.recitations) ? plan.recitations.filter((r) => r && Number.isInteger(r.unit) && typeof r.date === "string" && (r.result === "clean" || r.result === "hesitant" || r.result === "redo")) : [];
+}
+
+export function addRecitation(plan: Plan, unit: number, result: RecitationResult, today: string): Plan {
+  if (unit < 0 || unit >= unitsOf(plan).length) return plan;
+  const kept = recitationsOf(plan).filter((r) => !(r.unit === unit && r.date === today));
+  return { ...plan, recitations: [...kept, { unit, date: today, result }] };
+}
+
+/** آخر نتيجة تسميع لكل وحدة. */
+export function lastRecitation(plan: Plan, unit: number): Recitation | null {
+  const list = recitationsOf(plan).filter((r) => r.unit === unit);
+  return list.length ? list.reduce((a, b) => (b.date >= a.date ? b : a)) : null;
+}
+
+/** وحدات تم حفظها ولم تُسمَّع بعد، أو آخر تسميع لها كان «إعادة»، أو «تعثر» وقد مضى عليه ثلاثة أيام. */
+export function recitationDue(plan: Plan, today: string): number[] {
+  const out: number[] = [];
+  for (const u of unitsOf(plan)) {
+    if (u.kind !== "learn" || !plan.done.includes(u.index)) continue;
+    const last = lastRecitation(plan, u.index);
+    if (!last || last.result === "redo" || (last.result === "hesitant" && addDays(last.date, 3) <= today)) out.push(u.index);
+  }
+  return out;
+}
+
+export function recitationStats(plan: Plan): { total: number; clean: number; hesitant: number; redo: number } {
+  const list = recitationsOf(plan);
+  return { total: list.length, clean: list.filter((r) => r.result === "clean").length, hesitant: list.filter((r) => r.result === "hesitant").length, redo: list.filter((r) => r.result === "redo").length };
 }

@@ -14,9 +14,9 @@ export function AyahRepeatCoach({ plan, unit }: { plan: Plan; unit: Unit }) {
   const { lang, t } = useLanguage();
   const num = (n: number) => (lang === "ar" ? arabicDigits(n) : String(n));
   const player = useAudioPlayer(null);
-  const [playingAyah, setPlayingAyah] = useState<number | null>(null);
+  const [playingAyah, setPlayingAyah] = useState<string | null>(null);
   const [error, setError] = useState("");
-  const [reps, setReps] = useState<Record<number, number>>({});
+  const [reps, setReps] = useState<Record<string, number>>({});
 
   useEffect(() => {
     void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false, interruptionMode: "doNotMix" }).catch(() => undefined);
@@ -31,7 +31,7 @@ export function AyahRepeatCoach({ plan, unit }: { plan: Plan; unit: Unit }) {
     try {
       player.replace(ayahAudioUrl(plan.reciter, surah, ayah));
       player.play();
-      setPlayingAyah(ayah);
+      setPlayingAyah(`${surah}:${ayah}`);
     } catch {
       setError(t("coach.repeat.audioError"));
       setPlayingAyah(null);
@@ -48,33 +48,34 @@ export function AyahRepeatCoach({ plan, unit }: { plan: Plan; unit: Unit }) {
       <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, lineHeight: 20 }}>{t("coach.repeat.hint")}</Text>
       {error ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{error}</Text> : null}
       {ayahs.map((a) => {
-        const count = reps[a.ayah] ?? 0;
+        const k = `${a.surah}:${a.ayah}`;
+        const count = reps[k] ?? 0;
         const reached = count >= AYAH_REPEAT_TARGET;
         return (
-          <View key={a.ayah} style={{ gap: 6, paddingVertical: 8, borderTopWidth: 1, borderTopColor: colors.border }}>
+          <View key={k} style={{ gap: 6, paddingVertical: 8, borderTopWidth: 1, borderTopColor: colors.border }}>
             <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 20, lineHeight: 38, fontFamily: "Amiri" }}>
               {a.text} <Text style={{ color: colors.gold, fontSize: 15 }}>﴿{num(a.ayah)}﴾</Text>
             </Text>
             <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <Pressable
                 accessibilityRole="button"
-                onPress={() => (playingAyah === a.ayah ? stop() : playAyah(a.surah, a.ayah))}
+                onPress={() => (playingAyah === k ? stop() : playAyah(a.surah, a.ayah))}
                 style={{ flexDirection: rowDir(), alignItems: "center", gap: 4, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 999, backgroundColor: colors.surface }}
               >
-                <MaterialCommunityIcons name={playingAyah === a.ayah ? "stop" : "play"} size={16} color={colors.gold} />
+                <MaterialCommunityIcons name={playingAyah === k ? "stop" : "play"} size={16} color={colors.gold} />
                 <Text style={{ color: colors.text, fontSize: 12 }}>{t("coach.repeat.play")}</Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={t("coach.repeat.count", { n: num(count) })}
-                onPress={() => setReps((current) => ({ ...current, [a.ayah]: (current[a.ayah] ?? 0) + 1 }))}
+                onPress={() => setReps((current) => ({ ...current, [k]: (current[k] ?? 0) + 1 }))}
                 style={{ flexDirection: rowDir(), alignItems: "center", gap: 4, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 999, backgroundColor: reached ? colors.gold : colors.surface }}
               >
                 <MaterialCommunityIcons name={reached ? "check" : "plus"} size={16} color={reached ? colors.card : colors.gold} />
                 <Text style={{ color: reached ? colors.card : colors.text, fontSize: 12 }}>{t("coach.repeat.count", { n: num(count) })}</Text>
               </Pressable>
               {count > 0 ? (
-                <Pressable accessibilityRole="button" onPress={() => setReps((current) => ({ ...current, [a.ayah]: 0 }))} style={{ padding: 6 }}>
+                <Pressable accessibilityRole="button" onPress={() => setReps((current) => ({ ...current, [k]: 0 }))} style={{ padding: 6 }}>
                   <Text style={{ color: colors.muted, fontSize: 12 }}>{t("coach.repeat.reset")}</Text>
                 </Pressable>
               ) : null}
