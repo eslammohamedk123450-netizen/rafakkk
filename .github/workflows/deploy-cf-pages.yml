@@ -1,0 +1,32 @@
+name: Deploy to Cloudflare Pages
+on:
+  push:
+    branches: [main, "feature/automatic-location-prayer-times"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - name: Install
+        run: pnpm install --no-frozen-lockfile
+      - name: Patch baseUrl for root hosting
+        run: sed -i 's#baseUrl: "/rafakkk"#baseUrl: "/"#' app.config.ts
+      - name: Export web build
+        run: npx expo export --platform web --output-dir dist
+      - run: touch dist/.nojekyll
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name rafeeq --branch main --commit-dirty=true
