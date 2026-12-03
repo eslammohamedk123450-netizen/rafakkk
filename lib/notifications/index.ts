@@ -3,7 +3,8 @@ import * as Notifications from "expo-notifications";
 import type { AdhanSoundId, PrayerId } from "@/lib/app-store";
 import type { DailyPrayerTimes } from "@/lib/prayer/calculations";
 import { cancelNativeAdhans, scheduleNativeAdhans } from "@/lib/adhan-native";
-import { ADHAN_CHANNEL_IDS, ADHAN_LOUD_CHANNEL_IDS, ADHAN_SOUND_FILES, adhanChannelFor, planPrayerAlerts } from "@/lib/notifications/plan";
+import { PRAYER_LABELS } from "@/lib/prayer/calculations";
+import { ADHAN_CHANNEL_IDS, ADHAN_LOUD_CHANNEL_IDS, ADHAN_SOUND_FILES, PRAYER_BEFORE_CHANNEL_IDS, PRAYER_BEFORE_SOUND_FILES, adhanChannelFor, planPrayerAlerts } from "@/lib/notifications/plan";
 
 export type PrayerNotificationPrefs = Record<PrayerId, {
   enabled: boolean;
@@ -50,6 +51,14 @@ export async function prepareNotificationChannel() {
       vibrationPattern: [0, 180, 120, 180],
       sound: "default",
     }),
+    ...(Object.keys(PRAYER_BEFORE_CHANNEL_IDS) as PrayerId[]).map((id) =>
+      Notifications.setNotificationChannelAsync(PRAYER_BEFORE_CHANNEL_IDS[id], {
+        name: "التنبيه قبل الصلاة: " + PRAYER_LABELS[id],
+        importance: Notifications.AndroidImportance.HIGH,
+        vibrationPattern: [0, 180, 120, 180],
+        sound: PRAYER_BEFORE_SOUND_FILES[id],
+      }),
+    ),
     ...(["adhan_1", "adhan_2", "adhan_3"] as const).map((id, index) =>
       Notifications.setNotificationChannelAsync(ADHAN_LOUD_CHANNEL_IDS[id], {
         name: ["الأذان العالي - المؤذن الأول", "الأذان العالي - المؤذن الثاني", "الأذان العالي - المؤذن الثالث"][index],

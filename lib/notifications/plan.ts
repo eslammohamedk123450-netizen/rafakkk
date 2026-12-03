@@ -25,6 +25,23 @@ export function adhanChannelFor(sound: AdhanSoundId, loud: boolean | undefined) 
   return loud === false ? ADHAN_CHANNEL_IDS[sound] : ADHAN_LOUD_CHANNEL_IDS[sound];
 }
 
+/** صوت «اقتربت صلاة X» لكل صلاة. أندرويد يربط الصوت بالقناة، لذا لكل صلاة قناة خاصة بها. */
+export const PRAYER_BEFORE_SOUND_FILES: Record<PrayerId, string> = {
+  fajr: "prayer_before_fajr.mp3",
+  dhuhr: "prayer_before_dhuhr.mp3",
+  asr: "prayer_before_asr.mp3",
+  maghrib: "prayer_before_maghrib.mp3",
+  isha: "prayer_before_isha.mp3",
+};
+
+export const PRAYER_BEFORE_CHANNEL_IDS: Record<PrayerId, string> = {
+  fajr: "suly-prayer-before-fajr",
+  dhuhr: "suly-prayer-before-dhuhr",
+  asr: "suly-prayer-before-asr",
+  maghrib: "suly-prayer-before-maghrib",
+  isha: "suly-prayer-before-isha",
+};
+
 export type PlannedAlert = {
   prayerId: PrayerId;
   dateKey: string;
@@ -78,8 +95,8 @@ export function planPrayerAlerts(
           ...base, phase: "before", at: new Date(prayerTime.getTime() - beforeMinutes * 60_000),
           title: `اقتربت صلاة ${label}`,
           body: "اقترب وقت الأذان، استعد للصلاة.",
-          channelId: "suly-prayer-before",
-          sound: "default",
+          channelId: PRAYER_BEFORE_CHANNEL_IDS[prayerId],
+          sound: PRAYER_BEFORE_SOUND_FILES[prayerId],
         });
       }
       if (prefs.followupMinutes > 0 && prayerLogs[day.dateKey]?.[prayerId] !== "completed") {
