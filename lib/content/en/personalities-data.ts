@@ -7593,4 +7593,217 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
       sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
     },
   },
+  // --- rashidun ---
+  "abu-bakr": {
+    title: "Abu Bakr al-Siddiq: The Caliph of the Messenger of Allah",
+    plainLesson: { text: "Abu Bakr al-Siddiq, the first of the Rightly Guided Caliphs, the companion of the Prophet, peace and blessings be upon him, in the cave, and the first of the men to believe. In two years of caliphate he stood firm on fighting the withholders of zakat, gathered the Quran into a single manuscript, and dispatched the armies of Iraq and al-Sham." },
+    lesson: { text: "The life of Abu Bakr al-Siddiq: from the Saqifa to the Ridda wars, the compilation of the Quran and the launching of the conquests, then his death.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Abu Bakr al-Siddiq, Abd Allah ibn Abi Quhafa, of Banu Taym ibn Murra of Quraysh, the first of the Rightly Guided Caliphs and the companion of the Messenger of Allah, peace and blessings be upon him, in the cave and in every scene of the call. A caliphate short in span, no more than two years, yet among the greatest means by which Allah preserved this religion: in it the ummah stood firm after the death of its Prophet, in it the Quran was gathered, and in it the armies of the conquests set out.",
+      chapters: [
+        {
+          title: "His Upbringing and the Truth of His Companionship",
+          paragraphs: [
+            "Abu Bakr grew up in Mecca as a merchant from the nobles of Quraysh, known for trustworthiness, fine character and generous neighborliness, and he was among the most knowledgeable of Quraysh in the genealogies of the Arabs and their battle-days. Between him and the Prophet, peace and blessings be upon him, there was an old companionship before the prophethood, and when the Prophet was sent he believed in him without hesitation or doubt; he was named al-Siddiq for believing him in the event of the Night Journey and Ascension when others wavered.",
+            "He used to call to Allah those he trusted, and a number of the best Companions accepted Islam at his hands: Uthman ibn Affan, al-Zubayr ibn al-Awwam, Abd al-Rahman ibn Awf, Sa'd ibn Abi Waqqas and Talha ibn Ubayd Allah. He spent his wealth freeing the weak who were tortured for Allah's sake, freeing seven of them, among them Bilal ibn Rabah, whom he bought from Umayya ibn Khalaf and freed for Allah. His father would say to him: Son, if only you freed strong men who would stand by you and defend you; and he would answer: Father, I want what is with Allah.",
+          ],
+        },
+        {
+          title: "With the Prophet, peace and blessings be upon him",
+          paragraphs: [
+            "The Prophet, peace and blessings be upon him, chose Abu Bakr alone among his companions for company on the Hijrah, and he was the second of two in the cave, and the Quran came down mentioning this station until the Day of Resurrection: Grieve not. Lo! Allah is with us. Abu Bakr spent his wealth on the call time after time, until one day he brought all of it, and the Prophet, peace and blessings be upon him, asked him what he had kept for his family, and he answered that he had kept for them Allah and His Messenger.",
+            "He was the Prophet's minister and adviser in private and in public; he consulted no one without consulting him. When the Prophet, peace and blessings be upon him, fell ill with the illness in which he died, he ordered Abu Bakr to lead the people in prayer, and he led the Muslims in his mosque for days, and the Companions understood from his being put forward for the prayer a sign of his being put forward for the caliphate after him.",
+          ],
+        },
+        {
+          title: "The Day of the Saqifa",
+          paragraphs: [
+            "When the Prophet, peace and blessings be upon him, died, the Ansar gathered at the portico of Banu Sa'ida intending to give the matter to Sa'd ibn Ubada. Word of it reached Abu Bakr and Umar, and they set out with Abu Ubayda ibn al-Jarrah, and a great discussion took place in which the Ansar were reminded of their merit and their support, and Abu Bakr stated that the Arabs would accept this matter only for Quraysh, because of their standing in lineage and homeland.",
+            "Then Umar rose and pledged allegiance to Abu Bakr, and Abu Ubayda and those present pledged, and the general pledge took place the next day in the mosque, so the word of the Muslims united upon him. The historians named this the pledge of the Saqifa, and they said it was a sudden turn from whose evil Allah shielded the Muslims, because it was settled before division could spread.",
+          ],
+        },
+        {
+          title: "The Ridda Wars and the Withholders of Zakat",
+          paragraphs: [
+            "The Prophet, peace and blessings be upon him, had hardly been buried when those of the Arabs who apostatized did so: Musaylima the Liar claimed prophethood in al-Yamama, Sajah among Banu Tamim, and Tulayha ibn Khuwaylid among Banu Asad, while others withheld the zakat and said: we pray but we will not pay. Some of the Companions hesitated to fight them, and Abu Bakr stood firm in a firmness history has preserved: \"By Allah! I will fight those who differentiate between the prayer and the Zakat as Zakat is the compulsory right to be taken from the property (according to Allah's orders) By Allah! If they refuse to pay me even a she-kid which they used to pay at the time of Allah's Messenger, peace and blessings be upon him, I would fight with them for withholding it.\"",
+            "When Umar saw his resolve, he said that he knew it was the truth when he saw what Allah had opened his chest to. Abu Bakr then sent the battalions against the people of the Ridda and put Khalid ibn al-Walid at the forefront; he began with Tulayha, who fled, then marched to al-Yamama, where the Muslims fought Musaylima and his followers in a fierce battle until Musaylima was killed and his people were routed. That day a great number of the memorizers of the Quran were martyred, and the whole peninsula returned to obedience to Medina.",
+          ],
+        },
+        {
+          title: "The Compilation of the Quran",
+          paragraphs: [
+            "When the killing of the reciters of the Quran grew heavy on the day of al-Yamama, Umar feared that much of it would be lost with their loss, so he came to Abu Bakr and advised him to order its compilation. Abu Bakr hesitated to do what the Messenger of Allah, peace and blessings be upon him, had not done, and Umar kept returning to him until Allah opened his chest and he saw what Umar had seen.",
+            "He entrusted the task to Zayd ibn Thabit, a discerning young man who had written the revelation for the Messenger of Allah, peace and blessings be upon him. Zayd tracked down the Quran, gathering it from palm stalks, thin white stones and the breasts of men, accepting only what two witnesses testified had been written in the Prophet's presence, peace and blessings be upon him, until he had gathered it in a single manuscript.",
+            "The manuscripts remained with Abu Bakr until Allah took him, then with Umar for his lifetime, then with Hafsa bint Umar. Years later Uthman relied on them when he copied the codices and sent them to the provinces, so Abu Bakr's compilation was the original from which the ummah has read to this day.",
+          ],
+        },
+        {
+          title: "Directing the Conquests and His Death",
+          paragraphs: [
+            "In his last days he dispatched the armies to the frontiers: he sent Khalid ibn al-Walid to Iraq, and he conquered al-Hira and the surrounding land of the Euphrates, and he sent four commanders to al-Sham: Abu Ubayda ibn al-Jarrah, Yazid ibn Abi Sufyan, Shurahbil ibn Hasana and Amr ibn al-As. The conquest of al-Sham began at the end of his caliphate and was completed in the caliphate of Umar.",
+            "Abu Bakr died in Jumada al-Akhira of 13 AH at sixty-three years of age, after a caliphate of two years and some months, and was buried beside the Messenger of Allah, peace and blessings be upon him, in the chamber of Aisha. Before his death he consulted the Companions on who should succeed him, and their view agreed on Umar, so he wrote his covenant to that effect and the ummah was at rest with it.",
+          ],
+        },
+      ],
+      sources: ["Ibn Kathir, al-Bidaya wa-l-Nihaya", "al-Suyuti, Tarikh al-Khulafa", "Sahih al-Bukhari, hadith 1399", "Sahih al-Bukhari, hadith 4986"],
+    },
+  },
+  "umar": {
+    title: "Umar ibn al-Khattab: Commander of the Believers",
+    plainLesson: { text: "Umar ibn al-Khattab, the second of the Rightly Guided Caliphs and the first to be called Commander of the Believers. In ten years Persia, al-Sham, Egypt and Jerusalem were conquered, the diwans, stipends, land tax and judiciary were established, and the Hijri calendar was introduced." },
+    lesson: { text: "The life of Umar ibn al-Khattab: from his Islam to his caliphate, his conquests, the building of the state's diwans and his justice, then his martyrdom.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Umar ibn al-Khattab ibn Nufayl al-Qurashi al-Adawi, the second of the Rightly Guided Caliphs and the first to be named Commander of the Believers. A ten-year caliphate that changed the face of the world: in it the state of Persia collapsed, al-Sham, Egypt and Jerusalem were wrested from the Byzantines, and the foundations of administration, judiciary and finance were laid, on which the states of Islam ran for centuries.",
+      chapters: [
+        {
+          title: "His Islam and Emigration",
+          paragraphs: [
+            "Before his Islam, Umar was among the harshest of Quraysh against the Muslims. Then he heard Surah Ta-Ha recited in his sister's house and his heart softened; he came to the Messenger of Allah, peace and blessings be upon him, and accepted Islam. On the day he became Muslim the Muslims went out to the mosque in two rows, Umar in one and Hamza in the other, and his Islam was an open support for them, so much so that Abd Allah ibn Mas'ud said they remained mighty from the time Umar became Muslim.",
+            "He emigrated to Medina openly, without hiding: he announced his emigration, circumambulated the House and set out fearing no one. He witnessed Badr, Uhud, the Trench, the pledge of al-Ridwan and all the scenes, and he was among the closest advisers to the Prophet, peace and blessings be upon him, so much so that the Quran agreed with his view in several places; he said of himself: \"My Lord agreed with me in three things,\" among them the Station of Abraham and the verse of the veil.",
+          ],
+        },
+        {
+          title: "The Pledge and the Title Commander of the Believers",
+          paragraphs: [
+            "When Abu Bakr was on his deathbed he consulted the senior Companions on whom to appoint after him, and they agreed on Umar despite the severity they knew in him, because of the scrupulousness and strength of religion they knew in him; Abu Bakr wrote the covenant for him, and Umar was pledged allegiance with no disagreement worth mention.",
+            "He was the first to be called Commander of the Believers; the historians record that the governors in the provinces wrote asking how to address him, and the matter settled on this title, by which the practice ran in Islam after him. In his caliphate the people differed over dating, and Ali ibn Abi Talib advised dating from the emigration of the Prophet, peace and blessings be upon him, and so the Hijri calendar came to be, with which the ummah works.",
+          ],
+        },
+        {
+          title: "The Great Conquests",
+          paragraphs: [
+            "In his reign came the battles that settled the matter of the two great empires: al-Qadisiyya in 15 AH under Sa'd ibn Abi Waqqas broke the power of Persia, and the Muslims entered al-Mada'in after it; al-Yarmuk in 15 AH under Abu Ubayda ibn al-Jarrah and Khalid ibn al-Walid broke the Byzantine hosts; and Nahawand in 21 AH was the last of Persia's gatherings.",
+            "Amr ibn al-As conquered Egypt and its surroundings in 20 AH, and the people of Jerusalem stipulated that the caliph receive the keys of the city in person, so Umar set out from Medina, he and his servant taking turns on a single mount, until he entered it in 16 AH and wrote for its people his famous covenant of safety for their persons, property and churches.",
+            "Conquest for him was not a day's booty; he built the lands after it: he founded Basra, Kufa and Fustat, and gave every province its commander, judge and market, and the people entered the religion in crowds.",
+          ],
+        },
+        {
+          title: "Building the State and the Diwans",
+          paragraphs: [
+            "Umar established the diwans of the army and the stipends: he recorded the names of the fighters and allotted their salaries by precedence in Islam, kinship to the Prophet, peace and blessings be upon him, and service, beginning with the people of Badr, then Uhud, then those after them; and he left the People of the Book on their religion under the protection of the Muslims and imposed the jizya on them.",
+            "Over the Sawad land of Iraq the Companions differed, some saying it should be divided among those who took it. Umar consulted them for days until his view settled that the land remain in its people's hands, paying kharaj for it, so that it remain a flowing charity for the Muslims, generation after generation, and it was among the greatest of his fiqh in wealth.",
+            "He separated the judiciary from governorship and appointed over it those he trusted, and he wrote to his judges and governors letters on the conduct of judgment and office. He never appointed any of his relatives to any post.",
+          ],
+        },
+        {
+          title: "His Asceticism and Justice",
+          paragraphs: [
+            "For all the breadth of the state, Umar lived the life of the poor of Medina: he wore patched clothes, ate coarse food, went about by night checking on the people, and carried flour on his back to widows. He used to say that he feared a beast might stumble in Iraq and Allah would ask him why he had not paved the road for it.",
+            "His whole rule was built on the principle that authority is a responsibility, not a prize, the meaning of the Prophet's saying, peace and blessings be upon him: \"All of you are guardians and responsible for your wards and the things under your care.\" The Imam is the guardian of his subjects and is responsible for them. He used to say that if the people were struck by a calamity, the first to be asked would be the one in charge of their affair.",
+            "Of his justice: he held his governors to account for their wealth and their works; whoever was proven to have betrayed was removed and fined, until his accounting reached the commanders of the conquests themselves.",
+          ],
+        },
+        {
+          title: "His Martyrdom and the Shura",
+          paragraphs: [
+            "At the dawn prayer in late 23 AH, Abu Lu'lu'a, the servant of al-Mughira ibn Shu'ba, stabbed him with a double-edged dagger while he was leading the people in prayer. He was carried to his house with a breath of life left in him, and he made the matter after him a shura among six of the remaining people of Badr: Uthman, Ali, Talha, al-Zubayr, Sa'd and Abd al-Rahman ibn Awf.",
+            "He died days later and was buried beside his two companions, the Messenger of Allah, peace and blessings be upon him, and Abu Bakr, with Aisha's permission, may Allah be pleased with her. The people of the shura chose Uthman ibn Affan, and the matter passed to the third caliph with the state at its widest.",
+          ],
+        },
+      ],
+      sources: ["Ibn Kathir, al-Bidaya wa-l-Nihaya", "al-Suyuti, Tarikh al-Khulafa", "Sahih al-Bukhari, hadith 402", "Sahih al-Bukhari, hadith 893"],
+    },
+  },
+  "uthman": {
+    title: "Uthman ibn Affan: Dhu al-Nurayn",
+    plainLesson: { text: "Uthman ibn Affan, the third of the Rightly Guided Caliphs, named Dhu al-Nurayn for marrying two daughters of the Prophet, peace and blessings be upon him. He gathered the codex from which the ummah reads today, founded the first fleet, and was martyred besieged in his house while reading the Quran." },
+    lesson: { text: "The life of Uthman ibn Affan: from his Islam and generosity to his pledge, the compilation of the codex and the conquests of his reign, then the turmoil and his martyrdom.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Uthman ibn Affan ibn Abi al-As al-Umawi al-Qurashi, the third of the Rightly Guided Caliphs, Dhu al-Nurayn because he married two daughters of the Prophet, peace and blessings be upon him. A generous, modest merchant among the earliest forerunners, and a caliph at whose hand the Quran was gathered into the codex from which the ummah reads to this day; his caliphate ended with the first great turmoil in the history of the Muslims.",
+      chapters: [
+        {
+          title: "His Upbringing and Islam",
+          paragraphs: [
+            "Uthman grew up in one of the noblest houses of Quraysh in wealth and honor, and he was among the most forbearing and most modest of people. He accepted Islam at the call of his friend Abu Bakr al-Siddiq and was among the earliest forerunners, and he emigrated both emigrations: to Abyssinia with the weak, then to Medina.",
+            "He married Ruqayya, the daughter of the Prophet, peace and blessings be upon him; when she died, the Prophet married him to her sister Umm Kulthum, and when she died he praised him with words indicating that had he had a third daughter he would have married her to him. No one before him or after him joined the two daughters of a prophet in marriage, so he was named Dhu al-Nurayn, Possessor of the Two Lights.",
+          ],
+        },
+        {
+          title: "His Generosity and Modesty",
+          paragraphs: [
+            "Uthman's wealth was wholly in the way of Allah: he bought the well of Ruma from its owner when its price bore heavily on the Muslims and endowed it for them, and he equipped the Army of Hardship in the Tabuk campaign with money, camels and gear until the Prophet, peace and blessings be upon him, praised him and said that nothing he did after that day would harm him.",
+            "He was among the most modest of people. The Prophet, peace and blessings be upon him, was once in his house in some state of his attire when Abu Bakr entered, then Umar, and he did not change his sitting; when Uthman asked permission, he sat up and set his clothes right. Aisha asked him about that and he said: \"Should I not show modesty to one whom even the Angels show modesty.\"",
+          ],
+        },
+        {
+          title: "The Pledge After the Shura",
+          paragraphs: [
+            "When Umar was stabbed he made the matter a shura among six, and Abd al-Rahman ibn Awf took the choosing upon himself: he consulted the people for three days and their nights, asking women and men, soldiers and delegations, then gathered the six in the mosque, took Uthman's hand and pledged to him. His pledge was in late 23 AH.",
+            "In his early years he followed the path of the two shaykhs before him: consultation, gentleness and care for the people of precedence, and he expanded the stipends and the conquests widened, until al-Zuhri said that he held the caliphate twelve years, six of them with the people finding nothing against him.",
+          ],
+        },
+        {
+          title: "The Compilation of the Codex",
+          paragraphs: [
+            "Hudhayfa ibn al-Yaman returned from campaigning with the people of al-Sham in the conquest of Armenia and Azerbaijan, alarmed by the people's differences in recitation until some of them nearly declared one another false. He came to Uthman and said: \"O chief of the Believers! Save this nation before they differ about the Book as Jews and the Christians did before.\"",
+            "Uthman asked Hafsa for the manuscripts Abu Bakr had gathered, and appointed four: Zayd ibn Thabit, Abd Allah ibn al-Zubayr, Sa'id ibn al-As and Abd al-Rahman ibn al-Harith ibn Hisham, and he ordered the three Qurashis that whatever they disagreed on with Zayd they write in the tongue of Quraysh, for the Quran was revealed in their tongue.",
+            "When the codices had been copied he returned the manuscripts to Hafsa, sent a codex to every province, and ordered all other sheets and codices burnt, cutting off the material of difference from the ummah. The ummah united upon this codex, and it is the one in the hands of the Muslims in the east and west of the earth to this day.",
+          ],
+        },
+        {
+          title: "The Conquests and the First Fleet",
+          paragraphs: [
+            "In his reign the Muslims took to the sea for the first time: he gave Mu'awiya ibn Abi Sufyan, the governor of al-Sham, leave to raid by sea after Umar had refused it, and Cyprus was conquered in 27 AH. In the army was Umm Haram bint Milhan al-Ansariyya, who died there and was buried there, as the Prophet, peace and blessings be upon him, had given her glad tidings of. In his reign Abd Allah ibn Sa'd ibn Abi Sarh conquered Ifriqiya, and Uthman had appointed him over Egypt.",
+            "On land the conquests of Persia, Sijistan, Kirman, Khurasan and Tabaristan were completed, and Abd Allah ibn Sa'd ibn Abi Sarh pushed deep into Ifriqiya west of Egypt. Uthman expanded the Sacred Mosque and the Prophet's Mosque and bought the land of the expansion with his own money, and the provinces flourished in his reign with a prosperity they had not known before.",
+          ],
+        },
+        {
+          title: "The Turmoil and His Martyrdom",
+          paragraphs: [
+            "In the last years of his caliphate the state's condition changed with its vastness, the abundance of wealth and the entry of new peoples; criticism of some of his governors and of his Umayyad relatives multiplied, and rabble from the provinces gathered in Medina protesting. He granted them much of what they asked, then they broke faith and besieged his house.",
+            "Uthman refused to fight them though the Companions advised him otherwise, saying he would not shed a Muslim's blood nor be the first to spill it in the ummah after its Prophet, and he was patient until they stormed the house in Dhu al-Hijja of 35 AH and killed him while he was reading the codex, at eighty-some years of age.",
+            "The way of Ahl al-Sunna in what took place between the Companions after that is to refrain from wading into it and to declare pleasure with them all. The Prophet, peace and blessings be upon him, said: \"Do not revile my Companions, do not revile my Companions. By Him in Whose Hand is my life, if one amongst you would have spent as much gold as Uhud it would not amount to as much as one mudd on behalf of one of them or half of it.\"",
+          ],
+        },
+      ],
+      sources: ["Ibn Kathir, al-Bidaya wa-l-Nihaya", "al-Suyuti, Tarikh al-Khulafa", "Sahih Muslim, hadith 2401", "Sahih Muslim, hadith 2540", "Sahih al-Bukhari, hadith 4987"],
+    },
+  },
+  "ali": {
+    title: "Ali ibn Abi Talib: The Fourth Caliph",
+    plainLesson: { text: "Ali ibn Abi Talib, the fourth of the Rightly Guided Caliphs, the Prophet's cousin, the ward of his house and the husband of Fatima. Among the most learned and bravest of the Companions, he slept on the Prophet's bed on the night of the Hijrah, was given the banner on the day of Khaybar, and was martyred in the mosque of Kufa in 40 AH." },
+    lesson: { text: "The life of Ali ibn Abi Talib: from his upbringing in the house of prophethood to his merits, his caliphate and its events, then his martyrdom.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Ali ibn Abi Talib ibn Abd al-Muttalib al-Hashimi, the fourth of the Rightly Guided Caliphs, the cousin of the Prophet, peace and blessings be upon him, the ward of his house, the husband of his daughter Fatima, and the father of the two grandsons al-Hasan and al-Husayn. He combined knowledge, courage and asceticism, and his caliphate was the hardest years of turmoil for the ummah; he was patient in them until he met Allah, martyred at the place of prayer.",
+      chapters: [
+        {
+          title: "In the House of Prophethood",
+          paragraphs: [
+            "Ali grew up in the house of the Prophet, peace and blessings be upon him: Abu Talib took charge of him, then the Prophet took charge of him, and he was among the first to accept Islam and the first of the boys to do so. On the night of the Hijrah he slept on the Prophet's bed, ransoming him with himself while the polytheists lay in wait around the house, then he delivered the trusts to their owners and caught up with the emigrants.",
+            "The Prophet, peace and blessings be upon him, married him to his daughter Fatima, the mistress of the women of Paradise, and she bore him al-Hasan and al-Husayn, of whom the Prophet, peace and blessings be upon him, praised that they are the two masters of the youth of Paradise. Ali witnessed all the scenes, and in the wars he was the bearer of the banner and the striker of the sword.",
+          ],
+        },
+        {
+          title: "His Merits with the Prophet, peace and blessings be upon him",
+          paragraphs: [
+            "The Prophet, peace and blessings be upon him, left him in charge of Medina during the Tabuk campaign, and Ali said to him: Do you leave me behind among the children and women? The Prophet, peace and blessings be upon him, said to him: \"Will you not be pleased that you will be to me like Aaron to Moses? But there will be no prophet after me.\"",
+            "On the day of Khaybar the Prophet, peace and blessings be upon him, gave him the banner, having said: \"Tomorrow I will give this flag to a man through whose hands Allah will give us victory. He loves Allah and His Apostle, and he is loved by Allah and His Apostle.\" He gave it to Ali, whose eyes were sore; he prayed for him and he was cured, and Allah opened the fortresses of Khaybar at his hands.",
+          ],
+        },
+        {
+          title: "Under the Caliphs Before Him",
+          paragraphs: [
+            "In the caliphates of the two shaykhs and of Uthman, Ali was among the senior people of counsel and judgment, consulted in the great matters and pointing to the right; of his counsel that remained is his advice to Umar to date from the Hijrah. In Uthman's reign he supported the compilation of the codex and said that had he been in charge he would have done with it what Uthman did.",
+            "He was among those who defended Uthman, and he sent his two sons al-Hasan and al-Husayn to guard his house, and he was not pleased with what befell him; letters and exchanges passed between him and those agitating, which the people of the seerah record. When Uthman was killed, no one remained around whom the people would gather but Ali.",
+          ],
+        },
+        {
+          title: "His Caliphate and Its Events",
+          paragraphs: [
+            "Ali was pledged allegiance after Uthman's martyrdom in 35 AH, and he moved the seat of the caliphate from Medina to Kufa for its position among the provinces. In his days came the great events history names the turmoil: the Battle of the Camel in 36 AH, then Siffin with Mu'awiya ibn Abi Sufyan in 37 AH, then the matter of the arbitration, then the Khawarij rose and the Battle of al-Nahrawan took place in 38 AH.",
+            "This lesson conveys the events as they are in the books of history, without preference and without disparagement of any of the Companions. The way of Ahl al-Sunna is to refrain from what broke out among them, believing that they exercised their judgment, so whoever was right was right and whoever erred erred, and all of them are with Allah among the people of merit; what is required is to declare pleasure with them all and to hold the tongue from reviling them.",
+            "He ruled his caliphate with open justice: he brought near the people of merit, gave from the treasury equally, was strict with the governors over the public wealth, and never singled out his relatives for anything of the Muslims' due.",
+          ],
+        },
+        {
+          title: "His Knowledge and Martyrdom",
+          paragraphs: [
+            "Ali was among the most knowledgeable of the Companions in the Quran and its interpretation, in judgment, inheritance law and wisdom. The people preserved from him sermons and words on asceticism and admonition, some of which were later gathered in books, and the scholars of Kufa among the Successors, like Ibrahim al-Nakha'i and his companions, trained at his hands and at the hands of those who took from him.",
+            "On a Ramadan dawn in 40 AH he went out to the dawn prayer in the mosque of Kufa, and Abd al-Rahman ibn Muljam the Kharijite struck him on the head with a poisoned sword; he died days later, at sixty-three years of age, and it is said he was buried in Kufa. With him ended the Rightly Guided Caliphate, of which the Prophet, peace and blessings be upon him, said it would be thirty years.",
+          ],
+        },
+      ],
+      sources: ["Ibn Kathir, al-Bidaya wa-l-Nihaya", "al-Suyuti, Tarikh al-Khulafa", "Sahih al-Bukhari, hadith 4416", "Sahih al-Bukhari, hadith 4210", "Sahih Muslim, hadith 2404"],
+    },
+  },
 };
