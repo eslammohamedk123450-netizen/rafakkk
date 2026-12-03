@@ -36,6 +36,7 @@ const SOURCE_KEY: Record<string, string[]> = {
   raj3a: ["dar-12472", "dar-22262", "dar-17553", "dar-15988"],
   huquq: ["dar-11121", "dar-12845", "dar-16687", "dar-16687"],
   khitbah: ["dar-17770", "dar-21822", "dar-17378"],
+  hadari: ["dar-art-8149"],
 };
 
 describe("الطلاق والخلع والعدة", () => {
@@ -101,6 +102,6 @@ describe("الطلاق والخلع والعدة", () => {
         expect(words(entry.fullText).join(" ").includes(words(item.text).join(" ")), `${item.reference}: النص غير مطابق للأرشيف`).toBe(true);
       }
     }
-    expect(count).toBe(1);
+    expect(count).toBe(2);
   });
 });
