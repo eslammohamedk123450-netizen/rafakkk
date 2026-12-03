@@ -7806,4 +7806,188 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
       sources: ["Ibn Kathir, al-Bidaya wa-l-Nihaya", "al-Suyuti, Tarikh al-Khulafa", "Sahih al-Bukhari, hadith 4416", "Sahih al-Bukhari, hadith 4210", "Sahih Muslim, hadith 2404"],
     },
   },
+  "abu-hanifa": {
+    title: "Abu Hanifa al-Nu'man: the Imam of Kufa",
+    plainLesson: { text: "Abu Hanifa al-Nu'man ibn Thabit, the imam of fiqh in Kufa, born in 80 AH; he lived to see Anas ibn Malik. He was a cloth merchant, then his circle in the mosque of Kufa became the greatest circle of fiqh. He refused the office of judge and was beaten and imprisoned, and he died in Baghdad in 150 AH." },
+    lesson: { text: "The life of Imam Abu Hanifa, from his upbringing in Kufa to his school of fiqh, his patience under the rulers' harm, and his death.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Imam Abu Hanifa al-Nu'man ibn Thabit, a client of the Banu Taym Allah ibn Tha'laba, said to be of Persian descent, the imam of the people of Iraq in fiqh. He was born in Kufa in the year eighty, while the younger Companions were still alive, and he saw Anas ibn Malik when he came to the people of Kufa. He lived as a scrupulous merchant, then his circle in fiqh became the most famous circle of learning of his time.",
+      chapters: [
+        {
+          title: "Raised as a Merchant",
+          paragraphs: [
+            "Al-Nu'man ibn Thabit grew up in Kufa; his father Thabit's family was originally from Kabul. Abu Hanifa was a khazzaz, a seller of silk cloth, with a well-known shop in the house of Amr ibn Hurayth, handsome in face, fine in dress, pleasant in scent, known for honesty in his buying and selling.",
+            "He was a man of truthfulness, never suspected of lying. His heart inclined to knowledge, so he took from the greatest of the Successors; the greatest of his teachers was Ata ibn Abi Rabah, and he also related from al-Sha'bi and a number of the jurists of his time.",
+          ],
+        },
+        {
+          title: "The Fiqh Circle in Kufa",
+          paragraphs: [
+            "Abu Hanifa sat giving fatwa to the people in the mosque of Kufa, and students gathered to him from every horizon. His circle was one of reasoning and fiqh: a question would be put to him, each of his companions would give his view on it, and when the matter settled on an opinion, it was written down.",
+            "People were at ease with him: the scholars bore witness for him. Ibn al-Mubarak was asked about him and Malik, which of them had more fiqh, and he chose Abu Hanifa. And Yahya ibn Sa'id al-Qattan said: we do not belie Allah, we have heard nothing finer than the opinion of Abu Hanifa.",
+          ],
+        },
+        {
+          title: "His Companions",
+          paragraphs: [
+            "A group of imams trained at his hands and carried his fiqh through the lands, among them the judge Abu Yusuf, Muhammad ibn al-Hasan al-Shaybani, and Zufar ibn al-Hudhayl, who became the pillars of his school; Muhammad ibn al-Hasan wrote its books, with which the caravans flew.",
+            "His school spread after him until it became one of the most widely followed schools in the lands of Islam: in Iraq, beyond the river, Persia, India, al-Sham, Egypt and elsewhere.",
+          ],
+        },
+        {
+          title: "Refusing the Judiciary",
+          paragraphs: [
+            "The rulers wanted to appoint him judge, but he refused. Ibn Hubayra had him beaten for it, and he did not go back; then others pressed him and he held back, so he was imprisoned, and he bore prison and beating and would not yield to what he disliked.",
+            "He held that devoting himself to knowledge and teaching it was better for him than an office that constrains its holder, and he remained firm upon what he was upon until his term came.",
+          ],
+        },
+        {
+          title: "His Death",
+          paragraphs: [
+            "Abu Hanifa died in the year one hundred and fifty, at seventy years of age, and was buried in Baghdad, where he has a great dome and a splendid shrine.",
+            "He left behind his son Hammad the jurist, a man of knowledge, religion, righteousness and complete scrupulousness: when his father died he held many deposits belonging to absent people, so he asked the ruler's leave to move them to himself, and the ruler said to him: keep them with you, for you are trustworthy; so he weighed them, took charge of them and kept them for their owners.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "malik": {
+    title: "Malik ibn Anas: the Imam of Dar al-Hijra",
+    plainLesson: { text: "Malik ibn Anas al-Asbahi, the imam of Dar al-Hijra, born in Medina in 93 AH. He took from Nafi the client of Ibn Umar, from Ibn Shihab al-Zuhri and from many others, and he composed the Muwatta. The governor of Medina Ja'far ibn Sulayman had him beaten, and he bore it patiently. He died in 179 AH." },
+    lesson: { text: "The life of Imam Malik, from his upbringing in Medina to his composition of the Muwatta, the ordeal of the beating, and his death.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Imam Malik ibn Anas al-Asbahi, the imam of Dar al-Hijra and the shaykh of Islam in his time. He was born in Medina in the year ninety-three, the year Anas ibn Malik, the servant of the Messenger of Allah, peace and blessings be upon him, died, and he grew up there seeking knowledge until he became the most learned of its people and the reference of the Muslims in hadith and fiqh.",
+      chapters: [
+        {
+          title: "Growing Up in Medina",
+          paragraphs: [
+            "Malik grew up in Medina in protection and comfort, and sought knowledge while young. He took from Nafi the client of Ibn Umar, from Ibn Shihab al-Zuhri, and before them in the chain of knowledge from Sa'id ibn al-Musayyib, and from a number of the jurists and hadith scholars of Medina.",
+            "He would not leave Medina except for hajj, out of reverence for what had come out of it of the hadith of the Messenger of Allah, peace and blessings be upon him, and he sat giving fatwa and relating hadith in its Prophetic mosque.",
+          ],
+        },
+        {
+          title: "The Muwatta",
+          paragraphs: [
+            "Malik gathered his book the Muwatta from the hadith of the Prophet, peace and blessings be upon him, the practice of the people of Medina and the sayings of its imams, and it became one of the most noble books composed in Islam. Countless people related it from him, until those who related it from him approached one thousand four hundred, as al-Dhahabi counted.",
+            "Scholars old and new have never ceased to give the utmost care to relating and knowing the Muwatta, and of Allah's mercy upon this book is that the generations of scholars after Malik composed commentaries on it, mustakhrajs and works on its narrations.",
+          ],
+        },
+        {
+          title: "His Standing with Caliphs and Scholars",
+          paragraphs: [
+            "Malik grew great in people's eyes; caliphs and governors entered upon him in his house to hear from him. He would sit for fatwa with the bearing of kings, in awe and dignity, and he would not raise his voice when relating from the Messenger of Allah, peace and blessings be upon him.",
+            "The imams of the regions carried from him, among them al-Shafi'i, who carried the Muwatta from him as will come, and among them the people of Egypt, Iraq, al-Sham, Khurasan, the Maghreb and al-Andalus, and his followers became the majority in the Maghreb and al-Andalus.",
+          ],
+        },
+        {
+          title: "The Ordeal of the Beating",
+          paragraphs: [
+            "When Ja'far ibn Sulayman took charge of Medina, the envious carried tales about Malik to him, saying: he considers your oath of allegiance to be nothing, for he holds the hadith that the divorce of one coerced does not take effect. Ja'far grew angry and summoned Malik, who argued his case with what had been carried to him about him.",
+            "He ordered him stripped and beaten with whips, and his arm was pulled until it was dislocated from his shoulder. Malik bore it patiently, seeking the reward, and it only increased him in the people's veneration.",
+          ],
+        },
+        {
+          title: "His Death",
+          paragraphs: [
+            "Malik died on the morning of the fourteenth of Rabi al-Awwal in the year one hundred and seventy-nine. The amir of Medina, Abd Allah ibn Muhammad al-Abbasi, prayed over him, and the people went out in his funeral in a great multitude.",
+            "When he was dying they told him to say the shahada, and he said: \"Allah's is the command in the former case and in the latter\" (Quran 30:4), then he died, may Allah be pleased with him.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "shafii": {
+    title: "Al-Shafi'i: the Champion of the Sunna",
+    plainLesson: { text: "Muhammad ibn Idris al-Shafi'i, a Qurashi of the Banu al-Muttalib, of the lineage of the Messenger of Allah, peace and blessings be upon him. Born in Gaza in 150 AH and raised an orphan in Mecca. He carried the Muwatta from Malik, authored al-Risala on the principles of fiqh, settled in Egypt, and died there in 204 AH at fifty-some years of age." },
+    lesson: { text: "The life of Imam al-Shafi'i, from his birth in Gaza and upbringing in Mecca to his journeys, his works, and his settling in Egypt.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Imam Muhammad ibn Idris al-Shafi'i, Abu Abd Allah al-Qurashi al-Muttalibi, a kinsman of the Messenger of Allah, peace and blessings be upon him, and his cousin in lineage, for al-Muttalib is the brother of Hashim, the Prophet's grandfather. He was born in Gaza in the year one hundred and fifty, on the day Abu Hanifa died as related, and was raised a poor orphan, then became the imam of the Muslims in fiqh and its principles, in the history of the people and their genealogies.",
+      chapters: [
+        {
+          title: "The Orphan from Gaza to Mecca",
+          paragraphs: [
+            "His father Idris died young, so Muhammad was raised an orphan in his mother's care. She feared he would lose his lineage, so she moved with him to his people in Mecca when he was two years old, and he grew up in Mecca.",
+            "He first turned to archery until he surpassed his peers, hitting nine of ten arrows, until the physician told him: I fear you will catch consumption from standing so long at it. Then he turned to Arabic and the revealed law and excelled in both and advanced.",
+          ],
+        },
+        {
+          title: "Carrying the Muwatta from Malik",
+          paragraphs: [
+            "Al-Shafi'i came to Medina as a young man and carried the Muwatta from Malik ibn Anas, presenting it to him from memory, and Malik was impressed by his acuity. Al-Shafi'i said: I went to a cousin of mine who was governor of Medina and he spoke to Malik, who said: find someone to read to you; I said: I will read, and I read to him, and sometimes he would say to me of something that had passed: repeat it, and I would repeat it from memory.",
+            "He took in the Hijaz from a number of scholars, and in Yemen from Mutarrif ibn Mazin and the judge Hisham ibn Yusuf, then came to Baghdad and kept close to Muhammad ibn al-Hasan, the jurist of Iraq, and read his books.",
+          ],
+        },
+        {
+          title: "Al-Risala and the Principles of Fiqh",
+          paragraphs: [
+            "Abd al-Rahman ibn Mahdi wrote to al-Shafi'i asking him to compose for him a book on the meanings of the Quran, the ways of the reports, the proof of consensus, and the clarification of the abrogating and abrogated, and he composed for him the book al-Risala, the foundation of the discipline of usul al-fiqh which the jurists after him have spoken from.",
+            "He authored the books of his school, which his companions gathered in al-Umm and other works. Abd al-Rahman ibn Mahdi used to say: I do not pray a prayer without supplicating for al-Shafi'i in it.",
+          ],
+        },
+        {
+          title: "Settling in Egypt",
+          paragraphs: [
+            "Al-Shafi'i came to Egypt and settled there, teaching in the mosque of al-Fustat, and a number of its imams and of those who came to him trained at his hands, among them al-Rabi ibn Sulayman, Abu Ya'qub Yusuf al-Buwayti, and Isma'il ibn Yahya al-Muzani.",
+            "Imam Ahmad ibn Hanbal kept close to him, related from him and took from him of fiqh what is well known, and when Ahmad died, the two versions of al-Shafi'i's al-Risala, the old and the new, were found among his effects in his own hand. He used to say: a companion of hadith never has his fill of al-Shafi'i's books.",
+          ],
+        },
+        {
+          title: "His Worship and His Death",
+          paragraphs: [
+            "Al-Shafi'i would complete the Quran sixty times in Ramadan, and he would pray about a third of the night, never seen to exceed fifty verses in a rak'a, and if he did more, a hundred. He never passed a verse of mercy without asking Allah, nor a verse of punishment without seeking refuge.",
+            "He died on a Thursday at the end of Rajab in the year two hundred and four; the people turned back from his funeral on the eve of Friday, looking for the crescent of Sha'ban. He was fifty-some years old, and was buried in Egypt.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "ahmad": {
+    title: "Ahmad ibn Hanbal: the Imam of the People of the Sunna",
+    plainLesson: { text: "Ahmad ibn Hanbal al-Shaybani, born in Baghdad in 164 AH as an orphan. He kept to hadith from his youth and gathered the Musnad, and he stood firm in the ordeal of the createdness of the Quran through imprisonment and beating in the days of al-Ma'mun, al-Mu'tasim and al-Wathiq. He died in 241 AH at seventy-seven years of age." },
+    lesson: { text: "The life of Imam Ahmad ibn Hanbal, from his upbringing in Baghdad to his gathering of the Musnad, his firmness in the ordeal, and his death.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Imam Ahmad ibn Muhammad ibn Hanbal, Abu Abd Allah al-Shaybani, then al-Marwazi, then al-Baghdadi, the imam of the people of the Sunna and the famed steadfast one in the ordeal over the Quran. He was born in Baghdad in Rabi al-Awwal of the year one hundred and sixty-four; his father died when he was three years old, so his mother raised him, and he grew up an orphan until he became an authority over the people of his time.",
+      chapters: [
+        {
+          title: "An Orphan's Upbringing",
+          paragraphs: [
+            "Ahmad grew up in Baghdad in his mother's care. In his youth he would attend the circle of the judge Abu Yusuf, the companion of Abu Hanifa, then he left it and turned to hearing hadith; his first seeking of hadith and his first hearing from his shaykhs was in the year one hundred and eighty-seven.",
+            "He kept company with hadith and its people, a companionship he never had his fill of, and related from the imams of his era, among them al-Shafi'i, from whom he took a body of his speech on the genealogies of Quraysh and of fiqh what is well known.",
+          ],
+        },
+        {
+          title: "The Musnad",
+          paragraphs: [
+            "Ahmad gathered his great Musnad from the hadith of the Messenger of Allah, peace and blessings be upon him, arranged by the names of the Companions, may Allah be pleased with them, and it became the greatest and widest of the collections of the Sunna; the hadith scholars and jurists after him relied upon it.",
+            "His circle of fatwa and hadith swarmed with students, and his school spread in the Hijaz, Iraq, Khurasan, al-Sham, Egypt and elsewhere.",
+          ],
+        },
+        {
+          title: "The Ordeal",
+          paragraphs: [
+            "Imam Ahmad was tried in the days of al-Ma'mun, then al-Mu'tasim, then al-Wathiq, over the mighty Quran: the long imprisonment that befell him, the severe beating, the threat of being killed with evil torment and painful punishment, and his little care for what came from them in that, and his patience and holding fast to the religion he was upon.",
+            "Ahmad knew what had been revealed fitting his state of recited verses and transmitted reports, so he was content and surrendered in faith and hope of reward, and Allah joined him to His friends, the people of trial in Him.",
+          ],
+        },
+        {
+          title: "His Scrupulousness and Worship",
+          paragraphs: [
+            "Ahmad was among the most scrupulous of people in his earnings and his food; even in his final illness he had with him a cloth bundle holding cut pieces from which he spent on himself, and he ordered his son to call on the tenants of his property and to expiate for him the expiation of an oath, so the son took something of the rent, bought dates and expiated for his father.",
+            "He wrote his will, which opens: In the name of Allah, the Most Gracious, the Most Merciful; this is what Ahmad ibn Hanbal bequeaths: he bequeaths that he bears witness that there is no god but Allah alone, with no partner.",
+          ],
+        },
+        {
+          title: "His Death",
+          paragraphs: [
+            "His illness began at the start of Rabi al-Awwal in the year two hundred and forty-one, and people, the notables and the common folk alike, came in great numbers to visit him. He died on Friday the twelfth of Rabi al-Awwal in the year two hundred and forty-one, at seventy-seven years of age, may Allah have mercy on him.",
+            "His firmness in the ordeal became one of the greatest things mentioned of him among the people of knowledge, and the Sunna appeared after him with an appearance that left no concealment.",
+          ],
+        },
+      ],
+      sources: ["Ibn Kathir, al-Bidaya wa-l-Nihaya"],
+    },
+  },
 };
