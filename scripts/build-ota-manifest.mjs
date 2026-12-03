@@ -1,8 +1,8 @@
 // يبني بيان تحديث OTA (Expo Updates protocol v1) من مخرجات `expo export --platform android`.
 // الاستخدام: node scripts/build-ota-manifest.mjs --dist ota --version 2.1.0 --base-url https://rafeeq.suly.cloud/updates/2.1.0 --out ota/manifest.json
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
-import { join, relative, dirname, extname } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
+import { join, relative, dirname, extname, sep } from "node:path";
 
 const arg = (name) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -32,7 +32,19 @@ if (!android?.bundle) {
   process.exit(1);
 }
 const sha256base64 = (buf) => createHash("sha256").update(buf).digest("base64");
-const bundleFile = join(dist, android.bundle);
+// الحزمة قد تكون أعيدت تسميتها إلى بصمة محتواها قبل بناء البيان، فنتجاهل
+// الاسم القديم في metadata.json إن لم يوجد الملف على القرص.
+let bundleFile = join(dist, android.bundle);
+if (!existsSync(bundleFile)) {
+  const dir = dirname(bundleFile);
+  const candidates = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".hbc")) : [];
+  if (candidates.length !== 1) {
+    console.error("cannot locate the exported android bundle in", dir, candidates);
+    process.exit(1);
+  }
+  bundleFile = join(dir, candidates[0]);
+}
+const bundleRel = relative(dist, bundleFile).split(sep).join("/");
 const bundleBuf = readFileSync(bundleFile);
 const bundleHash = sha256base64(bundleBuf);
 
@@ -57,7 +69,7 @@ const manifest = {
   launchAsset: {
     key: "bundle",
     contentType: "application/javascript",
-    url: `${baseUrl}/${android.bundle}`,
+    url: `${baseUrl}/${bundleRel}`,
     hash: bundleHash,
   },
   assets,

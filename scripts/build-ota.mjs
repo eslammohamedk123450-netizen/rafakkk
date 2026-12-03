@@ -2,7 +2,8 @@
 // يبني حزمة تحديث OTA (JS + assets) ويضعها في public/updates/<version>/ لينشرها
 // موقع Pages نفسه. لا يحتاج أي حساب أو خدمة خارجية.
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,6 +19,16 @@ execFileSync("npx", ["expo", "export", "--platform", "android", "--output-dir", 
   cwd: root,
   stdio: "inherit",
 });
+
+// اسم الحزمة = بصمة محتواها، فكل تحديث يحصل على رابط جديد ولا يخدم أي وسيط نسخة قديمة.
+const bundleDir = join(dist, "_expo", "static", "js", "android");
+for (const file of readdirSync(bundleDir).filter((f) => f.endsWith(".hbc"))) {
+  const full = join(bundleDir, file);
+  const digest = createHash("sha256").update(readFileSync(full)).digest("hex");
+  const renamed = `${digest}.hbc`;
+  if (file !== renamed) renameSync(full, join(bundleDir, renamed));
+  console.log(`bundle ${file} -> ${renamed}`);
+}
 
 console.log("building manifest");
 execFileSync(
