@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocalSearchParams, usePathname, useRouter } from "expo-router";
+import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
+import type { AudioSource } from "expo-audio";
+import * as FileSystem from "expo-file-system/legacy";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -144,6 +147,138 @@ function TopicCard({ topic, onPress }: { topic: FamilyTopic; onPress: () => void
   );
 }
 
+// تسجيل قصة صوتية: ملف مضمّن في الحزمة (قصة العينة) أو ملف بعيد يُحمَّل عند الطلب.
+export type TopicAudio = { bundled?: AudioSource; remote?: string };
+
+// بطاقة تشغيل قصة صوتية داخل موضوع. القصص البعيدة تُحمَّل عند أول ضغطة وتُخزَّن
+// على الجهاز، فتعمل بعدها بلا اتصال بالإنترنت.
+function TopicAudioCard({ topicId, title, audio, baseUrl }: { topicId: string; title: string; audio: TopicAudio; baseUrl?: string }) {
+  const { colors } = useSulyTheme();
+  const player = useAudioPlayer(null, { updateInterval: 500 });
+  const status = useAudioPlayerStatus(player);
+  const loadedRef = useRef(false);
+  const [phase, setPhase] = useState<"checking" | "idle" | "downloading" | "ready">("checking");
+  const [downloadProgress, setDownloadProgress] = useState(0);
+  const [error, setError] = useState("");
+
+  const remoteUrl = audio.remote && baseUrl ? baseUrl + audio.remote : null;
+  const localUri = FileSystem.documentDirectory + "stories/" + topicId + ".m4a";
+  const playableSource = audio.bundled ?? (phase === "ready" ? localUri : null);
+
+  useEffect(() => {
+    let alive = true;
+    setError("");
+    if (audio.bundled) {
+      setPhase("ready");
+      return () => {
+        alive = false;
+      };
+    }
+    if (!remoteUrl) {
+      setPhase("idle");
+      return () => {
+        alive = false;
+      };
+    }
+    void FileSystem.getInfoAsync(localUri)
+      .then((info) => {
+        if (alive) setPhase(info.exists ? "ready" : "idle");
+      })
+      .catch(() => {
+        if (alive) setPhase("idle");
+      });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topicId]);
+
+  const startDownload = async () => {
+    if (!remoteUrl) return;
+    setPhase("downloading");
+    setDownloadProgress(0);
+    setError("");
+    try {
+      await FileSystem.makeDirectoryAsync(FileSystem.documentDirectory + "stories/", { intermediates: true }).catch(() => undefined);
+      const task = FileSystem.createDownloadResumable(remoteUrl, localUri, {}, (event) => {
+        if (event.totalBytesExpectedToWrite > 0) {
+          setDownloadProgress(event.totalBytesWritten / event.totalBytesExpectedToWrite);
+        }
+      });
+      const result = await task.downloadAsync();
+      if (result && result.status >= 200 && result.status < 300) {
+        setPhase("ready");
+      } else {
+        void FileSystem.deleteAsync(localUri, { idempotent: true }).catch(() => undefined);
+        setError("تعذر تحميل القصة الصوتية، حاول مرة أخرى.");
+        setPhase("idle");
+      }
+    } catch {
+      setError("تعذر الاتصال بالخادم، تحقق من الإنترنت وحاول مرة أخرى.");
+      setPhase("idle");
+    }
+  };
+
+  const toggle = () => {
+    if (!playableSource) return;
+    if (status.playing) {
+      player.pause();
+      return;
+    }
+    // عند انتهاء القصة يعيد الضغط التشغيل من أولها.
+    if (status.duration > 0 && status.currentTime >= status.duration - 0.5) {
+      void player.seekTo(0);
+    }
+    if (!loadedRef.current) {
+      player.replace(playableSource);
+      loadedRef.current = true;
+    }
+    player.play();
+  };
+
+  const progress = status.duration > 0 ? Math.min(100, (status.currentTime / status.duration) * 100) : 0;
+  const downloading = phase === "downloading";
+
+  return (
+    <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
+      <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 12 }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={(playableSource ? (status.playing ? "إيقاف مؤقت للقصة الصوتية " : "استمع إلى قصة ") : "حمّل القصة الصوتية ") + title}
+          disabled={downloading || phase === "checking"}
+          onPress={playableSource ? toggle : () => void startDownload()}
+          style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1, width: 52, height: 52, borderRadius: 26, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center" })}
+        >
+          <MaterialCommunityIcons name={downloading ? "progress-download" : playableSource ? (status.playing ? "pause" : "play") : "download-outline"} size={26} color="#111111" />
+        </Pressable>
+        <View style={{ flex: 1, gap: 3 }}>
+          <Text style={{ color: colors.text, fontSize: 15, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>استمع إلى القصة</Text>
+          <Text style={{ color: colors.muted, fontSize: 11.5, textAlign: startAlign() }}>
+            {downloading
+              ? "جارٍ التحميل... " + toArabicDigits(Math.round(downloadProgress * 100)) + "٪"
+              : playableSource
+                ? status.playing
+                  ? "تُقرأ الآن بهدوء، وتعمل بلا اتصال بالإنترنت"
+                  : "قصة صوتية قبل النوم، وتعمل بلا اتصال بالإنترنت"
+                : "قصة صوتية قبل النوم. تُحمَّل مرة واحدة ثم تعمل بلا اتصال بالإنترنت"}
+          </Text>
+        </View>
+      </View>
+      {downloading ? (
+        <View style={{ height: 4, borderRadius: 4, backgroundColor: colors.border, overflow: "hidden" }}>
+          <View style={{ height: 4, width: `${Math.min(100, downloadProgress * 100)}%`, backgroundColor: colors.gold }} />
+        </View>
+      ) : null}
+      {playableSource && status.duration > 0 ? (
+        <View style={{ height: 4, borderRadius: 4, backgroundColor: colors.border, overflow: "hidden" }}>
+          <View style={{ height: 4, width: `${progress}%`, backgroundColor: colors.gold }} />
+        </View>
+      ) : null}
+      {error ? <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{error}</Text> : null}
+    </View>
+  );
+}
+
 function StepCard({ step, index }: { step: FamilyStep; index: number }) {
   const { colors } = useSulyTheme();
   return (
@@ -232,7 +367,7 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
 
 export type SectionEn = Record<string, { title?: string; description?: string }>;
 
-export function SectionBrowser({ sections: builtinSections, packId: packIdProp, en, sectionEn, title, subtitle, footer, topActions, renderTopicHeader }: { sections: FamilySection[]; packId?: string; en?: Record<string, DeepPartial<FamilyTopic>>; sectionEn?: SectionEn; title: string; subtitle: string; footer?: string; renderTopicHeader?: (topic: FamilyTopic) => React.ReactNode; topActions?: { label: string; hint: string; route: string; icon?: IconName; replace?: boolean }[] }) {
+export function SectionBrowser({ sections: builtinSections, packId: packIdProp, en, sectionEn, title, subtitle, footer, topActions, renderTopicHeader, topicAudio, audioBaseUrl }: { sections: FamilySection[]; packId?: string; en?: Record<string, DeepPartial<FamilyTopic>>; sectionEn?: SectionEn; title: string; subtitle: string; footer?: string; renderTopicHeader?: (topic: FamilyTopic) => React.ReactNode; topActions?: { label: string; hint: string; route: string; icon?: IconName; replace?: boolean }[]; topicAudio?: Record<string, TopicAudio>; audioBaseUrl?: string }) {
   const { colors } = useSulyTheme();
   const { lang, t } = useLanguage();
   const router = useRouter();
@@ -311,6 +446,7 @@ export function SectionBrowser({ sections: builtinSections, packId: packIdProp, 
           </>
         ) : activeTopic ? (
           <>
+            {topicAudio?.[activeTopic.id] ? <TopicAudioCard key={"audio-" + activeTopic.id} topicId={activeTopic.id} audio={topicAudio[activeTopic.id]!} baseUrl={audioBaseUrl} title={activeTopic.title} /> : null}
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
               <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>{t("sb.lesson")}</Text>
               {activeTopic.plainLesson.text.split("\n\n").map((paragraph, index) => (
