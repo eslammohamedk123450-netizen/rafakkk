@@ -8,6 +8,7 @@ import { SURAH_INTROS_SECTIONS } from "../lib/content/surah-intros-sections";
 const read = (name: string) => JSON.parse(readFileSync(new URL("../data/source/" + name, import.meta.url), "utf8"));
 const ITQAN: { pages: Record<string, string> } = read("surah-intros-itqan.json");
 const HADITH: { items: Record<string, { fullText: string }> } = read("surah-intros-hadith.json");
+const IFTA: { text: string } = read("surah-intros-ifta.json");
 const IK: { openings: Record<string, string> } = read("surah-intros-ik.json");
 
 function letters(value: string): string {
@@ -20,8 +21,8 @@ const itqan = (ids: number[]) => norm(ids.map((i) => ITQAN.pages["it-" + i]).joi
 const hadith = (ref: string) => norm(HADITH.items[ref].fullText);
 const ik = (n: number) => norm(IK.openings["ik-" + n]);
 
-const DISPUTED = new Set([1, 13, 22, 64, 76, 83, 89, 90, 92, 97, 98, 99, 100, 102, 107, 112]);
-const MADANI = new Set([2, 3, 4, 5, 8, 9, 24, 33, 47, 48, 49, 57, 58, 59, 60, 61, 62, 63, 65, 66, 108, 110, 113, 114]);
+const DISPUTED = new Set([1, 13, 55, 61, 108, 113, 114, 22, 64, 76, 83, 89, 90, 92, 97, 98, 99, 100, 102, 107, 112]);
+const MADANI = new Set([2, 3, 4, 5, 8, 9, 24, 33, 47, 48, 49, 57, 58, 59, 60, 62, 63, 65, 66, 110]);
 
 const chapterText = (id: string) => {
   const t = SURAH_INTROS.find((x) => x.id === id)!;
@@ -38,6 +39,11 @@ const ITQAN_ANCHORS: [number[], string][] = [
   [[6], "سورة الفاتحة الأكثرون على أنها مكية"],
   [[6], "سورة الكوثر الصواب أنها مدنية"],
   [[6], "المعوذتان المختار أنهما مدنيتان"],
+  [[5, 6, 7], "سورة الرحمن هل هي مكية أو مدنية الجمهور على أنها مكية"],
+  [[5, 6, 7], "سورة الصف هل هي مكية أو مدنية المختار أنها مدنية ونسبه ابن الفرس إلى الجمهور"],
+  [[5, 6, 7], "نزل في المدينة من القرآن البقرة وآل عمران والنساء والمائدة وبراءة والرعد والنحل والحج والنور والأحزاب ومحمد والفتح والحجرات والحديد والرحمن"],
+  [[5, 6, 7], "وعوذتان ترد البأس بالقدر"],
+  [[5, 6, 7], "لأنهما نزلتا في قصة سحر لبيد بن الأعصم"],
   [[6], "سورة الرعد تقدم من طريق مجاهد"],
   [[6], "هي مختلطة فيها مدني ومكي وهو قول الجمهور"],
 ];
@@ -268,6 +274,21 @@ describe("تعريف بسور القرآن", () => {
         expect(text, t.id).not.toMatch(/(السيوطي|الإتقان|ابن كثير|تفسير القرآن العظيم|صحيح البخاري|صحيح مسلم|إسلام ويب)/);
         expect(text, t.id).not.toMatch(/(حدثنا|أخبرنا)/);
       }
+    }
+  });
+
+  it("ملاحظة مصحف ابن مسعود في سورة الإخلاص موافقة لفتوى دار الإفتاء المؤرشفة", () => {
+    const text = chapterText("si-112");
+    const ifta = norm(IFTA.text);
+    for (const phrase of [
+      "الإجماع منعقد من أيام الصحابة على أنهما من القرآن الكريم",
+      "وكان بعض الصحابة يكتب لنفسه ما نزل من القرآن في مصحف خاص",
+      "وقد تكتب فيه تعليقات وتوضيحات",
+      "ألم تر آيات أنزلت هذه الليلة لم ير مثلهن قط قل أعوذ برب الفلق وقل أعوذ برب الناس",
+      "ومصحف عثمان هو الإمام لكل المصاحف لإجماع الصحابة عليه",
+    ]) {
+      expect(text.includes(norm(phrase)), phrase).toBe(true);
+      expect(ifta.includes(norm(phrase)), phrase + " @ ifta").toBe(true);
     }
   });
 });
