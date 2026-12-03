@@ -1,5 +1,5 @@
 // ما الجديد: معرّف الإصدار ثابت هنا (غيّره مع كل إصدار جديد ليظهر الحوار مرة واحدة لكل إصدار).
-export const WHATS_NEW_ID = "2.0.0";
+export const WHATS_NEW_ID = "2.1.0";
 
 export type WhatsNewItem = { icon: string; ar: string; en: string };
 
@@ -7,6 +7,7 @@ export const WHATS_NEW_TITLE = { ar: "ما الجديد في هذا الإصدا
 export const WHATS_NEW_CLOSE = { ar: "حسنًا", en: "Got it" };
 
 export const WHATS_NEW_ITEMS: WhatsNewItem[] = [
+  { icon: "headphones", ar: "قصص الأطفال بصوت هادئ قبل النوم: تُحمَّل مرة واحدة ثم تعمل بلا إنترنت، وقصة العينة مضمّنة في التطبيق.", en: "Kids stories as calm bedtime audio: downloaded once, then they play offline, and the sample story is bundled in the app." },
   { icon: "cloud-upload-outline", ar: "نسخة احتياطية إلى Google Drive: احفظ تقدمك وإعداداتك في مجلد التطبيق الخاص داخل حسابك على Drive، واستعدها على جهاز آخر. اختيارية، ولا تعمل إلا بموافقتك، والتطبيق لا يرى أي ملف آخر في حسابك.", en: "Google Drive backup: save your progress and settings in the app's private folder inside your own Drive account, and restore them on another device. Optional, runs only with your consent, and the app cannot see any other file in your account." },
   { icon: "heart-broken-outline", ar: "الطلاق والعدة: موضوع جديد عن التعامل بعد الطلاق، مع أدلة وفصول إضافية في أحكام الزواج والطلاق.", en: "Divorce and the waiting period: a new topic on life after divorce, with more evidence and chapters on marriage and divorce rulings." },
   { icon: "heart-pulse", ar: "موضوعات صحية جديدة، منها موضوع الزكاة والعلاج.", en: "New health topics, including zakat and medical treatment." },
