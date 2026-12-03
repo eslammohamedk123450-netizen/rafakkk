@@ -22,6 +22,8 @@ export type SurahIntroSpec = {
   merit?: { paragraphs: string[]; source: string };
   // فصل إضافي من أخبار النزول أو معنى الفاتحة، من مطلع تفسير ابن كثير المؤرشف.
   extra?: { title: string; paragraphs: string[] };
+  // مصادر إضافية تُكتب في سطر المصادر أسفل الدرس.
+  extraSources?: string[];
 };
 
 export const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
@@ -59,6 +61,7 @@ export function surahTopic(n: number, spec: SurahIntroSpec): FamilyTopic {
   }
 
   const firstTheme = spec.theme[0].split("۔")[0];
+  if (spec.extraSources) sources.push(...spec.extraSources);
   return {
     id: "si-" + n,
     title,
