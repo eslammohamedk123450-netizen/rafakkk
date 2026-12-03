@@ -69,3 +69,6 @@ Thumbs.db
 # env files (secrets stay out of the public repo)
 .env
 .env.*
+
+# OTA export workspace
+.ota-export/
