@@ -85,6 +85,12 @@ const config: ExpoConfig = {
         ],
         category: ["BROWSABLE", "DEFAULT"],
       },
+      {
+        // Google Drive backup sign-in returns to "<package>:/oauth2redirect" (Android OAuth client, custom URI scheme).
+        action: "VIEW",
+        data: [{ scheme: env.androidPackage, pathPrefix: "/oauth2redirect" }],
+        category: ["BROWSABLE", "DEFAULT"],
+      },
     ],
   },
   web: {

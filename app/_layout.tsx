@@ -21,6 +21,7 @@ import type { EdgeInsets, Metrics, Rect } from "react-native-safe-area-context";
 import { trpc, createTRPCClient } from "@/lib/trpc";
 import { initManusRuntime, subscribeSafeAreaInsets } from "@/lib/_core/manus-runtime";
 import { AppStoreProvider } from "@/lib/app-store";
+import { DriveAutoBackup } from "@/components/drive-auto-backup";
 import { GrowthSync } from "@/components/growth-sync";
 import { UpdateCheck } from "@/components/update-check";
 import { ContentPackSync } from "@/components/content-pack-sync";
@@ -115,6 +116,7 @@ export default function RootLayout() {
             <NotificationReconciler />
             <GrowthSync />
             <UpdateCheck />
+            <DriveAutoBackup />
             <ContentPackSync />
             <FirstRunPermissionsGate />
             <WhatsNew />
