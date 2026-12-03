@@ -1,5 +1,5 @@
 import { SectionBrowser } from "@/components/section-browser";
-import { KIDS_AUDIO_BASE_URL, KIDS_STORIES_AUDIO } from "@/lib/content/kids-stories-audio";
+import { KIDS_AUDIO_BASE_URL, KIDS_STORIES_AUDIO } from "@/lib/kids-stories-audio";
 import { KIDS_STORIES_SECTIONS } from "@/lib/content/kids-stories-sections";
 
 export default function KidsStoriesScreen() {
