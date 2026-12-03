@@ -7,6 +7,7 @@ import { backupFileName, createBackup, restoreBackup, summarizeStore } from "@/l
 import { getLang, startAlign } from "@/lib/i18n";
 import { pick } from "@/lib/i18n/localize";
 import { ad } from "@/lib/arabic-digits";
+import { DriveBackupCard } from "@/components/drive-backup-card";
 
 const L = (ar: string, en: string) => pick(ar, en);
 
@@ -97,6 +98,7 @@ export default function BackupScreen() {
   return (
     <AppScreen>
       <ScreenHeading title={L("نسخ احتياطي واستعادة", "Backup and restore")} subtitle={L("احفظ تقدمك قبل حذف التطبيق، واسترجعه بعد التثبيت", "Save your progress before uninstalling, bring it back after reinstalling")} showBack />
+      <DriveBackupCard />
       <SulyCard>
         <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{L("حفظ نسخة", "Save a backup")}</Text>
         <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>
