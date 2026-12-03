@@ -17,7 +17,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "qr": "node scripts/generate_qr.mjs",
-    "ota:build": "node scripts/build-ota.mjs"
+    "ota:build": "node scripts/build-ota.mjs",
+    "ota:from-apk": "node scripts/publish-ota-from-apk.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~57.0.16",
