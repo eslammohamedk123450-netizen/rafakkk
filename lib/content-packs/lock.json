@@ -40,8 +40,8 @@
     "key": "be213ebd5e9cb88652dcfcdb4e4f53d9afdd23566f406b550a4b6ed709452048"
   },
   "childcare": {
-    "revision": 3,
-    "key": "0b969092f3dfdb48cb7bad3ed6956879ea4a966b7f8c8cb3e23d1ad986b8996a"
+    "revision": 4,
+    "key": "8f2838606748ad9bc1e37af335b5364a42745e835ba5fb1923e2cf104a8d0fd5"
   },
   "civilizations": {
     "revision": 2,
@@ -52,8 +52,8 @@
     "key": "d54d2dff9d9a67466a107ad1a9cbdb03e83a21b5681ad3a23e127152b84331af"
   },
   "divorce": {
-    "revision": 3,
-    "key": "cbf8b18f0308fccbb4b02bf53e3278d96411173a8ce203e894cf8a766d6d76b6"
+    "revision": 4,
+    "key": "b42dd6d6c05ae35d8ecc149cf4555fb437fb4081afeb03c4ca8fc8690afda118"
   },
   "excuses": {
     "revision": 1,
@@ -64,8 +64,8 @@
     "key": "effbd215cca6a4fef9651f7b367484f8d66176a2aab65d93a75d1282a05da96d"
   },
   "family": {
-    "revision": 1,
-    "key": "c53ad38c9f09cb3e6b63f510fd72215f877683b61a681fa17d83f6f43202e7a3"
+    "revision": 3,
+    "key": "c5be492e4263ca0c1869c27d4c7f8a4ae76172f770ec6034766dcf93c3d8785e"
   },
   "figures": {
     "revision": 1,
@@ -88,8 +88,8 @@
     "key": "6dd892dea2e62250a642d16a83e026b575bf8bd69a7c85e483473eb6f8d290c2"
   },
   "health": {
-    "revision": 3,
-    "key": "fbd1e301d430dd3eec2ebb992d5fb685231d468c2ab17fb259556a892853879f"
+    "revision": 5,
+    "key": "b9139b4e93358f83f38da6142509637ae02adbddefc387f645d882b5693f4cfd"
   },
   "heart": {
     "revision": 1,
@@ -124,8 +124,8 @@
     "key": "4ce6c0e8d30d243adc5d72083c43105c9028316dcdcd291b682164d17c360347"
   },
   "marriage": {
-    "revision": 3,
-    "key": "02c28eed48cbd152f2fece5b465cb3c3d263450d947d17e402f30aa65b743568"
+    "revision": 4,
+    "key": "b50147ee850b268d58d06c1e4027b307854ea00e6ec9d51e391f1a352d151d4f"
   },
   "mawarith": {
     "revision": 1,
@@ -172,8 +172,8 @@
     "key": "57e047d7f135710038e4b8047a241f1e6731a058b9487fd7f8aaa55859dbac8b"
   },
   "problems": {
-    "revision": 7,
-    "key": "52656ba004889fe5c85142626b7c94f751ca2b083a86d4c72d6aa7f5f22b5604"
+    "revision": 9,
+    "key": "e076ae1a5c9f74e7f3ff0262d418a108790b7cb44bd8bd0d9c4eaa013a0ef3e7"
   },
   "prophets-duas": {
     "revision": 1,
@@ -260,8 +260,8 @@
     "key": "4c8cc2ac064f0bc74e025fbb3fd55508892fd837bd91a48e18fb0c836bb44bb4"
   },
   "surah-intros": {
-    "revision": 5,
-    "key": "60d63eb1da92faf84cacf56f82ea4250d321d12b11b3b7596aceea824642477b"
+    "revision": 6,
+    "key": "3705857086fb69021fe49536b10aa8a78de5777b78c193bcb62244635f53e191"
   },
   "tahara": {
     "revision": 3,

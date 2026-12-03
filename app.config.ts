@@ -42,7 +42,7 @@ const publicRuntime = {
 const config: ExpoConfig = {
   name: env.appName,
   slug: env.appSlug,
-  version: "1.0.4",
+  version: "2.0.0",
   extra: publicRuntime,
   orientation: "portrait",
   icon: "./assets/images/icon.png",
@@ -83,6 +83,12 @@ const config: ExpoConfig = {
             host: "*",
           },
         ],
+        category: ["BROWSABLE", "DEFAULT"],
+      },
+      {
+        // Google Drive backup sign-in returns to "<package>:/oauth2redirect" (Android OAuth client, custom URI scheme).
+        action: "VIEW",
+        data: [{ scheme: env.androidPackage, pathPrefix: "/oauth2redirect" }],
         category: ["BROWSABLE", "DEFAULT"],
       },
     ],
