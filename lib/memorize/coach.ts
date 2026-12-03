@@ -2,7 +2,8 @@
 // دوال نقية بلا واجهة حتى تُختبر وحدها.
 
 import { surahVerses } from "./content";
-import { parseQuranRef, type Plan, type Unit } from "./plan";
+import { expandRanges, parseRanges } from "./scope";
+import type { Plan, Unit } from "./plan";
 
 export type MaskMode = "all" | "alternate";
 export type MaskedWord = { word: string; hidden: boolean };
@@ -23,10 +24,13 @@ export type CoachAyah = { surah: number; ayah: number; text: string };
 /** آيات وحدة من خطة قرآن (رقم السورة ورقم الآية ونصها)، أو null لغير خطط القرآن. */
 export function ayahsOfUnit(plan: Plan, unit: Unit): CoachAyah[] | null {
   if (plan.kind !== "quran") return null;
-  const ref = parseQuranRef(plan.ref);
-  if (!ref) return null;
-  const verses = surahVerses(ref.surah).slice(ref.from - 1 + unit.start, ref.from - 1 + unit.end + 1);
-  return verses.map((v) => ({ surah: ref.surah, ayah: v.ayah, text: v.text }));
+  const ranges = parseRanges(plan.ref);
+  if (!ranges) return null;
+  return expandRanges(ranges).slice(unit.start, unit.end + 1).map((v) => ({
+    surah: v.surah,
+    ayah: v.ayah,
+    text: surahVerses(v.surah).find((x) => x.ayah === v.ayah)?.text ?? "",
+  }));
 }
 
 /** الهدف المقترح من تكرار كل آية في مدرب الحفظ. */

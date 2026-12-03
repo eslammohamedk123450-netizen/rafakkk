@@ -6,6 +6,9 @@ import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-au
 import { useFocusEffect } from "expo-router";
 import { useInnerBack } from "@/hooks/use-inner-back";
 import { IconChipGrid, type IconChip } from "@/components/icon-chip-grid";
+import { HifzGenerate, HifzScopePicker, PlanDayTable, RecitationCard, RecitationSummary, SCOPE_TABS, type ScopeMode } from "@/components/hifz-planner";
+import { addRecitation, recitationDue, type RecitationResult } from "@/lib/memorize/plan";
+import type { QuranRange } from "@/lib/memorize/scope";
 import { AyahRepeatCoach, HideTextTest } from "@/components/memorize-coach";
 import { AppScreen, ProgressBar, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { localDateKey, useAppStore } from "@/lib/app-store";
@@ -52,7 +55,7 @@ const KIND_DESC: Record<MemorizeKind, string> = {
     get dhikr() { return pick("اختر ذكرًا من مكتبة الأذكار", "Choose a dhikr from the adhkar library"); },
 };
 
-type View_ = { name: "tabs" } | { name: "surah"; id: number } | { name: "plan"; id: string } | { name: "unit"; id: string; index: number };
+type View_ = { name: "tabs" } | { name: "generate"; ranges: QuranRange[]; title: string } | { name: "surah"; id: number } | { name: "plan"; id: string } | { name: "unit"; id: string; index: number };
 
 function useAyahQueue() {
   const player = useAudioPlayer(null, { updateInterval: 300 });
@@ -156,6 +159,7 @@ export default function MemorizeScreen() {
   const [kind, setKind] = useState<MemorizeKind | null>(null);
   const [records, setRecords] = useState<StoredContentRecord[]>([]);
   const [query, setQuery] = useState("");
+  const [scopeMode, setScopeMode] = useState<ScopeMode>("surah");
   const [range, setRange] = useState<{ from: number; to: number } | null>(null);
   const [clock, setClock] = useState("");
   const [message, setMessage] = useState("");
@@ -197,6 +201,26 @@ export default function MemorizeScreen() {
 
   const header = (title: string, subtitle: string | undefined, back: () => void) => <ScreenHeading title={title} subtitle={subtitle} onBack={back} />;
 
+  // ---- توليد خطة تلقائية لنطاق (جزء، صفحات، خليط)
+  if (view.name === "generate") {
+    return (
+      <AppScreen>
+        {header(pick("توليد خطة الحفظ", "Generate memorization plan"), view.title, () => go({ name: "tabs" }))}
+        <HifzGenerate
+          ranges={view.ranges}
+          title={view.title}
+          today={today}
+          onSave={(plan) => {
+            if (hasPlanFor(state.plans, "quran", plan.ref)) { setMessage(pick("هذا النطاق له خطة قائمة في «خططي».", "This scope already has a plan in \"My plans\".")); go({ name: "tabs" }); return; }
+            savePlan(plan);
+            setKind(null);
+            go({ name: "plan", id: plan.id });
+          }}
+        />
+      </AppScreen>
+    );
+  }
+
   // ---- شاشة الوحدة
   if (view.name === "unit") {
     const plan = state.plans.find((p) => p.id === view.id);
@@ -231,6 +255,7 @@ export default function MemorizeScreen() {
           ) : null}
           {plan.kind === "quran" ? <AyahRepeatCoach plan={plan} unit={unit} /> : null}
           {content?.text ? <HideTextTest text={content.text} /> : null}
+          {unit.kind === "learn" ? <RecitationCard plan={plan} index={unit.index} today={today} onRecord={(r: RecitationResult) => savePlan(addRecitation(plan, unit.index, r, today))} /> : null}
           <SulyButton
             title={spacedSession ? tr("coach.spaced.complete") : last ? pick("أتممت، العودة للخطة", "Done, back to the plan") : pick("أتممت، الوحدة التالية", "Done, next unit")}
             onPress={() => {
@@ -267,6 +292,8 @@ export default function MemorizeScreen() {
           <ProgressBar value={p.done} max={p.total} />
           <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick("اضغط على وحدة لفتح مادتها.", "Tap a unit to open its material.")}</Text>
           <SulyCard><UnitGrid plan={plan} onOpen={(i) => go({ name: "unit", id: plan.id, index: i })} /></SulyCard>
+          <RecitationSummary plan={plan} />
+          <PlanDayTable plan={plan} next={nextUnitIndex(plan)} dateLabel={dateLabel} onOpen={(i) => go({ name: "unit", id: plan.id, index: i })} />
           <SulyCard>
             <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>{pick("تعديل الخطة", "Edit plan")}</Text>
             <SulyInput label={pick("اسم الخطة", "Plan name")} value={plan.title} onChangeText={(t) => savePlan({ ...plan, title: t })} onEndEditing={() => savePlan({ ...plan, title: plan.title.trim() || pick("خطة بلا اسم", "Untitled plan") })} />
@@ -347,6 +374,9 @@ export default function MemorizeScreen() {
         {tab === "today" ? (
           <View style={{ gap: 10 }}>
             {state.plans.length === 0 ? <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 24 }}>{pick("لا توجد خطط بعد. افتح «أضف مادة» لتبدأ.", "No plans yet. Open \"Add material\" to start.")}</Text> : due.length === 0 ? <Text style={{ color: colors.muted, textAlign: startAlign() }}>لا شيء مستحق اليوم. أحسنت.</Text> : null}
+            {state.plans.flatMap((plan) => recitationDue(plan, today).map((i) => ({ plan, i }))).slice(0, 8).map(({ plan, i }) => (
+              <Row key={`rec-${plan.id}-${i}`} icon="microphone-outline" title={pick("تسميع: ", "Recite: ") + plan.title} subtitle={unitsOf(plan)[i]?.title} onPress={() => go({ name: "unit", id: plan.id, index: i })} />
+            ))}
             {due.map(({ plan, unit }) => (
               <Row key={plan.id} icon={KIND_ICON[plan.kind]} title={plan.title} subtitle={isComplete(plan) ? tr("coach.spaced.due") : unit.title} onPress={() => go({ name: "unit", id: plan.id, index: unit.index })} />
             ))}
@@ -397,8 +427,14 @@ export default function MemorizeScreen() {
             ) : (
               <View style={{ gap: 10 }}>
                 <Pressable accessibilityRole="button" onPress={() => { setKind(null); setQuery(""); }}><Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "700" }}>{pick("رجوع لاختيار النوع", "Back to choose type")}</Text></Pressable>
-                <SulyInput label={kind === "quran" ? pick("ابحث عن سورة", "Search for a surah") : pick("ابحث", "Search")} value={query} onChangeText={setQuery} placeholder={kind === "quran" ? pick("اسم السورة", "Surah name") : pick("كلمة من العنوان أو النص", "A word from the title or text")} />
-                {kind === "quran" ? surahs.map((s) => <Row key={s.id} title={s.name} onPress={() => { setRange(null); go({ name: "surah", id: s.id }); }} />) : null}
+                {kind !== "quran" || scopeMode === "surah" ? <SulyInput label={kind === "quran" ? pick("ابحث عن سورة", "Search for a surah") : pick("ابحث", "Search")} value={query} onChangeText={setQuery} placeholder={kind === "quran" ? pick("اسم السورة", "Surah name") : pick("كلمة من العنوان أو النص", "A word from the title or text")} /> : null}
+                {kind === "quran" ? (
+                  <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
+                    {SCOPE_TABS.map((t2) => <TinyTag key={t2.id} title={t2.id === "surah" ? pick("سورة أو آيات", "Surah or verses") : t2.id === "juz" ? pick("جزء كامل", "Full juz'") : t2.id === "pages" ? pick("صفحات", "Pages") : pick("نطاق مخصص", "Custom mix")} selected={scopeMode === t2.id} onPress={() => setScopeMode(t2.id)} />)}
+                  </View>
+                ) : null}
+                {kind === "quran" && scopeMode !== "surah" ? <HifzScopePicker key={scopeMode} mode={scopeMode} onGenerate={(ranges, title) => go({ name: "generate", ranges, title })} /> : null}
+                {kind === "quran" && scopeMode === "surah" ? surahs.map((s) => <Row key={s.id} title={s.name} onPress={() => { setRange(null); go({ name: "surah", id: s.id }); }} />) : null}
                 {kind === "hadith" ? hadithList.map((c) => <Row key={c.ref} title={c.title} subtitle={c.source} onPress={() => create(c)} />) : null}
                 {kind === "dhikr" ? dhikrList.map((c) => <Row key={c.ref} title={c.title} subtitle={c.source} onPress={() => create(c)} />) : null}
               </View>

@@ -1,7 +1,8 @@
 import { HADITHS, formatHadithReference } from "../content/hadith-data";
 import { activeHadiths } from "../content/hadith-active";
 import { QURAN_PAGE_COUNT, QURAN_SURAHS, getQuranPage, getQuranVerse } from "../quran";
-import { arabicDigits, parseQuranRef, quranRef, type MemorizeKind, type Plan, type Unit } from "./plan";
+import { expandRanges, parseRanges } from "./scope";
+import { arabicDigits, quranRef, type MemorizeKind, type Plan, type Unit } from "./plan";
 
 export type Candidate = { kind: MemorizeKind; ref: string; title: string; text: string; source: string; total: number };
 
@@ -67,22 +68,44 @@ export type UnitContent = { text: string; basmala: boolean; audio: { surah: numb
 
 export function unitContent(plan: Plan, unit: Unit, textOf: (kind: MemorizeKind, ref: string) => { text: string; source: string } | undefined): UnitContent | null {
   if (plan.kind === "quran") {
-    const r = parseQuranRef(plan.ref);
-    if (!r) return null;
-    const verses = surahVerses(r.surah);
-    const chosen = verses.filter((v) => v.ayah >= r.from + unit.start && v.ayah <= r.from + unit.end);
-    if (!chosen.length) return null;
-    const basmala = chosen[0].ayah === 1 && r.surah !== 1 && r.surah !== 9;
-    const audio = chosen.map((v) => ({ surah: r.surah, ayah: v.ayah }));
+    const ranges = parseRanges(plan.ref);
+    if (!ranges) return null;
+    const verses = expandRanges(ranges).slice(unit.start, unit.end + 1);
+    if (!verses.length) return null;
+    const textFor = (surah: number, ayah: number) => surahVerses(surah).find((v) => v.ayah === ayah)?.text ?? "";
+    const surahOf = (id: number) => QURAN_SURAHS.find((s) => s.id === id)?.name ?? "";
+    const basmala = verses[0].ayah === 1 && verses[0].surah !== 1 && verses[0].surah !== 9;
+    const audio = verses.map((v) => ({ surah: v.surah, ayah: v.ayah }));
     if (basmala) audio.unshift({ surah: 1, ayah: 1 });
-    return {
-      text: chosen.map((v) => `${v.text} ﴿${arabicDigits(v.ayah)}﴾`).join(" "),
-      basmala,
-      audio,
-      source: `القرآن الكريم، سورة ${QURAN_SURAHS.find((s) => s.id === r.surah)?.name ?? ""}`,
-    };
+    // عند الانتقال إلى سورة أخرى داخل الوحدة نكتب اسمها بين قوسين لتتضح الحدود.
+    const parts = verses.map((v, i) => {
+      const head = i > 0 && v.surah !== verses[i - 1].surah ? `\n[سورة ${surahOf(v.surah)}]\n` : "";
+      return `${head}${textFor(v.surah, v.ayah)} ﴿${arabicDigits(v.ayah)}﴾`;
+    });
+    const names = [...new Set(verses.map((v) => v.surah))].map(surahOf);
+    return { text: parts.join(" "), basmala, audio, source: `القرآن الكريم، سورة ${names.join(" و")}` };
   }
   const src = textOf(plan.kind, plan.ref);
   if (!src) return null;
   return { text: wordsOf(src.text).slice(unit.start, unit.end + 1).join(" "), basmala: false, audio: [], source: src.source };
+}
+
+/** وصف قصير لمدى وحدة قرآنية، مثل «البقرة ١–٥». يرجع null لغير القرآن. */
+export function unitRangeLabel(plan: Plan, unit: Unit): string | null {
+  if (plan.kind !== "quran") return null;
+  const ranges = parseRanges(plan.ref);
+  if (!ranges) return null;
+  const verses = expandRanges(ranges).slice(unit.start, unit.end + 1);
+  if (!verses.length) return null;
+  const name = (id: number) => QURAN_SURAHS.find((s) => s.id === id)?.name ?? "";
+  const parts: string[] = [];
+  let i = 0;
+  while (i < verses.length) {
+    let j = i;
+    while (j + 1 < verses.length && verses[j + 1].surah === verses[i].surah) j++;
+    const a = verses[i].ayah, b = verses[j].ayah;
+    parts.push(`${name(verses[i].surah)} ${a === b ? arabicDigits(a) : `${arabicDigits(a)}–${arabicDigits(b)}`}`);
+    i = j + 1;
+  }
+  return parts.join("، ");
 }

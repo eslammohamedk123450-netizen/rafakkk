@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Text } from "react-native";
-import { AppScreen, ScreenHeading, SectionTitle, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
+import { Text, View } from "react-native";
+import { AppScreen, ProgressBar, ScreenHeading, SectionTitle, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { ad } from "@/lib/arabic-digits";
 import { QURAN_TOTAL_PAGES } from "@/lib/quran/khatma";
 import { RAMADAN_DAY_OPTIONS, buildRamadanPlan } from "@/lib/quran/ramadan-plan";
-import { startAlign } from "@/lib/i18n";
+import { rowDir, startAlign } from "@/lib/i18n";
 import { pick } from "@/lib/i18n/localize";
 
 function parsePages(raw: string): number {
@@ -30,8 +30,10 @@ export default function RamadanKhatmaScreen() {
       <SulyCard>
         <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>{pick("على كم يوم تريد الختم؟", "Over how many days do you want to finish?")}</Text>
         <Text style={{ color: colors.muted, fontSize: 13, textAlign: startAlign(), fontFamily: "Amiri" }}>{pick("رمضان تسعة وعشرون أو ثلاثون يومًا، فاختر أيام الشهر أو الأيام الباقية منه.", "Ramadan is 29 or 30 days, so choose the days of the month or the days remaining.")}</Text>
-        <TinyTag title={ad(RAMADAN_DAY_OPTIONS[0]) + pick(" يومًا", " days")} selected={days === RAMADAN_DAY_OPTIONS[0]} onPress={() => setDays(RAMADAN_DAY_OPTIONS[0])} />
-        <TinyTag title={ad(RAMADAN_DAY_OPTIONS[1]) + pick(" يومًا", " days")} selected={days === RAMADAN_DAY_OPTIONS[1]} onPress={() => setDays(RAMADAN_DAY_OPTIONS[1])} />
+        <View style={{ flexDirection: rowDir(), gap: 10 }}>
+          <TinyTag title={ad(RAMADAN_DAY_OPTIONS[0]) + pick(" يومًا", " days")} selected={days === RAMADAN_DAY_OPTIONS[0]} onPress={() => setDays(RAMADAN_DAY_OPTIONS[0])} />
+          <TinyTag title={ad(RAMADAN_DAY_OPTIONS[1]) + pick(" يومًا", " days")} selected={days === RAMADAN_DAY_OPTIONS[1]} onPress={() => setDays(RAMADAN_DAY_OPTIONS[1])} />
+        </View>
         <SulyInput
           label={pick("كم صفحة قرأت حتى الآن؟ (من ٠ إلى " + ad(QURAN_TOTAL_PAGES) + ")", "How many pages have you read so far? (0 to " + QURAN_TOTAL_PAGES + ")")}
           value={read}
@@ -58,18 +60,39 @@ export default function RamadanKhatmaScreen() {
               <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 24, textAlign: startAlign(), fontFamily: "Amiri" }}>
                 {pick(`تبدأ من صفحة ${ad(plan.startPage)} وتختم بصفحة ${ad(QURAN_TOTAL_PAGES)}.`, `You start at page ${plan.startPage} and finish at page ${QURAN_TOTAL_PAGES}.`)}
               </Text>
+              <ProgressBar value={plan.startPage - 1} max={QURAN_TOTAL_PAGES} />
+              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+                {pick("المقروء حتى الآن: " + ad(plan.startPage - 1) + " من " + ad(QURAN_TOTAL_PAGES) + " صفحة", "Read so far: " + (plan.startPage - 1) + " of " + QURAN_TOTAL_PAGES + " pages")}
+              </Text>
             </SulyCard>
             <SectionTitle>{pick("جدول الأيام", "Daily schedule")}</SectionTitle>
             <SulyCard>
-              {plan.schedule.map((entry) => (
-                <Text key={entry.day} style={{ color: colors.text, fontSize: 14, lineHeight: 28, textAlign: startAlign(), fontFamily: "Amiri" }}>
-                  {pick("اليوم " + ad(entry.day) + ": من صفحة " + ad(entry.fromPage) + " إلى " + ad(entry.toPage) +
-                    " (" + ad(entry.pages) + " صفحة، " +
-                    (entry.startJuz === entry.endJuz ? "الجزء " + ad(entry.startJuz) : "من الجزء " + ad(entry.startJuz) + " إلى " + ad(entry.endJuz)) + ")",
-                    "Day " + entry.day + ": page " + entry.fromPage + " to " + entry.toPage +
-                    " (" + entry.pages + " pages, " +
-                    (entry.startJuz === entry.endJuz ? "Juz " + entry.startJuz : "Juz " + entry.startJuz + " to " + entry.endJuz) + ")")}
-                </Text>
+              <View style={{ flexDirection: rowDir(), alignItems: "center", paddingBottom: 8, borderBottomWidth: 2, borderBottomColor: colors.gold }}>
+                <Text style={{ width: 52, color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: "center" }}>{pick("اليوم", "Day")}</Text>
+                <Text style={{ flex: 1, color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: "center" }}>{pick("من صفحة", "From")}</Text>
+                <Text style={{ flex: 1, color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: "center" }}>{pick("إلى صفحة", "To")}</Text>
+                <Text style={{ width: 60, color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: "center" }}>{pick("الصفحات", "Pages")}</Text>
+                <Text style={{ width: 72, color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: "center" }}>{pick("الجزء", "Juz")}</Text>
+              </View>
+              {plan.schedule.map((entry, i) => (
+                <View
+                  key={entry.day}
+                  accessible
+                  accessibilityLabel={pick("اليوم " + ad(entry.day) + ": من صفحة " + ad(entry.fromPage) + " إلى " + ad(entry.toPage), "Day " + entry.day + ": page " + entry.fromPage + " to " + entry.toPage)}
+                  style={{ flexDirection: rowDir(), alignItems: "center", paddingVertical: 9, backgroundColor: i % 2 === 0 ? "transparent" : colors.card, borderRadius: 10 }}
+                >
+                  <View style={{ width: 52, alignItems: "center" }}>
+                    <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.gold, alignItems: "center", justifyContent: "center" }}>
+                      <Text style={{ color: colors.gold, fontSize: 14, fontWeight: "900" }}>{ad(entry.day)}</Text>
+                    </View>
+                  </View>
+                  <Text style={{ flex: 1, color: colors.text, fontSize: 16, fontWeight: "800", textAlign: "center", fontFamily: "Amiri-Bold" }}>{ad(entry.fromPage)}</Text>
+                  <Text style={{ flex: 1, color: colors.text, fontSize: 16, fontWeight: "800", textAlign: "center", fontFamily: "Amiri-Bold" }}>{ad(entry.toPage)}</Text>
+                  <Text style={{ width: 60, color: colors.muted, fontSize: 14, textAlign: "center", fontFamily: "Amiri" }}>{ad(entry.pages)}</Text>
+                  <Text style={{ width: 72, color: colors.muted, fontSize: 13, textAlign: "center", fontFamily: "Amiri" }}>
+                    {entry.startJuz === entry.endJuz ? ad(entry.startJuz) : ad(entry.startJuz) + "–" + ad(entry.endJuz)}
+                  </Text>
+                </View>
               ))}
             </SulyCard>
           </>
