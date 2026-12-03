@@ -8185,4 +8185,238 @@ export const EN: Record<string, DeepPartial<FamilyTopic>> = {
       sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
     },
   },
+  "hamza": {
+    title: "Hamza ibn Abd al-Muttalib: the Master of the Martyrs",
+    plainLesson: { text: "Hamza ibn Abd al-Muttalib, the Prophet's uncle and his brother through nursing, the lion of Allah and the master of the martyrs. He embraced Islam and the Muslims were strengthened by him; he dueled Utba ibn Rabi'a at Badr and killed him, and was martyred on the day of Uhud." },
+    lesson: { text: "The life of Hamza ibn Abd al-Muttalib, the Prophet's uncle, from his Islam to his martyrdom on the day of Uhud.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Hamza ibn Abd al-Muttalib, the uncle of the Messenger of Allah, peace and blessings be upon him, and his brother through nursing, the martyred master of the martyrs. He was among the bravest and most unassailable of Quraysh, and when he embraced Islam he was a might for Islam and a fortress for its Prophet.",
+      chapters: [
+        {
+          title: "His Islam",
+          paragraphs: [
+            "Before his Islam Hamza was among the lords and knights of Quraysh. When he embraced Islam, Quraysh knew that the Messenger of Allah, peace and blessings be upon him, had become unassailable and that Hamza would defend him, so they held back from some of what they used to inflict on him.",
+            "His Islam became a victory for the Muslims in Mecca: after it the Muslims professed their religion openly what they used to conceal, and he and Umar ibn al-Khattab were among those by whom Allah strengthened the call in the house of al-Arqam.",
+          ],
+        },
+        {
+          title: "The Day of Badr",
+          paragraphs: [
+            "Hamza went out with the Prophet, peace and blessings be upon him, to Badr, and he was in the first dueling line when the champions of Quraysh advanced. The Prophet, peace and blessings be upon him, called out to him about the man of the red camel, and Hamza said: who is he? He was told: Utba ibn Rabi'a.",
+            "So Hamza dueled Utba that day and killed him, and the killing of Quraysh's champions in the first duels was among the greatest things by which the idolaters' affair weakened that day.",
+          ],
+        },
+        {
+          title: "His Martyrdom at Uhud",
+          paragraphs: [
+            "He went out with the Prophet, peace and blessings be upon him, on the day of Uhud and fought the fight of heroes, until Wahshi ibn Harb threw his javelin at him from where he could not see him, and he was martyred, may Allah be pleased with him.",
+            "The Prophet, peace and blessings be upon him, came looking for him and found that he had been mutilated, and he grieved for him deeply. He heard the women of the Banu Abd al-Ashhal weeping over their dead and said: but Hamza has no one to weep for him; and the women of the Ansar came to weep for him at his place.",
+          ],
+        },
+        {
+          title: "His Standing",
+          paragraphs: [
+            "The Prophet, peace and blessings be upon him, named him the master of the martyrs, and his martyrdom at Uhud remained among the hardest things to befall the Muslims in that expedition.",
+            "Allah avenged him years later: the one who threw the javelin at him is the one who killed Musaylima the liar in the wars of apostasy, and Wahshi said that by it he made up for Hamza.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "bilal": {
+    title: "Bilal ibn Rabah: the Muezzin of the Messenger",
+    plainLesson: { text: "Bilal ibn Rabah, the muezzin of the Messenger of Allah, peace and blessings be upon him, was tortured for Allah's sake while saying \"One, One\" until Abu Bakr bought him and freed him. He accompanied the Prophet, peace and blessings be upon him, in his events, ended in al-Sham as a fighter, and died there." },
+    lesson: { text: "The life of Bilal ibn Rabah, from his torture in Mecca to his call to prayer in Medina and his stationing in al-Sham.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Bilal ibn Rabah, the muezzin of the Messenger of Allah, peace and blessings be upon him; it is said he was Abyssinian, and it was said he was of those born in the Hijaz. He was among the downtrodden who were tortured for Allah's sake in Mecca, and he bore it until Abu Bakr freed him, and his place with the Prophet, peace and blessings be upon him, became that of muezzin, treasurer and companion.",
+      chapters: [
+        {
+          title: "One, One",
+          paragraphs: [
+            "Bilal embraced Islam early and was among those who made their Islam public at the very beginning, so the idolaters seized him and tortured him: they would roast him on the scorching ground of Mecca and say to him: your god is al-Lat and al-Uzza, while he said: One, One.",
+            "His state reached Abu Bakr, who went to them and said: why are you killing him, when he will not obey you? They said: buy him. So he bought him and freed him for Allah, and Abu Bakr used to free slaves for Islam in Mecca.",
+          ],
+        },
+        {
+          title: "The Muezzin of Islam",
+          paragraphs: [
+            "Bilal emigrated to Medina, and when the call to prayer was instituted, Bilal was the muezzin of the Prophet, peace and blessings be upon him. He accompanied him in his events and expeditions and was among his treasurers and attendants.",
+            "When the Prophet, peace and blessings be upon him, died, Bilal came to Abu Bakr wanting jihad, saying he had heard the Messenger of Allah, peace and blessings be upon him, say that the best deed of a believer is jihad in the path of Allah. Abu Bakr adjured him by his sanctity and his due, for he had grown old and weak, so he stayed.",
+          ],
+        },
+        {
+          title: "The Adhan of al-Sham",
+          paragraphs: [
+            "Then Bilal went out to al-Sham as a stationed fighter, and when Umar ibn al-Khattab came to al-Sham, Bilal called the adhan for the people, and his adhan reminded them of the Prophet, peace and blessings be upon him; no day was seen with more weeping than it.",
+            "That day was a great scene: Bilal's voice carried people's hearts back to the days of the Prophet, peace and blessings be upon him, in his mosque in Medina.",
+          ],
+        },
+        {
+          title: "His Death",
+          paragraphs: [
+            "Bilal lived sixty-some years and died in al-Sham; there are several sayings about his death, one of them at Darayya in the year twenty.",
+            "May Allah be pleased with him: from a slave tortured on the scorching ground of Mecca to a voice raised in Allah's name in the easts of the earth and its wests.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "khalid": {
+    title: "Khalid ibn al-Walid: the Sword of Allah",
+    plainLesson: { text: "Khalid ibn al-Walid al-Makhzumi, the drawn sword of Allah, embraced Islam in Safar of 8 AH. He carried the banner on the day of Mu'ta after the commanders were martyred, led the armies of the apostasy wars and the conquest of Iraq and al-Sham with Abu Ubayda, and died in Homs in 21 AH on his bed." },
+    lesson: { text: "The life of Khalid ibn al-Walid, from his Islam to his command of the armies in Iraq and al-Sham and his death in Homs.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Khalid ibn al-Walid al-Makhzumi al-Qurashi, the drawn sword of Allah, among the greatest commanders of armies in Islam. He embraced Islam before the conquest of Mecca, and he witnessed no scene without being its man of the word and the banner; he led the armies of the conquests in Iraq and al-Sham, and died on his bed in Homs.",
+      chapters: [
+        {
+          title: "His Islam and Mu'ta",
+          paragraphs: [
+            "Khalid emigrated as a Muslim in Safar of the year eight, then marched as a fighter and witnessed the expedition of Mu'ta, where the three commanders of the Messenger of Allah, peace and blessings be upon him, were martyred: Zayd, Ja'far and Ibn Rawaha. The army was left without a commander, so Khalid took command of them on the spot, took the banner and charged the enemy, and victory came.",
+            "The Prophet, peace and blessings be upon him, named him the sword of Allah; he announced the deaths of the commanders of the day of Mu'ta with his eyes flowing, and said that then a sword from among the swords of Allah, Khalid, took the banner.",
+          ],
+        },
+        {
+          title: "With the Prophet",
+          paragraphs: [
+            "Khalid witnessed the conquest and Hunayn, commanded detachments in the Prophet's days, and dealt with al-Lat and al-Uzza; he walked up to al-Uzza and broke her nose with the axe.",
+            "Amr ibn al-As said: since we embraced Islam, the Messenger of Allah, peace and blessings be upon him, never equaled anyone with me and Khalid in his wars.",
+          ],
+        },
+        {
+          title: "The Armies of the Apostasy and the Conquests",
+          paragraphs: [
+            "When the Arabs apostatized after the Prophet's death, Abu Bakr put Khalid over the vanguard. He began with Tulayha, who fled, then marched to al-Yamama where Musaylima was killed, and the peninsula returned to the obedience of Medina.",
+            "Then Abu Bakr directed him to Iraq, and he conquered al-Hira and what was around it, then turned to al-Sham, besieged Damascus and conquered it together with Abu Ubayda ibn al-Jarrah, and at the Yarmuk he was among the commanders of the Muslims.",
+          ],
+        },
+        {
+          title: "His Death on His Bed",
+          paragraphs: [
+            "Umar appointed Abu Ubayda over al-Sham and dismissed Khalid, which changed nothing of Khalid, and Abu Ubayda praised him with what he had heard from the Prophet, peace and blessings be upon him, about him: Khalid is a sword from among the swords of Allah, and an excellent young man of the clan.",
+            "Khalid lived sixty years and killed a number of champions, and he died on his bed, so the eyes of cowards were not gladdened. He died in Homs in the year twenty-one, and his shrine at the gate of Homs carries majesty.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "abu-hurayra": {
+    title: "Abu Hurayra: the Memorizer of the Nation",
+    plainLesson: { text: "Abu Hurayra, Abd al-Rahman ibn Sakhr al-Dawsi, embraced Islam in the year of Khaybar, 7 AH, and kept close to the Prophet, peace and blessings be upon him, for about four years until he became the most knowledgeable of people of his hadith; more than eight hundred related from him. He died in 59 AH." },
+    lesson: { text: "The life of Abu Hurayra, from his Islam in the year of Khaybar to his foremost narration from the Prophet, peace and blessings be upon him.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Abu Hurayra, Abd al-Rahman ibn Sakhr al-Dawsi of Yemen, the Companion who narrated most from the Messenger of Allah, peace and blessings be upon him, and the one people most memorized his hadith. He was a dark-skinned man, broad between the shoulders, gap-toothed, with two braids.",
+      chapters: [
+        {
+          title: "His Islam in the Year of Khaybar",
+          paragraphs: [
+            "Abu Hurayra came to Medina as an emigrant at the start of the year seven, the year of Khaybar, being then past thirty by some years, and he witnessed Khaybar.",
+            "Abu Hurayra said: I came, by Allah, while the Messenger of Allah, peace and blessings be upon him, was at Khaybar, and I stayed with him until he died, going around with him among his wives' houses, serving him, campaigning and making hajj with him and praying behind him, and I was, by Allah, the most knowledgeable of people of his hadith.",
+          ],
+        },
+        {
+          title: "Keeping Close to the Prophet",
+          paragraphs: [
+            "Abu Hurayra kept close to the Prophet, peace and blessings be upon him, for about four years without leaving him, attending his gatherings and memorizing his sayings, until a man said to Talha ibn Ubayd Allah: what of this Yemeni, is he more knowledgeable of the hadith of the Messenger of Allah, peace and blessings be upon him, than you?",
+            "He was one of the people of the Suffa, bearing hunger and poverty for the sake of keeping to knowledge, and Allah gave him a memorization He did not give most of his companions.",
+          ],
+        },
+        {
+          title: "His Narration and His Fatwa",
+          paragraphs: [
+            "Eight hundred or more of the Companions and Successors related from Abu Hurayra, as al-Bukhari said. After Uthman, fatwa in Medina passed to five men, among them Abu Hurayra, and Ibn al-Zubayr would send questioners to him and to Ibn Abbas.",
+            "Among what is told of the scholars' deference to his narration is that the senior Successors took from him and accepted his hadith, until his hadith became the widest body in the collections of the Sunna.",
+          ],
+        },
+        {
+          title: "His Death",
+          paragraphs: [
+            "He used to reside at Dhu al-Hulayfa, and he supplicated: O Allah, do not let me reach the year sixty; and he died in it or a year before it, dying in the year fifty-nine at seventy-eight years of age.",
+            "He prayed over Umm Salama, the Mother of the Believers, in Shawwal of the year fifty-nine, and he was among those who supported Uthman and were with him in the house.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "salman": {
+    title: "Salman al-Farisi: the Son of Islam",
+    plainLesson: { text: "Salman al-Farisi, from Ramhurmuz in the region of Isfahan, set out seeking the religion of truth until he reached Medina as a slave. He contracted with his owners for his freedom and was freed, and the Trench was the first battle he witnessed as a free man. He lived until he died in al-Mada'in in 36 AH." },
+    lesson: { text: "The life of Salman al-Farisi and his long road from Persia to Islam until his death in al-Mada'in.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Salman al-Farisi, Salman the son of Islam, Abu Abd Allah, the forerunner of the Persians to Islam. From Ramhurmuz in the region of Isfahan, and his father was of the people of Isfahan. He left the house of wealth and honor seeking the religion of truth, until his journey ended at Medina and the Messenger of Allah, peace and blessings be upon him.",
+      chapters: [
+        {
+          title: "The Long Road",
+          paragraphs: [
+            "Salman grew up in Ramhurmuz, and his father was of the landowning class, and he raised him on the Book as a child. Then he heard of the religion of the Christians from a monk who passed him on his way, and his heart was seized by it, and he left his people seeking that religion.",
+            "He kept to monks and priests in the lands, asking them and serving them, until the last of them pointed him to a prophet coming out in the land of the Arabs, and he sold himself into slavery for the sake of reaching that land.",
+          ],
+        },
+        {
+          title: "To Medina",
+          paragraphs: [
+            "Salman ended up in Yathrib, a slave to a man of the Jews. When the Prophet, peace and blessings be upon him, came to Medina, Salman came to him, heard from him and recognized the signs of prophethood the monk had described to him, and he believed in him.",
+            "He contracted with his owners for a sum by which to be freed, and the Prophet, peace and blessings be upon him, and the Muslims helped him until he paid them their due and was freed. He witnessed the Trench with the Messenger of Allah, peace and blessings be upon him, as a free man, and no scene with him escaped him after that.",
+          ],
+        },
+        {
+          title: "His Standing",
+          paragraphs: [
+            "Salman accompanied the Prophet, peace and blessings be upon him, served him and related from him; Ibn Abbas, Anas ibn Malik and a number of others related from him, and he was among the people of asceticism, worship and humility.",
+            "Abu Sufyan once passed by Salman, Bilal and Suhayb in a group of Muslims, and their stance toward him was that of believers whom Allah had honored with Islam after they used to be tortured for it.",
+          ],
+        },
+        {
+          title: "His Death",
+          paragraphs: [
+            "Salman lived until the conquests spread wide; he did not witness the Camel or Siffin, and he died in al-Mada'in in the year thirty-six, on the saying of Abu Ubayda, Shabab and others.",
+            "The people of knowledge say he lived a very long life, and it is said his name before Islam was Mahawayh, may Allah be pleased with him.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
+  "musab": {
+    title: "Mus'ab ibn Umayr: the First Ambassador of Islam",
+    plainLesson: { text: "Mus'ab ibn Umayr al-Qurashi al-Abdari, the first of the emigrants to come to Medina to teach its people before the hijra. He was raised in luxury and chose Islam and poverty, and he was martyred on the day of Uhud carrying the banner, with no full shroud to be found for him." },
+    lesson: { text: "The life of Mus'ab ibn Umayr, the first ambassador of Islam to Medina, and his martyrdom on the day of Uhud.", reference: "The sources are listed at the end of the lesson" },
+    lecture: {
+      intro: "Mus'ab ibn Umayr ibn Hashim ibn Abd Manaf ibn Abd al-Dar al-Qurashi al-Abdari, the master, the martyr, the forerunner, the man of Badr, the first ambassador the Prophet, peace and blessings be upon him, sent in Islam. He was raised in the softest luxury there could be, and he chose Allah and poverty in His path.",
+      chapters: [
+        {
+          title: "His Islam and His Patience",
+          paragraphs: [
+            "Mus'ab was among the noblest youths of Quraysh and among its people of luxury, and when he embraced Islam he preferred his religion over everything and bore what he met.",
+            "He emigrated to Medina before the hijra, and he was among the first forerunners to Islam, steadfast upon it.",
+          ],
+        },
+        {
+          title: "The First Ambassador to Medina",
+          paragraphs: [
+            "Al-Bara ibn Azib said: the first of the emigrants to come to us was Mus'ab ibn Umayr; we said to him: what has the Messenger of Allah, peace and blessings be upon him, done? He said: he is in his place, and his companions are on his trail.",
+            "Mus'ab was the first to proclaim the Quran openly in Medina and to teach its people their religion before the Prophet, peace and blessings be upon him, came to it, and the abode of the hijra was made ready because of him.",
+          ],
+        },
+        {
+          title: "His Martyrdom at Uhud",
+          paragraphs: [
+            "Mus'ab witnessed Badr and Uhud, and on the day of Uhud he was the bearer of the Muslims' standard; he carried the banner and stood firm upon it until he was killed, may Allah be pleased with him.",
+            "Khabbab ibn al-Aratt narrated that they emigrated with the Messenger of Allah, peace and blessings be upon him, seeking Allah's countenance, so their reward fell due upon Allah, and that among them were those who passed on having taken nothing of their reward, among them Mus'ab ibn Umayr, who was killed on the day of Uhud and left nothing but a striped woolen cloth.",
+          ],
+        },
+        {
+          title: "The Shroud of the Namira",
+          paragraphs: [
+            "When they covered his head with the cloth, his feet would show, and when they covered his feet, his head would show, so the Messenger of Allah, peace and blessings be upon him, told them to cover his head and to place idhkhir over his feet.",
+            "Abd al-Rahman ibn Awf wept one day as he remembered Mus'ab and Hamza: they were killed with nothing found to shroud them in, while he himself had been given of this world what he was given, and he feared their good things had been hastened to them.",
+          ],
+        },
+      ],
+      sources: ["al-Dhahabi, Siyar A'lam al-Nubala"],
+    },
+  },
 };
