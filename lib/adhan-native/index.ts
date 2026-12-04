@@ -10,6 +10,9 @@ type SulyAdhanNative = {
   scheduleOne(json: string): void;
   cancelAll(): void;
   consumePendingLogs(): string;
+  previewSound(sound: string, path: string): boolean;
+  stopPreview(): void;
+  isPreviewPlaying(sound: string): boolean;
 };
 
 /** الوحدة الأصلية غير موجودة على الويب ولا في نسخة قديمة؛ عندها يستمر المسار العادي بقنوات الإشعارات. */
@@ -96,5 +99,39 @@ export function consumeNativePrayerLogs(): PendingNativeLog[] {
     return mod ? parsePendingLogs(mod.consumePendingLogs()) : [];
   } catch {
     return [];
+  }
+}
+
+/**
+ * معاينة صوت الأذان داخل الشاشة. تعمل من المورد المضمّن في الحزمة (بلا نسخة ثانية من
+ * الملف) أو من ملف محمّل على الجهاز. تعيد false إن لم تتوفر الوحدة الأصلية (الويب).
+ */
+export function previewAdhanSound(sound: string, path?: string | null): boolean {
+  const mod = native();
+  if (!mod) return false;
+  try {
+    return mod.previewSound(sound, path ?? "");
+  } catch {
+    return false;
+  }
+}
+
+export function stopAdhanPreview() {
+  const mod = native();
+  if (!mod) return;
+  try {
+    mod.stopPreview();
+  } catch {
+    // لا شيء: المعاينة ليست حالة حرجة.
+  }
+}
+
+export function isAdhanPreviewPlaying(sound: string): boolean {
+  const mod = native();
+  if (!mod) return false;
+  try {
+    return mod.isPreviewPlaying(sound);
+  } catch {
+    return false;
   }
 }

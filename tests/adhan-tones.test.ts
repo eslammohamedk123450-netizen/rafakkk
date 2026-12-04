@@ -70,4 +70,17 @@ describe("أصوات الأذان عند الطلب", () => {
     expect(appConfig).not.toContain("adhan_2");
     expect(appConfig).not.toContain("adhan_3");
   });
+
+  it("يحذف نسخة الصوت المضمّن الثانية ويترك مورد الإشعار وحده", () => {
+    const prayer = read("app/(tabs)/prayer.tsx");
+    expect(prayer).not.toContain('require("@/assets/sounds/adhan_1.mp3")');
+    expect(prayer).toContain("playNativeAdhanPreview");
+    expect(read("lib/adhan-preview-source.native.ts")).toContain("null");
+  });
+
+  it("لا يضمّن تسجيلات القصص كاملة في الحزمة", () => {
+    const stories = read("lib/kids-stories-audio.ts");
+    expect(stories).not.toContain("require(");
+    expect(stories).toContain('feel: { remote: "feel.m4a" }');
+  });
 });

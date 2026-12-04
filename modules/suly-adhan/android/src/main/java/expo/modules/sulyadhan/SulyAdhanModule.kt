@@ -16,5 +16,9 @@ class SulyAdhanModule : Module() {
     Function("scheduleOne") { json: String -> AdhanScheduler.addOne(ctx(), json) }
     Function("cancelAll") { AdhanScheduler.cancelAll(ctx()) }
     Function("consumePendingLogs") { AdhanStore.consumeLogs(ctx()) }
+    // معاينة صوت الأذان داخل الشاشة: المورد المضمّن أو ملف محمّل على الجهاز.
+    Function("previewSound") { sound: String, path: String -> AdhanPreview.play(ctx(), sound, path) }
+    Function("stopPreview") { AdhanPreview.stop() }
+    Function("isPreviewPlaying") { sound: String -> AdhanPreview.isPlaying(sound) }
   }
 }

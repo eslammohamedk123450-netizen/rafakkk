@@ -8,7 +8,10 @@ import { activatePrayerNotifications, localDateKey, useAppStore, type AdhanSound
 import { calculatePrayerTimes, formatPrayerTime, PRAYER_LABELS, CALCULATION_METHODS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { requestNotificationPermission } from "@/lib/notifications";
-import { downloadAdhanTone, isAdhanDownloaded, isRemoteAdhanSound, localAdhanUri } from "@/lib/adhan-tones";
+import { downloadAdhanTone, isAdhanDownloaded, isRemoteAdhanSound, localAdhanUri, remoteAdhanUrl } from "@/lib/adhan-tones";
+import { ADHAN_SOUND_FILES } from "@/lib/notifications/plan";
+import { previewAdhanSound as playNativeAdhanPreview, stopAdhanPreview } from "@/lib/adhan-native";
+import bundledAdhanSource from "@/lib/adhan-preview-source";
 import { rowDir, startAlign, t } from "@/lib/i18n";
 import { pick } from "@/lib/i18n/localize";
 import { getLang } from "@/lib/i18n/core";
@@ -26,14 +29,17 @@ const PRAYER_TOOLS = [
   { title: "التقويم الهجري", en: "Hijri calendar", icon: "calendar-month-outline", route: "/hijri-calendar" },
 ] as const;
 
+// الصوت المضمّن يُقرأ من مورد الإشعار نفسه (res/raw) عبر المسار الأصلي، فلا نسخة ثانية
+// من الملف داخل الحزمة. على الويب يبقى الملف أصلًا واحدًا يستعمله المشغّل.
 const ADHAN_SOUNDS = [
-  { id: "adhan_1", label: "المؤذن الأول", en: "First muezzin", source: require("@/assets/sounds/adhan_1.mp3"), remote: false },
-  { id: "adhan_2", label: "المؤذن الثاني", en: "Second muezzin", source: null, remote: true },
-  { id: "adhan_3", label: "المؤذن الثالث", en: "Third muezzin", source: null, remote: true },
+  { id: "adhan_1", label: "المؤذن الأول", en: "First muezzin", remote: false },
+  { id: "adhan_2", label: "المؤذن الثاني", en: "Second muezzin", remote: true },
+  { id: "adhan_3", label: "المؤذن الثالث", en: "Third muezzin", remote: true },
 ] as const;
 
 type ToneState = { ready: boolean; downloading: boolean; progress: number };
 const IDLE_TONE: ToneState = { ready: false, downloading: false, progress: 0 };
+const READY_TONE: ToneState = { ready: true, downloading: false, progress: 1 };
 
 const PRAYER_IDS = Object.keys(PRAYER_LABELS) as PrayerId[];
 
@@ -72,7 +78,9 @@ export default function PrayerScreen() {
   const [playingSound, setPlayingSound] = useState<AdhanSoundId | null>(null);
   const [alertNotice, setAlertNotice] = useState("");
   const selectedSound = store.notificationPrefs.adhanSound ?? "adhan_1";
-  const player = useAudioPlayer(ADHAN_SOUNDS[0].source);
+  // الويب وحده يحتاج مشغّلًا بملف مضمّن؛ أندرويد يعاين عبر المسار الأصلي.
+  const web = Platform.OS === "web";
+  const player = useAudioPlayer(bundledAdhanSource);
   const playerStatus = useAudioPlayerStatus(player);
   const [tones, setTones] = useState<Record<string, ToneState>>({});
   const [toneWarning, setToneWarning] = useState(false);
@@ -90,6 +98,8 @@ export default function PrayerScreen() {
       alive = false;
     };
   }, []);
+
+  useEffect(() => () => stopAdhanPreview(), []);
 
   // صوت مختار لكن ملفه غير موجود على الجهاز: يُنبَّه أنه سيُسمع المؤذن الأول حتى يُحمَّل.
   useEffect(() => {
@@ -183,6 +193,9 @@ export default function PrayerScreen() {
 
   const setTone = (id: string, next: ToneState) => setTones((current) => ({ ...current, [id]: next }));
 
+  // على الويب لا يوجد تخزين ملفات للتطبيق: الصوت يُبثّ من رابط الإصدار، فلا حالة تحميل.
+  const toneOf = (id: string, remote: boolean): ToneState => (!remote || web ? READY_TONE : tones[id] ?? IDLE_TONE);
+
   // يحمّل صوتًا غير مضمّن ويخزّنه على الجهاز. يعيد النجاح، ولا يختاره من نفسه.
   const startToneDownload = async (id: AdhanSoundId): Promise<boolean> => {
     setTone(id, { ready: false, downloading: true, progress: 0 });
@@ -199,7 +212,7 @@ export default function PrayerScreen() {
 
   // لا يُختار صوت إلا وهو موجود على الجهاز، فلا يأتي يوم أذان على ملف ناقص.
   const chooseAdhanSound = async (id: AdhanSoundId) => {
-    if (isRemoteAdhanSound(id) && !tones[id]?.ready) {
+    if (isRemoteAdhanSound(id) && !web && !tones[id]?.ready) {
       if (tones[id]?.downloading) return;
       if (!(await startToneDownload(id))) return;
     }
@@ -214,16 +227,30 @@ export default function PrayerScreen() {
     }));
   };
 
+  const stopPreview = () => {
+    stopAdhanPreview();
+    if (web) player.pause();
+    setPlayingSound(null);
+  };
+
   const previewAdhanSound = (id: AdhanSoundId) => {
     const item = ADHAN_SOUNDS.find((sound) => sound.id === id);
     if (!item) return;
-    const source = item.remote ? (tones[id]?.ready ? localAdhanUri(id) : null) : item.source;
-    if (!source) return;
-    if (playingSound === id && playerStatus.playing) {
-      player.pause();
-      setPlayingSound(null);
+    if (playingSound === id) {
+      stopPreview();
       return;
     }
+    const path = item.remote ? localAdhanUri(id) : null;
+    const streamUrl = item.remote ? remoteAdhanUrl(id) : null;
+    if (web) player.pause();
+    // أندرويد: المسار الأصلي يشغّل المورد المضمّن أو الملف المحمّل، بلا نسخة ثانية في الحزمة.
+    if (playNativeAdhanPreview(ADHAN_SOUND_FILES[id], path)) {
+      setPlayingSound(id);
+      return;
+    }
+    // الويب (أو جهاز بلا الوحدة الأصلية): مشغّل expo-audio من الملف المحمّل أو رابط الصوت.
+    const source = path ?? streamUrl ?? bundledAdhanSource;
+    if (!source) return;
     player.pause();
     player.replace(source);
     player.seekTo(0);
@@ -271,8 +298,8 @@ export default function PrayerScreen() {
         </Pressable>
         {soundPickerOpen ? ADHAN_SOUNDS.map((sound) => {
           const selected = selectedSound === sound.id;
-          const playing = playingSound === sound.id && playerStatus.playing;
-          const tone = sound.remote ? tones[sound.id] ?? IDLE_TONE : { ready: true, downloading: false, progress: 1 };
+          const playing = playingSound === sound.id;
+          const tone = toneOf(sound.id, sound.remote);
           const actionLabel = tone.downloading
             ? arabicDigits(Math.round(tone.progress * 100)) + "٪"
             : playing
@@ -292,7 +319,7 @@ export default function PrayerScreen() {
                 <Text style={{ color: colors.text, fontSize: 12, fontWeight: "600" }}>{actionLabel}</Text>
               </Pressable>
               <Pressable onPress={() => void chooseAdhanSound(sound.id)} style={{ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 9, minHeight: 44 }}>
-                {sound.remote && tone.ready ? (
+                {sound.remote && tone.ready && !web ? (
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }}>
                     <MaterialCommunityIcons name="check" size={12} color={colors.gold} />
                     <Text style={{ color: colors.muted, fontSize: 11 }}>{pick("محمّل", "Saved")}</Text>

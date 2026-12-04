@@ -18,9 +18,10 @@ export type KidsStoryAudio = {
 };
 
 // لا يُذكر في bundled إلا معرّف قصة لها ملف موجود فعلًا في assets/audio/stories
-// حتى لا يفشل البناء.
+// حتى لا يفشل البناء. لا توجد اليوم قصة مضمّنة: كلها تُحمَّل عند أول ضغطة وتُخزَّن،
+// فحجم الحزمة لا يحمل تسجيلات كاملة.
 export const KIDS_STORIES_AUDIO: Record<string, KidsStoryAudio> = {
-  feel: { bundled: require("@/assets/audio/stories/feel.m4a"), remote: "feel.m4a" },
+  feel: { remote: "feel.m4a" },
   kahf: { remote: "kahf.m4a" },
   yunus: { remote: "yunus.m4a" },
   ant: { remote: "ant.m4a" },
