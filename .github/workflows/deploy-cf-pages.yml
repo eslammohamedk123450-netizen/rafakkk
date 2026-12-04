@@ -24,6 +24,26 @@ jobs:
           sed -i 's#baseUrl: "/rafakkk"#baseUrl: "/"#' app.config.ts
       - name: Export web build
         run: npx expo export --platform web --output-dir dist
+      # Cloudflare Pages does not publish the exported assets that sit under a
+      # node_modules path (the @expo/vector-icons fonts and expo-router images),
+      # so the site serves index.html for them and every icon renders as an
+      # empty box. Copy them to a plain folder and point the bundle at it.
+      - name: Move node_modules assets to a served path
+        run: |
+          set -euo pipefail
+          SRC="dist/assets/node_modules"
+          DST="dist/assets/vendor"
+          if [ ! -d "$SRC" ]; then
+            echo "no exported node_modules assets found under $SRC"; exit 1
+          fi
+          mkdir -p "$DST"
+          cp -R "$SRC"/. "$DST"/
+          grep -rl "assets/node_modules/" dist --include=*.js --include=*.html --include=*.css \
+            | xargs -r sed -i 's#assets/node_modules/#assets/vendor/#g' || true
+          if grep -rq "assets/node_modules/" dist --include=*.js --include=*.html --include=*.css; then
+            echo "leftover node_modules asset references in dist"; exit 1
+          fi
+          echo "served $(find "$DST" -type f | wc -l) vendor assets from /assets/vendor"
       - run: touch dist/.nojekyll
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
