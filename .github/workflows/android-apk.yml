@@ -110,6 +110,15 @@ jobs:
                 signingConfig signingConfigs.release
               }
             }
+            // Split per ABI so phones download ~48MB instead of the ~124MB universal APK.
+            splits {
+              abi {
+                enable true
+                reset()
+                include "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+                universalApk true
+              }
+            }
           }
           GRADLE
 
@@ -163,13 +172,24 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Name APK with commit SHA
-        run: cp android/app/build/outputs/apk/release/app-release.apk "rafeeq-${GITHUB_SHA:0:7}.apk"
+      - name: Name APKs with commit SHA
+        run: |
+          set -euo pipefail
+          cd android/app/build/outputs/apk/release
+          for f in app-*-release.apk; do
+            abi=$(echo "$f" | sed 's/app-\(.*\)-release.apk/\1/')
+            cp "$f" "$GITHUB_WORKSPACE/rafeeq-${abi}-${GITHUB_SHA:0:7}.apk"
+          done
+          # Keep the historical universal name for the documented release flow.
+          cp "$GITHUB_WORKSPACE/rafeeq-universal-${GITHUB_SHA:0:7}.apk" "$GITHUB_WORKSPACE/rafeeq-${GITHUB_SHA:0:7}.apk"
+          ls -la "$GITHUB_WORKSPACE"/rafeeq-*.apk
 
-      - name: Upload APK artifact
+      - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: rafeeq-${{ steps.metadata.outputs.sha7 }}.apk
-          path: rafeeq-${{ steps.metadata.outputs.sha7 }}.apk
+          name: rafeeq-apks-${{ steps.metadata.outputs.sha7 }}
+          path: |
+            rafeeq-*-${{ steps.metadata.outputs.sha7 }}.apk
+            rafeeq-${{ steps.metadata.outputs.sha7 }}.apk
           if-no-files-found: error
           retention-days: 30
