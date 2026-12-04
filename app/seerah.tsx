@@ -1,5 +1,4 @@
 import { SectionBrowser, type SectionEn } from "@/components/section-browser";
-import { SEERAH_SECTIONS } from "@/lib/content/seerah-sections";
 import { EN as EN_MAKKI } from "@/lib/content/en/seerah-data";
 import { EN as EN_MADANI } from "@/lib/content/en/seerah-madani-data";
 import { pick } from "@/lib/i18n/localize";
@@ -20,7 +19,7 @@ const SECTION_EN: SectionEn = {
 export default function SeerahScreen() {
   return (
     <SectionBrowser
-      sections={SEERAH_SECTIONS}
+      sections={[]}
       en={EN}
       sectionEn={SECTION_EN}
       title={pick("السيرة النبوية", "The Prophet's Biography")}

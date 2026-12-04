@@ -1,5 +1,4 @@
 import { SectionBrowser } from "@/components/section-browser";
-import { PERSONALITIES_SECTIONS } from "@/lib/content/personalities-sections";
 import { EN } from "@/lib/content/en/personalities-data";
 import { PERSONALITIES_SECTION_EN } from "@/lib/content/en/sections-meta";
 import { pick } from "@/lib/i18n/localize";
@@ -7,7 +6,7 @@ import { pick } from "@/lib/i18n/localize";
 export default function PersonalitiesScreen() {
   return (
     <SectionBrowser
-      sections={PERSONALITIES_SECTIONS}
+      sections={[]}
       en={EN}
       sectionEn={PERSONALITIES_SECTION_EN}
       title={pick("سير الأعلام والشخصيات", "Biographies of Luminaries and Personalities")}

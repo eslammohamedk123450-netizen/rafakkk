@@ -76,3 +76,6 @@ Thumbs.db
 # Python cache
 __pycache__/
 *.pyc
+
+# حزم المحتوى تُبنى عند النشر ولا تُحفظ في المستودع.
+public/content/
