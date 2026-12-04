@@ -4,6 +4,10 @@ name: Android canary (R8)
 # تُبنى يدويًا لتجربة الحجم والاستقرار على الهاتف قبل أن تصبح الافتراضي.
 on:
   workflow_dispatch:
+  # الفرع canary يشغّل البناء التجريبي: دفعة عليه تكفي، فلا حاجة لصلاحية تشغيل سير عمل.
+  push:
+    branches:
+      - canary
 
 permissions:
   contents: read
