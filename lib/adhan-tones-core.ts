@@ -12,8 +12,15 @@ export const REMOTE_ADHAN_FILES: Partial<Record<AdhanSoundId, string>> = {
 
 export const DEFAULT_ADHAN_SOUND: AdhanSoundId = "adhan_1";
 
+/**
+ * الأصوات الإضافية معروضة للتحميل أم لا. مسجّلة قبل ٢.٠.٠ بلا مستند ترخيص أو مصدر،
+ * وبعد نقلها إلى تنزيل عام مستقل نُبقيها خارج قائمة الاختيار حتى يحسم سولي حقوقها.
+ * الملفات والأكواد كما هي: إعادة العرض سطر واحد.
+ */
+export const REMOTE_ADHAN_ENABLED = false;
+
 export function isRemoteAdhanSound(id: AdhanSoundId): boolean {
-  return Object.prototype.hasOwnProperty.call(REMOTE_ADHAN_FILES, id);
+  return REMOTE_ADHAN_ENABLED && Object.prototype.hasOwnProperty.call(REMOTE_ADHAN_FILES, id);
 }
 
 /** رابط تحميل الصوت، أو null إن كان مضمّنًا في الحزمة. */
@@ -30,6 +37,9 @@ export function adhanFilePath(documentDirectory: string | null, id: AdhanSoundId
 
 /** الصوت الفعلي: المختار إن كان مضمّنًا أو محمّلًا على الجهاز، وإلا الافتراضي المضمّن دائمًا. */
 export function effectiveAdhanSound(selected: AdhanSoundId, downloaded: AdhanSoundId[]): AdhanSoundId {
-  if (!isRemoteAdhanSound(selected)) return selected;
-  return downloaded.includes(selected) ? selected : DEFAULT_ADHAN_SOUND;
+  // الصوت المضمّن دائمًا متاح. الصوت الإضافي لا يُستعمل إلا مفعّلًا ومحمّلًا على الجهاز،
+  // وإلا يرجع الافتراضي المضمّن حتى لا يصمت الأذان أو يعتمد على ملف مفقود.
+  const optional = Object.prototype.hasOwnProperty.call(REMOTE_ADHAN_FILES, selected);
+  if (!optional) return selected;
+  return REMOTE_ADHAN_ENABLED && downloaded.includes(selected) ? selected : DEFAULT_ADHAN_SOUND;
 }

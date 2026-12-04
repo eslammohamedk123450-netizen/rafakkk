@@ -12,7 +12,7 @@ import {
   remoteAdhanUrl,
 } from "./adhan-tones-core";
 
-export { ADHAN_AUDIO_BASE_URL, DEFAULT_ADHAN_SOUND, REMOTE_ADHAN_FILES, effectiveAdhanSound, isRemoteAdhanSound, remoteAdhanUrl } from "./adhan-tones-core";
+export { ADHAN_AUDIO_BASE_URL, DEFAULT_ADHAN_SOUND, REMOTE_ADHAN_ENABLED, REMOTE_ADHAN_FILES, effectiveAdhanSound, isRemoteAdhanSound, remoteAdhanUrl } from "./adhan-tones-core";
 
 export function localAdhanUri(id: AdhanSoundId): string | null {
   return adhanFilePath(FileSystem.documentDirectory, id);

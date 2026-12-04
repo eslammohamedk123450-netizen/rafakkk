@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   ADHAN_AUDIO_BASE_URL,
   DEFAULT_ADHAN_SOUND,
+  REMOTE_ADHAN_ENABLED,
   REMOTE_ADHAN_FILES,
   adhanFilePath,
   effectiveAdhanSound,
@@ -16,9 +17,18 @@ describe("أصوات الأذان عند الطلب", () => {
   it("يبقي المؤذن الأول مضمّنًا ويجعل الثاني والثالث تحميلًا", () => {
     expect(DEFAULT_ADHAN_SOUND).toBe("adhan_1");
     expect(isRemoteAdhanSound("adhan_1")).toBe(false);
-    expect(isRemoteAdhanSound("adhan_2")).toBe(true);
-    expect(isRemoteAdhanSound("adhan_3")).toBe(true);
     expect(Object.keys(REMOTE_ADHAN_FILES).sort()).toEqual(["adhan_2", "adhan_3"]);
+  });
+
+  it("يخفي الأصوات الإضافية حتى تُحسم حقوقها، ويبقي الافتراضي", () => {
+    // لا مستند ترخيص للأصوات المسجّلة قبل ٢.٠.٠، فهي خارج قائمة الاختيار الآن.
+    expect(REMOTE_ADHAN_ENABLED).toBe(false);
+    expect(isRemoteAdhanSound("adhan_2")).toBe(false);
+    expect(isRemoteAdhanSound("adhan_3")).toBe(false);
+    expect(effectiveAdhanSound("adhan_2", ["adhan_2"])).toBe("adhan_1");
+    const prayer = read("app/(tabs)/prayer.tsx");
+    expect(prayer).toContain("ADHAN_OPTIONS.map");
+    expect(prayer).toContain("REMOTE_ADHAN_ENABLED");
   });
 
   it("يبني روابط التحميل ومسارات التخزين من اسم الملف", () => {
@@ -31,11 +41,10 @@ describe("أصوات الأذان عند الطلب", () => {
   });
 
   it("لا يختار صوتًا غير محمّل، ويرجع للافتراضي المضمّن", () => {
-    expect(effectiveAdhanSound("adhan_2", [])).toBe("adhan_1");
-    expect(effectiveAdhanSound("adhan_2", ["adhan_3"])).toBe("adhan_1");
-    expect(effectiveAdhanSound("adhan_2", ["adhan_2"])).toBe("adhan_2");
-    expect(effectiveAdhanSound("adhan_3", ["adhan_3"])).toBe("adhan_3");
     expect(effectiveAdhanSound("adhan_1", [])).toBe("adhan_1");
+    // مع تعطيل الأصوات الإضافية يرجع أي اختيار قديم إلى الافتراضي المضمّن.
+    expect(effectiveAdhanSound("adhan_2", ["adhan_2"])).toBe("adhan_1");
+    expect(effectiveAdhanSound("adhan_3", ["adhan_3"])).toBe("adhan_1");
   });
 
   it("يجدول الأذان بالصوت الفعلي ومسار الملف المحمّل", () => {

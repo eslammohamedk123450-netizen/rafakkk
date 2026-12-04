@@ -8,7 +8,7 @@ import { activatePrayerNotifications, localDateKey, useAppStore, type AdhanSound
 import { calculatePrayerTimes, formatPrayerTime, PRAYER_LABELS, CALCULATION_METHODS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { requestNotificationPermission } from "@/lib/notifications";
-import { downloadAdhanTone, isAdhanDownloaded, isRemoteAdhanSound, localAdhanUri, remoteAdhanUrl } from "@/lib/adhan-tones";
+import { REMOTE_ADHAN_ENABLED, downloadAdhanTone, isAdhanDownloaded, isRemoteAdhanSound, localAdhanUri, remoteAdhanUrl } from "@/lib/adhan-tones";
 import { ADHAN_SOUND_FILES } from "@/lib/notifications/plan";
 import { previewAdhanSound as playNativeAdhanPreview, stopAdhanPreview } from "@/lib/adhan-native";
 import bundledAdhanSource from "@/lib/adhan-preview-source";
@@ -40,6 +40,9 @@ const ADHAN_SOUNDS = [
 type ToneState = { ready: boolean; downloading: boolean; progress: number };
 const IDLE_TONE: ToneState = { ready: false, downloading: false, progress: 0 };
 const READY_TONE: ToneState = { ready: true, downloading: false, progress: 1 };
+
+// الأصوات الإضافية لا تُعرض حتى تُحسم حقوقها (lib/adhan-tones-core).
+const ADHAN_OPTIONS = ADHAN_SOUNDS.filter((sound) => !sound.remote || REMOTE_ADHAN_ENABLED);
 
 const PRAYER_IDS = Object.keys(PRAYER_LABELS) as PrayerId[];
 
@@ -296,7 +299,7 @@ export default function PrayerScreen() {
           </View>
           <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700" }}>{pick("اختيار صوت الأذان", "Choose the adhan voice")}</Text>
         </Pressable>
-        {soundPickerOpen ? ADHAN_SOUNDS.map((sound) => {
+        {soundPickerOpen ? ADHAN_OPTIONS.map((sound) => {
           const selected = selectedSound === sound.id;
           const playing = playingSound === sound.id;
           const tone = toneOf(sound.id, sound.remote);
