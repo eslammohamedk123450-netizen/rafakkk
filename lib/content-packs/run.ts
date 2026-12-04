@@ -25,7 +25,7 @@ export async function getLastResult(): Promise<LastResult | null> {
   try { return JSON.parse((await AsyncStorage.getItem(LAST_RESULT_KEY)) ?? "null"); } catch { return null; }
 }
 
-export async function fetchText(url: string) {
+async function fetchText(url: string) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30_000);
   try {

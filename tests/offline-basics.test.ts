@@ -29,24 +29,22 @@ describe("العمل بلا إنترنت", () => {
     expect(tones).toContain("deleteAsync(uri, { idempotent: true })");
   });
 
-  it("الأذكار ونص المصحف مضمّنة، والمحتوى الثقيل وحده يُنزَّل", () => {
+  it("الأذكار ونص المصحف والمكتبات مضمّنة في الحزمة", () => {
     expect(read("lib/quran/index.ts")).toContain('assets/quran/quran-data.json');
     const adhkar = read("lib/content/adhkar-pack.ts");
     expect(adhkar).toContain("packDataSync");
     expect(adhkar).toMatch(/BUILTIN|builtin/);
-    // شاشة محوّلة إلى التنزيل عند الطلب: لا تستورد محتواها المضمّن.
+    // المحتوى يبقى مضمّنًا: لا شاشة تعتمد على تنزيل حزمة.
     const personalities = read("app/personalities.tsx");
-    expect(personalities).toContain("sections={[]}");
-    expect(personalities).not.toContain("PERSONALITIES_SECTIONS");
+    expect(personalities).toContain("PERSONALITIES_SECTIONS");
+    expect(personalities).not.toContain("sections={[]}");
   });
 
-  it("شاشة بلا حزمة تعرض بطاقة تنزيل ولا تعرض محتوى ناقصًا", () => {
-    const browser = read("components/section-browser.tsx");
-    expect(browser).toContain("useOnDemandSections");
-    expect(browser).toContain("if (onDemand && arabicSections.length === 0)");
-    const ondemand = read("lib/content-packs/ondemand.ts");
-    expect(ondemand).toContain('setState("error")');
-    expect(ondemand).toContain("if (!ok)");
+  it("لا مسار تنزيل محتوى عند الطلب في التطبيق", () => {
+    // قرار سولي: يبقى المحتوى مضمّنًا؛ التنزيل عند الطلب للأصوات وحدها.
+    expect(read("components/section-browser.tsx")).not.toContain("useOnDemandSections");
+    const screens = read("app/personalities.tsx");
+    expect(screens).not.toContain("useOnDemandSections");
   });
 
   it("الأصوات الإضافية خارج قائمة الاختيار ما دامت حقوقها غير محسومة", () => {

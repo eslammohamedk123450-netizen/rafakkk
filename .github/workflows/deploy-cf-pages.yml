@@ -22,9 +22,6 @@ jobs:
       - name: Patch baseUrl for root hosting
         run: |
           sed -i 's#baseUrl: "/rafakkk"#baseUrl: "/"#' app.config.ts
-      # حزم المحتوى تُبنى عند النشر وتوضع في public/content، فينزّلها التطبيق عند الطلب.
-      - name: Build content packs
-        run: npx tsx scripts/build-content-packs.ts --emit public/content
       - name: Export web build
         run: npx expo export --platform web --output-dir dist
       - run: touch dist/.nojekyll

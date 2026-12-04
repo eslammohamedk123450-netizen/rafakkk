@@ -10,7 +10,7 @@ import type { FamilySection } from "@/lib/content/family-data";
 import type { FamilyEvidence, FamilyLecture, FamilyStep, FamilyTopic } from "@/lib/content/family-parents-data";
 import { DISPUTED_HADITH_LABEL, isDisputedHadith } from "@/lib/content/hadith-disputed";
 import { useInnerBack } from "@/hooks/use-inner-back";
-import { ad, arabicCount } from "@/lib/arabic-digits";
+import { arabicCount } from "@/lib/arabic-digits";
 import { HadithSharhButton } from "@/components/hadith-sharh";
 import { FloatingBackButton, ScreenHeading, useFloatingBack, useSulyTheme, contentColumn } from "@/components/suly-ui";
 import { getLang, rowDir, startAlign, t, useLanguage } from "@/lib/i18n";
@@ -18,7 +18,6 @@ import { ShareExcerptButton } from "@/components/share-excerpt-button";
 import { clipLine } from "@/lib/share-card";
 import { localize, type DeepPartial } from "@/lib/i18n/localize";
 import { packIdFromRoute, usePackSections } from "@/lib/content-packs/loader";
-import { useOnDemandSections } from "@/lib/content-packs/ondemand";
 import { safeIcon } from "@/lib/safe-icon";
 
 type IconName = React.ComponentProps<typeof MaterialCommunityIcons>["name"];
@@ -374,11 +373,7 @@ export function SectionBrowser({ sections: builtinSections, packId: packIdProp, 
   const router = useRouter();
   // حزم المحتوى: معرّف الحزمة هو اسم مسار الشاشة (مثل stories-real)؛ إن نُشرت نسخة أحدث تُعرض بدل المدمجة.
   const pathname = usePathname();
-  const routePackId = packIdProp ?? packIdFromRoute(pathname);
-  // شاشة بلا محتوى مضمّن: حزمتها تُنزَّل عند أول فتح، فلا يحمل التطبيق نصّها.
-  const onDemand = builtinSections.length === 0;
-  const demand = useOnDemandSections<FamilySection>(onDemand ? routePackId : null);
-  const arabicSections = onDemand ? demand.sections : usePackSections(routePackId, builtinSections);
+  const arabicSections = usePackSections(packIdProp ?? packIdFromRoute(pathname), builtinSections);
   // English overlay (lib/content/en/*): topics by id, sections by id; anything missing stays Arabic.
   const sections = useMemo(
     () => (lang === "en" && (en || sectionEn)
@@ -429,48 +424,6 @@ export function SectionBrowser({ sections: builtinSections, packId: packIdProp, 
   };
 
   useInnerBack(canGoBack, goBack);
-
-  if (onDemand && arabicSections.length === 0) {
-    return (
-      <SafeAreaView edges={["top", "left", "right", "bottom"]} style={{ flex: 1, backgroundColor: colors.background }}>
-        <ScreenHeading title={title} subtitle={subtitle} />
-        <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: 22 }}>
-          <View style={{ borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, padding: 20, gap: 12 }}>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-              <MaterialCommunityIcons name={demand.state === "error" ? "alert-circle-outline" : "cloud-download-outline"} size={26} color={colors.gold} />
-              <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: startAlign(), flex: 1 }}>
-                {getLang() === "en" ? "This section downloads once" : "هذا القسم يُحمَّل مرة واحدة"}
-              </Text>
-            </View>
-            <Text style={{ color: colors.muted, lineHeight: 22, textAlign: startAlign() }}>
-              {getLang() === "en"
-                ? "It is not stored inside the app, so the app stays small. Download it now and it works offline afterwards."
-                : "محتواه غير مخزّن داخل التطبيق حتى يبقى حجمه صغيرًا. نزّله الآن ويعمل بعدها بلا إنترنت."}
-            </Text>
-            <Text style={{ color: colors.muted, textAlign: startAlign() }}>
-              {demand.bytes ? `${ad(Math.max(1, Math.round(demand.bytes / 1024)))} ك.ب` : ""}
-            </Text>
-            {demand.state === "error" ? (
-              <Text style={{ color: colors.gold, textAlign: startAlign() }}>
-                {getLang() === "en" ? "The download failed. Check your connection and try again." : "تعذّر التنزيل، تحقق من الاتصال وحاول مرة أخرى."}
-              </Text>
-            ) : null}
-            <Pressable
-              onPress={demand.start}
-              disabled={demand.state === "downloading"}
-              style={{ minHeight: 46, borderRadius: 14, backgroundColor: colors.gold, alignItems: "center", justifyContent: "center", opacity: demand.state === "downloading" ? 0.7 : 1 }}
-            >
-              <Text style={{ color: colors.background, fontWeight: "800" }}>
-                {demand.state === "downloading"
-                  ? getLang() === "en" ? "Downloading…" : "جارٍ التنزيل…"
-                  : getLang() === "en" ? "Download" : "تنزيل"}
-              </Text>
-            </Pressable>
-          </View>
-        </View>
-      </SafeAreaView>
-    );
-  }
 
   return (
     <SafeAreaView edges={["top", "left", "right", "bottom"]} style={{ flex: 1, backgroundColor: colors.background }}>
