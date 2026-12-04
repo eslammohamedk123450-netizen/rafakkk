@@ -110,12 +110,13 @@ jobs:
                 signingConfig signingConfigs.release
               }
             }
-            // Split per ABI so phones download ~48MB instead of the ~124MB universal APK.
+            // Split per ABI so arm64 phones download ~107MB instead of the ~124MB universal APK.
+            // Only the ABIs the app has always shipped; x86 was never included.
             splits {
               abi {
                 enable true
                 reset()
-                include "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
+                include "armeabi-v7a", "arm64-v8a"
                 universalApk true
               }
             }
