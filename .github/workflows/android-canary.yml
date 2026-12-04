@@ -1,0 +1,200 @@
+name: Android canary (R8)
+
+# نسخة تجريبية فقط: R8 وتقليص الموارد مفعّلان، ولا تلمس الإصدارات ولا latest.json.
+# تُبنى يدويًا لتجربة الحجم والاستقرار على الهاتف قبل أن تصبح الافتراضي.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-suite:
+    uses: ./.github/workflows/tests.yml
+
+  build-android:
+    name: Build signed Android APK
+    runs-on: ubuntu-latest
+    needs: test-suite
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.12.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Prepare build metadata
+        id: metadata
+        run: echo "sha7=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
+
+      - name: Generate Android native project
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          SULY_MINIFY: "1"
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Configure Android release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing required repository secret: $name"
+              exit 1
+            fi
+          done
+
+          keystore_path="$RUNNER_TEMP/rafeeq-release.jks"
+          if ! printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore_path"; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 is not valid base64."
+            exit 1
+          fi
+          if [ ! -s "$keystore_path" ]; then
+            echo "::error::Decoded Android keystore is missing or empty."
+            exit 1
+          fi
+
+          {
+            printf 'ANDROID_KEYSTORE_PATH=%s\n' "$keystore_path"
+            printf 'ANDROID_KEYSTORE_PASSWORD=%s\n' "$ANDROID_KEYSTORE_PASSWORD"
+            printf 'ANDROID_KEY_ALIAS=%s\n' "$ANDROID_KEY_ALIAS"
+            printf 'ANDROID_KEY_PASSWORD=%s\n' "$ANDROID_KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+
+          echo "Android keystore file exists: yes"
+          echo "Android keystore path exported for subsequent steps."
+
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          // CI release signing; values are supplied through GitHub Actions environment.
+          android {
+            signingConfigs {
+              release {
+                def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+                if (!keystorePath) {
+                  throw new GradleException("ANDROID_KEYSTORE_PATH is missing; release signing cannot be configured.")
+                }
+                def keystoreFile = file(keystorePath)
+                if (!keystoreFile.isFile()) {
+                  throw new GradleException("Android release keystore file does not exist: " + keystorePath)
+                }
+                storeFile keystoreFile
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+              }
+            }
+            buildTypes {
+              release {
+                signingConfig signingConfigs.release
+              }
+            }
+            // Split per ABI so arm64 phones download ~107MB instead of the ~124MB universal APK.
+            // Only the ABIs the app has always shipped; x86 was never included.
+            splits {
+              abi {
+                enable true
+                reset()
+                include "armeabi-v7a", "arm64-v8a"
+                universalApk true
+              }
+            }
+          }
+          GRADLE
+
+      - name: Raise Gradle heap for split packaging
+        working-directory: android
+        run: printf '\norg.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8\n' >> gradle.properties
+
+      - name: Assemble signed release APK
+        working-directory: android
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          for name in ANDROID_KEYSTORE_PATH ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing required Android signing environment variable: $name"
+              exit 1
+            fi
+          done
+          if [ ! -s "$ANDROID_KEYSTORE_PATH" ]; then
+            echo "::error::Android keystore file is missing or empty at ANDROID_KEYSTORE_PATH."
+            exit 1
+          fi
+          echo "Android keystore file exists: yes"
+          ./gradlew assembleRelease --stacktrace --no-daemon 2>&1 | tee gradle.log
+
+      - name: Add Gradle diagnostics to job summary
+        if: always()
+        working-directory: android
+        run: |
+          {
+            echo "## Gradle build diagnostics"
+            echo
+            echo "### What went wrong"
+            if [ -f gradle.log ]; then
+              if grep -n -m 1 -A 30 "What went wrong:" gradle.log; then
+                :
+              else
+                echo "No 'What went wrong' section found in gradle.log."
+              fi
+              echo
+              echo "### Last 60 lines of gradle.log"
+              tail -n 60 gradle.log
+            else
+              echo "gradle.log was not created."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Gradle log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-canary-log-${{ steps.metadata.outputs.sha7 }}
+          path: android/gradle.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Name APKs with commit SHA
+        run: |
+          set -euo pipefail
+          cd android/app/build/outputs/apk/release
+          for f in app-*-release.apk; do
+            abi=$(echo "$f" | sed 's/app-\(.*\)-release.apk/\1/')
+            cp "$f" "$GITHUB_WORKSPACE/rafeeq-${abi}-${GITHUB_SHA:0:7}.apk"
+          done
+          # Keep the historical universal name for the documented release flow.
+          cp "$GITHUB_WORKSPACE/rafeeq-universal-${GITHUB_SHA:0:7}.apk" "$GITHUB_WORKSPACE/rafeeq-${GITHUB_SHA:0:7}.apk"
+          ls -la "$GITHUB_WORKSPACE"/rafeeq-*.apk
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rafeeq-canary-apks-${{ steps.metadata.outputs.sha7 }}
+          path: |
+            rafeeq-*-${{ steps.metadata.outputs.sha7 }}.apk
+            rafeeq-${{ steps.metadata.outputs.sha7 }}.apk
+          if-no-files-found: error
+          retention-days: 30
