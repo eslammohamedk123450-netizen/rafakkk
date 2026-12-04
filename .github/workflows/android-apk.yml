@@ -122,6 +122,10 @@ jobs:
           }
           GRADLE
 
+      - name: Raise Gradle heap for split packaging
+        working-directory: android
+        run: printf '\norg.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8\n' >> gradle.properties
+
       - name: Assemble signed release APK
         working-directory: android
         env:
