@@ -14,7 +14,8 @@ import android.os.IBinder
 import android.os.PowerManager
 
 /**
- * خدمة أمامية تشغّل ملف الأذان كاملًا مرة واحدة على مجرى المنبّه ثم تنتهي وحدها.
+ * خدمة أمامية تشغّل ملف الأذان كاملًا مرة واحدة ثم تنتهي وحدها.
+ * الوضع العادي على مجرى الوسائط فيتبع صوت الهاتف، ووضع «أذان عالٍ» على مجرى المنبّه مع رفع الصوت.
  * بما أن الصوت من مشغّلها وليس من قناة إشعار، فسحب الستارة لا يوقفه.
  */
 class AdhanService : Service() {
@@ -61,13 +62,17 @@ class AdhanService : Service() {
     val resName = a.sound.substringBeforeLast('.')
     val resId = resources.getIdentifier(resName, "raw", packageName)
     if (resId == 0) return false
+    // volumePercent > 0 يعني «أذان عالٍ»: مجرى المنبّه مع رفع الصوت. غير ذلك يتبع الأذان صوت الوسائط في الهاتف.
+    val loud = a.volumePercent > 0
+    val usage = if (loud) AudioAttributes.USAGE_ALARM else AudioAttributes.USAGE_MEDIA
+    val stream = if (loud) AudioManager.STREAM_ALARM else AudioManager.STREAM_MUSIC
     val attrs = AudioAttributes.Builder()
-      .setUsage(AudioAttributes.USAGE_ALARM)
+      .setUsage(usage)
       .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
       .build()
     val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
     raiseVolume(am, a.volumePercent)
-    requestFocus(am, attrs)
+    requestFocus(am, attrs, stream)
     val mp = MediaPlayer.create(this, resId, attrs, AudioManager.AUDIO_SESSION_ID_GENERATE) ?: return false
     mp.setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
     mp.setOnCompletionListener { endNow(true) }
@@ -103,13 +108,13 @@ class AdhanService : Service() {
   }
 
   @Suppress("DEPRECATION")
-  private fun requestFocus(am: AudioManager, attrs: AudioAttributes) {
+  private fun requestFocus(am: AudioManager, attrs: AudioAttributes, stream: Int) {
     if (Build.VERSION.SDK_INT >= 26) {
       val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(attrs).build()
       focus = req
       am.requestAudioFocus(req)
     } else {
-      am.requestAudioFocus(null, AudioManager.STREAM_ALARM, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+      am.requestAudioFocus(null, stream, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
     }
   }
 
