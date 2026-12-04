@@ -25,7 +25,8 @@ The app (Android only) reads
 
 1. Set `WHATS_NEW_ID` and the items in `lib/whats-new/content.ts` (single source for the one-time dialog, the Settings "What's new" entry and the notes).
 2. Make sure `version` in `app.config.ts`/`package.json` matches. `versionCode` is `max(1004, GITHUB_RUN_NUMBER + 1000)`, so read it from the built APK or the run number.
-3. Build the APK (workflow on `main`), download the artifact. The workflow builds one APK per ABI plus a universal one (`rafeeq-apks-<sha7>` artifact). For `latest.json` and the release's main APK use the `arm64-v8a` build (~48MB, what virtually all phones need) and attach the universal APK too as the fallback for other ABIs.
+3. Build the APK (workflow on `main`), download the artifact. The workflow builds one APK per ABI plus a universal one (`rafeeq-apks-<sha7>` artifact). For `latest.json` and the release's main APK use the `arm64-v8a` build (about 83MB on 2.1.0, what virtually all phones need) and attach the universal APK too as the fallback for other ABIs (about 138MB).
+   The site's two download buttons point at stable asset names inside the latest release, so every release must include both: the `arm64-v8a` APK as `rafeeq-arm64.apk` (light build) and the universal APK as `rafeeq.apk` (all phones). A release that misses one of them leaves that button on the site broken.
 4. Generate the file: `npx tsx scripts/make-latest-json.ts --version-name 1.0.4 --version-code <N> --apk-url <APK URL> --size <bytes> > latest.json`
 5. Create a GitHub Release (not a pre-release, so it is "latest"), attach the APK and `latest.json`.
 6. Open the `latest.json` URL above in a browser and check it.
