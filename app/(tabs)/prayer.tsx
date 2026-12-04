@@ -8,6 +8,7 @@ import { activatePrayerNotifications, localDateKey, useAppStore, type AdhanSound
 import { calculatePrayerTimes, formatPrayerTime, PRAYER_LABELS, CALCULATION_METHODS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { requestNotificationPermission } from "@/lib/notifications";
+import { downloadAdhanTone, isAdhanDownloaded, isRemoteAdhanSound, localAdhanUri } from "@/lib/adhan-tones";
 import { rowDir, startAlign, t } from "@/lib/i18n";
 import { pick } from "@/lib/i18n/localize";
 import { getLang } from "@/lib/i18n/core";
@@ -26,10 +27,13 @@ const PRAYER_TOOLS = [
 ] as const;
 
 const ADHAN_SOUNDS = [
-  { id: "adhan_1", label: "المؤذن الأول", en: "First muezzin", source: require("@/assets/sounds/adhan_1.mp3") },
-  { id: "adhan_2", label: "المؤذن الثاني", en: "Second muezzin", source: require("@/assets/sounds/adhan_2.m4a") },
-  { id: "adhan_3", label: "المؤذن الثالث", en: "Third muezzin", source: require("@/assets/sounds/adhan_3.mp3") },
+  { id: "adhan_1", label: "المؤذن الأول", en: "First muezzin", source: require("@/assets/sounds/adhan_1.mp3"), remote: false },
+  { id: "adhan_2", label: "المؤذن الثاني", en: "Second muezzin", source: null, remote: true },
+  { id: "adhan_3", label: "المؤذن الثالث", en: "Third muezzin", source: null, remote: true },
 ] as const;
+
+type ToneState = { ready: boolean; downloading: boolean; progress: number };
+const IDLE_TONE: ToneState = { ready: false, downloading: false, progress: 0 };
 
 const PRAYER_IDS = Object.keys(PRAYER_LABELS) as PrayerId[];
 
@@ -70,6 +74,33 @@ export default function PrayerScreen() {
   const selectedSound = store.notificationPrefs.adhanSound ?? "adhan_1";
   const player = useAudioPlayer(ADHAN_SOUNDS[0].source);
   const playerStatus = useAudioPlayerStatus(player);
+  const [tones, setTones] = useState<Record<string, ToneState>>({});
+  const [toneWarning, setToneWarning] = useState(false);
+
+  // حالة الأصوات المحمّلة على الجهاز (المؤذن الثاني والثالث) عند فتح الشاشة.
+  useEffect(() => {
+    let alive = true;
+    for (const sound of ADHAN_SOUNDS) {
+      if (!sound.remote) continue;
+      void isAdhanDownloaded(sound.id).then((ready) => {
+        if (alive) setTones((current) => ({ ...current, [sound.id]: { ready, downloading: false, progress: ready ? 1 : 0 } }));
+      });
+    }
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // صوت مختار لكن ملفه غير موجود على الجهاز: يُنبَّه أنه سيُسمع المؤذن الأول حتى يُحمَّل.
+  useEffect(() => {
+    if (!isRemoteAdhanSound(selectedSound)) {
+      setToneWarning(false);
+      return;
+    }
+    const tone = tones[selectedSound];
+    if (!tone || tone.downloading) return;
+    setToneWarning(!tone.ready);
+  }, [selectedSound, tones]);
 
   const log = store.prayerLogs[selectedDay] ?? {};
   const completedCount = Object.values(log).filter((value) => value === "completed").length;
@@ -150,6 +181,31 @@ export default function PrayerScreen() {
     }));
   };
 
+  const setTone = (id: string, next: ToneState) => setTones((current) => ({ ...current, [id]: next }));
+
+  // يحمّل صوتًا غير مضمّن ويخزّنه على الجهاز. يعيد النجاح، ولا يختاره من نفسه.
+  const startToneDownload = async (id: AdhanSoundId): Promise<boolean> => {
+    setTone(id, { ready: false, downloading: true, progress: 0 });
+    const ok = await downloadAdhanTone(id, (ratio) => setTone(id, { ready: false, downloading: true, progress: ratio }));
+    if (ok) {
+      setTone(id, { ready: true, downloading: false, progress: 1 });
+      setAlertNotice("");
+      return true;
+    }
+    setTone(id, IDLE_TONE);
+    setAlertNotice(pick("تعذر تحميل صوت الأذان، تحقق من الإنترنت وحاول مرة أخرى.", "Could not download the adhan voice. Check your connection and try again."));
+    return false;
+  };
+
+  // لا يُختار صوت إلا وهو موجود على الجهاز، فلا يأتي يوم أذان على ملف ناقص.
+  const chooseAdhanSound = async (id: AdhanSoundId) => {
+    if (isRemoteAdhanSound(id) && !tones[id]?.ready) {
+      if (tones[id]?.downloading) return;
+      if (!(await startToneDownload(id))) return;
+    }
+    selectAdhanSound(id);
+  };
+
   const loudAdhan = store.notificationPrefs.adhanLoud !== false;
   const toggleLoudAdhan = () => {
     updateStore((current) => ({
@@ -161,13 +217,15 @@ export default function PrayerScreen() {
   const previewAdhanSound = (id: AdhanSoundId) => {
     const item = ADHAN_SOUNDS.find((sound) => sound.id === id);
     if (!item) return;
+    const source = item.remote ? (tones[id]?.ready ? localAdhanUri(id) : null) : item.source;
+    if (!source) return;
     if (playingSound === id && playerStatus.playing) {
       player.pause();
       setPlayingSound(null);
       return;
     }
     player.pause();
-    player.replace(item.source);
+    player.replace(source);
     player.seekTo(0);
     player.play();
     setPlayingSound(id);
@@ -214,13 +272,32 @@ export default function PrayerScreen() {
         {soundPickerOpen ? ADHAN_SOUNDS.map((sound) => {
           const selected = selectedSound === sound.id;
           const playing = playingSound === sound.id && playerStatus.playing;
+          const tone = sound.remote ? tones[sound.id] ?? IDLE_TONE : { ready: true, downloading: false, progress: 1 };
+          const actionLabel = tone.downloading
+            ? arabicDigits(Math.round(tone.progress * 100)) + "٪"
+            : playing
+              ? pick("إيقاف", "Stop")
+              : tone.ready
+                ? pick("استماع", "Listen")
+                : pick("تحميل", "Download");
           return (
             <View key={sound.id} style={{ minHeight: 54, borderTopWidth: 1, borderTopColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-              <Pressable onPress={() => previewAdhanSound(sound.id)} style={{ minWidth: 92, minHeight: 38, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: 9 }}>
-                <MaterialCommunityIcons name={playing ? "stop" : "play"} size={17} color={colors.gold} />
-                <Text style={{ color: colors.text, fontSize: 12, fontWeight: "600" }}>{playing ? pick("إيقاف", "Stop") : pick("استماع", "Listen")}</Text>
+              <Pressable
+                onPress={() => (tone.ready ? previewAdhanSound(sound.id) : void startToneDownload(sound.id))}
+                disabled={tone.downloading}
+                accessibilityLabel={pick("تحميل صوت الأذان أو الاستماع إليه ", "Download or listen to the adhan voice ") + pick(sound.label, sound.en)}
+                style={{ minWidth: 92, minHeight: 38, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: 9, opacity: tone.downloading ? 0.7 : 1 }}
+              >
+                <MaterialCommunityIcons name={tone.downloading ? "progress-download" : playing ? "stop" : tone.ready ? "play" : "download-outline"} size={17} color={colors.gold} />
+                <Text style={{ color: colors.text, fontSize: 12, fontWeight: "600" }}>{actionLabel}</Text>
               </Pressable>
-              <Pressable onPress={() => selectAdhanSound(sound.id)} style={{ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 9, minHeight: 44 }}>
+              <Pressable onPress={() => void chooseAdhanSound(sound.id)} style={{ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 9, minHeight: 44 }}>
+                {sound.remote && tone.ready ? (
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }}>
+                    <MaterialCommunityIcons name="check" size={12} color={colors.gold} />
+                    <Text style={{ color: colors.muted, fontSize: 11 }}>{pick("محمّل", "Saved")}</Text>
+                  </View>
+                ) : null}
                 <Text style={{ color: selected ? colors.gold : colors.text, fontWeight: selected ? "800" : "600" }}>{pick(sound.label, sound.en)}</Text>
                 <MaterialCommunityIcons name={selected ? "check-circle" : "circle-outline"} size={21} color={selected ? colors.gold : colors.muted} />
               </Pressable>
@@ -240,7 +317,15 @@ export default function PrayerScreen() {
         )}
       </SulyCard>
 
-      {alertNotice ? <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: 21 }}>{alertNotice}</Text> : null}
+      {alertNotice || toneWarning ? (
+        <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: 21 }}>
+          {alertNotice ||
+            pick(
+              "صوت الأذان المختار غير محمّل على الجهاز، سيُسمع المؤذن الأول حتى تحمّله.",
+              "The selected adhan voice is not saved on this device, so the first muezzin plays until you download it.",
+            )}
+        </Text>
+      ) : null}
 
       <SulyCard style={{ backgroundColor: colors.card }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>

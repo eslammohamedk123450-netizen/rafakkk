@@ -4,7 +4,8 @@ import type { AdhanSoundId } from "@/lib/app-store";
 import { buildPrayerScheduleDays } from "@/lib/prayer/dates";
 import type { AppStore } from "@/lib/app-store";
 import { scheduleNativeAdhanTest } from "@/lib/adhan-native";
-import { adhanChannelId, adhanSoundFile, prepareNotificationChannel, reschedulePrayerNotifications } from "@/lib/notifications";
+import { adhanChannelId, prepareNotificationChannel, reschedulePrayerNotifications } from "@/lib/notifications";
+import { resolveAdhanForScheduling } from "@/lib/adhan-tones";
 
 export const ADHAN_TEST_DELAY_SECONDS = 20;
 
@@ -40,13 +41,15 @@ export async function readScheduledAdhan(now = Date.now()): Promise<ScheduledAdh
 export async function scheduleAdhanTest(sound: AdhanSoundId, title: string, body: string, loud?: boolean) {
   if (Platform.OS !== "android") return false;
   await prepareNotificationChannel();
-  if (scheduleNativeAdhanTest(adhanSoundFile(sound), adhanChannelId(sound, loud), title, body, loud !== false, ADHAN_TEST_DELAY_SECONDS)) return true;
+  // الصوت المحمّل يُشغَّل من ملفه على الجهاز؛ غير المحمّل يرجع للمؤذن الأول المضمّن.
+  const resolved = await resolveAdhanForScheduling(sound);
+  if (scheduleNativeAdhanTest(resolved.file, adhanChannelId(resolved.id, loud), title, body, loud !== false, ADHAN_TEST_DELAY_SECONDS, resolved.path)) return true;
   await Notifications.scheduleNotificationAsync({
-    content: { title, body, sound: adhanSoundFile(sound), data: { kind: "suly-adhan-test" } },
+    content: { title, body, sound: resolved.file, data: { kind: "suly-adhan-test" } },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds: ADHAN_TEST_DELAY_SECONDS,
-      channelId: adhanChannelId(sound, loud),
+      channelId: adhanChannelId(resolved.id, loud),
     },
   });
   return true;

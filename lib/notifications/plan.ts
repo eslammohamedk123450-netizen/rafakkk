@@ -51,6 +51,8 @@ export type PlannedAlert = {
   body: string;
   channelId: string;
   sound: string | false;
+  /** مسار ملف محمّل على الجهاز (لأصوات الأذان غير المضمّنة)؛ فارغ للأصوات المضمّنة. */
+  soundPath?: string | null;
 };
 
 /**

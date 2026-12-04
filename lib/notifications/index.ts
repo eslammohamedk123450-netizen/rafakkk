@@ -3,6 +3,7 @@ import * as Notifications from "expo-notifications";
 import type { AdhanSoundId, PrayerId } from "@/lib/app-store";
 import type { DailyPrayerTimes } from "@/lib/prayer/calculations";
 import { cancelNativeAdhans, scheduleNativeAdhans } from "@/lib/adhan-native";
+import { resolveAdhanForScheduling } from "@/lib/adhan-tones";
 import { PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { ADHAN_CHANNEL_IDS, ADHAN_LOUD_CHANNEL_IDS, ADHAN_SOUND_FILES, PRAYER_BEFORE_CHANNEL_IDS, PRAYER_BEFORE_SOUND_FILES, adhanChannelFor, planPrayerAlerts } from "@/lib/notifications/plan";
 
@@ -64,7 +65,9 @@ export async function prepareNotificationChannel() {
         name: ["الأذان العالي - المؤذن الأول", "الأذان العالي - المؤذن الثاني", "الأذان العالي - المؤذن الثالث"][index],
         importance: Notifications.AndroidImportance.MAX,
         vibrationPattern: [0, 300, 150, 300],
-        sound: ADHAN_SOUND_FILES[id],
+        // قناة الإشعار لا تقبل ملفًا محمّلًا على الجهاز، فصوتها دائمًا المؤذن الأول المضمّن؛
+        // الأصوات المحمّلة يشغّلها المسار الأصلي من ملفها مباشرة.
+        sound: ADHAN_SOUND_FILES.adhan_1,
         audioAttributes: {
           usage: Notifications.AndroidAudioUsage.ALARM,
           contentType: Notifications.AndroidAudioContentType.MUSIC,
@@ -78,7 +81,7 @@ export async function prepareNotificationChannel() {
         name: ["الأذان - المؤذن الأول", "الأذان - المؤذن الثاني", "الأذان - المؤذن الثالث"][index],
         importance: Notifications.AndroidImportance.HIGH,
         vibrationPattern: [0, 180, 120, 180],
-        sound: ADHAN_SOUND_FILES[id],
+        sound: ADHAN_SOUND_FILES.adhan_1,
       }),
     ),
   ]);
@@ -110,7 +113,14 @@ export async function reschedulePrayerNotifications(
   if (!permission.granted) { cancelNativeAdhans(); return; }
 
   await prepareNotificationChannel();
-  const planned = planPrayerAlerts(days, preferences, globalPreferences, prayerLogs, Date.now());
+  // الصوت الفعلي للجدولة: المختار إن كان مضمّنًا أو محمّلًا على الجهاز، وإلا الافتراضي.
+  const adhan = await resolveAdhanForScheduling(globalPreferences.adhanSound ?? "adhan_1");
+  const planned = planPrayerAlerts(days, preferences, { ...globalPreferences, adhanSound: adhan.id }, prayerLogs, Date.now());
+  if (adhan.path) {
+    for (const alert of planned) {
+      if (alert.phase === "time" && alert.sound !== false) alert.soundPath = adhan.path;
+    }
+  }
   // الأذان في وقته تتولاه الخدمة الأصلية إن وُجدت (يكتمل ولا يتوقف بسحب الستارة)، وإلا يبقى إشعار القناة.
   const handledNatively = scheduleNativeAdhans(planned, globalPreferences.adhanLoud !== false);
   const schedules: Promise<string>[] = planned.filter((alert) => !handledNatively.has(alert)).map((alert) => Notifications.scheduleNotificationAsync({

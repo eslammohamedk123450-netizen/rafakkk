@@ -58,7 +58,10 @@ describe("تنبيهات الصلاة والأذان", () => {
     }
     expect(notifications).toContain("adhanChannelFor(selectedSound, globalPreferences.adhanLoud)");
     expect(notifications).toContain("globalPreferences.adhanSound");
-    expect(notifications).toContain('sound: ADHAN_SOUND_FILES[id]');
+    // قنوات التنبيه لا تقرأ إلا ملفات مضمّنة في الحزمة، فتوحّد الصوت الافتراضي دائمًا.
+    expect(notifications).not.toContain('sound: ADHAN_SOUND_FILES[id]');
+    expect(notifications.match(/sound: ADHAN_SOUND_FILES\.adhan_1/g)?.length).toBe(2);
+    expect(notifications).toContain('sound: ADHAN_SOUND_FILES.adhan_1');
     expect(notifications).toContain('"suly-prayer-before"');
     expect(notifications).toContain("AndroidImportance.HIGH");
     expect(notifications).toContain('"suly-prayer-silent"');
@@ -100,12 +103,14 @@ describe("تنبيهات الصلاة والأذان", () => {
     expect(activated.notificationPrefsVersion).toBe(2);
   });
 
-  it("يتحقق من أسماء ملفات الصوت دون رموز أو مسافات", () => {
+  it("يضمّن الصوت الافتراضي فقط ويترك الباقي للتحميل عند الطلب", () => {
     const files = ["adhan_1.mp3", "adhan_2.m4a", "adhan_3.mp3"];
     for (const file of files) {
       expect(file).toMatch(/^[a-z0-9_]+\.(mp3|m4a)$/);
-      expect(appConfig).toContain(`./assets/sounds/${file}`);
     }
+    expect(appConfig).toContain("./assets/sounds/adhan_1.mp3");
+    expect(appConfig).not.toContain("./assets/sounds/adhan_2.m4a");
+    expect(appConfig).not.toContain("./assets/sounds/adhan_3.mp3");
   });
 
   it("يعرض أسماء الأصوات والنصوص العربية المطلوبة", () => {

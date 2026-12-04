@@ -34,6 +34,7 @@ export function toNativeAlerts(planned: PlannedAlert[], labels: NativeLabels, lo
       body: alert.body,
       endedBody: labels.ended,
       sound: alert.sound as string,
+      soundPath: alert.soundPath ?? "",
       fallbackChannelId: alert.channelId,
       volumePercent: loud ? NATIVE_LOUD_VOLUME_PERCENT : 0,
       remindMinutes: NATIVE_REMIND_MINUTES,

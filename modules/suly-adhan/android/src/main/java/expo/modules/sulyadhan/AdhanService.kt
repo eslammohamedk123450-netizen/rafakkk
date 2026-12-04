@@ -12,6 +12,7 @@ import android.media.MediaPlayer
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
+import java.io.File
 
 /**
  * خدمة أمامية تشغّل ملف الأذان كاملًا مرة واحدة ثم تنتهي وحدها.
@@ -59,9 +60,6 @@ class AdhanService : Service() {
   }
 
   private fun startPlayback(a: AdhanAlarm): Boolean {
-    val resName = a.sound.substringBeforeLast('.')
-    val resId = resources.getIdentifier(resName, "raw", packageName)
-    if (resId == 0) return false
     // volumePercent > 0 يعني «أذان عالٍ»: مجرى المنبّه مع رفع الصوت. غير ذلك يتبع الأذان صوت الوسائط في الهاتف.
     val loud = a.volumePercent > 0
     val usage = if (loud) AudioAttributes.USAGE_ALARM else AudioAttributes.USAGE_MEDIA
@@ -73,13 +71,35 @@ class AdhanService : Service() {
     val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
     raiseVolume(am, a.volumePercent)
     requestFocus(am, attrs, stream)
-    val mp = MediaPlayer.create(this, resId, attrs, AudioManager.AUDIO_SESSION_ID_GENERATE) ?: return false
+    val mp = buildPlayer(a, attrs) ?: return false
     mp.setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
     mp.setOnCompletionListener { endNow(true) }
     mp.setOnErrorListener { _, _, _ -> endNow(true); true }
     player = mp
     mp.start()
     return true
+  }
+
+  /** يبني المشغّل: الملف المحمّل على الجهاز أولًا، ثم المورد المضمّن، ثم المؤذن الأول الافتراضي. */
+  private fun buildPlayer(a: AdhanAlarm, attrs: AudioAttributes): MediaPlayer? {
+    // المسار يصل من جافاسكربت بصيغة file://، و MediaPlayer يقبل المسار المجرد.
+    val path = a.soundPath.removePrefix("file://")
+    if (path.isNotEmpty() && File(path).isFile) {
+      try {
+        return MediaPlayer().apply {
+          setDataSource(path)
+          setAudioAttributes(attrs)
+          prepare()
+        }
+      } catch (e: Exception) {
+        // ملف تالف أو غير مقروء: نكمل إلى المورد المضمّن.
+      }
+    }
+    var resId = resources.getIdentifier(a.sound.substringBeforeLast('.'), "raw", packageName)
+    // صوت غير مضمّن في الحزمة (صوت محمّل فقد ملفه): نرجع إلى الافتراضي حتى لا يفوت الأذان.
+    if (resId == 0) resId = resources.getIdentifier("adhan_1", "raw", packageName)
+    if (resId == 0) return null
+    return MediaPlayer.create(this, resId, attrs, AudioManager.AUDIO_SESSION_ID_GENERATE)
   }
 
   /** يرفع صوت المنبّه إلى الحد المطلوب إن كان أقل، ويعيد القيمة السابقة عند الانتهاء. */

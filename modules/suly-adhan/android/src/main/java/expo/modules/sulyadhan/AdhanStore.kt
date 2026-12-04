@@ -22,6 +22,8 @@ data class AdhanAlarm(
   val labelLog: String,
   val labelReplay: String,
   val labelRemind: String,
+  /** مسار ملف محمّل على الجهاز (لأصوات الأذان غير المضمّنة)؛ فارغ للأصوات المضمّنة. */
+  val soundPath: String = "",
 ) {
   /** رقم الإشعار ثابت لكل أذان، وإشعار التذكير يستبدل إشعار الأذان نفسه. */
   val notificationId: Int
@@ -36,6 +38,7 @@ data class AdhanAlarm(
     .put("remindMinutes", remindMinutes).put("labelStop", labelStop)
     .put("labelStopRemind", labelStopRemind).put("labelLog", labelLog)
     .put("labelReplay", labelReplay).put("labelRemind", labelRemind)
+    .put("soundPath", soundPath)
 
   companion object {
     fun fromJson(o: JSONObject) = AdhanAlarm(
@@ -55,6 +58,7 @@ data class AdhanAlarm(
       labelLog = o.optString("labelLog", "Log prayer"),
       labelReplay = o.optString("labelReplay", "Replay"),
       labelRemind = o.optString("labelRemind", "Remind me"),
+      soundPath = o.optString("soundPath"),
     )
   }
 }

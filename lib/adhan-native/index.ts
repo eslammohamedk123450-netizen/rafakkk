@@ -60,7 +60,7 @@ export function cancelNativeAdhans() {
 }
 
 /** تجربة الأذان عبر الخدمة الأصلية بعد ثوانٍ. يعيد false إن لم تتوفر. */
-export function scheduleNativeAdhanTest(sound: string, channelId: string, title: string, body: string, loud: boolean, seconds: number) {
+export function scheduleNativeAdhanTest(sound: string, channelId: string, title: string, body: string, loud: boolean, seconds: number, soundPath?: string | null) {
   const mod = native();
   if (!mod) return false;
   try {
@@ -74,6 +74,7 @@ export function scheduleNativeAdhanTest(sound: string, channelId: string, title:
       body,
       endedBody: l.ended,
       sound,
+      soundPath: soundPath ?? "",
       fallbackChannelId: channelId,
       volumePercent: loud ? NATIVE_LOUD_VOLUME_PERCENT : 0,
       remindMinutes: NATIVE_REMIND_MINUTES,

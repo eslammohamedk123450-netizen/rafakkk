@@ -125,10 +125,10 @@ const config: ExpoConfig = {
         // أيقونة الإشعار الصغيرة: شعار رفيق أبيض على خلفية شفافة (أندرويد يرفض الأيقونة الملونة ويعرضها مربعًا).
         icon: "./assets/images/notification-icon.png",
         color: "#188D7F",
+        // الأصوات المضمّنة: الافتراضي فقط + أصوات «قبل الصلاة». المؤذن الثاني والثالث
+        // يُحمَّلان عند الطلب (lib/adhan-tones.ts) ويشغّلهما المسار الأصلي من ملفهما.
         sounds: [
           "./assets/sounds/adhan_1.mp3",
-          "./assets/sounds/adhan_2.m4a",
-          "./assets/sounds/adhan_3.mp3",
           "./assets/sounds/prayer_before_fajr.mp3",
           "./assets/sounds/prayer_before_dhuhr.mp3",
           "./assets/sounds/prayer_before_asr.mp3",
