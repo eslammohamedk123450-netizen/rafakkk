@@ -179,11 +179,6 @@ const config: ExpoConfig = {
         android: {
           buildArchs: ["armeabi-v7a", "arm64-v8a"],
           minSdkVersion: 24,
-          // R8 وتقليص الموارد: لا يُفعّلان في البناء العادي، بل في بناء تجريبي
-          // (SULY_MINIFY=1) يُختبر على الهاتف قبل أن يصبح الافتراضي.
-          ...(process.env.SULY_MINIFY === "1"
-            ? { enableMinifyInReleaseBuilds: true, enableShrinkResourcesInReleaseBuilds: true }
-            : {}),
         },
       },
     ],
