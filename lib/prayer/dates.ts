@@ -1,5 +1,5 @@
 import { localDateKey } from "@/lib/app-store";
-import { calculatePrayerTimes } from "@/lib/prayer/calculations";
+import { calculatePrayerTimes, type PrayerOffsets } from "@/lib/prayer/calculations";
 
 export function dateKeyInZone(date: Date, timeZone?: string) {
   return localDateKey(date, timeZone);
@@ -30,6 +30,7 @@ export function buildPrayerScheduleDays(
   asrSchool: "shafi" | "hanafi",
   count = 8,
   from = new Date(),
+  offsets?: PrayerOffsets | null,
 ) {
   return nextPrayerDates(from, location.timeZone, count).map(({ key, date }) => ({
     dateKey: key,
@@ -38,6 +39,6 @@ export function buildPrayerScheduleDays(
   }));
 
   function calculateFor(date: Date) {
-    return calculatePrayerTimes(location.latitude, location.longitude, date, method, asrSchool);
+    return calculatePrayerTimes(location.latitude, location.longitude, date, method, asrSchool, offsets);
   }
 }

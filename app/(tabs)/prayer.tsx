@@ -118,8 +118,8 @@ export default function PrayerScreen() {
 
   const log = store.prayerLogs[selectedDay] ?? {};
   const completedCount = Object.values(log).filter((value) => value === "completed").length;
-  const times = useMemo(() => store.location ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(selectedDay), store.calculationMethod, store.asrSchool) : null, [store.location, store.calculationMethod, store.asrSchool, selectedDay]);
-  const todayTimes = useMemo(() => store.location ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(todayKey), store.calculationMethod, store.asrSchool) : null, [store.location, store.calculationMethod, store.asrSchool, todayKey]);
+  const times = useMemo(() => store.location ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(selectedDay), store.calculationMethod, store.asrSchool, store.prayerOffsets) : null, [store.location, store.calculationMethod, store.asrSchool, store.prayerOffsets, selectedDay]);
+  const todayTimes = useMemo(() => store.location ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(todayKey), store.calculationMethod, store.asrSchool, store.prayerOffsets) : null, [store.location, store.calculationMethod, store.asrSchool, store.prayerOffsets, todayKey]);
   const nextPrayer = useMemo(() => {
     if (!store.location || !todayTimes) return null;
     const next = PRAYER_IDS
@@ -127,9 +127,9 @@ export default function PrayerScreen() {
       .filter((item) => item.time.getTime() > Date.now())
       .sort((a, b) => a.time.getTime() - b.time.getTime())[0];
     if (next) return next;
-    const tomorrow = calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(shiftDateKey(todayKey, 1)), store.calculationMethod, store.asrSchool);
+    const tomorrow = calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(shiftDateKey(todayKey, 1)), store.calculationMethod, store.asrSchool, store.prayerOffsets);
     return { id: "fajr" as PrayerId, time: tomorrow.fajr };
-  }, [store.location, store.calculationMethod, store.asrSchool, todayTimes, todayKey, boundary]);
+  }, [store.location, store.calculationMethod, store.asrSchool, store.prayerOffsets, todayTimes, todayKey, boundary]);
   // إعادة حساب الصلاة القادمة مرة واحدة عند حلول موعدها بدل كل ثانية.
   const nextTime = nextPrayer?.time.getTime() ?? null;
   useEffect(() => {

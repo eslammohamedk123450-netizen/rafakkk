@@ -10,6 +10,7 @@ import {
   openBatteryOptimizationSettings,
   openExactAlarmSettings,
   listScheduledPrayerAlerts,
+  readExactAlarmAllowed,
   readScheduledAdhan,
   rescheduleNow,
   type ScheduledAlert,
@@ -19,6 +20,7 @@ import {
 import { requestNotificationPermission } from "@/lib/notifications";
 import { enableAllPrayerAlerts, enabledPrayerCount } from "@/lib/notifications/enable-all";
 import { PRAYER_LABELS } from "@/lib/prayer/calculations";
+import { pick } from "@/lib/i18n/localize";
 import {
   EMPTY_ACK,
   autoRowState,
@@ -66,11 +68,13 @@ export function AdhanGuaranteeCard() {
   const [ack, setAck] = useState<GuideAck>(EMPTY_ACK);
   const [alerts, setAlerts] = useState<ScheduledAlert[]>([]);
   const [showList, setShowList] = useState(false);
+  const [exactAllowed, setExactAllowed] = useState<boolean | null>(null);
 
   const refresh = useCallback(async () => {
     setLocation(await readLocationGranted());
     setNotifications(await readNotificationsGranted());
     setAck(await readGuideAck());
+    setExactAllowed(readExactAlarmAllowed());
     try { setInfo(await readScheduledAdhan()); setAlerts(await listScheduledPrayerAlerts()); } catch { setInfo(null); setAlerts([]); }
   }, []);
   useEffect(() => { void refresh(); }, [refresh, store.notificationPrefs, store.location?.latitude]);
@@ -140,6 +144,12 @@ export function AdhanGuaranteeCard() {
       <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "800", textAlign: startAlign() }}>{t("adhanGuard.title")}</Text>
       <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(22), fontSize: fs(13) }}>{t("adhanGuard.intro")}</Text>
       <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: fs(13), fontWeight: "700" }}>{status}</Text>
+      {exactAllowed === false ? (
+        <View style={{ gap: 6, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
+          <Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: fs(21), fontSize: fs(13), fontWeight: "700" }}>{pick("المنبهات الدقيقة غير مسموحة على هذا الهاتف، وقد يتأخر الأذان دقائق عن وقته. اسمح بها من الزر التالي.", "Exact alarms are not allowed on this phone, so the adhan can start minutes late. Allow them from the button below.")}</Text>
+          <SulyButton title={pick("السماح بالمنبهات الدقيقة", "Allow exact alarms")} onPress={() => void openExactAlarmSettings()} />
+        </View>
+      ) : null}
 
       <View style={{ gap: 4, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
         <Text style={{ color: colors.text, fontWeight: "800", fontSize: fs(15), textAlign: startAlign() }}>{t("adhanGuard.diag.title")}</Text>

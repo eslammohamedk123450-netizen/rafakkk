@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { calculatePrayerTimes, formatPrayerCountdown, formatPrayerTime, getNextPrayer } from "../lib/prayer/calculations";
+import { applyPrayerOffsets, calculatePrayerTimes, formatPrayerCountdown, formatPrayerTime, getNextPrayer, MAX_PRAYER_OFFSET_MINUTES, normalizePrayerOffsets } from "../lib/prayer/calculations";
+import { planPrayerAlerts } from "../lib/notifications/plan";
 
 describe("local prayer-time calculations", () => {
   const date = new Date(Date.UTC(2026, 9, 22, 12));
@@ -46,5 +47,47 @@ describe("English mode clock", () => {
       setCurrentLang("ar");
     }
     expect(formatPrayerTime(d, "Africa/Cairo")).toMatch(/[٠-٩]/);
+  });
+});
+
+describe("manual minute offsets per prayer", () => {
+  const cairo = { latitude: 30.0444, longitude: 31.2357 };
+  const date = new Date(Date.UTC(2026, 11, 20, 12));
+  const base = calculatePrayerTimes(cairo.latitude, cairo.longitude, date, "Egyptian", "shafi");
+
+  it("leaves every instant untouched when the offsets are zero or missing", () => {
+    const zero = calculatePrayerTimes(cairo.latitude, cairo.longitude, date, "Egyptian", "shafi", { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 });
+    const missing = calculatePrayerTimes(cairo.latitude, cairo.longitude, date, "Egyptian", "shafi", null);
+    for (const id of ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const) {
+      expect(zero[id].getTime()).toBe(base[id].getTime());
+      expect(missing[id].getTime()).toBe(base[id].getTime());
+    }
+  });
+
+  it("shifts each prayer by exactly its own minutes, later and earlier", () => {
+    const shifted = applyPrayerOffsets(base, { fajr: 3, dhuhr: -2, asr: 1, maghrib: 0, isha: -5 });
+    expect(shifted.fajr.getTime()).toBe(base.fajr.getTime() + 3 * 60_000);
+    expect(shifted.dhuhr.getTime()).toBe(base.dhuhr.getTime() - 2 * 60_000);
+    expect(shifted.asr.getTime()).toBe(base.asr.getTime() + 60_000);
+    expect(shifted.maghrib.getTime()).toBe(base.maghrib.getTime());
+    expect(shifted.isha.getTime()).toBe(base.isha.getTime() - 5 * 60_000);
+  });
+
+  it("clamps out-of-range values and ignores junk", () => {
+    const normalized = normalizePrayerOffsets({ fajr: 999, dhuhr: -999, asr: 2.6, maghrib: Number.NaN, isha: undefined } as never);
+    expect(normalized.fajr).toBe(MAX_PRAYER_OFFSET_MINUTES);
+    expect(normalized.dhuhr).toBe(-MAX_PRAYER_OFFSET_MINUTES);
+    expect(normalized.asr).toBe(3);
+    expect(normalized.maghrib).toBe(0);
+    expect(normalized.isha).toBe(0);
+  });
+
+  it("carries the shifted time into the scheduled adhan itself", () => {
+    const shifted = calculatePrayerTimes(cairo.latitude, cairo.longitude, date, "Egyptian", "shafi", { maghrib: 3 });
+    const prefs = Object.fromEntries((["fajr", "dhuhr", "asr", "maghrib", "isha"] as const).map((id) => [id, { enabled: true, atTime: true, beforeMinutes: 0, followupMinutes: 0, silent: false }])) as never;
+    const plan = planPrayerAlerts([{ dateKey: "2026-12-20", times: shifted }], prefs, { beforeMinutes: 0, adhanMode: "adhan", adhanSound: "adhan_1" }, {}, 0);
+    const adhan = plan.find((alert) => alert.prayerId === "maghrib" && alert.phase === "time")!;
+    expect(adhan.at.getTime()).toBe(shifted.maghrib.getTime() - 12_000);
+    expect(adhan.at.getTime()).toBe(base.maghrib.getTime() + 3 * 60_000 - 12_000);
   });
 });

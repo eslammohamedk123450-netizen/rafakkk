@@ -1,5 +1,5 @@
 // بيانات ودجت الصلاة التالية على شاشة أندرويد الرئيسية. دوال نقية بلا واجهة حتى تُختبر وحدها.
-import { calculatePrayerTimes, PRAYER_LABELS } from "../prayer/calculations";
+import { calculatePrayerTimes, PRAYER_LABELS, type PrayerOffsets } from "../prayer/calculations";
 import { translate, type Lang } from "../i18n/core";
 import type { UiKey } from "../i18n/ui-ar";
 import type { PrayerId } from "@/lib/app-store";
@@ -9,6 +9,7 @@ export type WidgetSettings = {
   location: WidgetLocation | null;
   calculationMethod: string;
   asrSchool: "shafi" | "hanafi";
+  prayerOffsets?: PrayerOffsets | null;
 };
 
 export type NextPrayerWidgetData =
@@ -70,7 +71,7 @@ export function buildNextPrayerWidgetData(settings: WidgetSettings, now: Date, l
   const todayKey = dateKeyIn(now, location.timeZone);
   // اليوم ثم الغد: بعد العشاء تكون الصلاة التالية فجر الغد.
   for (const key of [todayKey, shiftDateKey(todayKey, 1)]) {
-    const times = calculatePrayerTimes(location.latitude, location.longitude, dateFromKey(key), settings.calculationMethod, settings.asrSchool);
+    const times = calculatePrayerTimes(location.latitude, location.longitude, dateFromKey(key), settings.calculationMethod, settings.asrSchool, settings.prayerOffsets);
     for (const id of ORDER) {
       if (times[id].getTime() > now.getTime()) {
         return {
