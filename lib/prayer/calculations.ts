@@ -41,22 +41,53 @@ function getCalculationParameters(method: string, asrSchool: "shafi" | "hanafi")
 
 export type DailyPrayerTimes = Record<PrayerId, Date>;
 
+/** ضبط يدوي بالدقائق لكل صلاة: موجب يؤخر، وسالب يقدّم. */
+export type PrayerOffsets = Partial<Record<PrayerId, number>>;
+
+/** أقصى ضبط يدوي بالدقائق لكل صلاة، حماية من إدخال يفسد المواقيت. */
+export const MAX_PRAYER_OFFSET_MINUTES = 30;
+
+export const DEFAULT_PRAYER_OFFSETS: Record<PrayerId, number> = { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 };
+
+/** ينظّف الضبط المحفوظ: أرقام صحيحة داخل الحدود، وأي قيمة غير سليمة تصبح صفرًا. */
+export function normalizePrayerOffsets(offsets?: PrayerOffsets | null): Record<PrayerId, number> {
+  const normalized = { ...DEFAULT_PRAYER_OFFSETS };
+  if (!offsets) return normalized;
+  for (const id of Object.keys(normalized) as PrayerId[]) {
+    const value = offsets[id];
+    if (typeof value !== "number" || !Number.isFinite(value)) continue;
+    normalized[id] = Math.max(-MAX_PRAYER_OFFSET_MINUTES, Math.min(MAX_PRAYER_OFFSET_MINUTES, Math.round(value)));
+  }
+  return normalized;
+}
+
+/** يطبّق الضبط اليدوي على مواقيت محسوبة. */
+export function applyPrayerOffsets(times: DailyPrayerTimes, offsets?: PrayerOffsets | null): DailyPrayerTimes {
+  const normalized = normalizePrayerOffsets(offsets);
+  const shift = (id: PrayerId) => (normalized[id] ? new Date(times[id].getTime() + normalized[id] * 60_000) : times[id]);
+  return { fajr: shift("fajr"), dhuhr: shift("dhuhr"), asr: shift("asr"), maghrib: shift("maghrib"), isha: shift("isha") };
+}
+
 export function calculatePrayerTimes(
   latitude: number,
   longitude: number,
   date: Date,
   method = "Egyptian",
   asrSchool: "shafi" | "hanafi" = "shafi",
+  offsets?: PrayerOffsets | null,
 ): DailyPrayerTimes {
   const coordinates = new Coordinates(latitude, longitude);
   const times = new PrayerTimes(coordinates, date, getCalculationParameters(method, asrSchool));
-  return {
-    fajr: times.fajr,
-    dhuhr: times.dhuhr,
-    asr: times.asr,
-    maghrib: times.maghrib,
-    isha: times.isha,
-  };
+  return applyPrayerOffsets(
+    {
+      fajr: times.fajr,
+      dhuhr: times.dhuhr,
+      asr: times.asr,
+      maghrib: times.maghrib,
+      isha: times.isha,
+    },
+    offsets,
+  );
 }
 
 const clockLocale = () => (getLang() === "en" ? "en-US" : "ar-EG-u-nu-arab");

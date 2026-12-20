@@ -57,7 +57,7 @@ export default function HomeScreen() {
   const dhikrCount = Object.values(store.dhikrCounts[today] ?? {}).reduce((sum, count) => sum + count, 0);
   const totalDhikr = tasbeehCount + dhikrCount;
   const prayerTimes = store.location
-    ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(today), store.calculationMethod, store.asrSchool)
+    ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(today), store.calculationMethod, store.asrSchool, store.prayerOffsets)
     : null;
   const [now, setNow] = useState(new Date());
   useEffect(() => {
@@ -73,7 +73,7 @@ export default function HomeScreen() {
     };
   }, []);
   const nextPrayerToday = prayerTimes ? getNextPrayer(prayerTimes, now) : null;
-  const tomorrowTimes = store.location ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(shiftDateKey(today, 1)), store.calculationMethod, store.asrSchool) : null;
+  const tomorrowTimes = store.location ? calculatePrayerTimes(store.location.latitude, store.location.longitude, dateFromKey(shiftDateKey(today, 1)), store.calculationMethod, store.asrSchool, store.prayerOffsets) : null;
   const nextPrayer = nextPrayerToday ?? (tomorrowTimes ? { id: "fajr" as const, name: PRAYER_LABELS.fajr, time: tomorrowTimes.fajr } : null);
   const nextPrayerLabel = nextPrayer && !nextPrayerToday && nextPrayer.id === "fajr" ? pick("فجر بكرة", "Tomorrow's Fajr") : nextPrayer?.name;
   const remainingTimeLabel = nextPrayer ? formatPrayerCountdown(nextPrayer.time, now) : null;

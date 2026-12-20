@@ -7,7 +7,7 @@ import * as Location from "expo-location";
 import { WebAppNotice } from "@/components/web-app-notice";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { activatePrayerNotifications, useAppStore, type PrayerId } from "@/lib/app-store";
-import { CALCULATION_METHODS, PRAYER_LABELS } from "@/lib/prayer/calculations";
+import { CALCULATION_METHODS, DEFAULT_PRAYER_OFFSETS, MAX_PRAYER_OFFSET_MINUTES, normalizePrayerOffsets, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { requestLocationWithExplainer } from "@/lib/permissions/guide";
 import { AdhanGuaranteeCard } from "@/components/adhan-guarantee-card";
 import { WhatsNewModal } from "@/components/whats-new";
@@ -37,6 +37,12 @@ const MESSAGE_CATEGORIES = [
   { id: "dhikr", en: "Adhkar", label: "الأذكار" },
   { id: "encouragement", en: "Encouragement", label: "التشجيع" },
 ] as const;
+
+function prayerOffsetLabel(minutes: number) {
+  if (minutes === 0) return pick("بدون ضبط", "No change");
+  if (minutes > 0) return pick(`متأخر ${ad(minutes)} دقيقة`, `${minutes} min later`);
+  return pick(`مقدّم ${ad(Math.abs(minutes))} دقيقة`, `${Math.abs(minutes)} min earlier`);
+}
 
 const COMPANY_SITE = "https://suly.cloud";
 const TERMS_URL = "https://suly.cloud/rafeeq/terms.html";
@@ -120,6 +126,18 @@ export default function SettingsScreen() {
 
   const setPrayerPreference = (id: PrayerId, field: "enabled" | "atTime" | "silent" | "beforeMinutes" | "followupMinutes", value: boolean | number) => {
     updateStore((current) => ({ ...current, notificationPrefsVersion: 2, notificationPrefs: { ...current.notificationPrefs, prayers: { ...current.notificationPrefs.prayers, [id]: { ...current.notificationPrefs.prayers[id], [field]: value } } } }));
+  };
+
+  const setPrayerOffset = (id: PrayerId, delta: number) => {
+    updateStore((current) => {
+      const offsets = normalizePrayerOffsets(current.prayerOffsets);
+      const next = Math.max(-MAX_PRAYER_OFFSET_MINUTES, Math.min(MAX_PRAYER_OFFSET_MINUTES, offsets[id] + delta));
+      return { ...current, prayerOffsets: { ...offsets, [id]: next } };
+    });
+  };
+
+  const resetPrayerOffsets = () => {
+    updateStore((current) => ({ ...current, prayerOffsets: { ...DEFAULT_PRAYER_OFFSETS } }));
   };
 
   const toggleMasterNotifications = async () => {
@@ -236,6 +254,25 @@ export default function SettingsScreen() {
         <SulyButton title={pick("استخدام موقعي الحالي", "Use my current location")} secondary onPress={useCurrentLocation} />
         <Text style={{ color: colors.muted, fontSize: 13, textAlign: startAlign(), marginTop: 4 }}>{pick("مدن شائعة", "Common cities")}</Text>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 7 }}>{CITIES.map((city) => <TinyTag key={city.name} title={pick(city.name, city.en)} selected={store.location?.name === city.name} onPress={() => chooseCity(city)} />)}</View>
+      </SulyCard>
+
+      <SulyCard>
+        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("ضبط دقائق الأذان", "Adhan minute adjustment")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("المواقيت تُحسب بطريقة الهيئة المصرية العامة للمساحة. إن سبق أذان مسجدك أو إذاعة القرآن أذان التطبيق أو تأخر عنه، اضبط كل صلاة هنا بالدقيقة. الضبط يغيّر المواقيت والأذان والإشعارات معًا، وقيمته الافتراضية صفر.", "Times are calculated with the Egyptian General Authority of Survey method. If your mosque or Quran Radio gives the adhan earlier or later than the app, adjust each prayer here by the minute. The change applies to the times, the adhan and the notifications together, and the default is zero.")}</Text>
+        {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => {
+          const value = normalizePrayerOffsets(store.prayerOffsets)[id];
+          return (
+            <View key={id} style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 }}>
+              <Text style={{ color: colors.text, fontWeight: "700" }}>{PRAYER_LABELS[id]}</Text>
+              <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
+                <TinyTag title="−" onPress={() => setPrayerOffset(id, -1)} />
+                <Text style={{ color: value === 0 ? colors.muted : colors.gold, fontWeight: "800", minWidth: 92, textAlign: "center" }}>{prayerOffsetLabel(value)}</Text>
+                <TinyTag title="+" onPress={() => setPrayerOffset(id, 1)} />
+              </View>
+            </View>
+          );
+        })}
+        <SulyButton title={pick("إرجاع كل الصلوات إلى صفر", "Reset every prayer to zero")} secondary onPress={resetPrayerOffsets} />
       </SulyCard>
 
       <AdhanGuaranteeCard />
