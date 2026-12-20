@@ -179,7 +179,7 @@ export function ScreenHeading({
         {showBack || onBack ? <BackButton onPress={onBack} /> : null}
         <View style={{ flex: 1, minWidth: 0, alignItems: startItems() }}>
           <Text style={{ color: colors.text, fontSize: night ? 26 : 30, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{title}</Text>
-          {subtitle ? <Text style={{ color: colors.muted, fontSize: 15, marginTop: 4, textAlign: startAlign(), lineHeight: 24, fontFamily: "Amiri" }}>{subtitle}</Text> : null}
+          {subtitle ? <Text style={{ color: night ? "#C3D0E6" : colors.muted, fontSize: 15, marginTop: 4, textAlign: startAlign(), lineHeight: 24, fontFamily: "Amiri", textShadowColor: "rgba(3,7,16,0.9)", textShadowRadius: 6 }}>{subtitle}</Text> : null}
         </View>
       </View>
       {action}
@@ -187,9 +187,12 @@ export function ScreenHeading({
   );
   if (night) {
     return (
-      <View style={{ marginHorizontal: -18, marginTop: -8, marginBottom: 2, borderBottomLeftRadius: 26, borderBottomRightRadius: 26, overflow: "hidden" }}>
-        <NightSky height={132} />
-        <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center", paddingHorizontal: 18, paddingTop: 6, paddingBottom: 14, gap: 10 }}>{inner}</View>
+      <View style={{ marginHorizontal: -18, marginTop: -8, marginBottom: 2, borderBottomLeftRadius: 26, borderBottomRightRadius: 26, overflow: "hidden", backgroundColor: NIGHT_BACKGROUND, minHeight: 132 }}>
+        {/* الرسمة خلفية بعيدة: مُخفَّفة ومزاحة لتحت، والنص فوقها بتباين كامل */}
+        <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: 40, bottom: 0, opacity: 0.42 }}>
+          <NightSky height={96} />
+        </View>
+        <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center", paddingHorizontal: 18, paddingTop: 8, paddingBottom: 12, gap: 10 }}>{inner}</View>
       </View>
     );
   }
