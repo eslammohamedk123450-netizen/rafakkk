@@ -4,7 +4,8 @@ import { useRouter } from "expo-router";
 import { Linking, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Location from "expo-location";
-import { WebAppNotice } from "@/components/web-app-notice";
+import { APK_ABI_NOTE, APK_ARM64_URL, APK_DOWNLOAD_URL, APK_LIGHT_LABEL, APK_UNIVERSAL_LABEL } from "@/components/web-app-notice";
+import { PwaInstallButton } from "@/components/pwa-install-button";
 import { AppScreen, ScreenHeading, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { activatePrayerNotifications, useAppStore, type PrayerId } from "@/lib/app-store";
 import { CALCULATION_METHODS, PRAYER_LABELS } from "@/lib/prayer/calculations";
@@ -219,7 +220,6 @@ export default function SettingsScreen() {
   return (
     <AppScreen noBottomSpace floatingBackOnPress={null}>
       <ScreenHeading title={t("settings.title")} subtitle={t("settings.subtitle")} showBack />
-      <WebAppNotice />
       {notice ? <View style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12 }}><Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: 21 }}>{notice}</Text></View> : null}
 
       <SulyCard>
@@ -367,6 +367,27 @@ export default function SettingsScreen() {
         <SulyButton title={pick("الشروط والأحكام", "Terms and conditions")} secondary onPress={() => openLink(TERMS_URL)} />
         <SulyButton title={pick("سياسة الخصوصية", "Privacy policy")} secondary onPress={() => openLink(PRIVACY_URL)} />
       </SulyCard>
+
+      {Platform.OS === "web" ? (
+        <SulyCard>
+          <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
+            <MaterialCommunityIcons name="android" size={22} color={colors.gold} />
+            <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("تنزيل تطبيق أندرويد", "Download the Android app")}</Text>
+          </View>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("الأذان وتنبيهات الصلاة والمنبه تعمل في تطبيق أندرويد فقط. حمّل النسخة المناسبة لهاتفك.", "The adhan, prayer alerts and alarm work only in the Android app. Download the build that fits your phone.")}</Text>
+          {APK_ARM64_URL ? (
+            <SulyButton title={APK_LIGHT_LABEL} onPress={() => openLink(APK_ARM64_URL)} />
+          ) : null}
+          {APK_DOWNLOAD_URL ? (
+            <SulyButton title={APK_UNIVERSAL_LABEL} secondary onPress={() => openLink(APK_DOWNLOAD_URL)} />
+          ) : null}
+          <Text style={{ color: colors.muted, fontSize: 11.5, lineHeight: 18, textAlign: startAlign() }}>{APK_ABI_NOTE}</Text>
+          <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 8 }}>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("أو ثبّت نسخة الويب على الشاشة الرئيسية للوصول السريع بدون تنزيل.", "Or install the web version on your home screen for quick access without downloading.")}</Text>
+            <PwaInstallButton />
+          </View>
+        </SulyCard>
+      ) : null}
 
       <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>{pick("رقم الإصدار", "Version")}: {appVersion}</Text>
       <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>{pick("رقم النسخة", "Build")}: {buildSha || pick("غير متاح", "Not available")}</Text>

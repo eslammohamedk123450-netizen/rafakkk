@@ -3,7 +3,6 @@ import { AppState, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { LiveClock } from "@/components/live-clock";
-import { WebAppNotice } from "@/components/web-app-notice";
 import { AppScreen, SectionTitle, SulyButton, SulyCard, SulyThemeProvider, ProgressBar } from "@/components/suly-ui";
 import { NIGHT, NIGHT_PALETTE, NightSky } from "@/components/night-theme";
 import { ProgressRing } from "@/components/progress-ring";
@@ -119,8 +118,6 @@ export default function HomeScreen() {
             </Pressable>
           </View>
         </View>
-
-        <WebAppNotice />
 
         <SulyCard style={{ backgroundColor: colors.card, borderColor: colors.border, paddingVertical: 16 }}>
           <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between" }}>
