@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useRef } from "react";
 import { FlatList, Image, Modal, Pressable, Text, View, useWindowDimensions } from "react-native";
 import { useSulyTheme } from "@/components/suly-ui";
@@ -38,11 +39,11 @@ export function MushafImagesModal({ visible, page, onClose, onPage }: { visible:
           renderItem={({ item }) => (
             <View style={{ width, height: height - 70, alignItems: "center", justifyContent: "center" }}>
               <Image source={{ uri: pageImageUrl(item) }} resizeMode="contain" style={{ width, height: height - 110 }} accessibilityLabel={t("mushafImages.page", { n: item })} />
-              <Text style={{ color: "#6b5a2e", fontSize: 12 }}>{item}</Text>
+              <Text style={{ color: "#6b5a2e", fontSize: fs(12) }}>{item}</Text>
             </View>
           )}
         />
-        <Text style={{ color: colors.muted, fontSize: 11, textAlign: "center", padding: 6, backgroundColor: colors.surface }}>{t("mushafImages.online")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(11), textAlign: "center", padding: 6, backgroundColor: colors.surface }}>{t("mushafImages.online")}</Text>
       </View>
     </Modal>
   );

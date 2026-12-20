@@ -72,14 +72,14 @@ describe("تنبيهات الصلاة والأذان", () => {
     const activated = activatePrayerNotifications!(original);
 
     expect(activated.notificationPrefs.enabled).toBe(true);
-    expect(activated.notificationPrefs.beforeMinutes).toBe(10);
+    expect(activated.notificationPrefs.beforeMinutes).toBe(15);
     expect(activated.notificationPrefs.adhanMode).toBe("adhan");
     expect(activated.notificationPrefs.adhanSound).toBe("adhan_1");
     expect(activated.notificationPrefsVersion).toBe(2);
     for (const prayer of Object.values(activated.notificationPrefs.prayers) as Array<any>) {
       expect(prayer.enabled).toBe(true);
       expect(prayer.atTime).toBe(true);
-      expect(prayer.beforeMinutes).toBe(10);
+      expect(prayer.beforeMinutes).toBe(15);
       expect(prayer.silent).toBe(false);
     }
   });

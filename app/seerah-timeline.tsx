@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useRouter } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -18,11 +19,11 @@ function EventCard({ event }: { event: SeerahTimelineEvent }) {
     <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 15, gap: 9 }}>
       <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
         <View style={{ backgroundColor: colors.card, borderRadius: 10, paddingHorizontal: 9, paddingVertical: 4 }}>
-          <Text style={{ color: colors.gold, fontSize: 11.5, fontWeight: "900", fontFamily: "Amiri-Bold" }}>{event.date}</Text>
+          <Text style={{ color: colors.gold, fontSize: fs(11.5), fontWeight: "900", fontFamily: "Amiri-Bold" }}>{event.date}</Text>
         </View>
       </View>
-      <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign(), lineHeight: 28, fontFamily: "Amiri-Bold" }}>{event.title}</Text>
-      <Text style={{ color: colors.muted, fontSize: 13.5, textAlign: startAlign(), lineHeight: 24, fontFamily: "Amiri" }}>{event.description}</Text>
+      <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "900", textAlign: startAlign(), lineHeight: fs(28), fontFamily: "Amiri-Bold" }}>{event.title}</Text>
+      <Text style={{ color: colors.muted, fontSize: fs(13.5), textAlign: startAlign(), lineHeight: fs(24), fontFamily: "Amiri" }}>{event.description}</Text>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={pick("افتح درس ", "Open the lesson: ") + event.title}
@@ -31,7 +32,7 @@ function EventCard({ event }: { event: SeerahTimelineEvent }) {
       >
         <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 6 }}>
           <MaterialCommunityIcons name="book-open-page-variant-outline" size={17} color={colors.gold} />
-          <Text style={{ color: colors.gold, fontSize: 12.5, fontWeight: "800" }}>{pick("اقرأ الدرس كاملا", "Read the full lesson")}</Text>
+          <Text style={{ color: colors.gold, fontSize: fs(12.5), fontWeight: "800" }}>{pick("اقرأ الدرس كاملا", "Read the full lesson")}</Text>
           <MaterialCommunityIcons name={getLang() === "en" ? "chevron-right" : "chevron-left"} size={17} color={colors.gold} />
         </View>
       </Pressable>
@@ -62,7 +63,7 @@ export default function SeerahTimelineScreen() {
         ))}
       </ScrollView>
       <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingHorizontal: 15, paddingTop: 10, paddingBottom: 8, backgroundColor: colors.background }}>
-        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 11, lineHeight: 19 }}>
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(11), lineHeight: fs(19) }}>
           {pick("دروس تاريخية من مصادر مسماة، وفي المسائل الدينية اسأل عالمًا أو دار الإفتاء المصرية", "Historical lessons from named sources. For religious questions, ask a scholar or Egypt's Dar al-Ifta.")}
         </Text>
       </View>

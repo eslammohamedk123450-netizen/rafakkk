@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -89,10 +90,10 @@ export default function HijriCalendarScreen() {
                   <MaterialCommunityIcons name={getLang() === "en" ? "chevron-left" : "chevron-right"} size={25} color={colors.text} />
                 </Pressable>
                 <View style={{ flex: 1, alignItems: "center" }}>
-                  <Text style={{ color: colors.text, fontSize: 23, fontWeight: "900", textAlign: "center" }}>
+                  <Text style={{ color: colors.text, fontSize: fs(23), fontWeight: "900", textAlign: "center" }}>
                     {month.monthName} {toArabicDigits(month.year)} {pick("هـ", "AH")}
                   </Text>
-                  <Text style={{ color: colors.muted, fontSize: 12, marginTop: 3 }}>
+                  <Text style={{ color: colors.muted, fontSize: fs(12), marginTop: 3 }}>
                     {toArabicDigits(month.days)} {pick("يومًا", "days")}
                   </Text>
                 </View>
@@ -119,7 +120,7 @@ export default function HijriCalendarScreen() {
               <View style={{ flexDirection: rowDir(), gap: 4 }}>
                 {WEEK_DAYS.map((day, dayIndex) => (
                   <View key={day} style={{ flex: 1, minWidth: 0, alignItems: "center", paddingVertical: 6 }}>
-                    <Text style={{ color: colors.muted, fontSize: 10, fontWeight: "800" }}>{pick(day, WEEK_DAYS_EN[dayIndex])}</Text>
+                    <Text style={{ color: colors.muted, fontSize: fs(10), fontWeight: "800" }}>{pick(day, WEEK_DAYS_EN[dayIndex])}</Text>
                   </View>
                 ))}
               </View>
@@ -153,10 +154,10 @@ export default function HijriCalendarScreen() {
                           gap: 3,
                         }}
                       >
-                        <Text style={{ color: isToday ? "#17392F" : colors.text, fontSize: 15, fontWeight: "900" }}>
+                        <Text style={{ color: isToday ? "#17392F" : colors.text, fontSize: fs(15), fontWeight: "900" }}>
                           {toArabicDigits(day)}
                         </Text>
-                        <Text style={{ color: isToday ? "#17392F" : colors.muted, fontSize: 8 }}>
+                        <Text style={{ color: isToday ? "#17392F" : colors.muted, fontSize: fs(8) }}>
                           {gregorianDate ? gregorianShortDate(gregorianDate) : ""}
                         </Text>
                         {marked ? (
@@ -171,7 +172,7 @@ export default function HijriCalendarScreen() {
 
             {occasions.length > 0 ? (
               <SulyCard style={{ gap: 0 }}>
-                <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: startAlign(), marginBottom: 8 }}>
+                <Text style={{ color: colors.text, fontSize: fs(16), fontWeight: "800", textAlign: startAlign(), marginBottom: 8 }}>
                   {pick("مناسبات الشهر", "Occasions this month")}
                 </Text>
                 {occasions.map((occasion, index) => (
@@ -187,12 +188,12 @@ export default function HijriCalendarScreen() {
                     }}
                   >
                     <View style={{ alignItems: "flex-start", gap: 3 }}>
-                      <Text style={{ color: colors.text, fontSize: 13, fontWeight: "700" }}>
+                      <Text style={{ color: colors.text, fontSize: fs(13), fontWeight: "700" }}>
                         {occasion.title}
                       </Text>
-                      <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "700" }}>{pick("تقريبي", "Approximate")}</Text>
+                      <Text style={{ color: colors.gold, fontSize: fs(11), fontWeight: "700" }}>{pick("تقريبي", "Approximate")}</Text>
                     </View>
-                    <Text style={{ color: colors.muted, fontSize: 13 }}>
+                    <Text style={{ color: colors.muted, fontSize: fs(13) }}>
                       {occasion.endDay
                         ? pick("من ", "From ") + toArabicDigits(occasion.day) + pick(" إلى ", " to ") + toArabicDigits(occasion.endDay)
                         : toArabicDigits(occasion.day)}
@@ -205,14 +206,14 @@ export default function HijriCalendarScreen() {
         ) : (
           <SulyCard style={{ alignItems: "center", paddingVertical: 28 }}>
             <MaterialCommunityIcons name="calendar-alert-outline" size={38} color={colors.gold} />
-            <Text style={{ color: colors.text, fontSize: 17, fontWeight: "800", textAlign: "center", marginTop: 10 }}>
+            <Text style={{ color: colors.text, fontSize: fs(17), fontWeight: "800", textAlign: "center", marginTop: 10 }}>
               {pick("التاريخ خارج النطاق المدعوم", "Date outside the supported range")}
             </Text>
           </SulyCard>
         )}
 
         {todayHijri ? (
-          <Text style={{ color: colors.muted, textAlign: "center", fontSize: 12 }}>
+          <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(12) }}>
             {pick("تاريخ اليوم", "Today's date")}: {formatHijriDate(todayHijri)}
           </Text>
         ) : null}
@@ -220,7 +221,7 @@ export default function HijriCalendarScreen() {
       <FloatingBackButton visible={floating.visible} />
 
       <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.background }}>
-        <Text style={{ color: colors.muted, fontSize: 11, textAlign: "center", lineHeight: 18 }}>
+        <Text style={{ color: colors.muted, fontSize: fs(11), textAlign: "center", lineHeight: fs(18) }}>
           {pick("الحساب على تقويم أم القرى، وقد يختلف يومًا عن الرؤية في بلدك", "Calculated on the Umm al-Qura calendar; it may differ by a day from moon sighting in your country")}
         </Text>
       </View>

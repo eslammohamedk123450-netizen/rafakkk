@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { AppScreen, ScreenHeading, SectionTitle, SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
@@ -55,9 +56,9 @@ export default function JournalScreen() {
     <SulyCard key={entry.id} style={{ gap: 8 }}>
       <View style={{ flexDirection: rowDir(), justifyContent: "space-between" }}>
         <Text style={{ color: colors.gold, fontWeight: "800" }}>{t(`journal.kind.${entry.kind}` as UiKey)}</Text>
-        <Text style={{ color: colors.muted, fontSize: 12 }}>{dateLabel(entry)}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(12) }}>{dateLabel(entry)}</Text>
       </View>
-      <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 16, lineHeight: 26, fontFamily: "Amiri" }}>{entry.text}</Text>
+      <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(16), lineHeight: fs(26), fontFamily: "Amiri" }}>{entry.text}</Text>
       {withActions ? (
         <View style={{ flexDirection: rowDir(), gap: 8, flexWrap: "wrap" }}>
           {entry.kind === "dua" ? (
@@ -79,27 +80,27 @@ export default function JournalScreen() {
       <ScreenHeading showBack title={t("journal.title")} subtitle={t("journal.subtitle")} />
       <View style={{ gap: 14 }}>
         <SulyCard style={{ gap: 8 }}>
-          <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "800", fontSize: 15 }}>{t("journal.lesson.title")}</Text>
-          <Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: 26, fontFamily: "Amiri", fontSize: 15 }}>{t("journal.lesson.body")}</Text>
+          <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "800", fontSize: fs(15) }}>{t("journal.lesson.title")}</Text>
+          <Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: fs(26), fontFamily: "Amiri", fontSize: fs(15) }}>{t("journal.lesson.body")}</Text>
           {ayah1 ? (
             <>
-              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{t("journal.lesson.ayah1")}</Text>
-              <Text style={{ color: colors.text, textAlign: "right", writingDirection: "rtl", lineHeight: 32, fontFamily: "Amiri", fontSize: 18 }}>{ayah1.text}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{t("journal.lesson.ayah1")}</Text>
+              <Text style={{ color: colors.text, textAlign: "right", writingDirection: "rtl", lineHeight: fs(32), fontFamily: "Amiri", fontSize: fs(18) }}>{ayah1.text}</Text>
             </>
           ) : null}
           {ayah2 ? (
             <>
-              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{t("journal.lesson.ayah2")}</Text>
-              <Text style={{ color: colors.text, textAlign: "right", writingDirection: "rtl", lineHeight: 32, fontFamily: "Amiri", fontSize: 18 }}>{ayah2.text}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{t("journal.lesson.ayah2")}</Text>
+              <Text style={{ color: colors.text, textAlign: "right", writingDirection: "rtl", lineHeight: fs(32), fontFamily: "Amiri", fontSize: fs(18) }}>{ayah2.text}</Text>
             </>
           ) : null}
-          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{t("journal.privacy")}</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{t("journal.privacy")}</Text>
         </SulyCard>
 
         {revisit ? (
           <View style={{ gap: 6 }}>
             <SectionTitle>{t("journal.revisit.title")}</SectionTitle>
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{t("journal.revisit.hint")}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{t("journal.revisit.hint")}</Text>
             {renderEntry(revisit, false)}
           </View>
         ) : null}
@@ -136,7 +137,7 @@ export default function JournalScreen() {
           />
         </SulyCard>
 
-        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>
           {t("journal.counts", { gratitude: num(counts.gratitude), dua: num(counts.dua), answered: num(counts.answered) })}
         </Text>
         {journal.entries.length === 0 ? (

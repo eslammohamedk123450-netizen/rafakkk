@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useState } from "react";
 import Constants from "expo-constants";
 import { useRouter } from "expo-router";
@@ -174,7 +175,7 @@ export default function SettingsScreen() {
   const beforeValues = Object.values(store.notificationPrefs.prayers).map((item) => item.beforeMinutes);
   const allBeforeValuesMatch = beforeValues.length > 0 && beforeValues.every((value) => value === beforeValues[0]);
   const globalBeforeMinutes = store.notificationPrefs.beforeMinutes
-    ?? (allBeforeValuesMatch ? (beforeValues[0] > 0 ? beforeValues[0] : 10) : -1);
+    ?? (allBeforeValuesMatch ? (beforeValues[0] > 0 ? beforeValues[0] : 15) : -1);
   const silentValues = Object.values(store.notificationPrefs.prayers).map((item) => item.silent);
   const globalAdhanMode = store.notificationPrefs.adhanMode
     ?? (silentValues.every(Boolean) ? "silent" : silentValues.every((value) => !value) ? "adhan" : null);
@@ -220,11 +221,11 @@ export default function SettingsScreen() {
   return (
     <AppScreen noBottomSpace floatingBackOnPress={null}>
       <ScreenHeading title={t("settings.title")} subtitle={t("settings.subtitle")} showBack />
-      {notice ? <View style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12 }}><Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: 21 }}>{notice}</Text></View> : null}
+      {notice ? <View style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12 }}><Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: fs(21) }}>{notice}</Text></View> : null}
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{t("settings.language")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{t("settings.language.hint")}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{t("settings.language")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{t("settings.language.hint")}</Text>
         <View style={{ flexDirection: rowDir(), gap: 8 }}>
           <TinyTag title={t("settings.language.ar")} selected={lang === "ar"} onPress={() => setLang("ar")} />
           <TinyTag title={t("settings.language.en")} selected={lang === "en"} onPress={() => setLang("en")} />
@@ -232,9 +233,9 @@ export default function SettingsScreen() {
       </SulyCard>
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("الموقع ومواقيت الصلاة", "Location and prayer times")}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{pick("الموقع ومواقيت الصلاة", "Location and prayer times")}</Text>
         <SulyButton title={pick("استخدام موقعي الحالي", "Use my current location")} secondary onPress={useCurrentLocation} />
-        <Text style={{ color: colors.muted, fontSize: 13, textAlign: startAlign(), marginTop: 4 }}>{pick("مدن شائعة", "Common cities")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(13), textAlign: startAlign(), marginTop: 4 }}>{pick("مدن شائعة", "Common cities")}</Text>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 7 }}>{CITIES.map((city) => <TinyTag key={city.name} title={pick(city.name, city.en)} selected={store.location?.name === city.name} onPress={() => chooseCity(city)} />)}</View>
       </SulyCard>
 
@@ -247,14 +248,14 @@ export default function SettingsScreen() {
         accessibilityState={{ expanded: advancedOpen }}
         style={{ minHeight: 56, borderRadius: 16, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 16, flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between" }}
       >
-        <Text style={{ color: colors.text, fontSize: 17, fontWeight: "800" }}>{pick("متقدم", "Advanced")}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(17), fontWeight: "800" }}>{pick("متقدم", "Advanced")}</Text>
         <MaterialCommunityIcons name={advancedOpen ? "chevron-up" : "chevron-down"} size={24} color={colors.gold} />
       </Pressable>
 
       {advancedOpen ? (
         <View style={{ gap: 14 }}>
           <SulyCard>
-            <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("إعداد الموقع يدويًا", "Set location manually")}</Text>
+            <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{pick("إعداد الموقع يدويًا", "Set location manually")}</Text>
             <SulyInput label={pick("اسم المدينة أو الموقع", "City or location name")} value={cityName} onChangeText={setCityName} placeholder={pick("مدينتي", "My city")} />
             <View style={{ flexDirection: "row", gap: 8 }}>
               <View style={{ flex: 1 }}><SulyInput label={pick("خط العرض", "Latitude")} value={latitude} onChangeText={setLatitude} keyboardType="decimal-pad" placeholder="٣٠٫٠٤٤٤" /></View>
@@ -264,14 +265,14 @@ export default function SettingsScreen() {
           </SulyCard>
 
           <SulyCard>
-            <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("طريقة الحساب", "Calculation method")}</Text>
+            <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{pick("طريقة الحساب", "Calculation method")}</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexDirection: rowDir(), gap: 8 }}>{CALCULATION_METHODS.map((method) => <TinyTag key={method.id} title={method.label} selected={store.calculationMethod === method.id} onPress={() => updateStore({ calculationMethod: method.id })} />)}</ScrollView>
             <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "600" }}>{pick("طريقة حساب العصر", "Asr calculation method")}</Text>
             <View style={{ flexDirection: rowDir(), gap: 8 }}><TinyTag title={pick("الشافعي / المالكي / الحنبلي", "Shafi'i / Maliki / Hanbali")} selected={store.asrSchool === "shafi"} onPress={() => updateStore({ asrSchool: "shafi" })} /><TinyTag title={pick("الحنفي", "Hanafi")} selected={store.asrSchool === "hanafi"} onPress={() => updateStore({ asrSchool: "hanafi" })} /></View>
           </SulyCard>
 
           <SulyCard>
-            <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Pressable onPress={toggleGentleMessages}><Text style={{ color: store.notificationPrefs.gentleMessages ? colors.gold : colors.muted, fontWeight: "700" }}>{store.notificationPrefs.gentleMessages ? pick("مفعّلة", "On") : pick("متوقفة", "Off")}</Text></Pressable><Text style={{ color: colors.text, fontSize: 18, fontWeight: "700" }}>{pick("رسائل لطيفة", "Gentle messages")}</Text></View>
+            <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Pressable onPress={toggleGentleMessages}><Text style={{ color: store.notificationPrefs.gentleMessages ? colors.gold : colors.muted, fontWeight: "700" }}>{store.notificationPrefs.gentleMessages ? pick("مفعّلة", "On") : pick("متوقفة", "Off")}</Text></Pressable><Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700" }}>{pick("رسائل لطيفة", "Gentle messages")}</Text></View>
             <Text style={{ color: colors.muted, textAlign: startAlign() }}>{pick("رسائل عربية محلية من التطبيق، وليست أحاديث أو آيات. يمكنك اختيار تصنيفاتها والحد الأقصى وأوقات الهدوء.", "Local messages from the app, not hadith or verses. You can choose their categories, the daily maximum and quiet hours.")}</Text>
             <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 7 }}>{MESSAGE_CATEGORIES.map((item) => <TinyTag key={item.id} title={pick(item.label, item.en)} selected={store.notificationPrefs.messageCategories[item.id]} onPress={() => toggleMessageCategory(item.id)} />)}</View>
             <SulyInput label={pick("أوقات الرسائل بنظام ٢٤ ساعة، افصل بينها بفاصلة", "Message times in 24-hour format, separated by commas")} value={timesDraft} onChangeText={setTimesDraft} placeholder="٠٩:٠٠، ١٤:٠٠، ١٩:٠٠" />
@@ -281,7 +282,7 @@ export default function SettingsScreen() {
           </SulyCard>
 
           <SulyCard>
-            <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("التذكير بعد الصلاة", "Reminder after prayer")}</Text>
+            <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{pick("التذكير بعد الصلاة", "Reminder after prayer")}</Text>
             {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => {
               const prefs = store.notificationPrefs.prayers[id];
               return (
@@ -296,7 +297,7 @@ export default function SettingsScreen() {
       ) : null}
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("المظهر", "Appearance")}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{pick("المظهر", "Appearance")}</Text>
         <View style={{ flexDirection: rowDir(), gap: 8 }}><TinyTag title={pick("حسب الجهاز", "Follow device")} selected={store.theme === "system"} onPress={() => updateStore({ theme: "system" })} /><TinyTag title={pick("فاتح", "Light")} selected={store.theme === "light"} onPress={() => updateStore({ theme: "light" })} /><TinyTag title={pick("داكن", "Dark")} selected={store.theme === "dark"} onPress={() => updateStore({ theme: "dark" })} /></View>
       </SulyCard>
 
@@ -309,11 +310,11 @@ export default function SettingsScreen() {
               </Text>
             </Pressable>
           )}
-          <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700" }}>{pick("تنبيهات الصلاة", "Prayer notifications")}</Text>
+          <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700" }}>{pick("تنبيهات الصلاة", "Prayer notifications")}</Text>
         </View>
         {Platform.OS !== "web" ? (
           <>
-            <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("تُجدول التنبيهات محليًا على الهاتف. قد يؤخر أندرويد بعض التنبيهات عند تفعيل توفير البطارية.", "Notifications are scheduled locally on the phone. Android may delay some of them when battery saver is on.")}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("تُجدول التنبيهات محليًا على الهاتف. قد يؤخر أندرويد بعض التنبيهات عند تفعيل توفير البطارية.", "Notifications are scheduled locally on the phone. Android may delay some of them when battery saver is on.")}</Text>
             {!store.location ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{pick("اختر موقعًا لتفعيل الجدولة.", "Choose a location to enable scheduling.")}</Text> : null}
             <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, gap: 9 }}>
               <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700" }}>{pick("قبل الصلاة", "Before prayer")}</Text>
@@ -329,34 +330,35 @@ export default function SettingsScreen() {
                 <TinyTag title={pick("أذان", "Adhan")} selected={globalAdhanMode === "adhan"} onPress={() => setGlobalAdhanMode("adhan")} />
                 <TinyTag title={pick("صامت", "Silent")} selected={globalAdhanMode === "silent"} onPress={() => setGlobalAdhanMode("silent")} />
               </View>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{globalAdhanMode === "silent" ? pick("أذان صامت: يجيلك إشعار في وقت الصلاة من غير أي صوت. الصلاة نفسها في وقتها بالظبط.", "Silent adhan: you get a notification at prayer time with no sound. The prayer time itself stays exact.") : pick("أذان: الصوت بيشتغل في وقت الصلاة بالظبط. اختر «صامت» لو عايز إشعار من غير صوت.", "Adhan: the sound plays exactly at prayer time. Choose Silent for a notification with no sound.")}</Text>
             </View>
           </>
         ) : null}
       </SulyCard>
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("ما الجديد", "What's new")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("اعرض قائمة مميزات هذا الإصدار في أي وقت.", "See this version's feature list any time.")}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{pick("ما الجديد", "What's new")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("اعرض قائمة مميزات هذا الإصدار في أي وقت.", "See this version's feature list any time.")}</Text>
         <SulyButton title={pick("عرض ما الجديد", "Show what's new")} secondary onPress={() => setWhatsNewOpen(true)} />
       </SulyCard>
       <WhatsNewModal visible={whatsNewOpen} onClose={() => setWhatsNewOpen(false)} />
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("نسخ احتياطي واستعادة", "Backup and restore")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("احفظ تقدمك قبل حذف التطبيق واسترجعه بعد التثبيت.", "Save your progress before uninstalling and restore it after reinstalling.")}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{pick("نسخ احتياطي واستعادة", "Backup and restore")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("احفظ تقدمك قبل حذف التطبيق واسترجعه بعد التثبيت.", "Save your progress before uninstalling and restore it after reinstalling.")}</Text>
         <SulyButton title={pick("فتح النسخ الاحتياطي", "Open backup")} secondary onPress={() => router.push("/backup")} />
       </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card }}>
         <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>{pick("الأذونات والخصوصية", "Permissions and privacy")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("لا نرفع سجلات الصلاة أو الورد أو الأذكار إلى خادم.", "We do not upload your prayer, wird or adhkar records to a server.")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("يُستخدم الموقع محليًا لحساب المواقيت، ويمكنك إدارة الأذونات من إعدادات الهاتف.", "Location is used locally to calculate prayer times. You can manage permissions in the phone settings.")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("لا نرفع سجلات الصلاة أو الورد أو الأذكار إلى خادم.", "We do not upload your prayer, wird or adhkar records to a server.")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("يُستخدم الموقع محليًا لحساب المواقيت، ويمكنك إدارة الأذونات من إعدادات الهاتف.", "Location is used locally to calculate prayer times. You can manage permissions in the phone settings.")}</Text>
         {Platform.OS !== "web" ? <SulyButton title={pick("فتح إعدادات الهاتف", "Open phone settings")} secondary onPress={() => Linking.openSettings()} /> : null}
       </SulyCard>
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("الدعم والتواصل", "Support and contact")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("تطبيق رفيق الدرب — رفيقك نحو الالتزام.", "Rafeeq Al-Darb, your companion on the path of commitment.")}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{pick("الدعم والتواصل", "Support and contact")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("تطبيق رفيق الدرب — رفيقك نحو الالتزام.", "Rafeeq Al-Darb, your companion on the path of commitment.")}</Text>
         {CONTACTS.map((c) => (
           <Pressable key={c.address} accessibilityRole="link" onPress={() => openLink("mailto:" + c.address)} style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 2 }}>
             <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>{pick(c.label, c.en)}</Text>
@@ -372,25 +374,25 @@ export default function SettingsScreen() {
         <SulyCard>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
             <MaterialCommunityIcons name="android" size={22} color={colors.gold} />
-            <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("تنزيل تطبيق أندرويد", "Download the Android app")}</Text>
+            <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{pick("تنزيل تطبيق أندرويد", "Download the Android app")}</Text>
           </View>
-          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("الأذان وتنبيهات الصلاة والمنبه تعمل في تطبيق أندرويد فقط. حمّل النسخة المناسبة لهاتفك.", "The adhan, prayer alerts and alarm work only in the Android app. Download the build that fits your phone.")}</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("الأذان وتنبيهات الصلاة والمنبه تعمل في تطبيق أندرويد فقط. حمّل النسخة المناسبة لهاتفك.", "The adhan, prayer alerts and alarm work only in the Android app. Download the build that fits your phone.")}</Text>
           {APK_ARM64_URL ? (
             <SulyButton title={APK_LIGHT_LABEL} onPress={() => openLink(APK_ARM64_URL)} />
           ) : null}
           {APK_DOWNLOAD_URL ? (
             <SulyButton title={APK_UNIVERSAL_LABEL} secondary onPress={() => openLink(APK_DOWNLOAD_URL)} />
           ) : null}
-          <Text style={{ color: colors.muted, fontSize: 11.5, lineHeight: 18, textAlign: startAlign() }}>{APK_ABI_NOTE}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(11.5), lineHeight: fs(18), textAlign: startAlign() }}>{APK_ABI_NOTE}</Text>
           <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 8 }}>
-            <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("أو ثبّت نسخة الويب على الشاشة الرئيسية للوصول السريع بدون تنزيل.", "Or install the web version on your home screen for quick access without downloading.")}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("أو ثبّت نسخة الويب على الشاشة الرئيسية للوصول السريع بدون تنزيل.", "Or install the web version on your home screen for quick access without downloading.")}</Text>
             <PwaInstallButton />
           </View>
         </SulyCard>
       ) : null}
 
-      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>{pick("رقم الإصدار", "Version")}: {appVersion}</Text>
-      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>{pick("رقم النسخة", "Build")}: {buildSha || pick("غير متاح", "Not available")}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(11) }}>{pick("رقم الإصدار", "Version")}: {appVersion}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(11) }}>{pick("رقم النسخة", "Build")}: {buildSha || pick("غير متاح", "Not available")}</Text>
     </AppScreen>
   );
 }

@@ -265,7 +265,8 @@ export function activatePrayerNotifications(current: AppStore): AppStore {
   }
   const allBeforeValuesAreDefault = Object.values(prayerPrefs).every((item) => item.beforeMinutes === 0);
   const allSilentValuesAreDefault = Object.values(prayerPrefs).every((item) => !item.silent);
-  const beforeMinutes = current.notificationPrefs.beforeMinutes ?? (allBeforeValuesAreDefault ? 10 : undefined);
+  // افتراضي واضح: تذكير «اقتربت الصلاة» ١٥ دقيقة قبل الصلاة (الصلاة نفسها في وقتها بالظبط).
+  const beforeMinutes = current.notificationPrefs.beforeMinutes ?? (allBeforeValuesAreDefault ? 15 : undefined);
   const adhanMode = current.notificationPrefs.adhanMode ?? (allSilentValuesAreDefault ? "adhan" : undefined);
   const prayers = Object.fromEntries(
     (Object.keys(prayerPrefs) as PrayerId[]).map((id) => [

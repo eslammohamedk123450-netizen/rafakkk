@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useCallback, useEffect, useState } from "react";
 import { Text } from "react-native";
 import { SulyButton, SulyCard, useSulyTheme } from "@/components/suly-ui";
@@ -100,12 +101,12 @@ export function DriveBackupCard() {
   const num = (n: number) => `${n}`;
   return (
     <SulyCard>
-      <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{L("نسخة على Google Drive", "Google Drive backup")}</Text>
-      <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>
+      <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{L("نسخة على Google Drive", "Google Drive backup")}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>
         {L("تُحفظ نسختك في حسابك على Google Drive داخل مجلد خاص بالتطبيق. لا يصل التطبيق إلى ملفاتك الأخرى، ولا تمر البيانات عبر خادم لنا. تستطيع استعادتها على أي جهاز.", "Your backup is saved in your own Google Drive, in a private folder for this app. The app cannot see your other files and nothing passes through a server of ours. Restore it on any device.")}
       </Text>
       {!configured ? (
-        <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: 22 }}>{L("هذه الميزة لم تُفعَّل بعد في هذا الإصدار.", "This feature is not set up in this version yet.")}</Text>
+        <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: fs(22) }}>{L("هذه الميزة لم تُفعَّل بعد في هذا الإصدار.", "This feature is not set up in this version yet.")}</Text>
       ) : !signedIn ? (
         <SulyButton title={L("ربط حساب Google", "Connect Google account")} onPress={connect} disabled={busy} />
       ) : (
@@ -116,14 +117,14 @@ export function DriveBackupCard() {
           <SulyButton title={busy ? L("جارٍ العمل...", "Working...") : L("احفظ الآن", "Back up now")} onPress={() => run(false)} disabled={busy} />
           {conflict ? (
             <>
-              <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: 22 }}>{L("في Drive نسخة أحدث من جهاز آخر. الحفظ الآن يستبدلها بنسخة هذا الجهاز.", "Drive holds a newer copy from another device. Saving now replaces it with this device's data.")}</Text>
+              <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: fs(22) }}>{L("في Drive نسخة أحدث من جهاز آخر. الحفظ الآن يستبدلها بنسخة هذا الجهاز.", "Drive holds a newer copy from another device. Saving now replaces it with this device's data.")}</Text>
               <SulyButton title={L("استبدلها بنسخة هذا الجهاز", "Replace with this device")} secondary onPress={() => run(true)} disabled={busy} />
             </>
           ) : null}
           <SulyButton title={L("استعد من Drive", "Restore from Drive")} secondary onPress={check} disabled={busy} />
           {s ? (
             <>
-              <Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: 22 }}>
+              <Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: fs(22) }}>
                 {L(`نسخة سليمة (${fmt(remote?.modifiedTime)}): ${num(s.prayerDays)} يومًا من الصلاة، و${num(s.quranPages)} صفحة، و${num(s.favorites)} مفضلة، و${num(s.plans)} خطة.`, `Valid copy (${fmt(remote?.modifiedTime)}): ${s.prayerDays} prayer days, ${s.quranPages} Quran pages, ${s.favorites} favorites, ${s.plans} plans.`)}
               </Text>
               <SulyButton title={L("استعادة الآن (يستبدل التقدم الحالي)", "Restore now (replaces current progress)")} onPress={applyRemote} />
@@ -135,7 +136,7 @@ export function DriveBackupCard() {
           <SulyButton title={L("فصل الحساب", "Disconnect account")} secondary onPress={disconnect} disabled={busy} />
         </>
       )}
-      {note ? <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: 22 }}>{note}</Text> : null}
+      {note ? <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: fs(22) }}>{note}</Text> : null}
     </SulyCard>
   );
 }

@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -90,10 +91,10 @@ export function WeatherStrip({ latitude, longitude, timeZone, placeName }: Props
                 color={NIGHT.gold}
               />
               <View style={{ alignItems: startItems(), gap: 1 }}>
-                <Text style={{ color: NIGHT.text, fontSize: 24, fontWeight: "900", fontVariant: ["tabular-nums"], textAlign: startAlign() }}>
+                <Text style={{ color: NIGHT.text, fontSize: fs(24), fontWeight: "900", fontVariant: ["tabular-nums"], textAlign: startAlign() }}>
                   {num(weather.temperature)}°
                 </Text>
-                <Text style={{ color: NIGHT.muted, fontSize: 12, textAlign: startAlign() }}>
+                <Text style={{ color: NIGHT.muted, fontSize: fs(12), textAlign: startAlign() }}>
                   {lang === "ar" ? weather.condition.ar : weather.condition.en}
                   {placeName ? ` · ${placeName}` : ""}
                 </Text>
@@ -105,8 +106,8 @@ export function WeatherStrip({ latitude, longitude, timeZone, placeName }: Props
           <View style={{ flexDirection: rowDir(), justifyContent: "space-between", gap: 6 }}>
             {stats.map((stat) => (
               <View key={stat.label} style={{ flex: 1, alignItems: "center", gap: 3 }}>
-                <Text numberOfLines={1} style={{ color: NIGHT.muted, fontSize: 10 }}>{stat.label}</Text>
-                <Text numberOfLines={1} style={{ color: NIGHT.text, fontSize: 12, fontWeight: "700", fontVariant: ["tabular-nums"] }}>{stat.value}</Text>
+                <Text numberOfLines={1} style={{ color: NIGHT.muted, fontSize: fs(10) }}>{stat.label}</Text>
+                <Text numberOfLines={1} style={{ color: NIGHT.text, fontSize: fs(12), fontWeight: "700", fontVariant: ["tabular-nums"] }}>{stat.value}</Text>
               </View>
             ))}
           </View>
@@ -114,7 +115,7 @@ export function WeatherStrip({ latitude, longitude, timeZone, placeName }: Props
       ) : (
         <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "center", gap: 10, minHeight: 54 }}>
           <ActivityIndicator color={NIGHT.gold} />
-          <Text style={{ color: NIGHT.muted, fontSize: 12 }}>{pick("جارٍ تحميل الطقس…", "Loading weather…")}</Text>
+          <Text style={{ color: NIGHT.muted, fontSize: fs(12) }}>{pick("جارٍ تحميل الطقس…", "Loading weather…")}</Text>
         </View>
       )}
     </SulyCard>

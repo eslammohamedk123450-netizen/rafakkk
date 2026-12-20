@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useMemo, useState } from "react";
 import { Platform, Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -51,8 +52,8 @@ export default function FastingTrackerScreen() {
   };
 
   const card = { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 18, padding: 14, gap: 8 } as const;
-  const h2 = { color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" } as const;
-  const body = { color: colors.text, fontSize: 16, lineHeight: 28, textAlign: startAlign(), fontFamily: "Amiri" } as const;
+  const h2 = { color: colors.text, fontSize: fs(18), fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" } as const;
+  const body = { color: colors.text, fontSize: fs(16), lineHeight: fs(28), textAlign: startAlign(), fontFamily: "Amiri" } as const;
 
   return (
     <AppScreen>
@@ -64,19 +65,19 @@ export default function FastingTrackerScreen() {
         const summary = lessonSummary(ref);
         return (
           <View key={kind} style={card}>
-            <Text style={{ ...h2, fontSize: 16 }}>{kindLabel(kind)}</Text>
+            <Text style={{ ...h2, fontSize: fs(16) }}>{kindLabel(kind)}</Text>
             {summary ? <Text style={body}>{summary}</Text> : null}
             <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: ref.route, params: { section: ref.section, topic: ref.topic } } as never)}>
-              <Text style={{ color: colors.gold, fontWeight: "800", fontSize: 15, textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{t("fasting.readLesson")}</Text>
+              <Text style={{ color: colors.gold, fontWeight: "800", fontSize: fs(15), textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{t("fasting.readLesson")}</Text>
             </Pressable>
           </View>
         );
       })}
-      <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), lineHeight: 20 }}>{t("fasting.referral")}</Text>
+      <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign(), lineHeight: fs(20) }}>{t("fasting.referral")}</Text>
 
       <SulyCard>
         <Text style={h2}>{t("fasting.today")}</Text>
-        <Text style={{ color: colors.muted, fontSize: 14, textAlign: startAlign() }}>{dateLabel(today)}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(14), textAlign: startAlign() }}>{dateLabel(today)}</Text>
         <Text style={body}>{todayKinds.length ? t("fasting.today.suggested", { kinds: kindsText(todayKinds) }) : t("fasting.today.none")}</Text>
         <SulyButton title={isFasted(fasting, today) ? t("fasting.unmarkToday") : t("fasting.markToday")} secondary={isFasted(fasting, today)} onPress={() => toggleDay(today)} />
       </SulyCard>
@@ -94,11 +95,11 @@ export default function FastingTrackerScreen() {
         <Text style={h2}>{t("fasting.upcoming")}</Text>
         {upcoming.length === 0 ? <Text style={body}>{t("fasting.upcoming.none")}</Text> : upcoming.map((u) => (
           <View key={u.dateKey} style={{ gap: 2, paddingVertical: 4 }}>
-            <Text style={{ color: colors.text, fontSize: 15, fontWeight: "800", textAlign: startAlign() }}>{dateLabel(u.dateKey)}</Text>
-            <Text style={{ color: colors.gold, fontSize: 14, textAlign: startAlign(), fontFamily: "Amiri" }}>{kindsText(u.kinds)}</Text>
+            <Text style={{ color: colors.text, fontSize: fs(15), fontWeight: "800", textAlign: startAlign() }}>{dateLabel(u.dateKey)}</Text>
+            <Text style={{ color: colors.gold, fontSize: fs(14), textAlign: startAlign(), fontFamily: "Amiri" }}>{kindsText(u.kinds)}</Text>
           </View>
         ))}
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), lineHeight: 20 }}>{t("fasting.note.skip")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign(), lineHeight: fs(20) }}>{t("fasting.note.skip")}</Text>
       </SulyCard>
 
       <SulyCard>
@@ -112,10 +113,10 @@ export default function FastingTrackerScreen() {
 
       <SulyCard>
         <Text style={h2}>{t("fasting.reminders")}</Text>
-        <Text style={{ color: colors.muted, fontSize: 14, lineHeight: 22, textAlign: startAlign() }}>{t("fasting.reminders.hint")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(14), lineHeight: fs(22), textAlign: startAlign() }}>{t("fasting.reminders.hint")}</Text>
         <SulyButton title={fasting.reminders.enabled ? t("fasting.reminders.off") : t("fasting.reminders.on")} secondary={fasting.reminders.enabled} onPress={() => setReminders(!fasting.reminders.enabled)} />
-        {denied ? <Text style={{ color: colors.muted, fontSize: 13, textAlign: startAlign() }}>{t("fasting.reminders.denied")}</Text> : null}
-        <Text style={{ color: colors.muted, fontSize: 13, fontWeight: "800", textAlign: startAlign() }}>{t("fasting.reminders.kinds")}</Text>
+        {denied ? <Text style={{ color: colors.muted, fontSize: fs(13), textAlign: startAlign() }}>{t("fasting.reminders.denied")}</Text> : null}
+        <Text style={{ color: colors.muted, fontSize: fs(13), fontWeight: "800", textAlign: startAlign() }}>{t("fasting.reminders.kinds")}</Text>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
           {FAST_KINDS.map((kind) => (
             <TinyTag
@@ -126,7 +127,7 @@ export default function FastingTrackerScreen() {
             />
           ))}
         </View>
-        <Text style={{ color: colors.muted, fontSize: 13, fontWeight: "800", textAlign: startAlign() }}>{t("fasting.reminders.time")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(13), fontWeight: "800", textAlign: startAlign() }}>{t("fasting.reminders.time")}</Text>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
           {REMINDER_TIMES.map((time) => (
             <TinyTag key={time} title={time} selected={fasting.reminders.time === time} onPress={() => updateStore((s) => ({ ...s, fasting: { ...s.fasting, reminders: { ...s.fasting.reminders, time } } }))} />

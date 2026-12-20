@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { Linking, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter, type Href } from "expo-router";
@@ -529,8 +530,8 @@ export default function ExploreScreen() {
     <AppScreen>
       <ScreenHeading title={pick("استكشف", "Explore")} subtitle={pick("خدمات وأقسام التطبيق", "App services and sections")} />
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: startAlign() }}>{pick("ابدأ من المكان الذي تحتاجه", "Start where you need")}</Text>
-        <Text style={{ color: colors.muted, lineHeight: 21, textAlign: startAlign() }}>{pick("الخدمات المتاحة تفتح أقسام التطبيق مباشرة، والميزات التي لم تكتمل موضّح أنها قيد الإعداد.", "Available services open app sections directly; unfinished features are marked as in preparation.")}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(16), fontWeight: "700", textAlign: startAlign() }}>{pick("ابدأ من المكان الذي تحتاجه", "Start where you need")}</Text>
+        <Text style={{ color: colors.muted, lineHeight: fs(21), textAlign: startAlign() }}>{pick("الخدمات المتاحة تفتح أقسام التطبيق مباشرة، والميزات التي لم تكتمل موضّح أنها قيد الإعداد.", "Available services open app sections directly; unfinished features are marked as in preparation.")}</Text>
       </SulyCard>
       <Pressable
         accessibilityRole="button"
@@ -539,15 +540,15 @@ export default function ExploreScreen() {
         style={({ pressed }) => ({ flexDirection: rowDir(), alignItems: "center", gap: 10, borderRadius: 19, borderWidth: 1, borderColor: colors.gold + "66", backgroundColor: colors.surface, padding: 14, opacity: pressed ? 0.75 : 1 })}
       >
         <MaterialCommunityIcons name="magnify" size={24} color={colors.gold} />
-        <Text style={{ color: colors.muted, fontSize: 14, textAlign: startAlign(), flex: 1 }}>{pick("ابحث في الأقسام والأحاديث والقصص", "Search sections, hadith and stories")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(14), textAlign: startAlign(), flex: 1 }}>{pick("ابحث في الأقسام والأحاديث والقصص", "Search sections, hadith and stories")}</Text>
       </Pressable>
       {buildGroups(t).map((group) => (
         <View key={group.title} style={{ gap: 10 }}>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, marginTop: 8 }}>
             <MaterialCommunityIcons name={group.icon} size={22} color={colors.gold} />
             <View style={{ flex: 1 }}>
-              <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{pick(group.title, GROUPS_EN[group.title]?.[0] ?? group.title)}</Text>
-              <Text style={{ color: colors.muted, fontSize: 11.5, textAlign: startAlign() }}>{pick(group.subtitle, GROUPS_EN[group.title]?.[1] ?? group.subtitle)}</Text>
+              <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{pick(group.title, GROUPS_EN[group.title]?.[0] ?? group.title)}</Text>
+              <Text style={{ color: colors.muted, fontSize: fs(11.5), textAlign: startAlign() }}>{pick(group.subtitle, GROUPS_EN[group.title]?.[1] ?? group.subtitle)}</Text>
             </View>
           </View>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 10 }}>
@@ -573,8 +574,8 @@ export default function ExploreScreen() {
                 <MaterialCommunityIcons name={item.icon} size={23} color={colors.gold} />
               </View>
               <View style={{ alignItems: "flex-end", gap: 4 }}>
-                <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800", textAlign: startAlign() }}>{pick(item.title, ITEMS_EN[item.title]?.[0] ?? item.title)}</Text>
-                <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 17, textAlign: startAlign() }}>{item.comingSoon ? pick("قريبًا", "Coming soon") : pick(item.subtitle, ITEMS_EN[item.title]?.[1] ?? item.subtitle)}</Text>
+                <Text style={{ color: colors.text, fontSize: fs(14), fontWeight: "800", textAlign: startAlign() }}>{pick(item.title, ITEMS_EN[item.title]?.[0] ?? item.title)}</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(11), lineHeight: fs(17), textAlign: startAlign() }}>{item.comingSoon ? pick("قريبًا", "Coming soon") : pick(item.subtitle, ITEMS_EN[item.title]?.[1] ?? item.subtitle)}</Text>
               </View>
             </Pressable>
           ))}

@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -48,8 +49,8 @@ export default function QadaPrayersScreen() {
   const answer = lessonAnswer(QADA_LESSON_REF);
 
   const card = { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 18, padding: 14, gap: 8 } as const;
-  const h2 = { color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" } as const;
-  const body = { color: colors.text, fontSize: 16, lineHeight: 28, textAlign: startAlign(), fontFamily: "Amiri" } as const;
+  const h2 = { color: colors.text, fontSize: fs(18), fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" } as const;
+  const body = { color: colors.text, fontSize: fs(16), lineHeight: fs(28), textAlign: startAlign(), fontFamily: "Amiri" } as const;
 
   return (
     <AppScreen>
@@ -58,33 +59,33 @@ export default function QadaPrayersScreen() {
       <View style={card}>
         <Text style={h2}>{t("qada.lesson")}</Text>
         {answer.text ? <Text style={body}>{answer.text}</Text> : null}
-        {answer.reference ? <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{answer.reference}</Text> : null}
+        {answer.reference ? <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{answer.reference}</Text> : null}
         <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: QADA_LESSON_REF.route, params: { section: QADA_LESSON_REF.section, topic: QADA_LESSON_REF.topic } } as never)}>
-          <Text style={{ color: colors.gold, fontWeight: "800", fontSize: 15, textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{t("qada.readLesson")}</Text>
+          <Text style={{ color: colors.gold, fontWeight: "800", fontSize: fs(15), textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{t("qada.readLesson")}</Text>
         </Pressable>
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), lineHeight: 20 }}>{t("qada.referral")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign(), lineHeight: fs(20) }}>{t("qada.referral")}</Text>
       </View>
 
       {total > 0 ? (
         <SulyCard>
           <View style={{ flexDirection: rowDir(), justifyContent: "space-between" }}>
             <Text style={h2}>{t("qada.remaining")}: {num(left)}</Text>
-            <Text style={{ color: colors.muted, fontSize: 14 }}>{t("qada.done")}: {num(totalDone(qada))} / {t("qada.total")}: {num(total)}</Text>
+            <Text style={{ color: colors.muted, fontSize: fs(14) }}>{t("qada.done")}: {num(totalDone(qada))} / {t("qada.total")}: {num(total)}</Text>
           </View>
           <ProgressBar value={totalDone(qada)} max={total} />
           {left === 0 ? (
             <Text style={body}>{t("qada.finished")}</Text>
           ) : (
             <>
-              <Text style={{ color: colors.text, fontSize: 15, fontWeight: "800", textAlign: startAlign() }}>{t("qada.finish")}: {finish ? finishLabel(finish) : ""}</Text>
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{t("qada.daysLeft", { n: num(daysToFinish(qada)) })} · {t("qada.finish.hint")}</Text>
+              <Text style={{ color: colors.text, fontSize: fs(15), fontWeight: "800", textAlign: startAlign() }}>{t("qada.finish")}: {finish ? finishLabel(finish) : ""}</Text>
+              <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{t("qada.daysLeft", { n: num(daysToFinish(qada)) })} · {t("qada.finish.hint")}</Text>
             </>
           )}
           {QADA_PRAYERS.map((p) => (
             <View key={p} style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 8, paddingVertical: 4 }}>
               <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={{ color: colors.text, fontSize: 17, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{prayerLabel(p)}</Text>
-                <Text style={{ color: colors.muted, fontSize: 14, textAlign: startAlign() }}>{num(qada.remaining[p])} / {num(qada.initial[p])}</Text>
+                <Text style={{ color: colors.text, fontSize: fs(17), fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{prayerLabel(p)}</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(14), textAlign: startAlign() }}>{num(qada.remaining[p])} / {num(qada.initial[p])}</Text>
               </View>
               <Pressable
                 accessibilityRole="button"
@@ -93,7 +94,7 @@ export default function QadaPrayersScreen() {
                 onPress={() => updateStore((s) => ({ ...s, qada: decrement(s.qada, p) }))}
                 style={{ borderRadius: 12, borderWidth: 1, borderColor: colors.gold, paddingVertical: 9, paddingHorizontal: 14, opacity: qada.remaining[p] === 0 ? 0.4 : 1 }}
               >
-                <Text style={{ color: colors.gold, fontWeight: "800", fontSize: 15, fontFamily: "Amiri-Bold" }}>{t("qada.minus")}</Text>
+                <Text style={{ color: colors.gold, fontWeight: "800", fontSize: fs(15), fontFamily: "Amiri-Bold" }}>{t("qada.minus")}</Text>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
@@ -102,11 +103,11 @@ export default function QadaPrayersScreen() {
                 onPress={() => updateStore((s) => ({ ...s, qada: undo(s.qada, p) }))}
                 style={{ borderRadius: 12, borderWidth: 1, borderColor: colors.border, paddingVertical: 9, paddingHorizontal: 12, opacity: qada.remaining[p] >= qada.initial[p] ? 0.4 : 1 }}
               >
-                <Text style={{ color: colors.text, fontWeight: "700", fontSize: 14, fontFamily: "Amiri" }}>{t("qada.plus")}</Text>
+                <Text style={{ color: colors.text, fontWeight: "700", fontSize: fs(14), fontFamily: "Amiri" }}>{t("qada.plus")}</Text>
               </Pressable>
             </View>
           ))}
-          <Text style={{ color: colors.muted, fontSize: 13, fontWeight: "800", textAlign: startAlign() }}>{t("qada.pace")}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(13), fontWeight: "800", textAlign: startAlign() }}>{t("qada.pace")}</Text>
           <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
             {PACE_CHOICES.map((n) => (
               <TinyTag key={n} title={num(n)} selected={qada.perDay === n} onPress={() => updateStore((s) => ({ ...s, qada: setPace(s.qada, n) }))} />
@@ -114,12 +115,12 @@ export default function QadaPrayersScreen() {
           </View>
         </SulyCard>
       ) : (
-        <Text style={{ color: colors.muted, fontSize: 14, textAlign: startAlign() }}>{t("qada.empty")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(14), textAlign: startAlign() }}>{t("qada.empty")}</Text>
       )}
 
       <SulyCard>
         <Text style={h2}>{t("qada.setup")}</Text>
-        <Text style={{ color: colors.muted, fontSize: 14, lineHeight: 22, textAlign: startAlign() }}>{t("qada.setup.hint")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(14), lineHeight: fs(22), textAlign: startAlign() }}>{t("qada.setup.hint")}</Text>
         <SulyInput label={t("qada.setup.all")} value={all} keyboardType="number-pad" onChangeText={(v) => setAll(digitsOnly(v))} placeholder="0" />
         <SulyButton
           title={t("qada.setup.applyAll")}
@@ -132,7 +133,7 @@ export default function QadaPrayersScreen() {
         {QADA_PRAYERS.map((p) => (
           <SulyInput key={p} label={prayerLabel(p)} value={draft[p]} keyboardType="number-pad" onChangeText={(v) => setDraft((d) => ({ ...d, [p]: digitsOnly(v) }))} placeholder="0" />
         ))}
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{t("qada.save.warn")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{t("qada.save.warn")}</Text>
         <SulyButton
           title={t("qada.save")}
           onPress={() => {

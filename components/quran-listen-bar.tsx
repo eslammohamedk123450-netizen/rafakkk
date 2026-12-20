@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -94,8 +95,8 @@ export function QuranListenBar({ page, onPage, onAyah }: { page: number; onPage:
       <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
         <MaterialCommunityIcons name="headphones" size={24} color={colors.gold} />
         <View style={{ flex: 1 }}>
-          <Text style={{ color: colors.text, fontWeight: "900", fontSize: 16, textAlign: startAlign() }}>{t("quranListen.title")}</Text>
-          <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{t("quranListen.subtitle")}</Text>
+          <Text style={{ color: colors.text, fontWeight: "900", fontSize: fs(16), textAlign: startAlign() }}>{t("quranListen.title")}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(11), textAlign: startAlign() }}>{t("quranListen.subtitle")}</Text>
         </View>
       </View>
       <Pressable onPress={() => setPickerOpen(true)} accessibilityRole="button" style={{ padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, flexDirection: rowDir(), justifyContent: "space-between" }}>
@@ -105,11 +106,11 @@ export function QuranListenBar({ page, onPage, onAyah }: { page: number; onPage:
       <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 7, alignItems: "center" }}>
         <TinyTag title={auto ? t("quranListen.autoOn") : t("quranListen.autoOff")} selected={auto} onPress={() => setAuto((value) => !value)} />
       </View>
-      <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{t("quranListen.repeat")}</Text>
+      <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{t("quranListen.repeat")}</Text>
       <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 7 }}>
         {REPEATS.map((n) => <TinyTag key={n} title={`${n}×`} selected={repeat === n} onPress={() => setRepeat(n)} />)}
       </View>
-      <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{t("quranListen.timer")}</Text>
+      <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{t("quranListen.timer")}</Text>
       <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 7 }}>
         {MINUTES.map((n) => <TinyTag key={n} title={n === 0 ? t("quranListen.noTimer") : t("quranListen.minutes", { n })} selected={minutes === n} onPress={() => setMinutes(n)} />)}
       </View>
@@ -118,9 +119,9 @@ export function QuranListenBar({ page, onPage, onAyah }: { page: number; onPage:
           <SulyButton title={active ? t("quranListen.stop") : t("quranListen.start")} onPress={() => (active ? stop() : start())} />
         </View>
       </View>
-      {status.isBuffering && active ? <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{t("quranListen.loading")}</Text> : null}
-      {notice ? <Text style={{ color: colors.gold, fontSize: 12, textAlign: startAlign() }}>{notice}</Text> : null}
-      <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{t("quranListen.online")}</Text>
+      {status.isBuffering && active ? <Text style={{ color: colors.muted, fontSize: fs(11), textAlign: startAlign() }}>{t("quranListen.loading")}</Text> : null}
+      {notice ? <Text style={{ color: colors.gold, fontSize: fs(12), textAlign: startAlign() }}>{notice}</Text> : null}
+      <Text style={{ color: colors.muted, fontSize: fs(11), textAlign: startAlign() }}>{t("quranListen.online")}</Text>
       <Modal visible={pickerOpen} transparent animationType="slide" onRequestClose={() => setPickerOpen(false)}>
         <View style={{ flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0,0,0,0.6)", padding: 12 }}>
           <View style={{ backgroundColor: colors.surface, borderRadius: 20, maxHeight: "75%", padding: 15 }}>

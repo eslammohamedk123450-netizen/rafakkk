@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { AppScreen, ScreenHeading, SectionTitle, SulyCard, useSulyTheme } from "@/components/suly-ui";
@@ -26,9 +27,9 @@ export default function TadabburScreen() {
   const verse = getQuranVerse(selected.surah, selected.ayah);
   const meaning = getAyahTafsir(selected.surah, selected.ayah);
 
-  const label = { color: colors.gold, fontSize: 13, fontWeight: "700", textAlign: startAlign(), fontFamily: "Amiri-Bold" } as const;
-  const body = { color: colors.text, fontSize: 16, lineHeight: 30, textAlign: startAlign(), fontFamily: "Amiri" } as const;
-  const muted = { color: colors.muted, fontSize: 13, textAlign: startAlign(), fontFamily: "Amiri" } as const;
+  const label = { color: colors.gold, fontSize: fs(13), fontWeight: "700", textAlign: startAlign(), fontFamily: "Amiri-Bold" } as const;
+  const body = { color: colors.text, fontSize: fs(16), lineHeight: fs(30), textAlign: startAlign(), fontFamily: "Amiri" } as const;
+  const muted = { color: colors.muted, fontSize: fs(13), textAlign: startAlign(), fontFamily: "Amiri" } as const;
 
   return (
     <AppScreen scrollTopKey={selected.id}>
@@ -36,7 +37,7 @@ export default function TadabburScreen() {
 
       <SulyCard>
         {selected.id === daily.id ? <Text style={label}>{t("tadabbur.today")}</Text> : null}
-        <Text style={{ color: colors.text, fontSize: 24, lineHeight: 46, textAlign: "center", fontFamily: "Amiri" }}>{verse ? `﴿${verse.text}﴾` : ""}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(24), lineHeight: fs(46), textAlign: "center", fontFamily: "Amiri" }}>{verse ? `﴿${verse.text}﴾` : ""}</Text>
         <Text style={{ ...muted, textAlign: "center" }}>{refLabel(selected.surah, selected.ayah)}</Text>
       </SulyCard>
 
@@ -67,8 +68,8 @@ export default function TadabburScreen() {
               onPress={() => setSelected(entry)}
               style={{ borderRadius: 16, borderWidth: 1, borderColor: active ? colors.gold : colors.border, backgroundColor: active ? colors.card : colors.surface, padding: 12, gap: 4 }}
             >
-              <Text style={{ color: active ? colors.gold : colors.text, fontSize: 15, fontWeight: "700", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{refLabel(entry.surah, entry.ayah)}</Text>
-              <Text style={{ color: colors.muted, fontSize: 14, textAlign: startAlign(), fontFamily: "Amiri" }}>{lang === "ar" ? entry.question.ar : entry.question.en}</Text>
+              <Text style={{ color: active ? colors.gold : colors.text, fontSize: fs(15), fontWeight: "700", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{refLabel(entry.surah, entry.ayah)}</Text>
+              <Text style={{ color: colors.muted, fontSize: fs(14), textAlign: startAlign(), fontFamily: "Amiri" }}>{lang === "ar" ? entry.question.ar : entry.question.en}</Text>
             </Pressable>
           );
         })}

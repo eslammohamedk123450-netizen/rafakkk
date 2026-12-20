@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { Tabs } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -54,7 +55,7 @@ function NavigationBar({ state, navigation }: NavigationBarProps) {
               })}
             >
               <MaterialCommunityIcons name={item.icon} size={19} color={selected ? colors.gold : colors.muted} />
-              <Text numberOfLines={1} style={{ color: selected ? colors.gold : colors.muted, fontSize: 10, fontWeight: selected ? "800" : "500", writingDirection: writingDir(), textAlign: "center" }}>{t(item.label)}</Text>
+              <Text numberOfLines={1} style={{ color: selected ? colors.gold : colors.muted, fontSize: fs(10), fontWeight: selected ? "800" : "500", writingDirection: writingDir(), textAlign: "center" }}>{t(item.label)}</Text>
             </Pressable>
           );
         })}

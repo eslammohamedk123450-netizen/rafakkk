@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useMemo, useState } from "react";
 import { Linking, Platform, Text, View } from "react-native";
 import * as Location from "expo-location";
@@ -115,7 +116,7 @@ export default function QiblaScreen() {
         <SulyCard>
           <MaterialCommunityIcons name="map-marker-alert-outline" size={34} color={colors.gold} />
           <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700" }}>{pick("نحتاج إلى موقعك لحساب اتجاه القبلة", "We need your location to calculate the Qibla direction")}</Text>
-          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>{pick("فعّل الموقع من إعدادات التطبيق أو اختر مدينتك يدويًا. لا يتم إرسال موقعك إلى خادم.", "Turn on location in the app settings or choose your city manually. Your location is not sent to a server.")}</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(22) }}>{pick("فعّل الموقع من إعدادات التطبيق أو اختر مدينتك يدويًا. لا يتم إرسال موقعك إلى خادم.", "Turn on location in the app settings or choose your city manually. Your location is not sent to a server.")}</Text>
           <SulyButton title={pick("إعداد الموقع", "Set up location")} onPress={() => router.push("/settings")} />
         </SulyCard>
       ) : (
@@ -123,10 +124,10 @@ export default function QiblaScreen() {
           <SulyCard style={{ alignItems: "center", paddingVertical: 22, gap: 12 }}>
             <View style={{ width: 252, height: 252, borderRadius: 126, borderWidth: 2, borderColor: colors.gold, alignItems: "center", justifyContent: "center", backgroundColor: colors.card }}>
               <View style={{ position: "absolute", width: 226, height: 226, borderRadius: 113, borderWidth: 1, borderColor: colors.border, transform: [{ rotate: deviceHeading === null ? "0deg" : `${-deviceHeading}deg` }] }}>
-                <Text style={{ position: "absolute", top: 5, alignSelf: "center", color: colors.text, fontSize: 15, fontWeight: "900" }}>{pick("ش", "N")}</Text>
-                <Text style={{ position: "absolute", bottom: 5, alignSelf: "center", color: colors.muted, fontSize: 13 }}>{pick("ج", "S")}</Text>
-                <Text style={{ position: "absolute", right: 8, top: "47%", color: colors.muted, fontSize: 13 }}>{pick("ق", "E")}</Text>
-                <Text style={{ position: "absolute", left: 8, top: "47%", color: colors.muted, fontSize: 13 }}>{pick("غ", "W")}</Text>
+                <Text style={{ position: "absolute", top: 5, alignSelf: "center", color: colors.text, fontSize: fs(15), fontWeight: "900" }}>{pick("ش", "N")}</Text>
+                <Text style={{ position: "absolute", bottom: 5, alignSelf: "center", color: colors.muted, fontSize: fs(13) }}>{pick("ج", "S")}</Text>
+                <Text style={{ position: "absolute", right: 8, top: "47%", color: colors.muted, fontSize: fs(13) }}>{pick("ق", "E")}</Text>
+                <Text style={{ position: "absolute", left: 8, top: "47%", color: colors.muted, fontSize: fs(13) }}>{pick("غ", "W")}</Text>
                 <View style={{ position: "absolute", top: 27, bottom: 27, left: 112, width: 1, backgroundColor: colors.border }} />
                 <View style={{ position: "absolute", left: 27, right: 27, top: 112, height: 1, backgroundColor: colors.border }} />
               </View>
@@ -140,28 +141,28 @@ export default function QiblaScreen() {
                 <MaterialCommunityIcons name="navigation-variant" size={25} color={colors.text} />
               </View>
             </View>
-            <Text style={{ color: colors.text, fontSize: 32, fontWeight: "900" }}>{ad(Math.round(bearing))}°</Text>
+            <Text style={{ color: colors.text, fontSize: fs(32), fontWeight: "900" }}>{ad(Math.round(bearing))}°</Text>
             <Text style={{ color: colors.gold, fontWeight: "800" }}>{pick("زاوية القبلة من الشمال الحقيقي", "Qibla angle from true north")}</Text>
             <Text style={{ color: colors.text, fontWeight: "800", textAlign: "center" }}>{deviceHeading === null ? pick("في انتظار قراءة مستشعر الهاتف...", "Waiting for a reading from the phone sensor...") : turnDirection}</Text>
-            <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center", lineHeight: 20 }}>{sensorMessage}</Text>
+            <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: "center", lineHeight: fs(20) }}>{sensorMessage}</Text>
             {deviceHeading !== null ? (
               <View style={{ flexDirection: "row", justifyContent: "center", gap: 18 }}>
-                <Text style={{ color: colors.muted, fontSize: 12 }}>{pick("اتجاه الهاتف", "Phone heading")}: {ad(Math.round(deviceHeading))}°</Text>
-                <Text style={{ color: colors.muted, fontSize: 12 }}>{pick("اتجاه القبلة", "Qibla bearing")}: {ad(Math.round(bearing))}°</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(12) }}>{pick("اتجاه الهاتف", "Phone heading")}: {ad(Math.round(deviceHeading))}°</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(12) }}>{pick("اتجاه القبلة", "Qibla bearing")}: {ad(Math.round(bearing))}°</Text>
               </View>
             ) : null}
-            {headingSource === "magnetic" ? <Text style={{ color: colors.muted, fontSize: 11, textAlign: "center" }}>{pick("قد يوجد فرق بسيط بين الشمال المغناطيسي والحقيقي حسب موقعك.", "There may be a small difference between magnetic and true north depending on your location.")}</Text> : null}
+            {headingSource === "magnetic" ? <Text style={{ color: colors.muted, fontSize: fs(11), textAlign: "center" }}>{pick("قد يوجد فرق بسيط بين الشمال المغناطيسي والحقيقي حسب موقعك.", "There may be a small difference between magnetic and true north depending on your location.")}</Text> : null}
           </SulyCard>
           <SulyCard>
             <Text style={{ color: colors.text, fontWeight: "800", textAlign: startAlign() }}>{pick("طريقة الاستخدام", "How to use")}</Text>
-            <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>{pick("امسك الهاتف أفقيًا وبعيدًا عن المعادن والمغناطيس، ثم لف جسمك والهاتف. يتحرك مؤشر الكعبة مع اتجاه الهاتف؛ عندما يصبح المؤشر في أعلى الدائرة تكون مواجهًا للقبلة.", "Hold the phone flat, away from metal and magnets, then turn your body with the phone. The Kaaba marker moves with the phone's direction; when it reaches the top of the circle you are facing the Qibla.")}</Text>
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, lineHeight: 20 }}>{pick("إذا كانت القراءة غير مستقرة، حرّك الهاتف ببطء على شكل رقم 8 لمعايرة المستشعر.", "If the reading is unstable, slowly move the phone in a figure 8 to calibrate the sensor.")}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(22) }}>{pick("امسك الهاتف أفقيًا وبعيدًا عن المعادن والمغناطيس، ثم لف جسمك والهاتف. يتحرك مؤشر الكعبة مع اتجاه الهاتف؛ عندما يصبح المؤشر في أعلى الدائرة تكون مواجهًا للقبلة.", "Hold the phone flat, away from metal and magnets, then turn your body with the phone. The Kaaba marker moves with the phone's direction; when it reaches the top of the circle you are facing the Qibla.")}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), lineHeight: fs(20) }}>{pick("إذا كانت القراءة غير مستقرة، حرّك الهاتف ببطء على شكل رقم 8 لمعايرة المستشعر.", "If the reading is unstable, slowly move the phone in a figure 8 to calibrate the sensor.")}</Text>
           </SulyCard>
         </>
       )}
       {Platform.OS === "web" ? (
         <SulyCard>
-          <Text style={{ color: colors.muted, textAlign: "center", lineHeight: 21 }}>{pick("مستشعر اتجاه الهاتف غير متاح في نسخة المتصفح. استخدم نسخة الهاتف المثبتة للوصول إلى البوصلة الفعلية.", "The phone's direction sensor is not available in the browser version. Use the installed phone app to reach the real compass.")}</Text>
+          <Text style={{ color: colors.muted, textAlign: "center", lineHeight: fs(21) }}>{pick("مستشعر اتجاه الهاتف غير متاح في نسخة المتصفح. استخدم نسخة الهاتف المثبتة للوصول إلى البوصلة الفعلية.", "The phone's direction sensor is not available in the browser version. Use the installed phone app to reach the real compass.")}</Text>
         </SulyCard>
       ) : null}
       {!permissionReady && Platform.OS !== "web" && bearing !== null ? (

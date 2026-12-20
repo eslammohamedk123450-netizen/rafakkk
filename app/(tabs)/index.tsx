@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useMemo, useState } from "react";
 import { AppState, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -104,9 +105,9 @@ export default function HomeScreen() {
           <NightSky height={208} />
           <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "flex-start", gap: 10, paddingHorizontal: 18, paddingTop: 12 }}>
             <View style={{ flex: 1, minWidth: 0, alignItems: startItems() }}>
-              <Text style={{ color: NIGHT.text, fontSize: 23, fontWeight: "800", fontFamily: "Amiri-Bold", textAlign: startAlign() }}>{pick("يوم جديد، فرصة جديدة", "A new day, a new chance")}</Text>
-              <Text style={{ color: NIGHT.muted, fontSize: 12, marginTop: 3, textAlign: startAlign() }}>{pageTitle}</Text>
-              <Text style={{ color: NIGHT.gold, fontSize: 12, fontWeight: "700", marginTop: 3, textAlign: startAlign() }}>{hijriTodayLabel}</Text>
+              <Text style={{ color: NIGHT.text, fontSize: fs(23), fontWeight: "800", fontFamily: "Amiri-Bold", textAlign: startAlign() }}>{pick("يوم جديد، فرصة جديدة", "A new day, a new chance")}</Text>
+              <Text style={{ color: NIGHT.muted, fontSize: fs(12), marginTop: 3, textAlign: startAlign() }}>{pageTitle}</Text>
+              <Text style={{ color: NIGHT.gold, fontSize: fs(12), fontWeight: "700", marginTop: 3, textAlign: startAlign() }}>{hijriTodayLabel}</Text>
             </View>
             <Pressable
               onPress={() => router.push("/settings")}
@@ -121,7 +122,7 @@ export default function HomeScreen() {
 
         <SulyCard style={{ backgroundColor: colors.card, borderColor: colors.border, paddingVertical: 16 }}>
           <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between" }}>
-            <Text style={{ color: NIGHT.goldSoft, fontSize: 15, fontWeight: "700", fontFamily: "Amiri-Bold", textAlign: startAlign() }}>{pick("رفيقك نحو الالتزام", "Your companion on the path of commitment")}</Text>
+            <Text style={{ color: NIGHT.goldSoft, fontSize: fs(15), fontWeight: "700", fontFamily: "Amiri-Bold", textAlign: startAlign() }}>{pick("رفيقك نحو الالتزام", "Your companion on the path of commitment")}</Text>
             <MaterialCommunityIcons name="weather-night" size={20} color={colors.gold} />
           </View>
           <LiveClock timeZone={store.location?.timeZone} placeName={store.location?.name} />
@@ -129,20 +130,20 @@ export default function HomeScreen() {
             <>
               <View style={{ borderRadius: 20, borderWidth: 1, borderColor: "rgba(232,200,122,0.28)", backgroundColor: "rgba(232,200,122,0.06)", paddingVertical: 14, paddingHorizontal: 14, gap: 12 }}>
                 <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between" }}>
-                  <Text style={{ color: colors.muted, fontSize: 12 }}>{pick("الصلاة القادمة", "Next prayer")}</Text>
-                  <Text style={{ color: colors.muted, fontSize: 11 }}>{store.location?.name}</Text>
+                  <Text style={{ color: colors.muted, fontSize: fs(12) }}>{pick("الصلاة القادمة", "Next prayer")}</Text>
+                  <Text style={{ color: colors.muted, fontSize: fs(11) }}>{store.location?.name}</Text>
                 </View>
                 <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 14 }}>
                   <View style={{ flex: 1, minWidth: 0, alignItems: startItems(), gap: 1 }}>
                     <MaterialCommunityIcons name={nextPrayerIcon} size={22} color={colors.gold} />
-                    <Text style={{ color: colors.gold, fontSize: 25, fontWeight: "900", fontFamily: "Amiri-Bold", textAlign: startAlign() }}>{nextPrayerLabel}</Text>
-                    <Text style={{ color: colors.text, fontSize: 29, fontWeight: "900", fontVariant: ["tabular-nums"], textAlign: startAlign() }}>{nextPrayer ? formatPrayerTime(nextPrayer.time, store.location?.timeZone) : "--:--"}</Text>
-                    {remainingTimeLabel ? null : <Text style={{ color: colors.muted, fontSize: 11 }}>{pick("جارٍ تحديث الصلاة القادمة", "Updating the next prayer")}</Text>}
+                    <Text style={{ color: colors.gold, fontSize: fs(25), fontWeight: "900", fontFamily: "Amiri-Bold", textAlign: startAlign() }}>{nextPrayerLabel}</Text>
+                    <Text style={{ color: colors.text, fontSize: fs(29), fontWeight: "900", fontVariant: ["tabular-nums"], textAlign: startAlign() }}>{nextPrayer ? formatPrayerTime(nextPrayer.time, store.location?.timeZone) : "--:--"}</Text>
+                    {remainingTimeLabel ? null : <Text style={{ color: colors.muted, fontSize: fs(11) }}>{pick("جارٍ تحديث الصلاة القادمة", "Updating the next prayer")}</Text>}
                   </View>
                   <ProgressRing size={88} strokeWidth={5} progress={countdownProgress} color={NIGHT.gold} trackColor={NIGHT.ringTrack}>
                     <View style={{ alignItems: "center", gap: 1 }}>
-                      <Text style={{ color: NIGHT.goldSoft, fontSize: 12, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{remainingTimeLabel ?? "--:--:--"}</Text>
-                      <Text style={{ color: colors.muted, fontSize: 9 }}>{pick("متبقي", "Remaining")}</Text>
+                      <Text style={{ color: NIGHT.goldSoft, fontSize: fs(12), fontWeight: "800", fontVariant: ["tabular-nums"] }}>{remainingTimeLabel ?? "--:--:--"}</Text>
+                      <Text style={{ color: colors.muted, fontSize: fs(9) }}>{pick("متبقي", "Remaining")}</Text>
                     </View>
                   </ProgressRing>
                 </View>
@@ -166,8 +167,8 @@ export default function HomeScreen() {
                           borderColor: "rgba(232,200,122,0.35)",
                         }}
                       >
-                        <Text numberOfLines={1} style={{ color: active ? NIGHT.goldSoft : colors.muted, fontSize: 10 }}>{PRAYER_LABELS[id]}</Text>
-                        <Text numberOfLines={1} style={{ color: active ? colors.gold : colors.text, fontSize: 11, fontWeight: "700" }}>{formatPrayerTime(prayerTimes[id], store.location?.timeZone)}</Text>
+                        <Text numberOfLines={1} style={{ color: active ? NIGHT.goldSoft : colors.muted, fontSize: fs(10) }}>{PRAYER_LABELS[id]}</Text>
+                        <Text numberOfLines={1} style={{ color: active ? colors.gold : colors.text, fontSize: fs(11), fontWeight: "700" }}>{formatPrayerTime(prayerTimes[id], store.location?.timeZone)}</Text>
                       </View>
                     );
                   })}
@@ -198,7 +199,7 @@ export default function HomeScreen() {
           accessibilityLabel={pick(`${ad(completedPrayers)} من ٥ مسجلة، افتح الصلاة`, `${completedPrayers} of 5 logged, open Prayer`)}
           style={{ minHeight: 54, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16 }}
         >
-          <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15 }}>{pick(`${ad(completedPrayers)} من ٥ مسجلة`, `${completedPrayers} of 5 logged`)}</Text>
+          <Text style={{ color: colors.text, fontWeight: "700", fontSize: fs(15) }}>{pick(`${ad(completedPrayers)} من ٥ مسجلة`, `${completedPrayers} of 5 logged`)}</Text>
           <MaterialCommunityIcons name="chevron-left" size={22} color={colors.gold} />
         </Pressable>
 
@@ -211,19 +212,19 @@ export default function HomeScreen() {
           <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 10 }}>
             <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
               <MaterialCommunityIcons name={safeIcon(dailyLesson.icon)} size={22} color={colors.gold} />
-              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "800" }}>{t("daily.title")}</Text>
+              <Text style={{ color: colors.gold, fontSize: fs(13), fontWeight: "800" }}>{t("daily.title")}</Text>
             </View>
-            <Text style={{ color: colors.muted, fontSize: 11 }}>{t("daily.time")}</Text>
+            <Text style={{ color: colors.muted, fontSize: fs(11) }}>{t("daily.time")}</Text>
           </View>
-          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 17, textAlign: startAlign() }}>{dailyLesson.title}</Text>
-          <Text numberOfLines={4} style={{ color: colors.muted, fontSize: 13, lineHeight: 21, textAlign: startAlign() }}>{dailyLesson.snippet}</Text>
-          <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{t("daily.from", { section: dailyLesson.sectionTitle })}</Text>
+          <Text style={{ color: colors.text, fontWeight: "800", fontSize: fs(17), textAlign: startAlign() }}>{dailyLesson.title}</Text>
+          <Text numberOfLines={4} style={{ color: colors.muted, fontSize: fs(13), lineHeight: fs(21), textAlign: startAlign() }}>{dailyLesson.snippet}</Text>
+          <Text numberOfLines={1} style={{ color: colors.muted, fontSize: fs(11), textAlign: startAlign() }}>{t("daily.from", { section: dailyLesson.sectionTitle })}</Text>
           <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-            <Text style={{ color: lessonStreak > 0 ? colors.gold : colors.muted, fontSize: 12, fontWeight: "700" }}>
+            <Text style={{ color: lessonStreak > 0 ? colors.gold : colors.muted, fontSize: fs(12), fontWeight: "700" }}>
               {lessonDone ? "✓ " + t("daily.done") + " · " : ""}{lessonStreak > 0 ? t("daily.streak", { n: getLang() === "ar" ? ad(lessonStreak) : lessonStreak }) : t("daily.streak.none")}
             </Text>
             <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 2 }}>
-              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "700" }}>{t("daily.open")}</Text>
+              <Text style={{ color: colors.gold, fontSize: fs(13), fontWeight: "700" }}>{t("daily.open")}</Text>
               <MaterialCommunityIcons name={forwardChevron()} size={20} color={colors.gold} />
             </View>
           </View>
@@ -239,19 +240,19 @@ export default function HomeScreen() {
               return (
                 <Pressable key={id} onPress={() => togglePrayer(id)} accessibilityRole="button" accessibilityLabel={`${PRAYER_LABELS[id]} ${done ? pick("مسجلة", "logged") : pick("غير مسجلة", "not logged")}`} style={{ flex: 1, minHeight: 66, borderRadius: 14, backgroundColor: done ? colors.gold : "rgba(232,200,122,0.06)", borderWidth: done ? 0 : 1, borderColor: colors.border, alignItems: "center", justifyContent: "center", gap: 4 }}>
                   <MaterialCommunityIcons name={done ? "check-circle" : "circle-outline"} size={18} color={done ? NIGHT.onGold : colors.muted} />
-                  <Text style={{ color: done ? NIGHT.onGold : colors.text, fontSize: 11, fontWeight: "600" }}>{PRAYER_LABELS[id]}</Text>
+                  <Text style={{ color: done ? NIGHT.onGold : colors.text, fontSize: fs(11), fontWeight: "600" }}>{PRAYER_LABELS[id]}</Text>
                 </Pressable>
               );
             })}
           </View>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("غير المسجلة هنا لا تعني بالضرورة أنك لم تصلِّ؛ عدّل السجل متى احتجت.", "Unlogged here does not necessarily mean you did not pray; edit the log whenever you need.")}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{pick("غير المسجلة هنا لا تعني بالضرورة أنك لم تصلِّ؛ عدّل السجل متى احتجت.", "Unlogged here does not necessarily mean you did not pray; edit the log whenever you need.")}</Text>
         </SulyCard>
 
         <SulyCard style={{ backgroundColor: colors.card }}>
           <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center" }}><MaterialCommunityIcons name="book-open-page-variant-outline" size={22} color={colors.gold} /><Text style={{ color: colors.text, fontWeight: "700" }}>{pick("الورد اليومي", "Daily wird")}</Text></View>
-          <Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: startAlign() }}>{ad(quranDone)} / {ad(store.quranPlan.target)} {store.quranPlan.mode === "pages" ? pick("صفحة", "page") : store.quranPlan.mode === "juz" ? pick("جزء", "juz") : store.quranPlan.mode === "minutes" ? pick("دقيقة", "minute") : pick("مقطع", "passage")}</Text>
+          <Text style={{ color: colors.text, fontSize: fs(22), fontWeight: "800", textAlign: startAlign() }}>{ad(quranDone)} / {ad(store.quranPlan.target)} {store.quranPlan.mode === "pages" ? pick("صفحة", "page") : store.quranPlan.mode === "juz" ? pick("جزء", "juz") : store.quranPlan.mode === "minutes" ? pick("دقيقة", "minute") : pick("مقطع", "passage")}</Text>
           <ProgressBar value={quranDone} max={store.quranPlan.target} color={NIGHT.gold} />
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("متبقي", "Remaining")} {num(Math.max(0, store.quranPlan.target - quranDone))}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{pick("متبقي", "Remaining")} {num(Math.max(0, store.quranPlan.target - quranDone))}</Text>
           <SulyButton title={pick("متابعة الورد", "Continue your wird")} secondary onPress={() => router.push("/(tabs)/quran")} />
         </SulyCard>
 
@@ -259,11 +260,11 @@ export default function HomeScreen() {
           <SulyCard style={{ backgroundColor: colors.card }}>
             <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 14 }}>
               <ProgressRing size={64} strokeWidth={7} progress={khatmaInfo ? khatmaInfo.read / QURAN_TOTAL_PAGES : 0} color={colors.gold} trackColor={NIGHT.ringTrack}>
-                <Text style={{ color: colors.text, fontWeight: "900", fontSize: 13 }}>{khatmaInfo ? `${num(khatmaInfo.percent)}${lang === "ar" ? "٪" : "%"}` : ""}</Text>
+                <Text style={{ color: colors.text, fontWeight: "900", fontSize: fs(13) }}>{khatmaInfo ? `${num(khatmaInfo.percent)}${lang === "ar" ? "٪" : "%"}` : ""}</Text>
               </ProgressRing>
               <View style={{ flex: 1, gap: 3 }}>
-                <Text style={{ color: colors.text, fontWeight: "700", fontSize: 15, textAlign: startAlign() }}>{t("home.khatma.title")}</Text>
-                <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+                <Text style={{ color: colors.text, fontWeight: "700", fontSize: fs(15), textAlign: startAlign() }}>{t("home.khatma.title")}</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>
                   {!khatmaInfo
                     ? t("home.khatma.cta")
                     : khatmaInfo.completed
@@ -283,17 +284,17 @@ export default function HomeScreen() {
             <MaterialCommunityIcons name="plus" size={26} color={NIGHT.onGold} />
           </Pressable>
           <View style={{ flex: 1, alignItems: "flex-end", gap: 4 }}>
-            <Text style={{ color: colors.muted, fontSize: 13 }}>{pick("إجمالي الأذكار اليوم", "Total adhkar today")}</Text>
-            <Text style={{ color: colors.text, fontWeight: "800", fontSize: 24 }}>{ad(totalDhikr)} {pick("مرة", "times")}</Text>
-            <Text style={{ color: colors.muted, fontSize: 12 }}>{pick("عداد التسبيح", "Tasbih counter")}: {ad(tasbeehCount)} {pick("مرة", "times")}</Text>
+            <Text style={{ color: colors.muted, fontSize: fs(13) }}>{pick("إجمالي الأذكار اليوم", "Total adhkar today")}</Text>
+            <Text style={{ color: colors.text, fontWeight: "800", fontSize: fs(24) }}>{ad(totalDhikr)} {pick("مرة", "times")}</Text>
+            <Text style={{ color: colors.muted, fontSize: fs(12) }}>{pick("عداد التسبيح", "Tasbih counter")}: {ad(tasbeehCount)} {pick("مرة", "times")}</Text>
             <SulyButton title={pick("افتح الأذكار", "Open adhkar")} secondary onPress={() => router.push("/(tabs)/adhkar")} />
           </View>
           <MaterialCommunityIcons name="hand-heart-outline" size={25} color={colors.gold} />
         </SulyCard>
 
         <SulyCard style={{ backgroundColor: colors.card }}>
-          <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: startAlign() }}>{pick("خطوة صغيرة اليوم تكفي", "One small step today is enough")}</Text>
-          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>{pick("اختر هدفًا واحدًا يناسب وقتك، وتذكّر أن التطبيق يسجل ما تختار إدخاله فقط.", "Pick one goal that fits your time, and remember the app records only what you choose to enter.")}</Text>
+          <Text style={{ color: colors.text, fontSize: fs(16), fontWeight: "700", textAlign: startAlign() }}>{pick("خطوة صغيرة اليوم تكفي", "One small step today is enough")}</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(22) }}>{pick("اختر هدفًا واحدًا يناسب وقتك، وتذكّر أن التطبيق يسجل ما تختار إدخاله فقط.", "Pick one goal that fits your time, and remember the app records only what you choose to enter.")}</Text>
         </SulyCard>
 
         {/* كارت شرطي يظهر فقط عند وصول محتوى جديد، فمكانه آخر الشاشة */}

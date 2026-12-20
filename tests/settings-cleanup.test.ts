@@ -28,7 +28,7 @@ describe("تنظيف شاشة الإعدادات", () => {
 
   it("يبقي الرجوع وينقل رقم النسخة إلى أسفل الشاشة بخط صغير", () => {
     expect(settings).toMatch(/<ScreenHeading[^>]*showBack/);
-    expect(settings).toMatch(/fontSize: 11[^>]*>\{pick\("رقم النسخة"/);
+    expect(settings).toMatch(/fontSize: fs\(11\)[^>]*>\{pick\("رقم النسخة"/);
     expect(settings.lastIndexOf("رقم النسخة")).toBeGreaterThan(settings.lastIndexOf("الأذونات والخصوصية"));
   });
 

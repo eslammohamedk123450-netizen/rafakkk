@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useState } from "react";
 import { AppState, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -34,13 +35,13 @@ export function LiveClock({ timeZone, placeName }: { timeZone?: string; placeNam
       <View style={{ alignItems: "flex-end", gap: 2 }}>
         <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 6 }}>
           <MaterialCommunityIcons name="clock-outline" size={18} color={colors.gold} />
-          <Text style={{ color: colors.muted, fontSize: 13 }}>{clockLabel()}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(13) }}>{clockLabel()}</Text>
         </View>
-        <Text style={{ color: colors.muted, fontSize: 11 }}>{placeName ? pick(`بتوقيت ${placeName}`, `Time in ${placeName}`) : pick("بتوقيت جهازك", "Your device time")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(11) }}>{placeName ? pick(`بتوقيت ${placeName}`, `Time in ${placeName}`) : pick("بتوقيت جهازك", "Your device time")}</Text>
       </View>
       <View style={{ flexDirection: "row", alignItems: "baseline", gap: 6 }}>
-        <Text style={{ color: colors.gold, fontSize: 15, fontWeight: "800" }}>{pick(parts.period, parts.period === "ص" ? "AM" : "PM")}</Text>
-        <Text style={{ color: colors.text, fontSize: 34, fontWeight: "900", fontVariant: ["tabular-nums"] }}>{parts.text}</Text>
+        <Text style={{ color: colors.gold, fontSize: fs(15), fontWeight: "800" }}>{pick(parts.period, parts.period === "ص" ? "AM" : "PM")}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(34), fontWeight: "900", fontVariant: ["tabular-nums"] }}>{parts.text}</Text>
       </View>
     </View>
   );

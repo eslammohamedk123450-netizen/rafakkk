@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { AppScreen, ScreenHeading, SulyCard, TinyTag, useSulyTheme, ProgressBar, SulyInput, SulyButton } from "@/components/suly-ui";
@@ -58,16 +59,16 @@ export default function AchievementsScreen() {
       <SulyCard style={{ backgroundColor: colors.card }}>
         <Text style={{ color: colors.muted, textAlign: startAlign() }}>{pick(range.label, PERIOD_EN[range.id])}</Text>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 10 }}>
-          <View style={{ flex: 1, minWidth: 130, padding: 12, borderRadius: 16, backgroundColor: colors.surface }}><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick("صلوات أُكملت حسب السجل", "Prayers completed per the log")}</Text><Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: startAlign() }}>{summary.prayerComplete}</Text></View>
-          <View style={{ flex: 1, minWidth: 130, padding: 12, borderRadius: 16, backgroundColor: colors.surface }}><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick("وحدات الورد", "Wird units")}</Text><Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: startAlign() }}>{summary.quranComplete}</Text></View>
-          <View style={{ flex: 1, minWidth: 130, padding: 12, borderRadius: 16, backgroundColor: colors.surface }}><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick("التسبيح المسجل", "Tasbih logged")}</Text><Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: startAlign() }}>{summary.tasbeeh}</Text></View>
-          <View style={{ flex: 1, minWidth: 130, padding: 12, borderRadius: 16, backgroundColor: colors.surface }}><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick("الأذكار المسجلة", "Adhkar logged")}</Text><Text style={{ color: colors.text, fontSize: 22, fontWeight: "800", textAlign: startAlign() }}>{summary.dhikr}</Text></View>
+          <View style={{ flex: 1, minWidth: 130, padding: 12, borderRadius: 16, backgroundColor: colors.surface }}><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{pick("صلوات أُكملت حسب السجل", "Prayers completed per the log")}</Text><Text style={{ color: colors.text, fontSize: fs(22), fontWeight: "800", textAlign: startAlign() }}>{summary.prayerComplete}</Text></View>
+          <View style={{ flex: 1, minWidth: 130, padding: 12, borderRadius: 16, backgroundColor: colors.surface }}><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{pick("وحدات الورد", "Wird units")}</Text><Text style={{ color: colors.text, fontSize: fs(22), fontWeight: "800", textAlign: startAlign() }}>{summary.quranComplete}</Text></View>
+          <View style={{ flex: 1, minWidth: 130, padding: 12, borderRadius: 16, backgroundColor: colors.surface }}><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{pick("التسبيح المسجل", "Tasbih logged")}</Text><Text style={{ color: colors.text, fontSize: fs(22), fontWeight: "800", textAlign: startAlign() }}>{summary.tasbeeh}</Text></View>
+          <View style={{ flex: 1, minWidth: 130, padding: 12, borderRadius: 16, backgroundColor: colors.surface }}><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{pick("الأذكار المسجلة", "Adhkar logged")}</Text><Text style={{ color: colors.text, fontSize: fs(22), fontWeight: "800", textAlign: startAlign() }}>{summary.dhikr}</Text></View>
         </View>
       </SulyCard>
 
       <SulyCard>
-        <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700", fontSize: 18 }}>{pick("نسب الأهداف", "Goal rates")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("نحسب الصلاة من الخانات التي سجلت حالتها فقط، والورد من أيام القراءة المسجلة. ويُحسب الذكر والتسبيح على الأيام التي يوجد لها سجل عند تحديد هدف اختياري. اليوم أو الخانة غير المسجلة لا تُعامل على أنها إخفاق.", "Prayer is counted only from slots whose status you logged, and wird from logged reading days. Dhikr and tasbih are counted on days that have a record when you set an optional goal. An unlogged day or slot is never treated as a failure.")}</Text>
+        <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700", fontSize: fs(18) }}>{pick("نسب الأهداف", "Goal rates")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("نحسب الصلاة من الخانات التي سجلت حالتها فقط، والورد من أيام القراءة المسجلة. ويُحسب الذكر والتسبيح على الأيام التي يوجد لها سجل عند تحديد هدف اختياري. اليوم أو الخانة غير المسجلة لا تُعامل على أنها إخفاق.", "Prayer is counted only from slots whose status you logged, and wird from logged reading days. Dhikr and tasbih are counted on days that have a record when you set an optional goal. An unlogged day or slot is never treated as a failure.")}</Text>
         <View style={{ gap: 7 }}><Text style={{ color: colors.text, textAlign: startAlign() }}>{pick("الصلاة المسجلة", "Prayers logged")} {summary.prayerRate === null ? pick("— لا توجد سجلات", "— no records") : `${ad(summary.prayerRate)}%`}</Text>{summary.prayerRate !== null ? <ProgressBar value={summary.prayerRate} max={100} /> : null}</View>
         <View style={{ gap: 7 }}><Text style={{ color: colors.text, textAlign: startAlign() }}>{pick("الورد القرآني", "Quran wird")} {summary.quranRate === null ? pick("— لا يوجد تقدم مسجل", "— no progress logged") : `${ad(summary.quranRate)}%`}</Text>{summary.quranRate !== null ? <ProgressBar value={summary.quranRate} max={100} color={colors.gold} /> : null}</View>
         <View style={{ gap: 7 }}><Text style={{ color: colors.text, textAlign: startAlign() }}>{pick("الأذكار", "Adhkar")} {summary.dhikrRate === null ? pick("— حدّد هدفًا اختياريًا", "— set an optional goal") : `${ad(summary.dhikrRate)}%`}</Text>{summary.dhikrRate !== null ? <ProgressBar value={summary.dhikrRate} max={100} color={colors.gold} /> : null}</View>
@@ -75,7 +76,7 @@ export default function AchievementsScreen() {
       </SulyCard>
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign(), fontSize: 17 }}>{pick("أهدافك الاختيارية", "Your optional goals")}</Text>
+        <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign(), fontSize: fs(17) }}>{pick("أهدافك الاختيارية", "Your optional goals")}</Text>
         <SulyInput label={pick("هدف الأذكار اليومي (اتركه فارغًا لإلغائه)", "Daily adhkar goal (leave empty to remove)")} value={dhikrGoalDraft} onChangeText={setDhikrGoalDraft} keyboardType="number-pad" placeholder={pick("مثال: ٣٠", "Example: 30")} />
         <SulyInput label={pick("هدف التسبيح اليومي (اتركه فارغًا لإلغائه)", "Daily tasbih goal (leave empty to remove)")} value={tasbeehGoalDraft} onChangeText={setTasbeehGoalDraft} keyboardType="number-pad" placeholder={pick("مثال: ٣٣", "Example: 33")} />
         <SulyButton title={pick("حفظ الأهداف", "Save goals")} onPress={saveGoals} />
@@ -83,8 +84,8 @@ export default function AchievementsScreen() {
       </SulyCard>
 
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Text style={{ color: colors.gold, fontSize: 22, fontWeight: "800" }}>{store.scoreEnabled && summary.score !== null ? `${ad(summary.score)} / ${ad(10)}` : "—"}</Text><Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>{pick("مؤشر شخصي اختياري", "Optional personal indicator")}</Text></View>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("هذا متوسط تقريبي لنسب الأهداف المسجلة فقط، وليس تقييمًا دينيًا ولا حكمًا على قبول العبادة.", "This is a rough average of logged goal rates only. It is not a religious assessment or a judgment on whether worship is accepted.")}</Text>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><Text style={{ color: colors.gold, fontSize: fs(22), fontWeight: "800" }}>{store.scoreEnabled && summary.score !== null ? `${ad(summary.score)} / ${ad(10)}` : "—"}</Text><Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>{pick("مؤشر شخصي اختياري", "Optional personal indicator")}</Text></View>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("هذا متوسط تقريبي لنسب الأهداف المسجلة فقط، وليس تقييمًا دينيًا ولا حكمًا على قبول العبادة.", "This is a rough average of logged goal rates only. It is not a religious assessment or a judgment on whether worship is accepted.")}</Text>
         <SulyButton title={store.scoreEnabled ? pick("إيقاف المؤشر", "Turn off indicator") : pick("تشغيل المؤشر", "Turn on indicator")} secondary onPress={() => updateStore({ scoreEnabled: !store.scoreEnabled })} />
       </SulyCard>
     </AppScreen>

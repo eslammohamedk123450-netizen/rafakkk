@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useMemo, useState } from "react";
 import { InteractionManager, Pressable, Text, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -46,17 +47,17 @@ export default function SearchScreen() {
           placeholderTextColor={colors.muted}
           autoFocus
           returnKeyType="search"
-          style={{ flex: 1, color: colors.text, fontSize: 17, textAlign: startAlign(), paddingVertical: 13, outlineStyle: "none" } as never}
+          style={{ flex: 1, color: colors.text, fontSize: fs(17), textAlign: startAlign(), paddingVertical: 13, outlineStyle: "none" } as never}
         />
       </View>
       {!ready && query.trim().length > 0 ? (
-        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 14, paddingTop: 20 }}>{pick("جارٍ تجهيز البحث...", "Preparing search...")}</Text>
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(14), paddingTop: 20 }}>{pick("جارٍ تجهيز البحث...", "Preparing search...")}</Text>
       ) : null}
       {ready && debounced.trim().length > 0 && results.length === 0 ? (
-        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 15, paddingTop: 20 }}>{pick("لا توجد نتائج لهذه الكلمة", "No results for this word")}</Text>
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(15), paddingTop: 20 }}>{pick("لا توجد نتائج لهذه الكلمة", "No results for this word")}</Text>
       ) : null}
       {ready && getLang() === "en" && debounced.trim().length > 0 && !/[\u0600-\u06FF]/.test(debounced) ? (
-        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 14, lineHeight: 22, paddingTop: 6 }}>{"Search works on Arabic words only, because the content is in Arabic. Try typing the word in Arabic."}</Text>
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(14), lineHeight: fs(22), paddingTop: 6 }}>{"Search works on Arabic words only, because the content is in Arabic. Try typing the word in Arabic."}</Text>
       ) : null}
       {results.map((entry) => (
         <Pressable
@@ -69,9 +70,9 @@ export default function SearchScreen() {
             <MaterialCommunityIcons name={KIND_ICON[entry.kind]} size={22} color={colors.gold} />
           </View>
           <View style={{ flex: 1, gap: 4, alignItems: "flex-end" }}>
-            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{pick(KIND_LABEL[entry.kind], { topic: "Topic", hadith: "Hadith", story: "Story", tool: "Section" }[entry.kind])}{entry.sectionTitle ? " · " + entry.sectionTitle : ""}</Text>
-            <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{entry.title}</Text>
-            <Text numberOfLines={3} style={{ color: colors.muted, fontSize: 13, lineHeight: 22, textAlign: startAlign(), fontFamily: "Amiri" }}>{entry.snippet}</Text>
+            <Text style={{ color: colors.gold, fontSize: fs(11), fontWeight: "800" }}>{pick(KIND_LABEL[entry.kind], { topic: "Topic", hadith: "Hadith", story: "Story", tool: "Section" }[entry.kind])}{entry.sectionTitle ? " · " + entry.sectionTitle : ""}</Text>
+            <Text style={{ color: colors.text, fontSize: fs(16), fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{entry.title}</Text>
+            <Text numberOfLines={3} style={{ color: colors.muted, fontSize: fs(13), lineHeight: fs(22), textAlign: startAlign(), fontFamily: "Amiri" }}>{entry.snippet}</Text>
           </View>
         </Pressable>
       ))}

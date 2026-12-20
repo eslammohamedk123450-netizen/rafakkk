@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useState } from "react";
 import { Platform, Share, Text } from "react-native";
 import * as Clipboard from "expo-clipboard";
@@ -100,16 +101,16 @@ export default function BackupScreen() {
       <ScreenHeading title={L("نسخ احتياطي واستعادة", "Backup and restore")} subtitle={L("احفظ تقدمك قبل حذف التطبيق، واسترجعه بعد التثبيت", "Save your progress before uninstalling, bring it back after reinstalling")} showBack />
       <DriveBackupCard />
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{L("حفظ نسخة", "Save a backup")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{L("حفظ نسخة", "Save a backup")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>
           {L("تشمل سجل الصلاة والورد والأذكار والتسبيح والمفضلة والخطط والإعدادات. لا تُرسل لأي خادم: تبقى معك.", "Includes prayer, Quran, adhkar and tasbeeh logs, favorites, plans and settings. Nothing goes to a server: it stays with you.")}
         </Text>
         <SulyButton title={Platform.OS === "web" ? L("تنزيل ملف النسخة", "Download backup file") : L("مشاركة النسخة (واتساب، ملفات، ملاحظات)", "Share backup (WhatsApp, Files, Notes)")} onPress={exportNative} />
         <SulyButton title={L("نسخ النسخة", "Copy backup")} secondary onPress={copy} />
       </SulyCard>
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{L("استعادة نسخة", "Restore a backup")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{L("استعادة نسخة", "Restore a backup")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>
           {L("الصق النص الذي حفظته. ستظهر لك خلاصة قبل أن يُستبدل أي شيء. الاستعادة تستبدل التقدم الحالي بما في النسخة.", "Paste the text you saved. You see a summary before anything is replaced. Restoring replaces current progress with the backup.")}
         </Text>
         <SulyInput label={L("نص النسخة", "Backup text")} value={text} onChangeText={(v) => { setText(v); setPending(null); }} multiline placeholder="{ ... }" />
@@ -118,14 +119,14 @@ export default function BackupScreen() {
         <SulyButton title={L("فحص النسخة", "Check backup")} onPress={check} />
         {summary ? (
           <>
-            <Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: 22 }}>
+            <Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: fs(22) }}>
               {L(`نسخة سليمة. فيها ${num(summary.prayerDays)} يومًا من الصلاة، و${num(summary.quranPages)} صفحة قراءة، و${num(summary.favorites)} مفضلة، و${num(summary.plans)} خطة.`, `Valid backup: ${summary.prayerDays} prayer days, ${summary.quranPages} Quran pages read, ${summary.favorites} favorites, ${summary.plans} plans.`)}
             </Text>
             <SulyButton title={L("استعادة الآن (يستبدل التقدم الحالي)", "Restore now (replaces current progress)")} onPress={apply} />
           </>
         ) : null}
       </SulyCard>
-      {note ? <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: 22 }}>{note}</Text> : null}
+      {note ? <Text style={{ color: colors.gold, textAlign: startAlign(), lineHeight: fs(22) }}>{note}</Text> : null}
     </AppScreen>
   );
 }

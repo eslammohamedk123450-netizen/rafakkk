@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { forwardRef } from "react";
 import { Text, View } from "react-native";
 import Svg, { Line, Polygon, Rect } from "react-native-svg";
@@ -45,8 +46,8 @@ export const ShareCardView = forwardRef<View, { card: ShareCardData; themeId: st
       </View>
       <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.refY - 36) * k, color: theme.gold, fontSize: lineFontSize(44, card.reference) * k, fontWeight: "700" }}>{card.reference}</Text>
       {card.subline ? <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.sublineY - 30) * k, color: theme.muted, fontSize: lineFontSize(36, card.subline) * k }}>{card.subline}</Text> : null}
-      <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.footerY - 32) * k, color: theme.muted, fontSize: 38 * k }}>{SHARE_CARD_FOOTER}</Text>
-      <Text style={{ position: "absolute", left: 0, right: 0, top: (L.domainY - 28) * k, textAlign: "center", writingDirection: "ltr", color: theme.gold, fontSize: 32 * k, fontWeight: "700", letterSpacing: 1 * k }}>{SHARE_CARD_DOMAIN}</Text>
+      <Text style={{ ...font, position: "absolute", left: 0, right: 0, top: (L.footerY - 32) * k, color: theme.muted, fontSize: fs(38) * k }}>{SHARE_CARD_FOOTER}</Text>
+      <Text style={{ position: "absolute", left: 0, right: 0, top: (L.domainY - 28) * k, textAlign: "center", writingDirection: "ltr", color: theme.gold, fontSize: fs(32) * k, fontWeight: "700", letterSpacing: 1 * k }}>{SHARE_CARD_DOMAIN}</Text>
     </View>
   );
 });

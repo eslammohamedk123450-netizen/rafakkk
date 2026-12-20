@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { activeHadiths } from "@/lib/content/hadith-active";
 import { Pressable, Text, View } from "react-native";
@@ -107,8 +108,8 @@ function Row({ title, subtitle, icon, onPress }: { title: string; subtitle?: str
       <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 14, borderWidth: 1, borderColor: colors.border }}>
         {icon ? <MaterialCommunityIcons name={icon} size={20} color={colors.gold} /> : null}
         <View style={{ flex: 1 }}>
-          <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 16, fontFamily: "Amiri" }}>{title}</Text>
-          {subtitle ? <Text numberOfLines={2} style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 2 }}>{subtitle}</Text> : null}
+          <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(16), fontFamily: "Amiri" }}>{title}</Text>
+          {subtitle ? <Text numberOfLines={2} style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), marginTop: 2 }}>{subtitle}</Text> : null}
         </View>
         <MaterialCommunityIcons name="chevron-left" size={20} color={colors.muted} />
       </View>
@@ -134,9 +135,9 @@ function UnitGrid({ plan, onOpen }: { plan: Plan; onOpen: (index: number) => voi
                   <View style={{ width: 54, height: 54, borderRadius: 27, alignItems: "center", justifyContent: "center", borderWidth: current ? 2 : 1, borderColor: done || current ? colors.gold : colors.border, backgroundColor: done ? colors.gold : colors.card }}>
                     {done ? <MaterialCommunityIcons name="check" size={26} color={colors.card} />
                       : u.kind === "review" ? <MaterialCommunityIcons name="refresh" size={24} color={colors.gold} />
-                      : <Text style={{ color: current ? colors.gold : colors.text, fontWeight: "800", fontSize: 18 }}>{arabicDigits(u.index + 1)}</Text>}
+                      : <Text style={{ color: current ? colors.gold : colors.text, fontWeight: "800", fontSize: fs(18) }}>{arabicDigits(u.index + 1)}</Text>}
                   </View>
-                  <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 10 }}>{u.kind === "review" ? pick("مراجعة", "Review") : u.title}</Text>
+                  <Text numberOfLines={1} style={{ color: colors.muted, fontSize: fs(10) }}>{u.kind === "review" ? pick("مراجعة", "Review") : u.title}</Text>
                 </View>
               </Pressable>
             );
@@ -235,22 +236,22 @@ export default function MemorizeScreen() {
       <AppScreen>
         {header(unit.title, plan.title, () => go({ name: "plan", id: plan.id }))}
         <View style={{ gap: 12 }}>
-          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick("موعد هذه الوحدة: ", "Due date of this unit: ")}{dateLabel(unitDate(plan, unit.index))}</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{pick("موعد هذه الوحدة: ", "Due date of this unit: ")}{dateLabel(unitDate(plan, unit.index))}</Text>
           <SulyCard>
-            {content?.basmala ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: 24, lineHeight: 44, fontFamily: "Amiri-Bold", marginBottom: 6 }}>{basmalaText()}</Text> : null}
-            <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 26, lineHeight: 50, fontFamily: "Amiri" }}>{content?.text ?? pick("تعذر عرض نص هذه الوحدة.", "Could not show the text of this unit.")}</Text>
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 8 }}>{content?.source}</Text>
+            {content?.basmala ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: fs(24), lineHeight: fs(44), fontFamily: "Amiri-Bold", marginBottom: 6 }}>{basmalaText()}</Text> : null}
+            <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(26), lineHeight: fs(50), fontFamily: "Amiri" }}>{content?.text ?? pick("تعذر عرض نص هذه الوحدة.", "Could not show the text of this unit.")}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), marginTop: 8 }}>{content?.source}</Text>
           </SulyCard>
           {spacedSession ? <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "700" }}>{tr("coach.spaced.due")}</Text> : null}
           {plan.kind === "quran" ? (
             <SulyCard>
               <SulyButton title={audio.playing ? pick("إيقاف الاستماع", "Stop listening") : pick("استمع إلى التلاوة", "Listen to recitation")} onPress={() => (audio.playing ? audio.stop() : audio.play(urls))} />
-              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 10 }}>{pick("القارئ", "Reciter")}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), marginTop: 10 }}>{pick("القارئ", "Reciter")}</Text>
               <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8, marginTop: 6 }}>
                 {RECITERS.map((r) => <TinyTag key={r.id} title={r.name} selected={plan.reciter === r.id} onPress={() => { audio.stop(); savePlan({ ...plan, reciter: r.id }); }} />)}
               </View>
               {audio.error ? <Text style={{ color: colors.muted, textAlign: startAlign(), marginTop: 8 }}>{audio.error}</Text> : null}
-              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11, marginTop: 8 }}>{pick("الصوت يحتاج إنترنت، والتلاوة آية آية من موقع «إيفري آية» المجاني.", "Audio needs internet. Recitation is verse by verse from the free EveryAyah site.")}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(11), marginTop: 8 }}>{pick("الصوت يحتاج إنترنت، والتلاوة آية آية من موقع «إيفري آية» المجاني.", "Audio needs internet. Recitation is verse by verse from the free EveryAyah site.")}</Text>
             </SulyCard>
           ) : null}
           {plan.kind === "quran" ? <AyahRepeatCoach plan={plan} unit={unit} /> : null}
@@ -290,19 +291,19 @@ export default function MemorizeScreen() {
         {header(plan.title, `${KIND_LABEL[plan.kind]}${pick("، أنجزت ", ": completed ")}${arabicDigits(p.done)}${pick(" من ", " of ")}${arabicDigits(p.total)}`, () => go({ name: "tabs" }))}
         <View style={{ gap: 14 }}>
           <ProgressBar value={p.done} max={p.total} />
-          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick("اضغط على وحدة لفتح مادتها.", "Tap a unit to open its material.")}</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{pick("اضغط على وحدة لفتح مادتها.", "Tap a unit to open its material.")}</Text>
           <SulyCard><UnitGrid plan={plan} onOpen={(i) => go({ name: "unit", id: plan.id, index: i })} /></SulyCard>
           <RecitationSummary plan={plan} />
           <PlanDayTable plan={plan} next={nextUnitIndex(plan)} dateLabel={dateLabel} onOpen={(i) => go({ name: "unit", id: plan.id, index: i })} />
           <SulyCard>
             <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>{pick("تعديل الخطة", "Edit plan")}</Text>
             <SulyInput label={pick("اسم الخطة", "Plan name")} value={plan.title} onChangeText={(t) => savePlan({ ...plan, title: t })} onEndEditing={() => savePlan({ ...plan, title: plan.title.trim() || pick("خطة بلا اسم", "Untitled plan") })} />
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 8 }}>{pick("عدد " + unitUnit + " في كل يوم", "Number of " + (plan.kind === "quran" ? "verses" : "words") + " per day")}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), marginTop: 8 }}>{pick("عدد " + unitUnit + " في كل يوم", "Number of " + (plan.kind === "quran" ? "verses" : "words") + " per day")}</Text>
             <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8, marginTop: 6 }}>
               {CHUNK_CHOICES[plan.kind].filter((n) => n <= plan.total).map((n) => <TinyTag key={n} title={arabicDigits(n)} selected={plan.chunk === n} onPress={() => savePlan(setChunk(plan, n))} />)}
               {plan.total < Math.min(...CHUNK_CHOICES[plan.kind]) ? <TinyTag title={arabicDigits(plan.total)} selected /> : null}
             </View>
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 10 }}>{pick("الانتقال للوحدة التالية كل", "Move to the next unit every")}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), marginTop: 10 }}>{pick("الانتقال للوحدة التالية كل", "Move to the next unit every")}</Text>
             <View style={{ flexDirection: rowDir(), gap: 8, marginTop: 6 }}>
               {STEP_CHOICES.map((n) => <TinyTag key={n} title={n === 1 ? pick("يوم", "1 day") : n === 2 ? pick("يومين", "2 days") : n === 3 ? pick("٣ أيام", "3 days") : pick("أسبوع", "1 week")} selected={plan.stepDays === n} onPress={() => savePlan(setStepDays(plan, n))} />)}
             </View>
@@ -311,13 +312,13 @@ export default function MemorizeScreen() {
             <SulyCard>
               <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>{tr("coach.spaced.title")}</Text>
               {plan.spacedFinished ? (
-                <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 13, lineHeight: 22 }}>{tr("coach.spaced.finished")}</Text>
+                <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: fs(13), lineHeight: fs(22) }}>{tr("coach.spaced.finished")}</Text>
               ) : plan.spaced ? (
                 <>
-                  <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, lineHeight: 22 }}>
+                  <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13), lineHeight: fs(22) }}>
                     {tr("coach.spaced.step", { done: lang === "ar" ? arabicDigits(plan.spaced.step) : plan.spaced.step, total: lang === "ar" ? arabicDigits(SPACED_REVIEW_STEPS.length) : SPACED_REVIEW_STEPS.length })}
                   </Text>
-                  <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>
+                  <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13) }}>
                     {tr("coach.spaced.next", { date: lang === "ar" ? dateLabel(plan.spaced.nextDate) : plan.spaced.nextDate })}
                   </Text>
                 </>
@@ -325,7 +326,7 @@ export default function MemorizeScreen() {
             </SulyCard>
           ) : null}
           <Pressable accessibilityRole="button" onPress={() => { if (confirmDelete) { setMem((s) => ({ ...s, plans: removePlan(s.plans, plan.id) })); go({ name: "tabs" }); } else setConfirmDelete(true); }}>
-            <Text style={{ color: confirmDelete ? "#b3261e" : colors.muted, textAlign: "center", fontSize: 13, paddingVertical: 14 }}>{confirmDelete ? pick("اضغط مرة أخرى لتأكيد حذف الخطة", "Tap again to confirm deleting the plan") : pick("حذف هذه الخطة", "Delete this plan")}</Text>
+            <Text style={{ color: confirmDelete ? "#b3261e" : colors.muted, textAlign: "center", fontSize: fs(13), paddingVertical: 14 }}>{confirmDelete ? pick("اضغط مرة أخرى لتأكيد حذف الخطة", "Tap again to confirm deleting the plan") : pick("حذف هذه الخطة", "Delete this plan")}</Text>
           </Pressable>
         </View>
       </AppScreen>
@@ -352,7 +353,7 @@ export default function MemorizeScreen() {
             return (
               <Pressable key={v.ayah} accessibilityRole="button" onPress={() => setRange((r) => (!r || r.from !== r.to ? { from: v.ayah, to: v.ayah } : { from: Math.min(r.from, v.ayah), to: Math.max(r.from, v.ayah) }))}>
                 <View style={{ padding: 12, borderRadius: 14, borderWidth: inRange ? 2 : 1, borderColor: inRange ? colors.gold : colors.border, backgroundColor: inRange ? colors.card : "transparent" }}>
-                  <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 20, lineHeight: 36, fontFamily: "Amiri" }}>{v.text} ﴿{arabicDigits(v.ayah)}﴾</Text>
+                  <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(20), lineHeight: fs(36), fontFamily: "Amiri" }}>{v.text} ﴿{arabicDigits(v.ayah)}﴾</Text>
                 </View>
               </Pressable>
             );
@@ -373,7 +374,7 @@ export default function MemorizeScreen() {
 
         {tab === "today" ? (
           <View style={{ gap: 10 }}>
-            {state.plans.length === 0 ? <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 24 }}>{pick("لا توجد خطط بعد. افتح «أضف مادة» لتبدأ.", "No plans yet. Open \"Add material\" to start.")}</Text> : due.length === 0 ? <Text style={{ color: colors.muted, textAlign: startAlign() }}>لا شيء مستحق اليوم. أحسنت.</Text> : null}
+            {state.plans.length === 0 ? <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(24) }}>{pick("لا توجد خطط بعد. افتح «أضف مادة» لتبدأ.", "No plans yet. Open \"Add material\" to start.")}</Text> : due.length === 0 ? <Text style={{ color: colors.muted, textAlign: startAlign() }}>لا شيء مستحق اليوم. أحسنت.</Text> : null}
             {state.plans.flatMap((plan) => recitationDue(plan, today).map((i) => ({ plan, i }))).slice(0, 8).map(({ plan, i }) => (
               <Row key={`rec-${plan.id}-${i}`} icon="microphone-outline" title={pick("تسميع: ", "Recite: ") + plan.title} subtitle={unitsOf(plan)[i]?.title} onPress={() => go({ name: "unit", id: plan.id, index: i })} />
             ))}
@@ -396,7 +397,7 @@ export default function MemorizeScreen() {
                       <Text style={{ flex: 1, color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>{plan.title}</Text>
                     </View>
                     <View style={{ marginTop: 8 }}><ProgressBar value={p.done} max={p.total} /></View>
-                    <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 4 }}>{arabicDigits(p.done)}{pick(" من ", " of ")}{arabicDigits(p.total)}{pick(" وحدة", " units")}</Text>
+                    <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), marginTop: 4 }}>{arabicDigits(p.done)}{pick(" من ", " of ")}{arabicDigits(p.total)}{pick(" وحدة", " units")}</Text>
                   </SulyCard>
                 </Pressable>
               );
@@ -408,7 +409,7 @@ export default function MemorizeScreen() {
           <View style={{ gap: 14, marginTop: 18 }}>
             {kind === null ? (
               <View style={{ gap: 12 }}>
-                <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>{pick("ماذا تريد أن تحفظ؟", "What do you want to memorize?")}</Text>
+                <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13) }}>{pick("ماذا تريد أن تحفظ؟", "What do you want to memorize?")}</Text>
                 {(["quran", "hadith", "dhikr"] as MemorizeKind[]).map((k) => (
                   <Pressable key={k} accessibilityRole="button" onPress={() => { setKind(k); setQuery(""); }} style={({ pressed }) => ({ opacity: pressed ? 0.75 : 1 })}>
                     <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 14, padding: 16, borderRadius: 22, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border }}>
@@ -416,8 +417,8 @@ export default function MemorizeScreen() {
                         <MaterialCommunityIcons name={KIND_ICON[k]} size={28} color={colors.card} />
                       </View>
                       <View style={{ flex: 1 }}>
-                        <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 18, fontWeight: "800", fontFamily: "Amiri-Bold" }}>{KIND_LABEL[k]}</Text>
-                        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 3, lineHeight: 18 }}>{KIND_DESC[k]}</Text>
+                        <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(18), fontWeight: "800", fontFamily: "Amiri-Bold" }}>{KIND_LABEL[k]}</Text>
+                        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), marginTop: 3, lineHeight: fs(18) }}>{KIND_DESC[k]}</Text>
                       </View>
                       <MaterialCommunityIcons name="chevron-left" size={22} color={colors.muted} />
                     </View>
@@ -460,7 +461,7 @@ export default function MemorizeScreen() {
               <TinyTag title={pick("تلقائي", "Automatic")} selected={state.reminders.mode === "auto"} onPress={() => setMem((s) => ({ ...s, reminders: { ...s.reminders, mode: "auto" } }))} />
               <TinyTag title={pick("أحدد المواعيد بنفسي", "I set the times myself")} selected={state.reminders.mode === "manual"} onPress={() => setMem((s) => ({ ...s, reminders: { ...s.reminders, mode: "manual" } }))} />
             </View>
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, lineHeight: 22, marginTop: 8 }}>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13), lineHeight: fs(22), marginTop: 8 }}>
               {state.reminders.mode === "auto" ? pick(`تذكير في ${AUTO_REMINDER_TIMES.join(" و")} في الأيام التي فيها وحدة مستحقة فقط.`, `Reminder at ${AUTO_REMINDER_TIMES.join(" and ")} on days with a unit due.`) : pick("تذكير في المواعيد التي تضيفها، في الأيام التي فيها وحدة مستحقة فقط.", "Reminder at the times you add, on days with a unit due.")}
             </Text>
             {state.reminders.mode === "manual" ? (
@@ -472,7 +473,7 @@ export default function MemorizeScreen() {
                 <SulyButton title={pick("أضف الموعد", "Add time")} secondary disabled={!isValidClock(clock) || state.reminders.times.includes(clock) || state.reminders.times.length >= MAX_REMINDER_TIMES} onPress={() => { setMem((s) => ({ ...s, reminders: { ...s.reminders, times: [...s.reminders.times, clock].sort() } })); setClock(""); }} />
               </View>
             ) : null}
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 10 }}>{pick("التذكير على أندرويد وآيفون فقط. وعلى الويب لا تصل الإشعارات.", "Reminders work on Android and iPhone only. Notifications do not arrive on the web.")}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), marginTop: 10 }}>{pick("التذكير على أندرويد وآيفون فقط. وعلى الويب لا تصل الإشعارات.", "Reminders work on Android and iPhone only. Notifications do not arrive on the web.")}</Text>
           </SulyCard>
         ) : null}
       </View>

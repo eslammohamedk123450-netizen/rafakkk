@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -79,14 +80,14 @@ export default function KhatmaScreen() {
 
         {!plan || !status ? (
           <SulyCard style={{ gap: 12 }}>
-            <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800", fontSize: 16 }}>{t("khatma.chooseDays")}</Text>
+            <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800", fontSize: fs(16) }}>{t("khatma.chooseDays")}</Text>
             <View style={{ flexDirection: rowDir(), gap: 8 }}>
               {KHATMA_DAY_CHOICES.map((n) => (
                 <TinyTag key={n} title={t("khatma.days", { n: num(n) })} selected={days === n} onPress={() => setDays(n)} />
               ))}
             </View>
             <SulyInput label={t("khatma.reminderTime")} value={time} onChangeText={setTime} placeholder="18:00" />
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{t("khatma.reminderHint")}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{t("khatma.reminderHint")}</Text>
             <SulyButton title={t("khatma.start")} onPress={() => void start()} />
           </SulyCard>
         ) : (
@@ -94,25 +95,25 @@ export default function KhatmaScreen() {
             <SulyCard style={{ gap: 12 }}>
               <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 14 }}>
                 <ProgressRing size={84} strokeWidth={9} progress={status.read / QURAN_TOTAL_PAGES} color={colors.gold} trackColor={colors.border}>
-                  <Text style={{ color: colors.text, fontWeight: "900", fontSize: 16 }}>{num(status.percent)}{lang === "ar" ? "٪" : "%"}</Text>
+                  <Text style={{ color: colors.text, fontWeight: "900", fontSize: fs(16) }}>{num(status.percent)}{lang === "ar" ? "٪" : "%"}</Text>
                 </ProgressRing>
                 <View style={{ flex: 1, gap: 4 }}>
                   <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>
                     {t("khatma.dayOf", { day: num(Math.min(status.dayIndex, plan.days)), days: num(plan.days) })}
                   </Text>
-                  <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>
+                  <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>
                     {t("khatma.readSoFar", { read: num(status.read), total: num(QURAN_TOTAL_PAGES) })}
                   </Text>
                   {status.completed ? (
                     <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "700" }}>{t("khatma.completed")}</Text>
                   ) : status.delta > 0 ? (
-                    <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 12 }}>{t("khatma.ahead", { n: num(status.delta) })}</Text>
+                    <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: fs(12) }}>{t("khatma.ahead", { n: num(status.delta) })}</Text>
                   ) : status.delta < 0 ? (
-                    <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>
+                    <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>
                       {t("khatma.behind", { n: num(-status.delta), pagesPerDay: num(status.pagesPerDayNeeded ?? 0) })}
                     </Text>
                   ) : (
-                    <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{t("khatma.onTrack")}</Text>
+                    <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{t("khatma.onTrack")}</Text>
                   )}
                 </View>
               </View>
@@ -122,11 +123,11 @@ export default function KhatmaScreen() {
               <SulyButton title={t("khatma.restart")} onPress={() => { setPlan(null); setConfirmCancel(false); }} />
             ) : status.portion ? (
               <SulyCard style={{ gap: 10 }}>
-                <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "800", fontSize: 15 }}>{t("khatma.todayPortion")}</Text>
-                <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 18, fontWeight: "800", fontFamily: "Amiri" }}>
+                <Text style={{ color: colors.gold, textAlign: startAlign(), fontWeight: "800", fontSize: fs(15) }}>{t("khatma.todayPortion")}</Text>
+                <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(18), fontWeight: "800", fontFamily: "Amiri" }}>
                   {t("khatma.fromTo", { from: num(status.portion.fromPage), to: num(status.portion.toPage) })}
                 </Text>
-                <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>
+                <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>
                   {status.portionDoneToday
                     ? t("khatma.portionDone")
                     : t("khatma.portionProgress", { read: num(status.portionReadToday), total: num(status.portion.pages) })}
@@ -135,7 +136,7 @@ export default function KhatmaScreen() {
               </SulyCard>
             ) : status.overdue ? (
               <SulyCard style={{ gap: 10 }}>
-                <Text style={{ color: colors.text, textAlign: startAlign(), fontFamily: "Amiri", fontSize: 15, lineHeight: 26 }}>
+                <Text style={{ color: colors.text, textAlign: startAlign(), fontFamily: "Amiri", fontSize: fs(15), lineHeight: fs(26) }}>
                   {t("khatma.overdue", { n: num(status.remaining) })}
                 </Text>
                 <SulyButton title={t("khatma.restart")} onPress={() => { setPlan(null); setConfirmCancel(false); }} />
@@ -153,7 +154,7 @@ export default function KhatmaScreen() {
                     <SulyButton title={plan.reminderEnabled ? t("khatma.reminderOn") : t("khatma.reminderOff")} secondary onPress={() => void toggleReminder()} />
                   </View>
                 </View>
-                <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{t("khatma.reminderHint")}</Text>
+                <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{t("khatma.reminderHint")}</Text>
               </SulyCard>
             ) : null}
 
@@ -169,10 +170,10 @@ export default function KhatmaScreen() {
                       size={16}
                       color={done || isToday ? colors.gold : colors.muted}
                     />
-                    <Text style={{ flex: 1, color: done ? colors.muted : colors.text, textAlign: startAlign(), fontSize: 13 }}>
+                    <Text style={{ flex: 1, color: done ? colors.muted : colors.text, textAlign: startAlign(), fontSize: fs(13) }}>
                       {t("khatma.dayRow", { day: num(portion.day), from: num(portion.fromPage), to: num(portion.toPage) })}
                     </Text>
-                    <Text style={{ color: colors.muted, fontSize: 11 }}>{pagesWord(portion.pages)}</Text>
+                    <Text style={{ color: colors.muted, fontSize: fs(11) }}>{pagesWord(portion.pages)}</Text>
                   </View>
                 );
               })}
@@ -185,7 +186,7 @@ export default function KhatmaScreen() {
                 else setConfirmCancel(true);
               }}
             >
-              <Text style={{ color: confirmCancel ? "#b3261e" : colors.muted, textAlign: "center", fontSize: 13, paddingVertical: 14 }}>
+              <Text style={{ color: confirmCancel ? "#b3261e" : colors.muted, textAlign: "center", fontSize: fs(13), paddingVertical: 14 }}>
                 {confirmCancel ? t("khatma.confirmCancel") : t("khatma.cancel")}
               </Text>
             </Pressable>

@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useState } from "react";
 import { Pressable, Text } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -21,7 +22,7 @@ export function ShareExcerptButton({ card }: { card: ShareCardData }) {
         style={{ flexDirection: rowDir(), alignItems: "center", gap: 5, alignSelf: startItems(), paddingVertical: 4 }}
       >
         <MaterialCommunityIcons name="share-variant-outline" size={16} color={colors.gold} />
-        <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800" }}>{t("shareCard.shareShort")}</Text>
+        <Text style={{ color: colors.gold, fontSize: fs(12), fontWeight: "800" }}>{t("shareCard.shareShort")}</Text>
       </Pressable>
       <ShareCardModal card={open ? card : null} onClose={() => setOpen(false)} />
     </>

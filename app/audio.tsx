@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useInnerBack } from "@/hooks/use-inner-back";
 import { ActivityIndicator, Platform, Pressable, Text, TextInput, View } from "react-native";
@@ -226,47 +227,47 @@ export default function AudioScreen() {
       </View>
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontWeight: "800", fontSize: 17, textAlign: "center" }}>{pick("مشغل Rafeeq Al-Darb الصوتي", "Rafeeq Al-Darb audio player")}</Text>
+        <Text style={{ color: colors.text, fontWeight: "800", fontSize: fs(17), textAlign: "center" }}>{pick("مشغل Rafeeq Al-Darb الصوتي", "Rafeeq Al-Darb audio player")}</Text>
         <View style={{ alignItems: "center", paddingVertical: 12 }}>
           <View style={{ width: 224, height: 224, alignItems: "center", justifyContent: "center" }}>
             <SpinningDisc spinning={status.playing} style={{ width: 208, height: 208, borderRadius: 104, backgroundColor: "#101114", borderWidth: 7, borderColor: "#292A2E", alignItems: "center", justifyContent: "center" }}>
               {[180, 156, 132, 108, 84].map((size) => <View key={size} style={{ position: "absolute", width: size, height: size, borderRadius: size / 2, borderWidth: 1, borderColor: "#414247" }} />)}
-              <View style={{ width: 78, height: 78, borderRadius: 39, backgroundColor: colors.gold, borderWidth: 5, borderColor: "#E8D18A", alignItems: "center", justifyContent: "center" }}><Text style={{ color: "#151515", fontSize: 25, fontWeight: "900" }}>{pick("ر", "R")}</Text><Text style={{ color: "#272014", fontSize: 8, fontWeight: "800" }}>{pick("رفيقك الصوتي", "Rafeeq Al-Darb Audio")}</Text></View>
+              <View style={{ width: 78, height: 78, borderRadius: 39, backgroundColor: colors.gold, borderWidth: 5, borderColor: "#E8D18A", alignItems: "center", justifyContent: "center" }}><Text style={{ color: "#151515", fontSize: fs(25), fontWeight: "900" }}>{pick("ر", "R")}</Text><Text style={{ color: "#272014", fontSize: fs(8), fontWeight: "800" }}>{pick("رفيقك الصوتي", "Rafeeq Al-Darb Audio")}</Text></View>
             </SpinningDisc>
             <View style={{ position: "absolute", right: 0, top: 2, width: 82, height: 10, borderRadius: 6, backgroundColor: "#B7B7B7", transform: [{ rotate: "43deg" }], borderWidth: 1, borderColor: "#555" }}><View style={{ position: "absolute", right: -3, top: -4, width: 17, height: 17, borderRadius: 9, backgroundColor: "#D4AF37" }} /></View>
           </View>
-          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 16, textAlign: "center" }}>{trackTitle}</Text>
+          <Text style={{ color: colors.text, fontWeight: "800", fontSize: fs(16), textAlign: "center" }}>{trackTitle}</Text>
           <Text style={{ color: colors.muted, marginTop: 4, textAlign: "center" }}>{trackArtist}</Text>
-          <Text style={{ color: status.playing ? colors.gold : colors.muted, marginTop: 7, fontSize: 12 }}>{status.isBuffering ? pick("جارٍ التحميل...", "Loading...") : status.playing ? pick("يعمل الآن • القرص يدور", "Playing now") : pick("متوقف مؤقتًا", "Paused")}</Text>
+          <Text style={{ color: status.playing ? colors.gold : colors.muted, marginTop: 7, fontSize: fs(12) }}>{status.isBuffering ? pick("جارٍ التحميل...", "Loading...") : status.playing ? pick("يعمل الآن • القرص يدور", "Playing now") : pick("متوقف مؤقتًا", "Paused")}</Text>
           {!isLive && status.duration > 0 ? <View style={{ width: "100%", marginTop: 10, gap: 5 }}>
             <View style={{ height: 4, borderRadius: 4, backgroundColor: colors.border, overflow: "hidden" }}><View style={{ height: 4, width: `${Math.min(100, (status.currentTime / status.duration) * 100)}%`, backgroundColor: colors.gold }} /></View>
-            <View style={{ flexDirection: "row", justifyContent: "space-between" }}><Text style={{ color: colors.muted, fontSize: 11 }}>{formatTime(status.currentTime)}</Text><Text style={{ color: colors.muted, fontSize: 11 }}>{formatTime(status.duration)}</Text></View>
+            <View style={{ flexDirection: "row", justifyContent: "space-between" }}><Text style={{ color: colors.muted, fontSize: fs(11) }}>{formatTime(status.currentTime)}</Text><Text style={{ color: colors.muted, fontSize: fs(11) }}>{formatTime(status.duration)}</Text></View>
           </View> : null}
           <View style={{ flexDirection: "row", gap: 10, marginTop: 14 }}>
             <SulyButton title={status.playing ? pick("إيقاف مؤقت", "Pause") : pick("استكمال", "Resume")} secondary onPress={() => status.playing ? player.pause() : player.play()} disabled={trackTitle === pick("اختر قارئًا أو إذاعة", "Choose a reciter or a radio station")} />
             <SulyButton title={pick("إيقاف", "Stop")} secondary onPress={stopAudio} disabled={trackTitle === pick("اختر قارئًا أو إذاعة", "Choose a reciter or a radio station")} />
           </View>
           <View style={{ width: "100%", marginTop: 14, gap: 6 }}>
-            <Text style={{ color: colors.muted, textAlign: "center", fontSize: 13, fontWeight: "800" }}>{t("sleep.title")}</Text>
+            <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(13), fontWeight: "800" }}>{t("sleep.title")}</Text>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
               <TinyTag title={t("sleep.off")} selected={sleepAt === null} onPress={() => setSleepTimer(null)} />
               {SLEEP_TIMER_OPTIONS.map((m) => (
                 <TinyTag key={m} title={t("sleep.minutes", { n: num(m) })} selected={sleepAt !== null && sleepMinutes === m} onPress={() => setSleepTimer(m)} />
               ))}
             </View>
-            {sleepAt !== null ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: 12 }}>{t("sleep.remaining", { n: num(remainingMinutes(sleepAt, Date.now())) })}</Text> : null}
+            {sleepAt !== null ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: fs(12) }}>{t("sleep.remaining", { n: num(remainingMinutes(sleepAt, Date.now())) })}</Text> : null}
           </View>
           <View style={{ width: "100%", marginTop: 10, gap: 4 }}>
-            <Text style={{ color: colors.muted, textAlign: "center", fontSize: 13, fontWeight: "800" }}>{t("usage.title")}</Text>
+            <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(13), fontWeight: "800" }}>{t("usage.title")}</Text>
             {(["radio", "reciter", "quran"] as const).map((kind) => {
               const f = formatBytes((usage[monthKey()] ?? { radio: 0, reciter: 0, quran: 0 })[kind]);
-              return <Text key={kind} style={{ color: colors.muted, textAlign: "center", fontSize: 12 }}>{t(`usage.${kind}`, { n: num(f.value), unit: t(`usage.unit.${f.unit}`) })}</Text>;
+              return <Text key={kind} style={{ color: colors.muted, textAlign: "center", fontSize: fs(12) }}>{t(`usage.${kind}`, { n: num(f.value), unit: t(`usage.unit.${f.unit}`) })}</Text>;
             })}
-            <Text style={{ color: colors.gold, textAlign: "center", fontSize: 12, fontWeight: "700" }}>{t("usage.total", { n: num(formatBytes(totalBytes(usage[monthKey()] ?? { radio: 0, reciter: 0, quran: 0 })).value), unit: t(`usage.unit.${formatBytes(totalBytes(usage[monthKey()] ?? { radio: 0, reciter: 0, quran: 0 })).unit}`) })}</Text>
-            <Text style={{ color: colors.muted, textAlign: "center", fontSize: 11 }}>{t("usage.note", { kbps: num(ASSUMED_KBPS.radio) })}</Text>
+            <Text style={{ color: colors.gold, textAlign: "center", fontSize: fs(12), fontWeight: "700" }}>{t("usage.total", { n: num(formatBytes(totalBytes(usage[monthKey()] ?? { radio: 0, reciter: 0, quran: 0 })).value), unit: t(`usage.unit.${formatBytes(totalBytes(usage[monthKey()] ?? { radio: 0, reciter: 0, quran: 0 })).unit}`) })}</Text>
+            <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(11) }}>{t("usage.note", { kbps: num(ASSUMED_KBPS.radio) })}</Text>
           </View>
         </View>
-        {notice ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: 12 }}>{notice}</Text> : null}
+        {notice ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: fs(12) }}>{notice}</Text> : null}
       </SulyCard>
 
       {loading && section === "reciters" ? <SulyCard><ActivityIndicator color={colors.gold} /><Text style={{ color: colors.muted, textAlign: "center" }}>{pick("تحميل مكتبة الصوت...", "Loading the audio library...")}</Text></SulyCard> : null}
@@ -274,18 +275,18 @@ export default function AudioScreen() {
 
       {!loading && !error && section === "reciters" && !selectedReciter ? <>
         <SulyCard>
-          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 18, textAlign: startAlign() }}>{pick("اختر القارئ", "Choose a reciter")}</Text>
-          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick("صور متاحة لبعض القراء، وباقي القراء يظهر لهم رمز تعريفي بدل صورة غير مؤكدة.", "Photos are available for some reciters. The others show an initial instead of an unverified photo.")}</Text>
+          <Text style={{ color: colors.text, fontWeight: "800", fontSize: fs(18), textAlign: startAlign() }}>{pick("اختر القارئ", "Choose a reciter")}</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{pick("صور متاحة لبعض القراء، وباقي القراء يظهر لهم رمز تعريفي بدل صورة غير مؤكدة.", "Photos are available for some reciters. The others show an initial instead of an unverified photo.")}</Text>
           <TextInput value={search} onChangeText={setSearch} placeholder={pick("ابحث باسم القارئ...", "Search by reciter name...")} placeholderTextColor={colors.muted} style={{ color: colors.text, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 10, textAlign: startAlign(), marginTop: 10 }} />
         </SulyCard>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", justifyContent: "space-between", gap: 10 }}>
           {filteredReciters.map((item) => {
                         const count = item.moshaf?.reduce((sum, edition) => sum + (edition.surah_total || 0), 0) ?? 0;
             return <Pressable key={item.id} onPress={() => { setSelectedReciter(item.id); setSelectedMoshaf(item.moshaf?.[0]?.id ?? null); setSelectedSurah(1); }} style={{ width: "48%", backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 9, alignItems: "center" }}>
-              <View style={{ width: "100%", height: 128, borderRadius: 11, backgroundColor: colors.gold + "22", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: 42, fontWeight: "900" }}>{item.name.trim().charAt(0)}</Text><Text style={{ color: colors.muted, fontSize: 10 }}>{pick("القارئ", "Reciter")}</Text></View>
+              <View style={{ width: "100%", height: 128, borderRadius: 11, backgroundColor: colors.gold + "22", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: fs(42), fontWeight: "900" }}>{item.name.trim().charAt(0)}</Text><Text style={{ color: colors.muted, fontSize: fs(10) }}>{pick("القارئ", "Reciter")}</Text></View>
               <Text numberOfLines={2} style={{ color: colors.text, fontWeight: "800", textAlign: "center", marginTop: 9, minHeight: 38 }}>{item.name}</Text>
-              <Text style={{ color: colors.muted, fontSize: 11, marginTop: 3 }}>{pick(`${ad(item.moshaf?.length ?? 0)} مصحف • ${ad(count)} سورة متاحة`, `${item.moshaf?.length ?? 0} recordings • ${count} surahs available`)}</Text>
-              <Text style={{ color: colors.gold, fontSize: 11, marginTop: 7 }}>{pick("عرض التلاوات ←", "View recitations →")}</Text>
+              <Text style={{ color: colors.muted, fontSize: fs(11), marginTop: 3 }}>{pick(`${ad(item.moshaf?.length ?? 0)} مصحف • ${ad(count)} سورة متاحة`, `${item.moshaf?.length ?? 0} recordings • ${count} surahs available`)}</Text>
+              <Text style={{ color: colors.gold, fontSize: fs(11), marginTop: 7 }}>{pick("عرض التلاوات ←", "View recitations →")}</Text>
             </Pressable>;
           })}
         </View>
@@ -295,10 +296,10 @@ export default function AudioScreen() {
       {!loading && !error && section === "reciters" && selectedReciter && reciter ? <>
         <SulyCard>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 12 }}>
-            <View style={{ width: 88, height: 104, borderRadius: 12, backgroundColor: colors.gold + "22", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: 34, fontWeight: "900" }}>{reciter.name.charAt(0)}</Text></View>
+            <View style={{ width: 88, height: 104, borderRadius: 12, backgroundColor: colors.gold + "22", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: fs(34), fontWeight: "900" }}>{reciter.name.charAt(0)}</Text></View>
             <View style={{ flex: 1, alignItems: "flex-end" }}>
-              <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign() }}>{reciter.name}</Text>
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), marginTop: 5 }}>{pick(`${ad(availableSurahs.length)} سورة متاحة في المصحف المحدد`, `${availableSurahs.length} surahs available in the selected recording`)}</Text>
+              <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "900", textAlign: startAlign() }}>{reciter.name}</Text>
+              <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign(), marginTop: 5 }}>{pick(`${ad(availableSurahs.length)} سورة متاحة في المصحف المحدد`, `${availableSurahs.length} surahs available in the selected recording`)}</Text>
             </View>
           </View>
         </SulyCard>
@@ -307,27 +308,27 @@ export default function AudioScreen() {
           <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 7, marginTop: 9 }}>{reciter.moshaf.map((edition) => <TinyTag key={edition.id} title={edition.name} selected={selectedMoshaf === edition.id} onPress={() => { setSelectedMoshaf(edition.id); setSelectedSurah(1); }} />)}</View>
         </SulyCard> : null}
         <SulyCard>
-          <Text style={{ color: colors.text, fontWeight: "900", fontSize: 17, textAlign: startAlign() }}>{pick("سور القرآن المتاحة بصوت القارئ", "Surahs available in the reciter's voice")}</Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("اضغط تشغيل للاستماع، أو تنزيل لحفظ السورة على جهازك.", "Tap play to listen, or download to save the surah on your device.")}</Text>
+          <Text style={{ color: colors.text, fontWeight: "900", fontSize: fs(17), textAlign: startAlign() }}>{pick("سور القرآن المتاحة بصوت القارئ", "Surahs available in the reciter's voice")}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{pick("اضغط تشغيل للاستماع، أو تنزيل لحفظ السورة على جهازك.", "Tap play to listen, or download to save the surah on your device.")}</Text>
           {availableSurahs.length ? availableSurahs.map((id) => {
             const key = `${reciter.id}-${moshaf?.id ?? 0}-${id}`;
             const saved = savedTracks.find((track) => track.key === key);
             const title = surahName(id);
             return <View key={id} style={{ flexDirection: rowDir(), alignItems: "center", borderTopWidth: 1, borderTopColor: colors.border, paddingVertical: 10, gap: 8 }}>
-              <View style={{ width: 31, height: 31, borderRadius: 16, backgroundColor: colors.gold + "20", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{id}</Text></View>
-              <View style={{ flex: 1 }}><Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700" }}>{title}</Text><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 10 }}>{saved ? pick("محفوظة على الجهاز", "Saved on device") : pick("متاحة للاستماع والتنزيل", "Available to play and download")}</Text></View>
-              <Pressable onPress={() => saved ? playSurah(id, reciter, moshaf, saved.uri) : playSurah(id, reciter, moshaf)} style={{ backgroundColor: colors.gold + "20", paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10 }}><Text style={{ color: colors.gold, fontWeight: "800", fontSize: 11 }}>▶</Text></Pressable>
-              <Pressable disabled={!!saved || downloadingKey === key} onPress={() => void downloadSurah(id, reciter, moshaf)} style={{ borderWidth: 1, borderColor: saved ? colors.gold : colors.border, paddingHorizontal: 9, paddingVertical: 8, borderRadius: 10, opacity: saved || downloadingKey === key ? 0.65 : 1 }}><Text style={{ color: saved ? colors.gold : colors.text, fontSize: 11, fontWeight: "700" }}>{downloadingKey === key ? "..." : saved ? pick("✓ تم", "✓ Done") : pick("↓ تنزيل", "↓ Download")}</Text></Pressable>
+              <View style={{ width: 31, height: 31, borderRadius: 16, backgroundColor: colors.gold + "20", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.gold, fontSize: fs(11), fontWeight: "800" }}>{id}</Text></View>
+              <View style={{ flex: 1 }}><Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "700" }}>{title}</Text><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(10) }}>{saved ? pick("محفوظة على الجهاز", "Saved on device") : pick("متاحة للاستماع والتنزيل", "Available to play and download")}</Text></View>
+              <Pressable onPress={() => saved ? playSurah(id, reciter, moshaf, saved.uri) : playSurah(id, reciter, moshaf)} style={{ backgroundColor: colors.gold + "20", paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10 }}><Text style={{ color: colors.gold, fontWeight: "800", fontSize: fs(11) }}>▶</Text></Pressable>
+              <Pressable disabled={!!saved || downloadingKey === key} onPress={() => void downloadSurah(id, reciter, moshaf)} style={{ borderWidth: 1, borderColor: saved ? colors.gold : colors.border, paddingHorizontal: 9, paddingVertical: 8, borderRadius: 10, opacity: saved || downloadingKey === key ? 0.65 : 1 }}><Text style={{ color: saved ? colors.gold : colors.text, fontSize: fs(11), fontWeight: "700" }}>{downloadingKey === key ? "..." : saved ? pick("✓ تم", "✓ Done") : pick("↓ تنزيل", "↓ Download")}</Text></Pressable>
             </View>;
           }) : <Text style={{ color: colors.muted, textAlign: "center", paddingVertical: 18 }}>{pick("لا توجد تسجيلات كاملة متاحة لهذا القارئ في المصدر حاليًا.", "No complete recordings are currently available for this reciter in the source.")}</Text>}
         </SulyCard>
       </> : null}
 
       {section === "downloads" ? <SulyCard>
-        <Text style={{ color: colors.text, fontWeight: "900", fontSize: 18, textAlign: startAlign() }}>{pick("التلاوات المحفوظة على جهازك", "Recitations saved on your device")}</Text>
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("يمكنك تشغيل هذه الملفات دون اتصال بالإنترنت. التنزيلات محفوظة داخل مساحة التطبيق.", "You can play these files offline. Downloads are stored inside the app.")}</Text>
+        <Text style={{ color: colors.text, fontWeight: "900", fontSize: fs(18), textAlign: startAlign() }}>{pick("التلاوات المحفوظة على جهازك", "Recitations saved on your device")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{pick("يمكنك تشغيل هذه الملفات دون اتصال بالإنترنت. التنزيلات محفوظة داخل مساحة التطبيق.", "You can play these files offline. Downloads are stored inside the app.")}</Text>
         {savedTracks.length ? savedTracks.map((track) => <View key={track.key} style={{ flexDirection: rowDir(), alignItems: "center", gap: 8, borderTopWidth: 1, borderTopColor: colors.border, paddingVertical: 11 }}>
-          <View style={{ flex: 1 }}><Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>{track.surahName}</Text><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>{track.reciterName}</Text></View>
+          <View style={{ flex: 1 }}><Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>{track.surahName}</Text><Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(11) }}>{track.reciterName}</Text></View>
           <Pressable onPress={() => playSaved(track)} style={{ backgroundColor: colors.gold + "20", borderRadius: 10, padding: 9 }}><Text style={{ color: colors.gold }}>{pick("▶ تشغيل", "▶ Play")}</Text></Pressable>
           <Pressable onPress={() => void deleteSaved(track)} style={{ borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 9 }}><Text style={{ color: colors.muted }}>{pick("حذف", "Delete")}</Text></Pressable>
         </View>) : <Text style={{ color: colors.muted, textAlign: "center", paddingVertical: 20 }}>{pick("لا توجد سور محفوظة بعد. افتح قارئًا واضغط تنزيل بجانب السورة.", "No saved surahs yet. Open a reciter and tap download next to a surah.")}</Text>}
@@ -335,11 +336,11 @@ export default function AudioScreen() {
 
       {section === "radio" ? <>
         <SulyCard>
-          <Text style={{ color: colors.text, fontWeight: "900", fontSize: 19, textAlign: startAlign() }}>{pick("إذاعات القرآن الكريم الرسمية", "Official Holy Quran radio stations")}</Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), lineHeight: 20, marginTop: 5 }}>{pick("هنا تسمع الإذاعة ببرامجها وفقراتها المباشرة، لا قناة قارئ واحد. اختر الدولة واضغط على الإذاعة للتشغيل داخل التطبيق.", "Here you hear the station with its live programs and segments, not a single reciter's channel. Choose a country and tap the station to play it in the app.")}</Text>
+          <Text style={{ color: colors.text, fontWeight: "900", fontSize: fs(19), textAlign: startAlign() }}>{pick("إذاعات القرآن الكريم الرسمية", "Official Holy Quran radio stations")}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign(), lineHeight: fs(20), marginTop: 5 }}>{pick("هنا تسمع الإذاعة ببرامجها وفقراتها المباشرة، لا قناة قارئ واحد. اختر الدولة واضغط على الإذاعة للتشغيل داخل التطبيق.", "Here you hear the station with its live programs and segments, not a single reciter's channel. Choose a country and tap the station to play it in the app.")}</Text>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 7, marginTop: 12 }}>
             <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.gold }} />
-            <Text style={{ color: colors.muted, fontSize: 11 }}>{pick("بث مباشر • يحتاج اتصال بالإنترنت", "Live broadcast • needs an internet connection")}</Text>
+            <Text style={{ color: colors.muted, fontSize: fs(11) }}>{pick("بث مباشر • يحتاج اتصال بالإنترنت", "Live broadcast • needs an internet connection")}</Text>
           </View>
         </SulyCard>
         {stations.map((station) => {
@@ -347,27 +348,27 @@ export default function AudioScreen() {
           return <Pressable key={station.id} onPress={() => void playUrl(station.url, station.name, station.country, true)} style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: selected ? colors.gold : colors.border, borderRadius: 18, padding: 15, marginBottom: 10 }}>
             <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 12 }}>
               <View style={{ width: 58, height: 58, borderRadius: 15, backgroundColor: colors.gold + "18", alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: colors.gold + "55" }}>
-                <Text style={{ fontSize: 31 }}>{station.flag}</Text>
+                <Text style={{ fontSize: fs(31) }}>{station.flag}</Text>
               </View>
               <View style={{ flex: 1, alignItems: "flex-end" }}>
-                <Text style={{ color: selected ? colors.gold : colors.text, fontSize: 16, fontWeight: "900", textAlign: startAlign() }}>{station.name}</Text>
-                <Text style={{ color: colors.muted, fontSize: 11, marginTop: 4, textAlign: startAlign() }}>{station.country}</Text>
-                <Text style={{ color: colors.muted, fontSize: 10, marginTop: 3, textAlign: startAlign() }}>{station.city}</Text>
+                <Text style={{ color: selected ? colors.gold : colors.text, fontSize: fs(16), fontWeight: "900", textAlign: startAlign() }}>{station.name}</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(11), marginTop: 4, textAlign: startAlign() }}>{station.country}</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(10), marginTop: 3, textAlign: startAlign() }}>{station.city}</Text>
               </View>
               <View style={{ width: 38, height: 38, borderRadius: 20, backgroundColor: selected && status.playing ? colors.gold : colors.gold + "20", alignItems: "center", justifyContent: "center" }}>
-                <Text style={{ color: selected && status.playing ? "#111111" : colors.gold, fontWeight: "900", fontSize: 15 }}>{selected && status.playing ? "Ⅱ" : "▶"}</Text>
+                <Text style={{ color: selected && status.playing ? "#111111" : colors.gold, fontWeight: "900", fontSize: fs(15) }}>{selected && status.playing ? "Ⅱ" : "▶"}</Text>
               </View>
             </View>
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, lineHeight: 19, marginTop: 12 }}>{station.description}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), lineHeight: fs(19), marginTop: 12 }}>{station.description}</Text>
             <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", borderTopWidth: 1, borderTopColor: colors.border, marginTop: 12, paddingTop: 10 }}>
-              <Text style={{ color: selected ? colors.gold : colors.muted, fontSize: 11, fontWeight: "700" }}>{selected && status.playing ? pick("يُبث الآن على المشغل", "Now playing in the player") : pick("اضغط للاستماع مباشرة", "Tap to listen live")}</Text>
-              <Text style={{ color: colors.muted, fontSize: 10 }}>{station.sourceLabel}</Text>
+              <Text style={{ color: selected ? colors.gold : colors.muted, fontSize: fs(11), fontWeight: "700" }}>{selected && status.playing ? pick("يُبث الآن على المشغل", "Now playing in the player") : pick("اضغط للاستماع مباشرة", "Tap to listen live")}</Text>
+              <Text style={{ color: colors.muted, fontSize: fs(10) }}>{station.sourceLabel}</Text>
             </View>
           </Pressable>;
         })}
-        <Text style={{ color: colors.muted, fontSize: 10, textAlign: "center", lineHeight: 17 }}>{pick("قد تتوقف روابط البث مؤقتًا إذا غيّر مزود الإذاعة عنوان البث. نعرض الإذاعات الوطنية فقط في هذا القسم، وتظل إذاعات القراء المنفردة خارج هذه القائمة.", "Stream links may stop temporarily if the broadcaster changes its stream address. This section shows national stations only; single-reciter stations are not listed.")}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(10), textAlign: "center", lineHeight: fs(17) }}>{pick("قد تتوقف روابط البث مؤقتًا إذا غيّر مزود الإذاعة عنوان البث. نعرض الإذاعات الوطنية فقط في هذا القسم، وتظل إذاعات القراء المنفردة خارج هذه القائمة.", "Stream links may stop temporarily if the broadcaster changes its stream address. This section shows national stations only; single-reciter stations are not listed.")}</Text>
       </> : null}
-      <Text style={{ color: colors.muted, fontSize: 11, textAlign: "center" }}>{pick("مصادر التلاوات: موقع القرآن الكريم للتلاوات • صور القراء المتاحة من ويكيميديا كومنز. الملفات المحفوظة تبقى داخل التطبيق حتى تحذفها.", "Recitation sources: the Quran.com recitations site • reciter photos where available from Wikimedia Commons. Saved files stay inside the app until you delete them.")}</Text>
+      <Text style={{ color: colors.muted, fontSize: fs(11), textAlign: "center" }}>{pick("مصادر التلاوات: موقع القرآن الكريم للتلاوات • صور القراء المتاحة من ويكيميديا كومنز. الملفات المحفوظة تبقى داخل التطبيق حتى تحذفها.", "Recitation sources: the Quran.com recitations site • reciter photos where available from Wikimedia Commons. Saved files stay inside the app until you delete them.")}</Text>
     </AppScreen>
   );
 }

@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useState } from "react";
 import { Platform, Share, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -56,8 +57,8 @@ export default function ProfileScreen() {
       </SulyCard>
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{L("شاراتي", "My badges")} · {num(earned.length)}/{num(BADGES.length)}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{L("تُمنح من سجلاتك على الجهاز. هي تذكير لطيف وليست حكمًا على عبادتك.", "Earned from your logs on this device. A gentle reminder, not a judgment of your worship.")}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{L("شاراتي", "My badges")} · {num(earned.length)}/{num(BADGES.length)}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{L("تُمنح من سجلاتك على الجهاز. هي تذكير لطيف وليست حكمًا على عبادتك.", "Earned from your logs on this device. A gentle reminder, not a judgment of your worship.")}</Text>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 10 }}>
           {BADGES.map((b) => {
             const on = b.id in g.badges;
@@ -65,7 +66,7 @@ export default function ProfileScreen() {
               <View key={b.id} style={{ width: "47%", flexGrow: 1, padding: 12, borderRadius: 16, backgroundColor: colors.surface, opacity: on ? 1 : 0.55, gap: 4, alignItems: "center" }}>
                 <MaterialCommunityIcons name={safeIcon(b.icon)} size={28} color={on ? colors.gold : colors.muted} />
                 <Text style={{ color: colors.text, fontWeight: "700", textAlign: "center" }}>{L(b.ar, b.en)}</Text>
-                <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center" }}>{on ? g.badges[b.id] : L(b.hintAr, b.hintEn)}</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: "center" }}>{on ? g.badges[b.id] : L(b.hintAr, b.hintEn)}</Text>
               </View>
             );
           })}
@@ -73,10 +74,10 @@ export default function ProfileScreen() {
       </SulyCard>
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{L("ادعُ صديقًا", "Invite a friend")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{L("هذا رابطك الشخصي. يفتح الموقع ويتذكر التطبيق من دعاه على جهاز صديقك فقط. لا نعرف من ثبّت التطبيق، لأنه لا يوجد خادم يعدّ ذلك.", "This is your personal link. It opens the site and your friend's device remembers who invited them. We cannot count who installed the app, because there is no server to count it.")}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{L("ادعُ صديقًا", "Invite a friend")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{L("هذا رابطك الشخصي. يفتح الموقع ويتذكر التطبيق من دعاه على جهاز صديقك فقط. لا نعرف من ثبّت التطبيق، لأنه لا يوجد خادم يعدّ ذلك.", "This is your personal link. It opens the site and your friend's device remembers who invited them. We cannot count who installed the app, because there is no server to count it.")}</Text>
         {url ? <View style={{ alignItems: "center", paddingVertical: 8 }}><QrCode value={url} /></View> : null}
-        <Text selectable style={{ color: colors.text, textAlign: "center", fontSize: 12 }}>{url}</Text>
+        <Text selectable style={{ color: colors.text, textAlign: "center", fontSize: fs(12) }}>{url}</Text>
         <SulyButton title={L("مشاركة الدعوة", "Share invite")} onPress={share} />
         <SulyButton title={L("نسخ الرابط", "Copy link")} secondary onPress={copy} />
         <Text style={{ color: colors.muted, textAlign: startAlign() }}>{L(`شاركتَ الدعوة ${num(g.invitesShared)} مرة من هذا الجهاز.`, `You shared your invite ${g.invitesShared} times from this device.`)}</Text>
