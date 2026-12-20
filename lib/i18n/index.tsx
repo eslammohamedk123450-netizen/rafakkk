@@ -22,7 +22,7 @@ function applyToDocument(lang: Lang) {
   if (Platform.OS !== "web" || typeof document === "undefined") return;
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = "Rafeeq Suly";
+  document.title = "Rafeeq Al-Darb";
   try {
     window.localStorage.setItem(LANGUAGE_KEY, lang);
   } catch {

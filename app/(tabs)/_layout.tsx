@@ -23,7 +23,7 @@ function NavigationBar({ state, navigation }: NavigationBarProps) {
   const { colors } = useSulyTheme();
 
   return (
-    <View style={{ backgroundColor: "#050605", paddingHorizontal: 7, paddingTop: 7, paddingBottom: Math.max(insets.bottom, 6), borderTopLeftRadius: 22, borderTopRightRadius: 22 }}>
+    <View style={{ backgroundColor: colors.background, paddingHorizontal: 7, paddingTop: 7, paddingBottom: Math.max(insets.bottom, 6), borderTopLeftRadius: 22, borderTopRightRadius: 22 }}>
       <View style={{ flexDirection: rowDir(), direction: "ltr", gap: 3 }}>
         {navItems.map((item) => {
           const route = state.routes.find((entry: { name: string; key: string; params?: unknown }) => entry.name === item.route);
@@ -44,7 +44,7 @@ function NavigationBar({ state, navigation }: NavigationBarProps) {
                 minWidth: 0,
                 minHeight: 58,
                 borderRadius: 14,
-                backgroundColor: selected ? "#242625" : "transparent",
+                backgroundColor: selected ? colors.card : "transparent",
                 borderWidth: selected ? 1 : 0,
                 borderColor: selected ? colors.gold : "transparent",
                 alignItems: "center",
@@ -53,8 +53,8 @@ function NavigationBar({ state, navigation }: NavigationBarProps) {
                 opacity: pressed ? 0.72 : 1,
               })}
             >
-              <MaterialCommunityIcons name={item.icon} size={19} color={selected ? colors.gold : "#F2F1EC"} />
-              <Text numberOfLines={1} style={{ color: selected ? colors.gold : "#F2F1EC", fontSize: 10, fontWeight: selected ? "800" : "500", writingDirection: writingDir(), textAlign: "center" }}>{t(item.label)}</Text>
+              <MaterialCommunityIcons name={item.icon} size={19} color={selected ? colors.gold : colors.muted} />
+              <Text numberOfLines={1} style={{ color: selected ? colors.gold : colors.muted, fontSize: 10, fontWeight: selected ? "800" : "500", writingDirection: writingDir(), textAlign: "center" }}>{t(item.label)}</Text>
             </Pressable>
           );
         })}

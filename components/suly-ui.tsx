@@ -5,6 +5,10 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useAppStore } from "@/lib/app-store";
 import { rowDir, startAlign, startItems, backArrow, t } from "@/lib/i18n";
+import { NightSky } from "@/components/night-theme";
+
+// خلفية الوضع الليلي: كحلي عميق موحّد لكل شاشات التطبيق.
+export const NIGHT_BACKGROUND = "#060B18";
 
 export type SulyPalette = {
   background: string;
@@ -31,7 +35,7 @@ export function useSulyTheme() {
   const { store } = useAppStore();
   const dark = store.theme === "dark" || (store.theme === "system" && deviceScheme === "dark");
   const colors: SulyPalette = override ?? (dark
-    ? { background: "#071F1B", surface: "#10352E", card: "#153F35", text: "#F5F2E8", muted: "#B8C6C0", border: "#2B594F", gold: "#E8C77B", accent: "#39B5A4", field: "#0B2A24" }
+    ? { background: NIGHT_BACKGROUND, surface: "#0F1D33", card: "#122340", text: "#F4EDDE", muted: "#9DABC4", border: "#25385A", gold: "#E8C87A", accent: "#C79B4A", field: "#0A142B" }
     : { background: "#F7F5EF", surface: "#FFFFFF", card: "#EEF3EF", text: "#123A31", muted: "#6E817A", border: "#D8E2DC", gold: "#C7A344", accent: "#188D7F", field: "#F2F5F2" });
   return { dark, colors };
 }
@@ -168,16 +172,30 @@ export function ScreenHeading({
   onBack?: () => void;
 }) {
   const { colors } = useSulyTheme();
-  return (
-    <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center", paddingTop: 4, paddingBottom: 8, gap: 10 }}>
+  const night = colors.background === NIGHT_BACKGROUND;
+  const inner = (
+    <>
       <View style={{ flex: 1, minWidth: 0, flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
         {showBack || onBack ? <BackButton onPress={onBack} /> : null}
         <View style={{ flex: 1, minWidth: 0, alignItems: startItems() }}>
-          <Text style={{ color: colors.text, fontSize: 30, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{title}</Text>
+          <Text style={{ color: colors.text, fontSize: night ? 26 : 30, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{title}</Text>
           {subtitle ? <Text style={{ color: colors.muted, fontSize: 15, marginTop: 4, textAlign: startAlign(), lineHeight: 24, fontFamily: "Amiri" }}>{subtitle}</Text> : null}
         </View>
       </View>
       {action}
+    </>
+  );
+  if (night) {
+    return (
+      <View style={{ marginHorizontal: -18, marginTop: -8, marginBottom: 2, borderBottomLeftRadius: 26, borderBottomRightRadius: 26, overflow: "hidden" }}>
+        <NightSky height={132} />
+        <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center", paddingHorizontal: 18, paddingTop: 6, paddingBottom: 14, gap: 10 }}>{inner}</View>
+      </View>
+    );
+  }
+  return (
+    <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center", paddingTop: 4, paddingBottom: 8, gap: 10 }}>
+      {inner}
     </View>
   );
 }

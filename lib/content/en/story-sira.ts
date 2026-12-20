@@ -1,5 +1,5 @@
 // English overlay for lib/content/story-sira.ts (the 28 sira chapters, keyed by Arabic id).
-// Narrative text is our own translation, labeled "translated by Rafeeq Suly" in each chapter's reference.
+// Narrative text is our own translation, labeled "translated by Rafeeq Al-Darb" in each chapter's reference.
 // Quran verses use the Pickthall translation, verified per ayah and labeled in each ayah reference.
 // English hadith text is included only where it was read verbatim from a reliable source; the source
 // reference is named with it. A hadith quote whose wording could not be matched verbatim to a read
@@ -10,7 +10,7 @@ import type { QuranStory } from "../stories-data";
 export const EN: Record<string, DeepPartial<QuranStory>> = {
   "prophet-muhammad-ch01": {
     title: "Chapter 1: His lineage, his upbringing, his family, and the state of the Peninsula before Islam",
-    reference: "Chapters on the Sira and al-Bidaya wa-l-Nihaya · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira and al-Bidaya wa-l-Nihaya · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: His lineage, peace and blessings be upon him",
@@ -54,7 +54,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch02": {
     title: "Chapter 2: His sending, peace and blessings be upon him",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: His sending, peace and blessings be upon him",
@@ -78,7 +78,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch03": {
     title: "Chapter 3: The persecution of the tortured and the migration to Abyssinia",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The persecution of the tortured and the migration to Abyssinia",
@@ -102,7 +102,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch04": {
     title: "Chapter 4: Quraysh's boycott of the Banu Hashim and Banu al-Muttalib, and the journey to al-Ta'if",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: Quraysh's boycott of the Banu Hashim and Banu al-Muttalib",
@@ -130,7 +130,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch05": {
     title: "Chapter 5: The Night Journey and the Ascension, and the Prophet offering himself to the tribes",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The Night Journey and the Ascension, and his offering himself to the tribes",
@@ -158,7 +158,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch06": {
     title: "Chapter 6: The first and second pledges of al-Aqaba",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The first and second pledges of al-Aqaba",
@@ -182,7 +182,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch07": {
     title: "Chapter 7: His emigration, peace and blessings be upon him, and his entry into Madinah",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The emigration of the Messenger of Allah, peace and blessings be upon him",
@@ -218,7 +218,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch08": {
     title: "Chapter 8: The obligation of jihad, and the first campaigns and detachments",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The obligation of jihad",
@@ -266,7 +266,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch09": {
     title: "Chapter 9: The detachment of Abdullah ibn Jahsh, the change of the qibla, and the obligation of fasting",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The detachment of Abdullah ibn Jahsh",
@@ -294,7 +294,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch10": {
     title: "Chapter 10: The great battle of Badr",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The great battle of Badr",
@@ -322,7 +322,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch11": {
     title: "Chapter 11: The campaigns and detachments after Badr",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The campaign against the Banu Sulaym",
@@ -366,7 +366,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch12": {
     title: "Chapter 12: The battle of Uhud",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The battle of Uhud",
@@ -390,7 +390,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch13": {
     title: "Chapter 13: Hamra' al-Asad, the expedition of al-Raji', and Bi'r Ma'una",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The expedition of Hamra' al-Asad",
@@ -422,7 +422,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch14": {
     title: "Chapter 14: The expedition against the Banu al-Nadir",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The expedition against the Banu al-Nadir",
@@ -446,7 +446,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch15": {
     title: "Chapter 15: The expedition of Dhat al-Riqa', the lesser Badr, and Dumat al-Jandal",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The expedition of Dhat al-Riqa'",
@@ -478,7 +478,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch16": {
     title: "Chapter 16: The battle of the Trench",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The battle of the Trench",
@@ -502,7 +502,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch17": {
     title: "Chapter 17: The expedition against the Banu Qurayza",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The expedition against the Banu Qurayza",
@@ -526,7 +526,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch18": {
     title: "Chapter 18: The mission of Abdullah ibn Atik, and the expeditions of the Banu Lihyan and Dhu Qarad",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The mission of Abdullah ibn Atik to kill Abu Rafi' Sallam ibn Abi al-Huqayq",
@@ -558,7 +558,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch19": {
     title: "Chapter 19: The expedition of the Banu al-Mustaliq",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The expedition of the Banu al-Mustaliq",
@@ -582,7 +582,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch20": {
     title: "Chapter 20: The expedition of al-Hudaybiyya",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The expedition of al-Hudaybiyya",
@@ -606,7 +606,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch21": {
     title: "Chapter 21: The expedition of Khaybar, the conquest of Fadak and Wadi al-Qura, and the umra of fulfillment",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The expedition of Khaybar",
@@ -642,7 +642,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch22": {
     title: "Chapter 22: The expedition of Mu'ta",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The expedition of Mu'ta",
@@ -666,7 +666,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch23": {
     title: "Chapter 23: The conquest of Makkah",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The conquest of Makkah",
@@ -690,7 +690,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch24": {
     title: "Chapter 24: The battles of Hunayn and al-Ta'if",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The battle of Hunayn",
@@ -718,7 +718,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch25": {
     title: "Chapter 25: The expedition of Tabuk and the arrival of the Thaqif delegation",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The expedition of Tabuk",
@@ -746,7 +746,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch26": {
     title: "Chapter 26: The Siddiq's hajj, the flood of delegations, and the Farewell Hajj",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: The Siddiq's hajj, the flood of delegations, and the sending of envoys",
@@ -774,7 +774,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch27": {
     title: "Chapter 27: His death, peace and blessings be upon him",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: His death, peace and blessings be upon him",
@@ -798,7 +798,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "prophet-muhammad-ch28": {
     title: "Chapter 28: His outward description and his pure character",
-    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Chapters on the Sira · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Section: His outward description",

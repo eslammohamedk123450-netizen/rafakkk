@@ -356,7 +356,7 @@ export default function SettingsScreen() {
 
       <SulyCard>
         <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("الدعم والتواصل", "Support and contact")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("تطبيق Rafeeq Suly من تطوير شركة سولي تكنولوجي.", "Rafeeq Suly is developed by Suly Technology.")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("تطبيق رفيق الدرب — رفيقك نحو الالتزام.", "Rafeeq Al-Darb, your companion on the path of commitment.")}</Text>
         {CONTACTS.map((c) => (
           <Pressable key={c.address} accessibilityRole="link" onPress={() => openLink("mailto:" + c.address)} style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 2 }}>
             <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>{pick(c.label, c.en)}</Text>

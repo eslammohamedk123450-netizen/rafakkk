@@ -78,9 +78,9 @@ describe("توافق المنصات: حزمة أندرويد والويب وPWA 
       theme_color: string; background_color: string; icons: { src: string }[];
     };
     const appConfig = read("app.config.ts");
-    expect(manifest.name).toBe("Rafeeq Suly");
-    expect(manifest.short_name).toBe("Rafeeq Suly");
-    expect(appConfig).toContain('appName: "Rafeeq Suly"');
+    expect(manifest.name).toBe("Rafeeq Al-Darb");
+    expect(manifest.short_name).toBe("Rafeeq Al-Darb");
+    expect(appConfig).toContain('appName: "Rafeeq Al-Darb"');
     expect(manifest.lang).toBe("ar");
     expect(manifest.dir).toBe("rtl");
     expect(appConfig).toContain('"' + manifest.theme_color + '"');

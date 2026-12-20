@@ -84,7 +84,7 @@ export default function AudioScreen() {
     return () => clearInterval(timer);
   }, [status.playing]);
   useEffect(() => () => { if (sleepTimerRef.current) clearTimeout(sleepTimerRef.current); }, []);
-  const [trackArtist, setTrackArtist] = useState(pick("رفيقك نحو الالتزام", "Rafeeq Suly, your companion to commitment"));
+  const [trackArtist, setTrackArtist] = useState(pick("رفيقك نحو الالتزام", "Rafeeq Al-Darb, your companion to commitment"));
   const [isLive, setIsLive] = useState(false);
   const [savedTracks, setSavedTracks] = useState<SavedTrack[]>([]);
   const [downloadingKey, setDownloadingKey] = useState<string | null>(null);
@@ -138,7 +138,7 @@ export default function AudioScreen() {
       usageKindRef.current = /^file:/i.test(url) ? null : live ? "radio" : "reciter";
       player.pause();
       player.replace(url);
-      player.setActiveForLockScreen(true, { title, artist, albumTitle: "Rafeeq Suly" }, { isLiveStream: live });
+      player.setActiveForLockScreen(true, { title, artist, albumTitle: "Rafeeq Al-Darb" }, { isLiveStream: live });
       player.play();
       setNotice("");
     } catch { setNotice(pick("تعذر تشغيل هذا المصدر. جرّب مصدرًا آخر.", "Could not play this source. Try another one.")); }
@@ -159,7 +159,7 @@ export default function AudioScreen() {
     try {
       player.pause();
       player.replace(track.uri);
-      player.setActiveForLockScreen(true, { title: track.surahName, artist: track.reciterName, albumTitle: "Rafeeq Suly" });
+      player.setActiveForLockScreen(true, { title: track.surahName, artist: track.reciterName, albumTitle: "Rafeeq Al-Darb" });
       player.play();
       setNotice("");
     } catch { setNotice(pick("تعذر تشغيل الملف المحفوظ.", "Could not play the saved file.")); }
@@ -226,12 +226,12 @@ export default function AudioScreen() {
       </View>
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontWeight: "800", fontSize: 17, textAlign: "center" }}>{pick("مشغل Rafeeq Suly الصوتي", "Rafeeq Suly audio player")}</Text>
+        <Text style={{ color: colors.text, fontWeight: "800", fontSize: 17, textAlign: "center" }}>{pick("مشغل Rafeeq Al-Darb الصوتي", "Rafeeq Al-Darb audio player")}</Text>
         <View style={{ alignItems: "center", paddingVertical: 12 }}>
           <View style={{ width: 224, height: 224, alignItems: "center", justifyContent: "center" }}>
             <SpinningDisc spinning={status.playing} style={{ width: 208, height: 208, borderRadius: 104, backgroundColor: "#101114", borderWidth: 7, borderColor: "#292A2E", alignItems: "center", justifyContent: "center" }}>
               {[180, 156, 132, 108, 84].map((size) => <View key={size} style={{ position: "absolute", width: size, height: size, borderRadius: size / 2, borderWidth: 1, borderColor: "#414247" }} />)}
-              <View style={{ width: 78, height: 78, borderRadius: 39, backgroundColor: colors.gold, borderWidth: 5, borderColor: "#E8D18A", alignItems: "center", justifyContent: "center" }}><Text style={{ color: "#151515", fontSize: 25, fontWeight: "900" }}>{pick("ر", "R")}</Text><Text style={{ color: "#272014", fontSize: 8, fontWeight: "800" }}>{pick("رفيقك الصوتي", "Rafeeq Suly Audio")}</Text></View>
+              <View style={{ width: 78, height: 78, borderRadius: 39, backgroundColor: colors.gold, borderWidth: 5, borderColor: "#E8D18A", alignItems: "center", justifyContent: "center" }}><Text style={{ color: "#151515", fontSize: 25, fontWeight: "900" }}>{pick("ر", "R")}</Text><Text style={{ color: "#272014", fontSize: 8, fontWeight: "800" }}>{pick("رفيقك الصوتي", "Rafeeq Al-Darb Audio")}</Text></View>
             </SpinningDisc>
             <View style={{ position: "absolute", right: 0, top: 2, width: 82, height: 10, borderRadius: 6, backgroundColor: "#B7B7B7", transform: [{ rotate: "43deg" }], borderWidth: 1, borderColor: "#555" }}><View style={{ position: "absolute", right: -3, top: -4, width: 17, height: 17, borderRadius: 9, backgroundColor: "#D4AF37" }} /></View>
           </View>

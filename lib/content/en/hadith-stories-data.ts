@@ -1,6 +1,6 @@
 // English overlay for lib/content/hadith-stories-data.ts.
 // The Arabic story pages are verbatim hadith texts (isnad stripped); this English text is our own
-// translation, labeled "translated by Rafeeq Suly" in each story's reference. The app's grading and
+// translation, labeled "translated by Rafeeq Al-Darb" in each story's reference. The app's grading and
 // source naming stay as they are in the Arabic. Quran verses inside pages use the Pickthall
 // translation, labeled in the ayah reference.
 import type { DeepPartial } from "@/lib/i18n/localize";
@@ -9,7 +9,7 @@ import type { QuranStory } from "../stories-data";
 export const EN: Record<string, DeepPartial<QuranStory>> = {
   "ghulam-rahib": {
     title: "The Boy and the Monk",
-    reference: "Sahih Muslim · hadith 3005 · English text translated by Rafeeq Suly",
+    reference: "Sahih Muslim · hadith 3005 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "The king and the sorcerer",
@@ -57,7 +57,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "jurayj": {
     title: "Jurayj the worshipper",
-    reference: "Sahih Muslim · hadith 2550 · English text translated by Rafeeq Suly",
+    reference: "Sahih Muslim · hadith 2550 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Three spoke in the cradle",
@@ -97,7 +97,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "ashab-ghar": {
     title: "The People of the Cave (the three trapped men)",
-    reference: "Sahih al-Bukhari · hadith 3465 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 3465 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Trapped in the cave",
@@ -137,7 +137,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "thalatha-mubtala": {
     title: "The leper, the bald man, and the blind man",
-    reference: "Sahih al-Bukhari · hadith 3464 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 3464 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "The angel and the three",
@@ -177,7 +177,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "qatel-miah": {
     title: "The one who killed a hundred souls",
-    reference: "Sahih al-Bukhari · hadith 3470 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 3470 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "Ninety-nine people", text: "Among the Children of Israel there was a man who had killed ninety-nine people. Then he went out asking, and came to a monk and asked him: Is there repentance for me? He said: No." },
       { title: "The monk and the question", text: "So he killed him, and kept on asking, until a man said to him: Go to such-and-such a village." },
@@ -202,7 +202,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "salama-akwa": {
     title: "Salamah ibn al-Akwa",
-    reference: "Sahih Muslim · hadith 1807 · English text translated by Rafeeq Suly",
+    reference: "Sahih Muslim · hadith 1807 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "The water of Al-Hudaybiyyah",
@@ -250,7 +250,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "amr-abasa": {
     title: "The Islam of Amr ibn Abasah",
-    reference: "Sahih Muslim · hadith 832 · English text translated by Rafeeq Suly",
+    reference: "Sahih Muslim · hadith 832 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Restlessness in the days of ignorance",
@@ -294,7 +294,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "hudaybiyyah": {
     title: "The Treaty of Al-Hudaybiyyah",
-    reference: "Sahih al-Bukhari · hadith 2731 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 2731 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Khalid ibn al-Walid at Al-Ghamim",
@@ -350,7 +350,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "aarabi-masjid": {
     title: "The Bedouin in the mosque",
-    reference: "Sahih Muslim · hadith 285, and Sahih al-Bukhari · hadith 220 · English text translated by Rafeeq Suly",
+    reference: "Sahih Muslim · hadith 285, and Sahih al-Bukhari · hadith 220 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "Hey, hey!", text: "While we were in the mosque with the Messenger of Allah, peace and blessings be upon him, a Bedouin came and stood urinating in the mosque. The companions of the Messenger of Allah said: Hey, hey! The Messenger of Allah said:" },
       { title: "Do not cut him off", text: "Do not cut him off; leave him. So they left him until he finished urinating. Then the Messenger of Allah called him and said to him:" },
@@ -375,7 +375,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "islam-umar": {
     title: "The Islam of Umar ibn al-Khattab",
-    reference: "A narrative from the Sirah · Ibn Hisham's Sirah · vol. 1 pp. 342-346 · English text translated by Rafeeq Suly",
+    reference: "A narrative from the Sirah · Ibn Hisham's Sirah · vol. 1 pp. 342-346 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "His sister Fatimah",
@@ -423,7 +423,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "islam-salman": {
     title: "The Islam of Salman al-Farisi",
-    reference: "A narrative from the Sirah · Ibn Hisham's Sirah · vol. 1 pp. 214-220 · English text translated by Rafeeq Suly",
+    reference: "A narrative from the Sirah · Ibn Hisham's Sirah · vol. 1 pp. 214-220 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "From Isfahan",
@@ -483,7 +483,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "kaab-malik": {
     title: "The repentance of Ka'b ibn Malik",
-    reference: "Sahih al-Bukhari · hadith 4418 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 4418 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Tabuk",
@@ -543,7 +543,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "hajar-zamzam": {
     title: "Hajar and Zamzam",
-    reference: "Sahih al-Bukhari · hadith 3364 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 3364 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "At the House",
@@ -591,7 +591,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "kalb-saqi": {
     title: "The man who gave water to a thirsty dog",
-    reference: "Sahih al-Bukhari · hadith 6009 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 6009 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "Severe thirst on the road", text: "While a man was walking along a road, he became severely thirsty. He found a well, went down into it, drank, and came out." },
       { title: "A dog panting with thirst", text: "And there was a dog panting, eating the moist earth from thirst. The man said: This dog has been stricken by thirst as severely as I was." },
@@ -607,7 +607,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "dalala-rahila": {
     title: "Allah's joy at the repentant's return",
-    reference: "Sahih Muslim · hadith 2747 · English text translated by Rafeeq Suly",
+    reference: "Sahih Muslim · hadith 2747 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "Greater joy at repentance", text: "Allah is more joyful at the repentance of His servant when he turns back to Him than one of you who was on his riding camel in a desert land." },
       { title: "The camel is lost in the desert", text: "It slipped away from him, carrying his food and drink, and he lost all hope of it." },
@@ -623,7 +623,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "muhriq-jasad": {
     title: "The one saved by his fear of Allah",
-    reference: "Sahih al-Bukhari · hadith 3478 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 3478 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "A man given ample wealth", text: "A man before your time was granted ample wealth by Allah. When death approached him, he said to his sons: What kind of father have I been to you? They said: The best of fathers." },
       { title: "I never did any good", text: "He said: I have never done any good deed at all." },
@@ -639,7 +639,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "sahaba-hadiqa": {
     title: "The cloud and the garden's owner",
-    reference: "Sahih Muslim · hadith 2984 · English text translated by Rafeeq Suly",
+    reference: "Sahih Muslim · hadith 2984 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "A voice in a cloud", text: "While a man was in a desert land, he heard a voice in a cloud: Water the garden of so-and-so." },
       { title: "It poured its water on a lava field", text: "The cloud moved aside and poured its water onto a lava field, and one channel of those channels took up all of that water." },
@@ -656,7 +656,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "hadith-jibril": {
     title: "Jibril teaches the ummah its religion",
-    reference: "Sahih Muslim · hadith 8 · English text translated by Rafeeq Suly",
+    reference: "Sahih Muslim · hadith 8 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "A strange man appears before them", text: "While we were with the Messenger of Allah, peace and blessings be upon him, one day, a man appeared before us with intensely white clothes and intensely black hair; no trace of travel could be seen on him, and none of us knew him." },
       { title: "He sat before the Prophet, peace and blessings be upon him", text: "until he sat before the Prophet, peace and blessings be upon him, rested his knees against his knees, placed his palms on his thighs, and said: O Muhammad, tell me about Islam." },
@@ -674,7 +674,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "islam-abu-dharr": {
     title: "The Islam of Abu Dharr al-Ghifari",
-    reference: "Sahih Muslim · hadith 2474 · English text translated by Rafeeq Suly",
+    reference: "Sahih Muslim · hadith 2474 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "News of the Prophet's mission reaches him", text: "When news of the Prophet's mission in Makkah, peace and blessings be upon him, reached Abu Dharr, he said to his brother: Ride to this valley and find out for me about this man who claims that news comes to him from the heaven; listen to what he says, then come back to me." },
       { title: "His brother returns with the news", text: "The brother set out until he reached Makkah, heard the Prophet's words, then returned to Abu Dharr and said: I saw him commanding noble character, and speech that is not poetry. Abu Dharr said: You have not satisfied me in what I wanted." },
@@ -693,7 +693,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "heraclius-rum": {
     title: "Heraclius, king of the Romans, asks about the Prophet",
-    reference: "Sahih al-Bukhari · hadith 7 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 7 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "Heraclius summons the Quraysh caravan", text: "Heraclius sent for Abu Sufyan and a company of Quraysh; they were merchants in Syria during the truce the Messenger of Allah, peace and blessings be upon him, had made with Abu Sufyan and the disbelievers of Quraysh. They came to Heraclius while he was in Ilya, and he called them into his court, with the notables of the Romans around him." },
       { title: "The nearest of you in kinship to him", text: "Then he called them and called for his interpreter and said: Which of you is nearest in kinship to this man who claims to be a prophet? Abu Sufyan said: I said: I am the nearest of them in kinship. He said: Bring him close to me, and bring his companions near and place them behind him." },
@@ -714,7 +714,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "badal-wahy": {
     title: "The beginning of the revelation in the cave of Hira",
-    reference: "Sahih al-Bukhari · hadith 3 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 3 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "The true dream", text: "The first thing with which the revelation began for the Messenger of Allah, peace and blessings be upon him, was the true dream in sleep; he never saw a dream without it coming true like the break of dawn." },
       { title: "Seclusion was made dear to him", text: "Then seclusion was made dear to him, and he used to go in seclusion to the cave of Hira, where he would devote himself to worship for a number of nights before returning to his family, taking provisions for it. Then he would return to Khadijah and take provisions for the like of them, until the truth came to him while he was in the cave of Hira." },
@@ -732,7 +732,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "islam-abdullah-salam": {
     title: "The Islam of Abdullah ibn Salam",
-    reference: "Sahih al-Bukhari · hadith 4480 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 4480 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "He heard of the Prophet's arrival", text: "Abdullah ibn Salam heard of the arrival of the Messenger of Allah, peace and blessings be upon him, while he was on a piece of land working, and he came to the Prophet, peace and blessings be upon him." },
       { title: "Three things only a prophet knows", text: "He said: I will ask you about three things that none knows but a prophet: What is the first of the signs of the Hour? What is the first food of the people of Paradise? And what makes a child take after his father or his mother?" },
@@ -750,7 +750,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "shafaa-long": {
     title: "The greatest intercession on the Day of Resurrection",
-    reference: "Sahih al-Bukhari · hadith 7440 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 7440 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "The believers are held back", text: "The believers will be held back on the Day of Resurrection until they grow anxious about it and say: If only we could ask someone to intercede for us with our Lord, so He would relieve us from our place." },
       { title: "They come to Adam", text: "They will come to Adam and say: You are Adam, the father of mankind; Allah created you with His hand, settled you in His Paradise, made His angels prostrate to you, and taught you the names of all things. Intercede for us with your Lord, so He may relieve us from this place of ours. He will say: I am not the one for this; but go to Noah, the first prophet Allah sent to the people of the earth." },
@@ -769,7 +769,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "sabira-jannah": {
     title: "A woman of the people of Paradise",
-    reference: "Sahih al-Bukhari · hadith 5652 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 5652 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "Shall I show you a woman of the people of Paradise", text: "Ibn Abbas said to me: Shall I show you a woman of the people of Paradise? I said: Yes." },
       { title: "She came to the Prophet asking", text: "He said: This black woman came to the Prophet, peace and blessings be upon him, and said: I have seizures, and I become uncovered; pray to Allah for me." },
@@ -785,7 +785,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "dhiab-baqara": {
     title: "The cow and the wolf speak",
-    reference: "Sahih Muslim · hadith 2388 · English text translated by Rafeeq Suly",
+    reference: "Sahih Muslim · hadith 2388 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "A cow speaks", text: "While a man was driving a cow of his that he had loaded, the cow turned to him and said: I was not created for this; I was only created for plowing." },
       { title: "The people's amazement", text: "The people said: Glory be to Allah! - in amazement and alarm - does a cow speak?" },
@@ -802,7 +802,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "kisaa-ahl-bayt": {
     title: "The hadith of the cloak and the people of the house",
-    reference: "Sahih Muslim · hadith 2424 · English text translated by Rafeeq Suly",
+    reference: "Sahih Muslim · hadith 2424 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "He went out wearing a patterned cloak", text: "The Prophet, peace and blessings be upon him, went out one morning wearing a patterned cloak of black hair." },
       { title: "Al-Hasan came", text: "Al-Hasan ibn Ali came, and he brought him under it." },
@@ -818,7 +818,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "inshiqaq-qamar": {
     title: "The splitting of the moon",
-    reference: "Sahih al-Bukhari · hadiths 3636, 3637, 3868, 3869 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadiths 3636, 3637, 3868, 3869 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "The people of Makkah ask for a sign", text: "The people of Makkah asked the Messenger of Allah, peace and blessings be upon him, to show them a sign." },
       { title: "He showed them the sign", text: "So he showed them the splitting of the moon." },
@@ -834,7 +834,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "hanin-jidhe": {
     title: "The yearning of the palm trunk",
-    reference: "Sahih al-Bukhari · hadith 3585 · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · hadith 3585 · English text translated by Rafeeq Al-Darb",
     pages: [
       { title: "A mosque roofed on palm trunks", text: "The mosque was roofed upon trunks of palm trees." },
       { title: "He would preach beside a trunk", text: "When the Prophet, peace and blessings be upon him, delivered the sermon, he would stand beside one of those trunks." },

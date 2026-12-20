@@ -18,7 +18,7 @@ Each user connects their own Google account. The app saves the existing backup J
 ## Google Cloud Console checklist (Suly)
 1. Go to console.cloud.google.com, create a project (e.g. "Rafeeq").
 2. APIs & Services > Library > "Google Drive API" > Enable.
-3. APIs & Services > OAuth consent screen (Google Auth Platform > Branding): app name "Rafeeq Suly", support email, developer email. User type External.
+3. APIs & Services > OAuth consent screen (Google Auth Platform > Branding): app name "Rafeeq Al-Darb", support email, developer email. User type External.
 4. Data Access > Add or remove scopes: add `.../auth/drive.appdata`, `openid`, `.../auth/userinfo.email`. Save.
 5. Audience: while "Testing", only listed test users (max 100) can connect and Google expires their refresh tokens after 7 days. For real users, click "Publish app" (In production). With only non-sensitive scopes this needs no verification. Do not add a logo or extra sensitive scopes unless you want to go through brand verification.
 6. Clients > Create client > **Web application** (for the PWA). Authorized JavaScript origins: `https://eslammohamedk123450-netizen.github.io` (current site, origin only, no path) and `https://rafeeq.suly.cloud` if the PWA is served there. No redirect URI needed. Copy the Client ID.
