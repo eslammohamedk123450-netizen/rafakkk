@@ -2,6 +2,7 @@
 // يُستخدم هذا الملف في البناء والاختبارات فقط، ولا يستورده التطبيق (فلا يزيد حجم الحزمة).
 // مكتبة جديدة: أضف بيانتها إلى lib/content ثم سطرًا هنا، وشغّل: npx tsx scripts/build-content-packs.ts
 import { STORIES, STORY_GROUPS } from "../content/stories-data";
+import { IMAM_MISTAKES_SECTIONS as S_IM } from "../content/imam-mistakes-data";
 import { ADAB_SECTIONS as S0 } from "../content/adab-sections";
 import { AFTERLIFE_SECTIONS as S1 } from "../content/afterlife-sections";
 import { AIMAN_SECTIONS as S2 } from "../content/aiman-sections";
@@ -153,4 +154,5 @@ export const PACK_SOURCES: PackSource[] = [
   { id: "youth", kind: "sections", data: () => S60 },
   { id: "zakat-quran", kind: "sections", data: () => S61 },
   { id: "zakat", kind: "sections", data: () => S62 },
+  { id: "imam-mistakes", kind: "sections", data: () => S_IM },
 ];
