@@ -2,17 +2,37 @@ import { useColorScheme, useWindowDimensions, View, Text, Pressable, ScrollView,
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useAppStore } from "@/lib/app-store";
 import { rowDir, startAlign, startItems, backArrow, t } from "@/lib/i18n";
 
+export type SulyPalette = {
+  background: string;
+  surface: string;
+  card: string;
+  text: string;
+  muted: string;
+  border: string;
+  gold: string;
+  accent: string;
+  field: string;
+};
+
+// يسمح لشاشة واحدة (مثل الرئيسية) باستخدام لوحة ألوان خاصة دون تغيير باقي الشاشات.
+const SulyPaletteOverride = createContext<SulyPalette | null>(null);
+
+export function SulyThemeProvider({ palette, children }: { palette: SulyPalette; children: ReactNode }) {
+  return <SulyPaletteOverride.Provider value={palette}>{children}</SulyPaletteOverride.Provider>;
+}
+
 export function useSulyTheme() {
+  const override = useContext(SulyPaletteOverride);
   const deviceScheme = useColorScheme();
   const { store } = useAppStore();
   const dark = store.theme === "dark" || (store.theme === "system" && deviceScheme === "dark");
-  const colors = dark
+  const colors: SulyPalette = override ?? (dark
     ? { background: "#071F1B", surface: "#10352E", card: "#153F35", text: "#F5F2E8", muted: "#B8C6C0", border: "#2B594F", gold: "#E8C77B", accent: "#39B5A4", field: "#0B2A24" }
-    : { background: "#F7F5EF", surface: "#FFFFFF", card: "#EEF3EF", text: "#123A31", muted: "#6E817A", border: "#D8E2DC", gold: "#C7A344", accent: "#188D7F", field: "#F2F5F2" };
+    : { background: "#F7F5EF", surface: "#FFFFFF", card: "#EEF3EF", text: "#123A31", muted: "#6E817A", border: "#D8E2DC", gold: "#C7A344", accent: "#188D7F", field: "#F2F5F2" });
   return { dark, colors };
 }
 
