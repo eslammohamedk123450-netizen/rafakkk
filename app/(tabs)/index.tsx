@@ -9,6 +9,7 @@ import { NIGHT, NIGHT_PALETTE, NightSky } from "@/components/night-theme";
 import { ProgressRing } from "@/components/progress-ring";
 import { localDateKey, useAppStore, type PrayerId } from "@/lib/app-store";
 import { NewLibrariesCard } from "@/components/new-libraries-card";
+import { WeatherStrip } from "@/components/weather-strip";
 import { calculatePrayerTimes, formatPrayerCountdown, formatPrayerTime, getNextPrayer, PRAYER_LABELS } from "@/lib/prayer/calculations";
 import { dateFromKey, shiftDateKey } from "@/lib/prayer/dates";
 import { calculateQuranDayProgress } from "@/lib/quran/progress";
@@ -184,7 +185,15 @@ export default function HomeScreen() {
           )}
         </SulyCard>
 
-        <NewLibrariesCard />
+        {/* الطقس: في منتصف الشاشة تحت كارت الصلاة مباشرة (Open-Meteo مجاني بدون مفتاح) */}
+        {store.location ? (
+          <WeatherStrip
+            latitude={store.location.latitude}
+            longitude={store.location.longitude}
+            timeZone={store.location.timeZone}
+            placeName={store.location.name}
+          />
+        ) : null}
 
         <Pressable
           onPress={() => router.push("/(tabs)/prayer")}
@@ -289,6 +298,9 @@ export default function HomeScreen() {
           <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700", textAlign: startAlign() }}>{pick("خطوة صغيرة اليوم تكفي", "One small step today is enough")}</Text>
           <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>{pick("اختر هدفًا واحدًا يناسب وقتك، وتذكّر أن التطبيق يسجل ما تختار إدخاله فقط.", "Pick one goal that fits your time, and remember the app records only what you choose to enter.")}</Text>
         </SulyCard>
+
+        {/* كارت شرطي يظهر فقط عند وصول محتوى جديد، فمكانه آخر الشاشة */}
+        <NewLibrariesCard />
       </AppScreen>
     </SulyThemeProvider>
   );
