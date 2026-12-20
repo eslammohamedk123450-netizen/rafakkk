@@ -9,6 +9,7 @@ import { FAMILY_SECTIONS, type FamilySection } from "../content/family-data";
 import { MARRIAGE_SECTIONS } from "../content/marriage-sections";
 import { STORIES } from "../content/stories-data";
 import { TAHARA_SECTIONS } from "../content/tahara-sections";
+import { IMAM_MISTAKES_SECTIONS } from "../content/imam-mistakes-data";
 import { TONGUE_SECTIONS } from "../content/tongue-sections";
 import { QQ_SECTIONS } from "../content/qisas-quran-data";
 import { HAJJQ_SECTIONS } from "../content/hajj-quran-data";
@@ -117,6 +118,7 @@ export const SCREENS: { route: string; sections: FamilySection[] }[] = [
   { route: "/science", sections: SCIENCE_SECTIONS },
   { route: "/home-ethics", sections: HOME_ETHICS_SECTIONS },
   { route: "/prayer-detail", sections: PRAYER_DETAIL_SECTIONS },
+  { route: "/imam-mistakes", sections: IMAM_MISTAKES_SECTIONS },
   { route: "/excuses", sections: EXCUSES_SECTIONS },
   { route: "/halal", sections: HALAL_SECTIONS },
   { route: "/health", sections: HEALTH_SECTIONS },

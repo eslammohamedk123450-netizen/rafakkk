@@ -412,6 +412,7 @@ const buildGroups = (t: TranslateFn): ExploreGroup[] => [
       { title: "المسلم الجديد: أول خطوات في الإسلام", subtitle: "معنى الشهادتين وأول وضوء وأول صلاة وأول رمضان والتعامل مع الأهل، دروس كاملة مرتبة", icon: "sprout-outline", route: "/new-muslim" },
       { title: "الطهارة والصلاة", subtitle: "الوضوء والغسل والتيمم خطوة بخطوة برسومات", icon: "water-outline", route: "/tahara" },
       { title: "الصلاة تفصيليًا", subtitle: "السهو والسفر والمرض والجمعة والجماعة والسنن من فتاوى دار الإفتاء", icon: "mosque-outline", route: "/prayer-detail" },
+      { title: "ماذا تفعل لو كنت إمامًا؟", subtitle: "سجود السهو، ونسيان الركعة أو الركن، والركعة الزائدة، والشك في العدد، وتنبيه المأمومين", icon: "account-voice", route: "/imam-mistakes" },
       { title: "أحكام الأعذار", subtitle: "الحيض والنفاس والاستحاضة وقضاء الصوم", icon: "hand-wash-outline", route: "/excuses" },
       { title: "متتبع الصيام", subtitle: "الاثنين والخميس والأيام البيض وعرفة وعاشوراء وست شوال، مع تذكير وعدّ للأيام التي صمتها", icon: "calendar-check", route: "/fasting-tracker" },
       { title: "عداد قضاء الصلوات", subtitle: "أدخل عدد الفوائت، وأنقص عند كل قضاء، وتابع المتبقي والتاريخ المتوقع للانتهاء", icon: "calendar-refresh-outline", route: "/qada-prayers" },
