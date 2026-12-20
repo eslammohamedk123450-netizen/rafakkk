@@ -266,7 +266,7 @@ export default function SettingsScreen() {
 
       <SulyCard>
         <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{pick("ضبط دقائق الأذان", "Adhan minute adjustment")}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("المواقيت تُحسب بطريقة الهيئة المصرية العامة للمساحة. إن سبق أذان مسجدك أو إذاعة القرآن أذان التطبيق أو تأخر عنه، اضبط كل صلاة هنا بالدقيقة. الضبط يغيّر المواقيت والأذان والإشعارات معًا، وقيمته الافتراضية صفر.", "Times are calculated with the Egyptian General Authority of Survey method. If your mosque or Quran Radio gives the adhan earlier or later than the app, adjust each prayer here by the minute. The change applies to the times, the adhan and the notifications together, and the default is zero.")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("قدّم أو أخّر كل صلاة بالدقايق لو أذان التطبيق مختلف عن جامعك.", "Move each prayer by minutes if the app differs from your mosque.")}</Text>
         {(Object.keys(PRAYER_LABELS) as PrayerId[]).map((id) => {
           const value = normalizePrayerOffsets(store.prayerOffsets)[id];
           return (

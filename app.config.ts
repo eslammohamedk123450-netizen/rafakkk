@@ -110,6 +110,7 @@ const config: ExpoConfig = {
   },
   plugins: [
     "./plugins/with-android-no-lint",
+    "./plugins/with-volume-stop",
     "expo-asset",
     [
       "expo-audio",
