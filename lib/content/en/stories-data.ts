@@ -1,6 +1,6 @@
 // English overlay for lib/content/stories-data.ts (the inline stories and the story groups).
 // The inline stories are the app's own retellings of the Quranic narratives; this English text
-// is our own translation, labeled "translated by Rafeeq Suly" in each story's reference.
+// is our own translation, labeled "translated by Rafeeq Al-Darb" in each story's reference.
 // Stories aggregated from other files (story-sira, prophets-stories-data, hadith-stories-data)
 // fall back to Arabic until their own overlays land.
 import type { DeepPartial } from "@/lib/i18n/localize";
@@ -19,7 +19,7 @@ export const GROUPS_EN: Record<string, DeepPartial<StoryGroup>> = {
 export const EN: Record<string, DeepPartial<QuranStory>> = {
   cave: {
     title: "The People of the Cave",
-    reference: "Surah Al-Kahf · verses 9-26 · English text translated by Rafeeq Suly",
+    reference: "Surah Al-Kahf · verses 9-26 · English text translated by Rafeeq Al-Darb",
     pages: [
       { text: "There were young men who believed in their Lord, and Allah increased them in guidance. They asked Allah for His mercy and to set their affair right." },
       { text: "The youths withdrew from their people and what they worshipped besides Allah, and took refuge in the cave. Allah spread His mercy for them and prepared the means of their protection." },
@@ -45,7 +45,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "musa-khidr": {
     title: "Moses and Al-Khidr",
-    reference: "Surah Al-Kahf · verses 60-82 · English text translated by Rafeeq Suly",
+    reference: "Surah Al-Kahf · verses 60-82 · English text translated by Rafeeq Al-Darb",
     pages: [
       { text: "Moses set out with his boy-servant on a journey to reach the junction of the two seas, and said he would keep walking until he reached the place he meant." },
       { text: "The boy forgot the matter of the fish, and it made its way into the sea in a wondrous manner. So they turned back, retracing their footsteps, until they reached the place." },
@@ -71,7 +71,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   maryam: {
     title: "Maryam (Mary)",
-    reference: "Surah Maryam · verses 16-36 · English text translated by Rafeeq Suly",
+    reference: "Surah Maryam · verses 16-36 · English text translated by Rafeeq Al-Darb",
     pages: [
       { text: "Maryam withdrew from her people to an eastern place and took a veil apart from them. Allah sent His spirit to her to bring her momentous news." },
       { text: "She was given glad tidings of a pure boy, and she wondered how she could have a child when no man had touched her. The answer came that this is easy for Allah." },
@@ -97,7 +97,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   nooh: {
     title: "Nuh (Noah), peace be upon him",
-    reference: "Surah Hud · verses 25-48 · English text translated by Rafeeq Suly",
+    reference: "Surah Hud · verses 25-48 · English text translated by Rafeeq Al-Darb",
     pages: [
       { text: "Allah sent Nuh to his people to warn them and call them to worship Allah alone. He declared to them that he was a clear warner, come to them before a painful punishment." },
       { text: "The chiefs of his people objected, saying he was only a human like them and that his followers were the weak. Nuh answered that he asked them for no wealth and no reward." },
@@ -123,7 +123,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   yunus: {
     title: "Yunus (Jonah), peace be upon him",
-    reference: "Surah Al-Anbiya · verses 87-88, and Surah As-Saffat · verses 139-148 · English text translated by Rafeeq Suly",
+    reference: "Surah Al-Anbiya · verses 87-88, and Surah As-Saffat · verses 139-148 · English text translated by Rafeeq Al-Darb",
     pages: [
       { text: "Yunus was one of the messengers. He left in anger, then made his way to the laden ship." },
       { text: "The people of the ship drew lots, and Yunus was among those on whom the lot fell. He was thrown into the sea, and the whale swallowed him while he was blameworthy." },
@@ -149,7 +149,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   ibrahim: {
     title: "Abraham and the fire",
-    reference: "Surah Al-Anbiya · verses 51-71 · English text translated by Rafeeq Suly",
+    reference: "Surah Al-Anbiya · verses 51-71 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         text: "Allah had granted Abraham his rectitude before, and he used to call his father and his people to abandon the worship of idols. He asked them about these statues they kept worshipping.",
@@ -187,7 +187,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   sulayman: {
     title: "Solomon and the ant",
-    reference: "Surah An-Naml · verses 17-19 · English text translated by Rafeeq Suly",
+    reference: "Surah An-Naml · verses 17-19 · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         text: "Solomon's hosts of jinn, men, and birds were gathered for him, and they were arranged in ranks. They went on until they came to the valley of the ants.",

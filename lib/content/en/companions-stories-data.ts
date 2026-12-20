@@ -1,6 +1,6 @@
 // English overlay for lib/content/companions-stories-data.ts.
 // The Arabic pages are narrative drawn from authentic hadith and trusted seerah works; this
-// English text is our own translation, labeled "translated by Rafeeq Suly" in each story's reference.
+// English text is our own translation, labeled "translated by Rafeeq Al-Darb" in each story's reference.
 // The app's source naming stays as it is in the Arabic. Quran verses use the Pickthall
 // translation, labeled in the ayah reference.
 import type { DeepPartial } from "@/lib/i18n/localize";
@@ -9,7 +9,7 @@ import type { QuranStory } from "../stories-data";
 export const EN: Record<string, DeepPartial<QuranStory>> = {
   "abubakr-ch01": {
     title: "Abu Bakr as-Siddiq, may Allah be pleased with him · Chapter 1: The second of two in the cave",
-    reference: "Sahih al-Bukhari · Sahih Muslim · Tafsir Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · Sahih Muslim · Tafsir Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "The second of two",
@@ -49,7 +49,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "abubakr-ch02": {
     title: "Abu Bakr as-Siddiq, may Allah be pleased with him · Chapter 2: His wealth and his self for Allah",
-    reference: "Sahih al-Bukhari · Jami at-Tirmidhi · Tafsir Ibn Kathir · Siyar A'lam an-Nubala · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · Jami at-Tirmidhi · Tafsir Ibn Kathir · Siyar A'lam an-Nubala · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "The first man to believe",
@@ -97,7 +97,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "abubakr-ch03": {
     title: "Abu Bakr as-Siddiq, may Allah be pleased with him · Chapter 3: Steady as a mountain after the departure",
-    reference: "Sahih al-Bukhari · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "I will surely fight whoever separates",
@@ -137,7 +137,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "abubakr-ch04": {
     title: "Abu Bakr as-Siddiq, may Allah be pleased with him · Chapter 4: The caliphate and the departure",
-    reference: "Al-Bidayah wa'l-Nihayah · Siyar A'lam an-Nubala · English text translated by Rafeeq Suly",
+    reference: "Al-Bidayah wa'l-Nihayah · Siyar A'lam an-Nubala · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "The pledge at the saqifah",
@@ -177,7 +177,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "umar-ch01": {
     title: "Umar al-Faruq, may Allah be pleased with him · Chapter 1: An answered prayer",
-    reference: "Jami at-Tirmidhi · Sahih al-Bukhari · Siyar A'lam an-Nubala · English text translated by Rafeeq Suly",
+    reference: "Jami at-Tirmidhi · Sahih al-Bukhari · Siyar A'lam an-Nubala · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "The Prophet's prayer",
@@ -217,7 +217,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "umar-ch02": {
     title: "Umar al-Faruq, may Allah be pleased with him · Chapter 2: Commander of the Believers",
-    reference: "Al-Bidayah wa'l-Nihayah · Siyar A'lam an-Nubala · English text translated by Rafeeq Suly",
+    reference: "Al-Bidayah wa'l-Nihayah · Siyar A'lam an-Nubala · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "The appointment from as-Siddiq",
@@ -257,7 +257,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "umar-ch03": {
     title: "Umar al-Faruq, may Allah be pleased with him · Chapter 3: The year of ar-Ramadah",
-    reference: "Siyar A'lam an-Nubala · Al-Bidayah wa'l-Nihayah · English text translated by Rafeeq Suly",
+    reference: "Siyar A'lam an-Nubala · Al-Bidayah wa'l-Nihayah · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Drought in the Hijaz",
@@ -297,7 +297,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "umar-ch04": {
     title: "Umar al-Faruq, may Allah be pleased with him · Chapter 4: Martyrdom in the Messenger's city",
-    reference: "Sahih al-Bukhari · Al-Bidayah wa'l-Nihayah · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · Al-Bidayah wa'l-Nihayah · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "An answered prayer",
@@ -337,7 +337,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "uthman-ch01": {
     title: "Uthman Dhu'n-Nurayn, may Allah be pleased with him · Chapter 1: The one of the two emigrations",
-    reference: "Siyar A'lam an-Nubala · Sahih Muslim · Jami at-Tirmidhi · English text translated by Rafeeq Suly",
+    reference: "Siyar A'lam an-Nubala · Sahih Muslim · Jami at-Tirmidhi · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "The first to emigrate after Lot",
@@ -377,7 +377,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "uthman-ch02": {
     title: "Uthman Dhu'n-Nurayn, may Allah be pleased with him · Chapter 2: The compiler of the mushaf",
-    reference: "Sahih al-Bukhari · Al-Bidayah wa'l-Nihayah · English text translated by Rafeeq Suly",
+    reference: "Sahih al-Bukhari · Al-Bidayah wa'l-Nihayah · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Twelve years",
@@ -417,7 +417,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "uthman-ch03": {
     title: "Uthman Dhu'n-Nurayn, may Allah be pleased with him · Chapter 3: The siege",
-    reference: "Al-Bidayah wa'l-Nihayah · Jami at-Tirmidhi · English text translated by Rafeeq Suly",
+    reference: "Al-Bidayah wa'l-Nihayah · Jami at-Tirmidhi · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "The siege of the house",
@@ -457,7 +457,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "uthman-ch04": {
     title: "Uthman Dhu'n-Nurayn, may Allah be pleased with him · Chapter 4: The martyr of the house",
-    reference: "Al-Bidayah wa'l-Nihayah · English text translated by Rafeeq Suly",
+    reference: "Al-Bidayah wa'l-Nihayah · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "On a Friday",

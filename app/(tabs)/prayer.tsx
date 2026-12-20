@@ -272,15 +272,15 @@ export default function PrayerScreen() {
       <ScreenHeading title={pick("الصلاة", "Prayer")} subtitle={pick("مواقيتك وسجلّك اليومي", "Your prayer times and daily log")} action={<Pressable onPress={() => router.push("/settings")} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}><MaterialCommunityIcons name="cog-outline" size={22} color={colors.gold} /></Pressable>} />
 
       {nextPrayer && store.location ? (
-        <View style={{ backgroundColor: "#1D654B", borderRadius: 22, padding: 20, gap: 7 }}>
-          <Text style={{ color: "#D7EBDD", textAlign: startAlign(), fontSize: 13, fontWeight: "600" }}>{pick("الصلاة القادمة", "Next prayer")}</Text>
-          <Text style={{ color: "#FFFFFF", textAlign: startAlign(), fontSize: 25, fontWeight: "800" }}>{PRAYER_LABELS[nextPrayer.id]}</Text>
-          <Text style={{ color: "#FFFFFF", textAlign: startAlign(), fontSize: 17, fontWeight: "700" }}>{formatPrayerTime(nextPrayer.time, store.location.timeZone)}</Text>
-          <Countdown target={nextPrayer.time} style={{ color: "#F0DFAE", textAlign: startAlign(), fontSize: 27, fontWeight: "800", fontVariant: ["tabular-nums"] }} />
+        <View style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 20, gap: 7 }}>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, fontWeight: "600" }}>{pick("الصلاة القادمة", "Next prayer")}</Text>
+          <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 25, fontWeight: "800" }}>{PRAYER_LABELS[nextPrayer.id]}</Text>
+          <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, fontWeight: "700" }}>{formatPrayerTime(nextPrayer.time, store.location.timeZone)}</Text>
+          <Countdown target={nextPrayer.time} style={{ color: colors.gold, textAlign: startAlign(), fontSize: 27, fontWeight: "800", fontVariant: ["tabular-nums"] }} />
           <View style={{ height: 1, backgroundColor: "rgba(255,255,255,0.24)", marginVertical: 3 }} />
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 7 }}>
-            <Text style={{ color: "#FFFFFF", fontSize: 13 }}>{store.location.name}</Text>
-            <MaterialCommunityIcons name="map-marker-outline" size={17} color="#D7EBDD" />
+            <Text style={{ color: colors.text, fontSize: 13 }}>{store.location.name}</Text>
+            <MaterialCommunityIcons name="map-marker-outline" size={17} color={colors.muted} />
           </View>
         </View>
       ) : null}

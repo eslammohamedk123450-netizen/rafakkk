@@ -1,6 +1,6 @@
 // English overlay for lib/content/prophets-stories-data.ts (prophets stories, keyed by Arabic id).
 // The stories are the app's own retellings from the Quran and authentic hadith; this English text
-// is our own translation, labeled "translated by Rafeeq Suly" in each story's reference.
+// is our own translation, labeled "translated by Rafeeq Al-Darb" in each story's reference.
 // Quran verses use the Pickthall translation, labeled in each ayah reference.
 import type { DeepPartial } from "@/lib/i18n/localize";
 import type { QuranStory } from "../stories-data";
@@ -8,7 +8,7 @@ import type { QuranStory } from "../stories-data";
 export const EN: Record<string, DeepPartial<QuranStory>> = {
   "adam": {
     title: "Adam (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: His creation and honoring - Telling the angels",
@@ -220,7 +220,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "nuh": {
     title: "Nuh (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: His upbringing and his people - The first messenger to earth",
@@ -428,7 +428,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "ibrahim": {
     title: "Ibrahim (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: His upbringing and his people - In an age of ignorance",
@@ -696,7 +696,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "yusuf": {
     title: "Yusuf (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: His upbringing and his vision - The son of Yaqub",
@@ -976,7 +976,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "dhul-qarnayn": {
     title: "Dhul-Qarnayn",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The question and the empowerment - Quraysh's question",
@@ -1136,7 +1136,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "luqman": {
     title: "Luqman the Wise",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         text: "Allah gave Luqman wisdom, and the first of its keys is: give thanks to Allah. Whoever gives thanks gives thanks only for his own soul, and whoever disbelieves - Allah is Self-Sufficient, Praiseworthy.",
@@ -1182,7 +1182,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "talut-jalut": {
     title: "Talut and Jalut",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         text: "The notables of the Children of Israel asked their prophet to raise up a king for them so they could fight in Allah's cause with him. Their prophet said to them: Allah has raised up Talut (Saul) as a king for you.",
@@ -1228,7 +1228,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "ukhdud": {
     title: "The People of the Trench",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         text: "Allah swore by the sky with its constellations, by the Promised Day, and by a witness and what is witnessed, then said: Slain were the people of the trench. So the story began with the greatness of the scene and the greatness of the crime.",
@@ -1274,7 +1274,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "qarun": {
     title: "Qarun",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         text: "Qarun was from the people of Musa, but he transgressed against them. Allah had given him treasures such that their keys would weigh down a band of strong men. His wealth was a sign in its greatness and a trial in its owner.",
@@ -1316,7 +1316,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "qaryah": {
     title: "The Man of the Ruined Town",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         text: "A man passed by a town that had fallen into utter ruin, and he said in wonder: How will Allah give this town life after its death? So the question was the beginning of a great sign.",
@@ -1358,7 +1358,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "sulayman": {
     title: "Sulayman (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The inheritance and the kingdom - The son of Dawud",
@@ -1622,7 +1622,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "yunus": {
     title: "Yunus (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The call and the angry departure - Ibn Matta",
@@ -1798,7 +1798,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "ilyas": {
     title: "Ilyas (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: Who Ilyas is and to whom he was sent - A prophet among the messengers",
@@ -1918,7 +1918,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "alyasa": {
     title: "Alyasa (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: Allah's praise of him - Among the righteous",
@@ -2034,7 +2034,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "dhulkifl": {
     title: "Dhu'l-Kifl (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The patient guarantor - Among the patient",
@@ -2190,7 +2190,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "musa": {
     title: "Musa (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: Birth and upbringing in Pharaoh's house - Pharaoh's oppression",
@@ -2510,7 +2510,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "dawud": {
     title: "Dawud (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: Talut and Jalut - Asking for a king",
@@ -2722,7 +2722,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "hud": {
     title: "Hud (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The call to Aad - His lineage",
@@ -2930,7 +2930,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "salih": {
     title: "Salih (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: Thamud and the she-camel of Allah - Their brother Salih",
@@ -3146,7 +3146,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "lut": {
     title: "Lut (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The call in Sodom - The son of Ibrahim's brother",
@@ -3362,7 +3362,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "shuaib": {
     title: "Shu'ayb (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The orator of the prophets in Madyan - The orator of the prophets",
@@ -3590,7 +3590,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "idris": {
     title: "Idris (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The truthful one raised high - A truthful prophet",
@@ -3738,7 +3738,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "ismail": {
     title: "Ismail (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The birth and the emigration to Makkah - The glad tidings of a forbearing boy",
@@ -3918,7 +3918,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "ishaq": {
     title: "Ishaq (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The glad tidings and the hospitality - Honored guests",
@@ -4114,7 +4114,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "yaqub": {
     title: "Yaqub (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: His lineage and the house of prophethood - Yaqub is Israel",
@@ -4294,7 +4294,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "ayyub": {
     title: "Ayyub (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The great trial - His lineage and wealth",
@@ -4446,7 +4446,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "harun": {
     title: "Harun (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The prophet minister - Musa's brother",
@@ -4646,7 +4646,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "zakariya": {
     title: "Zakariya (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The guardianship of Maryam - The guardianship of Maryam",
@@ -4782,7 +4782,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "yahya": {
     title: "Yahya (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: The glad tidings and the name - The angels' glad tidings",
@@ -4866,7 +4866,7 @@ export const EN: Record<string, DeepPartial<QuranStory>> = {
   },
   "isa": {
     title: "Isa (peace be upon him)",
-    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Suly",
+    reference: "The Quran and Stories of the Prophets · Ibn Kathir · English text translated by Rafeeq Al-Darb",
     pages: [
       {
         title: "Chapter 1: Maryam bint Imran - The vow of Imran's wife",

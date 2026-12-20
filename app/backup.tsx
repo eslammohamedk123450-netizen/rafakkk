@@ -75,8 +75,8 @@ export default function BackupScreen() {
     if (!result.ok) {
       const msg: Record<string, [string, string]> = {
         empty: ["الصق النسخة الاحتياطية أولًا.", "Paste the backup first."],
-        "not-json": ["النص غير مكتمل أو ليس نسخة Rafeeq Suly.", "The text is incomplete or is not a Rafeeq Suly backup."],
-        "not-rafeeq": ["هذه ليست نسخة احتياطية من Rafeeq Suly.", "This is not a Rafeeq Suly backup."],
+        "not-json": ["النص غير مكتمل أو ليس نسخة Rafeeq Al-Darb.", "The text is incomplete or is not a Rafeeq Al-Darb backup."],
+        "not-rafeeq": ["هذه ليست نسخة احتياطية من Rafeeq Al-Darb.", "This is not a Rafeeq Al-Darb backup."],
         "newer-version": ["النسخة من إصدار أحدث من التطبيق. حدّث التطبيق أولًا.", "This backup is from a newer app version. Update the app first."],
         corrupt: ["النسخة ناقصة أو تغيّر فيها شيء. انسخها كاملة من جديد.", "The backup is cut off or was changed. Copy it again in full."],
       };

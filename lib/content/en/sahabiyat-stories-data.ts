@@ -1,4 +1,4 @@
-// English translations for the stories of the women companions and the Mothers of the Believers. Translated by Rafeeq Suly.
+// English translations for the stories of the women companions and the Mothers of the Believers. Translated by Rafeeq Al-Darb.
 // The Arabic follows Ibn Kathir, "al-Fusul fi Sirat al-Rasul" and "al-Bidaya wa al-Nihaya"; the sources are named in each reference line.
 // No chains of narration. group and icon are identifiers, so only title, reference, pages and lessons are translated.
 

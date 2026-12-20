@@ -2,17 +2,41 @@ import { useColorScheme, useWindowDimensions, View, Text, Pressable, ScrollView,
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useAppStore } from "@/lib/app-store";
 import { rowDir, startAlign, startItems, backArrow, t } from "@/lib/i18n";
+import { NightSky } from "@/components/night-theme";
+
+// خلفية الوضع الليلي: كحلي عميق موحّد لكل شاشات التطبيق.
+export const NIGHT_BACKGROUND = "#060B18";
+
+export type SulyPalette = {
+  background: string;
+  surface: string;
+  card: string;
+  text: string;
+  muted: string;
+  border: string;
+  gold: string;
+  accent: string;
+  field: string;
+};
+
+// يسمح لشاشة واحدة (مثل الرئيسية) باستخدام لوحة ألوان خاصة دون تغيير باقي الشاشات.
+const SulyPaletteOverride = createContext<SulyPalette | null>(null);
+
+export function SulyThemeProvider({ palette, children }: { palette: SulyPalette; children: ReactNode }) {
+  return <SulyPaletteOverride.Provider value={palette}>{children}</SulyPaletteOverride.Provider>;
+}
 
 export function useSulyTheme() {
+  const override = useContext(SulyPaletteOverride);
   const deviceScheme = useColorScheme();
   const { store } = useAppStore();
   const dark = store.theme === "dark" || (store.theme === "system" && deviceScheme === "dark");
-  const colors = dark
-    ? { background: "#071F1B", surface: "#10352E", card: "#153F35", text: "#F5F2E8", muted: "#B8C6C0", border: "#2B594F", gold: "#E8C77B", accent: "#39B5A4", field: "#0B2A24" }
-    : { background: "#F7F5EF", surface: "#FFFFFF", card: "#EEF3EF", text: "#123A31", muted: "#6E817A", border: "#D8E2DC", gold: "#C7A344", accent: "#188D7F", field: "#F2F5F2" };
+  const colors: SulyPalette = override ?? (dark
+    ? { background: NIGHT_BACKGROUND, surface: "#0F1D33", card: "#122340", text: "#F4EDDE", muted: "#9DABC4", border: "#25385A", gold: "#E8C87A", accent: "#C79B4A", field: "#0A142B" }
+    : { background: "#F7F5EF", surface: "#FFFFFF", card: "#EEF3EF", text: "#123A31", muted: "#6E817A", border: "#D8E2DC", gold: "#C7A344", accent: "#188D7F", field: "#F2F5F2" });
   return { dark, colors };
 }
 
@@ -148,16 +172,33 @@ export function ScreenHeading({
   onBack?: () => void;
 }) {
   const { colors } = useSulyTheme();
-  return (
-    <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center", paddingTop: 4, paddingBottom: 8, gap: 10 }}>
+  const night = colors.background === NIGHT_BACKGROUND;
+  const inner = (
+    <>
       <View style={{ flex: 1, minWidth: 0, flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
         {showBack || onBack ? <BackButton onPress={onBack} /> : null}
         <View style={{ flex: 1, minWidth: 0, alignItems: startItems() }}>
-          <Text style={{ color: colors.text, fontSize: 30, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{title}</Text>
-          {subtitle ? <Text style={{ color: colors.muted, fontSize: 15, marginTop: 4, textAlign: startAlign(), lineHeight: 24, fontFamily: "Amiri" }}>{subtitle}</Text> : null}
+          <Text style={{ color: colors.text, fontSize: night ? 26 : 30, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{title}</Text>
+          {subtitle ? <Text style={{ color: night ? "#C3D0E6" : colors.muted, fontSize: 15, marginTop: 4, textAlign: startAlign(), lineHeight: 24, fontFamily: "Amiri", textShadowColor: "rgba(3,7,16,0.9)", textShadowRadius: 6 }}>{subtitle}</Text> : null}
         </View>
       </View>
       {action}
+    </>
+  );
+  if (night) {
+    return (
+      <View style={{ marginHorizontal: -18, marginTop: -8, marginBottom: 2, borderBottomLeftRadius: 26, borderBottomRightRadius: 26, overflow: "hidden", backgroundColor: NIGHT_BACKGROUND, minHeight: 132 }}>
+        {/* الرسمة خلفية بعيدة: مُخفَّفة ومزاحة لتحت، والنص فوقها بتباين كامل */}
+        <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: 40, bottom: 0, opacity: 0.42 }}>
+          <NightSky height={96} />
+        </View>
+        <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center", paddingHorizontal: 18, paddingTop: 8, paddingBottom: 12, gap: 10 }}>{inner}</View>
+      </View>
+    );
+  }
+  return (
+    <View style={{ flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center", paddingTop: 4, paddingBottom: 8, gap: 10 }}>
+      {inner}
     </View>
   );
 }
