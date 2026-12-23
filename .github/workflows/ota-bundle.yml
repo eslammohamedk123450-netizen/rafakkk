@@ -1,6 +1,9 @@
 name: OTA Bundle
 # مؤقت: يبني حزمة OTA للإصدار الحالي ويرفعها كأرتيفاكت (يُحذف بعد الاستخدام).
 on:
+  push:
+    branches:
+      - release/2.2.0
   workflow_dispatch:
 permissions:
   contents: read
