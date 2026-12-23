@@ -5,7 +5,7 @@ import { ActivityIndicator, Platform, Pressable, Text, TextInput, View } from "r
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as FileSystem from "expo-file-system/legacy";
 import { useRouter } from "expo-router";
-import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
+import { setAudioModeAsync, useAudioPlayerStatus } from "expo-audio";
 import { SpinningDisc } from "@/components/spinning-disc";
 import { AppScreen, ScreenHeading, SulyCard, SulyButton, TinyTag, useSulyTheme } from "@/components/suly-ui";
 import { QURAN_SURAHS } from "@/lib/quran";
@@ -16,6 +16,7 @@ import { SLEEP_TIMER_OPTIONS, remainingMinutes, sleepDeadline } from "@/lib/slee
 import { pick } from "@/lib/i18n/localize";
 import { getLang } from "@/lib/i18n/core";
 import { SURAH_NAMES_EN } from "@/lib/content/en/surah-names";
+import { getPlayer, pause, play, resume, stop } from "@/lib/audio/player";
 
 type Moshaf = { id: number; name: string; server: string; surah_total: number; surah_list?: string };
 type Reciter = { id: number; name: string; moshaf?: Moshaf[] };
@@ -30,10 +31,11 @@ const officialRadioStations = (): RadioStation[] => [
 ];
 const surahName = (id: number) => (getLang() === "en" ? SURAH_NAMES_EN[id - 1] : QURAN_SURAHS[id - 1]?.name) ?? (getLang() === "en" ? `Surah ${id}` : `سورة ${ad(id)}`);
 const surahLabel = (id: number) => (getLang() === "en" ? `Surah ${surahName(id)}` : `سورة ${surahName(id)}`);
+let audioModeConfigured = false;
 export default function AudioScreen() {
   const router = useRouter();
   const { colors } = useSulyTheme();
-  const player = useAudioPlayer(null, { updateInterval: 500 });
+  const player = getPlayer();
   const status = useAudioPlayerStatus(player);
   const [section, setSection] = useState<"reciters" | "radio" | "downloads">("reciters");
   const [reciters, setReciters] = useState<Reciter[]>([]);
@@ -91,7 +93,10 @@ export default function AudioScreen() {
   const [downloadingKey, setDownloadingKey] = useState<string | null>(null);
 
   useEffect(() => {
-    void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: "doNotMix" }).catch(() => setNotice(pick("تعذر تهيئة الصوت على هذا الجهاز.", "Could not set up audio on this device.")));
+    if (!audioModeConfigured) {
+      audioModeConfigured = true;
+      void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: "doNotMix" }).catch(() => setNotice(pick("تعذر تهيئة الصوت على هذا الجهاز.", "Could not set up audio on this device.")));
+    }
     void AsyncStorage.getItem(DOWNLOADS_KEY).then((value) => {
       if (value) setSavedTracks(JSON.parse(value) as SavedTrack[]);
     }).catch(() => undefined);
@@ -137,10 +142,7 @@ export default function AudioScreen() {
       setTrackArtist(artist);
       setIsLive(live);
       usageKindRef.current = /^file:/i.test(url) ? null : live ? "radio" : "reciter";
-      player.pause();
-      player.replace(url);
-      player.setActiveForLockScreen(true, { title, artist, albumTitle: "Rafeeq Al-Darb" }, { isLiveStream: live });
-      player.play();
+      play(url, { title, artist, live });
       setNotice("");
     } catch { setNotice(pick("تعذر تشغيل هذا المصدر. جرّب مصدرًا آخر.", "Could not play this source. Try another one.")); }
   };
@@ -158,10 +160,7 @@ export default function AudioScreen() {
     setIsLive(false);
     usageKindRef.current = null;
     try {
-      player.pause();
-      player.replace(track.uri);
-      player.setActiveForLockScreen(true, { title: track.surahName, artist: track.reciterName, albumTitle: "Rafeeq Al-Darb" });
-      player.play();
+      play(track.uri, { title: track.surahName, artist: track.reciterName, live: false });
       setNotice("");
     } catch { setNotice(pick("تعذر تشغيل الملف المحفوظ.", "Could not play the saved file.")); }
   };
@@ -200,9 +199,7 @@ export default function AudioScreen() {
 
   const stopAudio = () => {
     clearSleepTimer();
-    player.pause();
-    void player.seekTo(0).catch(() => undefined);
-    player.clearLockScreenControls();
+    stop();
     setNotice(pick("تم إيقاف التشغيل.", "Playback stopped."));
   };
   const formatTime = (seconds: number) => {
@@ -244,27 +241,8 @@ export default function AudioScreen() {
             <View style={{ flexDirection: "row", justifyContent: "space-between" }}><Text style={{ color: colors.muted, fontSize: fs(11) }}>{formatTime(status.currentTime)}</Text><Text style={{ color: colors.muted, fontSize: fs(11) }}>{formatTime(status.duration)}</Text></View>
           </View> : null}
           <View style={{ flexDirection: "row", gap: 10, marginTop: 14 }}>
-            <SulyButton title={status.playing ? pick("إيقاف مؤقت", "Pause") : pick("استكمال", "Resume")} secondary onPress={() => status.playing ? player.pause() : player.play()} disabled={trackTitle === pick("اختر قارئًا أو إذاعة", "Choose a reciter or a radio station")} />
+            <SulyButton title={status.playing ? pick("إيقاف مؤقت", "Pause") : pick("استكمال", "Resume")} secondary onPress={() => status.playing ? pause() : resume()} disabled={trackTitle === pick("اختر قارئًا أو إذاعة", "Choose a reciter or a radio station")} />
             <SulyButton title={pick("إيقاف", "Stop")} secondary onPress={stopAudio} disabled={trackTitle === pick("اختر قارئًا أو إذاعة", "Choose a reciter or a radio station")} />
-          </View>
-          <View style={{ width: "100%", marginTop: 14, gap: 6 }}>
-            <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(13), fontWeight: "800" }}>{t("sleep.title")}</Text>
-            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
-              <TinyTag title={t("sleep.off")} selected={sleepAt === null} onPress={() => setSleepTimer(null)} />
-              {SLEEP_TIMER_OPTIONS.map((m) => (
-                <TinyTag key={m} title={t("sleep.minutes", { n: num(m) })} selected={sleepAt !== null && sleepMinutes === m} onPress={() => setSleepTimer(m)} />
-              ))}
-            </View>
-            {sleepAt !== null ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: fs(12) }}>{t("sleep.remaining", { n: num(remainingMinutes(sleepAt, Date.now())) })}</Text> : null}
-          </View>
-          <View style={{ width: "100%", marginTop: 10, gap: 4 }}>
-            <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(13), fontWeight: "800" }}>{t("usage.title")}</Text>
-            {(["radio", "reciter", "quran"] as const).map((kind) => {
-              const f = formatBytes((usage[monthKey()] ?? { radio: 0, reciter: 0, quran: 0 })[kind]);
-              return <Text key={kind} style={{ color: colors.muted, textAlign: "center", fontSize: fs(12) }}>{t(`usage.${kind}`, { n: num(f.value), unit: t(`usage.unit.${f.unit}`) })}</Text>;
-            })}
-            <Text style={{ color: colors.gold, textAlign: "center", fontSize: fs(12), fontWeight: "700" }}>{t("usage.total", { n: num(formatBytes(totalBytes(usage[monthKey()] ?? { radio: 0, reciter: 0, quran: 0 })).value), unit: t(`usage.unit.${formatBytes(totalBytes(usage[monthKey()] ?? { radio: 0, reciter: 0, quran: 0 })).unit}`) })}</Text>
-            <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(11) }}>{t("usage.note", { kbps: num(ASSUMED_KBPS.radio) })}</Text>
           </View>
         </View>
         {notice ? <Text style={{ color: colors.gold, textAlign: "center", fontSize: fs(12) }}>{notice}</Text> : null}
