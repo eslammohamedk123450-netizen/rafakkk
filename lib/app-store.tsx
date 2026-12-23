@@ -12,6 +12,7 @@ import { DEFAULT_PATHS_STATE, sanitizePaths, type PathsState } from "./paths/pro
 import { DEFAULT_ROUTINE_STATE, sanitizeRoutine, type RoutineState } from "./routine/plan";
 import { DEFAULT_ADHKAR_REMINDERS, sanitizeAdhkarReminders, type AdhkarReminderPrefs } from "./adhkar/reminders";
 import { LEARNING_PATHS } from "./paths/data";
+import { DEFAULT_PRAYER_OFFSETS, normalizePrayerOffsets, type PrayerOffsets } from "@/lib/prayer/calculations";
 
 const PATH_LENGTHS_BY_ID: Record<string, number> = Object.fromEntries(LEARNING_PATHS.map((p) => [p.id, p.steps.length]));
 import type { KhatmaPlan } from "@/lib/quran/khatma-plan";
@@ -28,6 +29,8 @@ export type AppStore = {
   location: { name: string; latitude: number; longitude: number; timeZone?: string; source?: "device" | "manual" } | null;
   calculationMethod: string;
   asrSchool: "shafi" | "hanafi";
+  /** ضبط يدوي بالدقائق لكل صلاة لمطابقة أذان المسجد أو الإذاعة؛ صفر يعني بلا تغيير. */
+  prayerOffsets: Record<PrayerId, number>;
   prayerLogs: Record<string, Partial<Record<PrayerId, PrayerStatus>>>;
   naflLogs: Record<string, string[]>;
   quranPlan: {
@@ -95,6 +98,7 @@ const defaultStore: AppStore = {
   location: null,
   calculationMethod: "Egyptian",
   asrSchool: "shafi",
+  prayerOffsets: { ...DEFAULT_PRAYER_OFFSETS },
   prayerLogs: {},
   naflLogs: {},
   quranPlan: {
@@ -178,6 +182,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
           growth: sanitizeGrowth(saved.growth),
           routine: sanitizeRoutine(saved.routine),
           adhkarReminders: sanitizeAdhkarReminders(saved.adhkarReminders),
+          prayerOffsets: normalizePrayerOffsets(saved.prayerOffsets as PrayerOffsets | undefined),
           notificationPrefsVersion: saved.notificationPrefsVersion ?? 0,
           notificationPrefs: {
             ...defaultStore.notificationPrefs,
@@ -265,7 +270,8 @@ export function activatePrayerNotifications(current: AppStore): AppStore {
   }
   const allBeforeValuesAreDefault = Object.values(prayerPrefs).every((item) => item.beforeMinutes === 0);
   const allSilentValuesAreDefault = Object.values(prayerPrefs).every((item) => !item.silent);
-  const beforeMinutes = current.notificationPrefs.beforeMinutes ?? (allBeforeValuesAreDefault ? 10 : undefined);
+  // افتراضي واضح: تذكير «اقتربت الصلاة» ١٥ دقيقة قبل الصلاة (الصلاة نفسها في وقتها بالظبط).
+  const beforeMinutes = current.notificationPrefs.beforeMinutes ?? (allBeforeValuesAreDefault ? 15 : undefined);
   const adhanMode = current.notificationPrefs.adhanMode ?? (allSilentValuesAreDefault ? "adhan" : undefined);
   const prayers = Object.fromEntries(
     (Object.keys(prayerPrefs) as PrayerId[]).map((id) => [

@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { AppScreen, ProgressBar, ScreenHeading, SulyButton, SulyCard, useSulyTheme } from "@/components/suly-ui";
@@ -45,16 +46,16 @@ export default function ChallengesScreen() {
           const checkedToday = run?.checked.includes(today) ?? false;
           return (
             <SulyCard key={challenge.id}>
-              <Text style={{ color: colors.text, fontSize: 19, fontWeight: "800", textAlign: startAlign() }}>{challenge.title}</Text>
-              <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 21, textAlign: startAlign() }}>{challenge.intro}</Text>
+              <Text style={{ color: colors.text, fontSize: fs(19), fontWeight: "800", textAlign: startAlign() }}>{challenge.title}</Text>
+              <Text style={{ color: colors.muted, fontSize: fs(13), lineHeight: fs(21), textAlign: startAlign() }}>{challenge.intro}</Text>
               <View style={{ gap: 4, padding: 10, borderRadius: 12, backgroundColor: colors.card }}>
-                <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "700", textAlign: startAlign() }}>{t("challenges.evidence")}</Text>
+                <Text style={{ color: colors.gold, fontSize: fs(11), fontWeight: "700", textAlign: startAlign() }}>{t("challenges.evidence")}</Text>
                 {challenge.evidence.map((e) => {
                   const text = e.kind === "quran" && e.quran ? getQuranVerse(e.quran.surah, e.quran.ayah)?.text ?? "" : e.text;
                   return (
                     <View key={e.reference}>
-                      <Text style={{ color: colors.text, fontSize: 17, lineHeight: 30, textAlign: startAlign(), fontFamily: "Amiri" }}>{text}</Text>
-                      <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{e.reference}</Text>
+                      <Text style={{ color: colors.text, fontSize: fs(17), lineHeight: fs(30), textAlign: startAlign(), fontFamily: "Amiri" }}>{text}</Text>
+                      <Text style={{ color: colors.muted, fontSize: fs(11), textAlign: startAlign() }}>{e.reference}</Text>
                     </View>
                   );
                 })}
@@ -70,9 +71,9 @@ export default function ChallengesScreen() {
                 <View style={{ gap: 8 }}>
                   <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>{t("challenges.day", { n: num(Math.max(1, dayIndex(run, today))), total: num(run.days) })}</Text>
                   <ProgressBar value={completedCount(run)} max={run.days} />
-                  <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{t("challenges.streak", { n: num(currentStreak(run, today)) })}  ·  {t("challenges.best", { n: num(bestStreak(run)) })}</Text>
-                  <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "700", textAlign: startAlign() }}>{t("challenges.todayTask")}</Text>
-                  <Text style={{ color: colors.text, fontSize: 15, lineHeight: 25, textAlign: startAlign() }}>{challenge.tasks[taskIndex(run, today, challenge.tasks.length)]}</Text>
+                  <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{t("challenges.streak", { n: num(currentStreak(run, today)) })}  ·  {t("challenges.best", { n: num(bestStreak(run)) })}</Text>
+                  <Text style={{ color: colors.gold, fontSize: fs(11), fontWeight: "700", textAlign: startAlign() }}>{t("challenges.todayTask")}</Text>
+                  <Text style={{ color: colors.text, fontSize: fs(15), lineHeight: fs(25), textAlign: startAlign() }}>{challenge.tasks[taskIndex(run, today, challenge.tasks.length)]}</Text>
                   {canCheck(run, today) ? (
                     <SulyButton title={t(checkedToday ? "challenges.uncheck" : "challenges.check")} secondary={checkedToday} onPress={() => update({ ...runs, [challenge.id]: toggleToday(run, today) })} />
                   ) : null}

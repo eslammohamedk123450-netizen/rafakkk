@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { ShareCardView } from "@/components/share-card";
@@ -41,12 +42,12 @@ export function ShareCardModal({ card, onClose }: { card: ShareCardData | null; 
       <View style={{ flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0,0,0,0.6)", padding: 10 }}>
         <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 22, maxHeight: "94%", overflow: "hidden" }}>
           <View style={{ padding: 14, borderBottomWidth: 1, borderBottomColor: colors.border, flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center" }}>
-            <Text style={{ color: colors.text, fontWeight: "800", fontSize: 17 }}>{t("shareCard.title")}</Text>
+            <Text style={{ color: colors.text, fontWeight: "800", fontSize: fs(17) }}>{t("shareCard.title")}</Text>
             <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t("shareCard.close")}><Text style={{ color: colors.gold, fontWeight: "700" }}>{t("shareCard.close")}</Text></Pressable>
           </View>
           <ScrollView contentContainerStyle={{ padding: 14, gap: 12, alignItems: "center" }}>
             {card && cardOk ? <ShareCardView ref={viewRef} card={card} themeId={themeId} width={300} /> : null}
-            {card && !cardOk ? <Text style={{ color: colors.muted, textAlign: "center", lineHeight: 22 }}>{t("shareCard.tooLong")}</Text> : null}
+            {card && !cardOk ? <Text style={{ color: colors.muted, textAlign: "center", lineHeight: fs(22) }}>{t("shareCard.tooLong")}</Text> : null}
             {cardOk ? <View style={{ flexDirection: rowDir(), gap: 8 }}>
               {SHARE_CARD_THEMES.map((theme) => (
                 <Pressable

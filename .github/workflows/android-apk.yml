@@ -1,9 +1,8 @@
 name: Android APK
 
+# بناء الـAPK يدوي فقط: مايتشغّلش مع كل push على main.
+# نسخة المتجر تُبنى مرة واحدة لما كل تحديثات الإصدار تبقى جاهزة (٢.٢.٠)، عشان محدش ينزّل نسخة نص الطريق.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:

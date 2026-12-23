@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import { Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
@@ -39,7 +40,7 @@ export default function SeerahMapScreen() {
       style={({ pressed }) => ({ opacity: disabled ? 0.35 : pressed ? 0.76 : 1, flexDirection: rowDir(), alignItems: "center", gap: 4, backgroundColor: colors.card, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 })}
     >
       <MaterialCommunityIcons name={icon} size={18} color={colors.gold} />
-      <Text style={{ color: colors.text, fontSize: 12.5, fontWeight: "800" }}>{label}</Text>
+      <Text style={{ color: colors.text, fontSize: fs(12.5), fontWeight: "800" }}>{label}</Text>
     </Pressable>
   );
   return (
@@ -65,11 +66,11 @@ export default function SeerahMapScreen() {
               onPress={() => selectEvent(i)}
               style={{ backgroundColor: i === eventIdx ? colors.gold : colors.card, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 8 }}
             >
-              <Text style={{ color: i === eventIdx ? colors.background : colors.text, fontWeight: "900", fontSize: 13.5 }}>{pick(e.title, e.titleEn)}</Text>
+              <Text style={{ color: i === eventIdx ? colors.background : colors.text, fontWeight: "900", fontSize: fs(13.5) }}>{pick(e.title, e.titleEn)}</Text>
             </Pressable>
           ))}
         </ScrollView>
-        <Text style={{ color: colors.gold, fontSize: 12.5, fontWeight: "900", textAlign: startAlign() }}>{pick(event.date, event.dateEn)}</Text>
+        <Text style={{ color: colors.gold, fontSize: fs(12.5), fontWeight: "900", textAlign: startAlign() }}>{pick(event.date, event.dateEn)}</Text>
         <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, alignItems: "center", padding: 6 }}>
           <Svg width={W} height={H}>
             {pts.slice(1).map((p, i) => (
@@ -84,26 +85,26 @@ export default function SeerahMapScreen() {
               </SvgText>
             ))}
           </Svg>
-          <Text style={{ color: colors.muted, fontSize: 11, paddingBottom: 6 }}>{pick("رسم تقريبي للتوضيح", "Approximate drawing for illustration")}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(11), paddingBottom: 6 }}>{pick("رسم تقريبي للتوضيح", "Approximate drawing for illustration")}</Text>
         </View>
         <View style={{ flexDirection: rowDir(), justifyContent: "space-between" }}>
           {btn(pick("المحطة السابقة", "Previous stop"), "chevron-right", () => setStopIdx(stepIndex(stopIdx, -1, event.stops.length)), stopIdx === 0)}
           {btn(pick("المحطة التالية", "Next stop"), "chevron-left", () => setStopIdx(stepIndex(stopIdx, 1, event.stops.length)), stopIdx >= event.stops.length - 1)}
         </View>
         <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 15, gap: 10 }}>
-          <Text style={{ color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{pick(stop.name, stop.nameEn)}</Text>
+          <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{pick(stop.name, stop.nameEn)}</Text>
           {chapters.map((c) => (
             <View key={c.title} style={{ gap: 4 }}>
-              <Text style={{ color: colors.gold, fontSize: 14, fontWeight: "900", textAlign: startAlign() }}>{c.title}</Text>
+              <Text style={{ color: colors.gold, fontSize: fs(14), fontWeight: "900", textAlign: startAlign() }}>{c.title}</Text>
               {c.paragraphs.slice(0, 2).map((para, i) => (
-                <Text key={i} style={{ color: colors.muted, fontSize: 14, lineHeight: 26, textAlign: startAlign(), fontFamily: "Amiri" }}>{clipParagraph(para)}</Text>
+                <Text key={i} style={{ color: colors.muted, fontSize: fs(14), lineHeight: fs(26), textAlign: startAlign(), fontFamily: "Amiri" }}>{clipParagraph(para)}</Text>
               ))}
             </View>
           ))}
           <Pressable accessibilityRole="button" onPress={openLesson} style={({ pressed }) => ({ opacity: pressed ? 0.76 : 1 })}>
             <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 6 }}>
               <MaterialCommunityIcons name="book-open-page-variant-outline" size={17} color={colors.gold} />
-              <Text style={{ color: colors.gold, fontSize: 12.5, fontWeight: "800" }}>{pick("اقرأ الدرس كاملا", "Read the full lesson")}</Text>
+              <Text style={{ color: colors.gold, fontSize: fs(12.5), fontWeight: "800" }}>{pick("اقرأ الدرس كاملا", "Read the full lesson")}</Text>
             </View>
           </Pressable>
         </View>

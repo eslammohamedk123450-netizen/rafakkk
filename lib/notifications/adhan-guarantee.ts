@@ -3,7 +3,7 @@ import * as Notifications from "expo-notifications";
 import type { AdhanSoundId } from "@/lib/app-store";
 import { buildPrayerScheduleDays } from "@/lib/prayer/dates";
 import type { AppStore } from "@/lib/app-store";
-import { scheduleNativeAdhanTest } from "@/lib/adhan-native";
+import { exactAlarmsAllowed, scheduleNativeAdhanTest } from "@/lib/adhan-native";
 import { adhanChannelId, prepareNotificationChannel, reschedulePrayerNotifications } from "@/lib/notifications";
 import { resolveAdhanForScheduling } from "@/lib/adhan-tones";
 
@@ -65,6 +65,12 @@ async function openIntent(action: string): Promise<boolean> {
   }
 }
 
+/** حالة السماح بالمنبهات الدقيقة كما يقرأها النظام الآن؛ null يعني أنها غير معروفة. */
+export function readExactAlarmAllowed(): boolean | null {
+  if (Platform.OS !== "android") return null;
+  return exactAlarmsAllowed();
+}
+
 /** شاشة السماح بالمنبهات الدقيقة (أندرويد ١٢ فما فوق). */
 export async function openExactAlarmSettings() {
   if (await openIntent("android.settings.REQUEST_SCHEDULE_EXACT_ALARM")) return true;
@@ -111,7 +117,7 @@ export async function listScheduledPrayerAlerts(now = Date.now()): Promise<Sched
 /** يعيد جدولة تنبيهات الصلاة الآن من الإعدادات الحالية دون انتظار فتح التطبيق. */
 export async function rescheduleNow(store: AppStore) {
   const location = store.location;
-  const days = location ? buildPrayerScheduleDays(location, store.calculationMethod, store.asrSchool, 8) : [];
+  const days = location ? buildPrayerScheduleDays(location, store.calculationMethod, store.asrSchool, 8, new Date(), store.prayerOffsets) : [];
   await reschedulePrayerNotifications(
     Boolean(location && store.notificationPrefs.enabled),
     store.notificationPrefs.prayers,

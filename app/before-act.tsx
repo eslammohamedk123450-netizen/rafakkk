@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 // شاشة «قبل أن تقدم»: تختار الموقف الذي أنت مقبل عليه، فتظهر لك الدروس الموجودة في التطبيق التي ينبغي مراجعتها أولًا.
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -24,8 +25,8 @@ export default function BeforeActScreen() {
             <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10 }}>
               <MaterialCommunityIcons name={safeIcon(situation.icon)} size={22} color={colors.gold} />
               <View style={{ flex: 1, alignItems: "flex-end" }}>
-                <Text style={{ color: colors.text, fontSize: 16, fontWeight: "800" }}>{situation.title}</Text>
-                <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{situation.intro}</Text>
+                <Text style={{ color: colors.text, fontSize: fs(16), fontWeight: "800" }}>{situation.title}</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{situation.intro}</Text>
               </View>
             </View>
             {situation.links.map((link) => {
@@ -40,8 +41,8 @@ export default function BeforeActScreen() {
                   style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 8, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8, minHeight: 40 }}
                 >
                   <View style={{ flex: 1, alignItems: "flex-end" }}>
-                    <Text style={{ color: colors.text, fontSize: 14, fontWeight: "700", textAlign: startAlign() }}>{resolved.title}</Text>
-                    <Text style={{ color: colors.muted, fontSize: 11 }}>{resolved.sectionTitle}</Text>
+                    <Text style={{ color: colors.text, fontSize: fs(14), fontWeight: "700", textAlign: startAlign() }}>{resolved.title}</Text>
+                    <Text style={{ color: colors.muted, fontSize: fs(11) }}>{resolved.sectionTitle}</Text>
                   </View>
                   <MaterialCommunityIcons name="chevron-left" size={20} color={colors.gold} />
                 </Pressable>
@@ -49,7 +50,7 @@ export default function BeforeActScreen() {
             })}
           </SulyCard>
         ))}
-        <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), lineHeight: 20 }}>هذه ترشيحات للدروس الموجودة في التطبيق، وليست فتوى في حالتك الخاصة؛ وفي الحالات الخاصة اسأل عالمًا.</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign(), lineHeight: fs(20) }}>هذه ترشيحات للدروس الموجودة في التطبيق، وليست فتوى في حالتك الخاصة؛ وفي الحالات الخاصة اسأل عالمًا.</Text>
       </ScrollView>
       <FloatingBackButton visible={floating.visible} />
     </SafeAreaView>

@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { HadithSharhButton } from "@/components/hadith-sharh";
 import { activeHadiths } from "@/lib/content/hadith-active";
 import { useCallback, useState } from "react";
@@ -54,8 +55,8 @@ export default function FavoritesScreen() {
       {entries.length === 0 && hadithEntries.length === 0 ? (
         <SulyCard>
           <MaterialCommunityIcons name="heart-outline" size={34} color={colors.gold} />
-          <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: startAlign() }}>{pick("لا توجد عناصر في المفضلة بعد", "Nothing in your favorites yet")}</Text>
-          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>{pick("اضغط على علامة القلب بجانب أي ذكر أو حديث، وسيظهر هنا تلقائيًا.", "Tap the heart next to any dhikr or hadith and it will appear here automatically.")}</Text>
+          <Text style={{ color: colors.text, fontSize: fs(17), fontWeight: "700", textAlign: startAlign() }}>{pick("لا توجد عناصر في المفضلة بعد", "Nothing in your favorites yet")}</Text>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(22) }}>{pick("اضغط على علامة القلب بجانب أي ذكر أو حديث، وسيظهر هنا تلقائيًا.", "Tap the heart next to any dhikr or hadith and it will appear here automatically.")}</Text>
           <SulyButton title={pick("افتح الأذكار", "Open adhkar")} onPress={() => router.push("/(tabs)/adhkar")} secondary />
         </SulyCard>
       ) : (
@@ -67,12 +68,12 @@ export default function FavoritesScreen() {
                   <MaterialCommunityIcons name="heart" size={23} color={colors.gold} />
                 </Pressable>
                 <View style={{ flex: 1, alignItems: "flex-end", marginRight: 8 }}>
-                  <Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: startAlign() }}>{entry.title}</Text>
-                  {entry.repetition ? <Text style={{ color: colors.gold, fontSize: 12, marginTop: 3 }}>{entry.repetition}</Text> : null}
+                  <Text style={{ color: colors.text, fontSize: fs(17), fontWeight: "700", textAlign: startAlign() }}>{entry.title}</Text>
+                  {entry.repetition ? <Text style={{ color: colors.gold, fontSize: fs(12), marginTop: 3 }}>{entry.repetition}</Text> : null}
                 </View>
               </View>
-              <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: startAlign() }}>{entry.body}</Text>
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{entry.sourceReference}</Text>
+              <Text selectable style={{ color: colors.text, fontSize: fs(19), lineHeight: fs(34), textAlign: startAlign() }}>{entry.body}</Text>
+              <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{entry.sourceReference}</Text>
               <SulyButton title={pick("إزالة من المفضلة", "Remove from favorites")} secondary onPress={() => removeFavorite(entry.id)} />
             </SulyCard>
           ))}
@@ -87,11 +88,11 @@ export default function FavoritesScreen() {
                 >
                   <MaterialCommunityIcons name="heart" size={23} color={colors.gold} />
                 </Pressable>
-                <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{hadith.category}</Text>
+                <Text style={{ color: colors.gold, fontSize: fs(12), fontWeight: "800", textAlign: startAlign() }}>{hadith.category}</Text>
               </View>
-              <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 34, textAlign: startAlign() }}>{hadith.text}</Text>
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("الراوي", "Narrator")}: {hadith.narrator}</Text>
-              <Text style={{ color: colors.gold, fontSize: 12, textAlign: startAlign() }}>{formatHadithReference(hadith)}</Text>
+              <Text selectable style={{ color: colors.text, fontSize: fs(19), lineHeight: fs(34), textAlign: startAlign() }}>{hadith.text}</Text>
+              <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{pick("الراوي", "Narrator")}: {hadith.narrator}</Text>
+              <Text style={{ color: colors.gold, fontSize: fs(12), textAlign: startAlign() }}>{formatHadithReference(hadith)}</Text>
               <HadithSharhButton book={hadith.book} number={hadith.number} />
               {arbaeenLessonRoute(hadith.nawawi) ? (
                 <SulyButton title={t("arbaeen.openLesson")} secondary onPress={() => router.push(arbaeenLessonRoute(hadith.nawawi) as never)} />

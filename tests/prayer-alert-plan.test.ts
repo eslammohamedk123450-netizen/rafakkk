@@ -17,7 +17,7 @@ describe("prayer alert plan", () => {
   });
   it("schedules the adhan at the prayer time with the adhan sound and channel", () => {
     const a = of("dhuhr", "time");
-    expect(a.at.getTime()).toBe(dhuhr.getTime());
+    expect(a.at.getTime()).toBe(dhuhr.getTime() - 12_000);
     expect(a.sound).toBe("adhan_1.mp3");
     expect(a.channelId).toBe("suly-adhan-alarm-1");
   });

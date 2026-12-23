@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 // بطاقة تحديث المحتوى في الإعدادات: تحديث يدوي، وخيار التنزيل ببيانات الجوال (الافتراضي: واي فاي فقط).
 import { useEffect, useState } from "react";
 import { Platform, Pressable, Text, View } from "react-native";
@@ -41,15 +42,15 @@ export function ContentPackCard() {
   };
   return (
     <SulyCard>
-      <Text style={{ color: colors.text, fontWeight: "800", fontSize: 16, textAlign: startAlign() }}>{t("packs.title")}</Text>
-      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 18, textAlign: startAlign() }}>{t("packs.hint")}</Text>
+      <Text style={{ color: colors.text, fontWeight: "800", fontSize: fs(16), textAlign: startAlign() }}>{t("packs.title")}</Text>
+      <Text style={{ color: colors.muted, fontSize: fs(12), lineHeight: fs(18), textAlign: startAlign() }}>{t("packs.hint")}</Text>
       <Pressable onPress={toggle} accessibilityRole="switch" accessibilityState={{ checked: cellular }} style={{ minHeight: 48, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
         <MaterialCommunityIcons name={cellular ? "toggle-switch" : "toggle-switch-off-outline"} size={34} color={cellular ? colors.gold : colors.muted} />
         <Text style={{ flex: 1, color: colors.text, textAlign: startAlign() }}>{t("packs.cellular")}</Text>
       </Pressable>
       <SulyButton title={busy ? t("packs.checking") : t("packs.refresh")} onPress={() => void refresh()} disabled={busy} />
       {message ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{message}</Text> : null}
-      {last ? <View><Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{t("packs.last", { when: new Date(last.at).toLocaleString() })}</Text></View> : null}
+      {last ? <View><Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{t("packs.last", { when: new Date(last.at).toLocaleString() })}</Text></View> : null}
     </SulyCard>
   );
 }

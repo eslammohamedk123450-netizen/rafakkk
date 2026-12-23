@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useMemo, useState } from "react";
 import { Redirect } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
@@ -239,10 +240,10 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   schemeToggleTitle: {
-    fontSize: 16,
+    fontSize: fs(16),
     fontWeight: "600",
   },
   schemeToggleSubtitle: {
-    fontSize: 12,
+    fontSize: fs(12),
   },
 });

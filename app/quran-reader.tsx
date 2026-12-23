@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { getLang } from "@/lib/i18n/core";
 import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
@@ -184,8 +185,8 @@ export default function QuranReaderScreen() {
 
       <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between", gap: 8, paddingVertical: 2 }}>
         <Pressable onPress={() => setSurahPickerVisible(true)} accessibilityRole="button" accessibilityLabel={t("reader.nav")} style={{ flex: 1 }}>
-          <Text numberOfLines={1} style={{ color: colors.text, fontWeight: "800", fontSize: 15, textAlign: startAlign() }}>{currentSurah?.name ?? ""}</Text>
-          <Text style={{ color: colors.muted, fontSize: 11, textAlign: startAlign() }}>{t("reader.pageOf", { page: num(page), total: num(QURAN_PAGE_COUNT) })}</Text>
+          <Text numberOfLines={1} style={{ color: colors.text, fontWeight: "800", fontSize: fs(15), textAlign: startAlign() }}>{currentSurah?.name ?? ""}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(11), textAlign: startAlign() }}>{t("reader.pageOf", { page: num(page), total: num(QURAN_PAGE_COUNT) })}</Text>
         </Pressable>
         {([
           { icon: "image-multiple-outline", label: t("reader.images"), on: false, press: () => setImagesOpen(true) },
@@ -198,19 +199,19 @@ export default function QuranReaderScreen() {
           </Pressable>
         ))}
       </View>
-      {notice ? <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 13 }}>{notice}</Text> : null}
+      {notice ? <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: fs(13) }}>{notice}</Text> : null}
       {store.quranReader.bookmarkPage !== null && store.quranReader.bookmarkPage !== page ? (
-        <Pressable onPress={() => goToPage(store.quranReader.bookmarkPage!)} accessibilityRole="button"><Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 13, fontWeight: "700" }}>{pick(`العودة إلى العلامة · الصفحة ${arabicNumber(store.quranReader.bookmarkPage)}`, `Back to bookmark · page ${store.quranReader.bookmarkPage}`)}</Text></Pressable>
+        <Pressable onPress={() => goToPage(store.quranReader.bookmarkPage!)} accessibilityRole="button"><Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: fs(13), fontWeight: "700" }}>{pick(`العودة إلى العلامة · الصفحة ${arabicNumber(store.quranReader.bookmarkPage)}`, `Back to bookmark · page ${store.quranReader.bookmarkPage}`)}</Text></Pressable>
       ) : null}
       {listenOpen ? <QuranListenBar page={page} onPage={goToPage} onAyah={setFoundAyah} /> : null}
 
       {khatmaPortion ? (
         <SulyCard style={{ gap: 6 }}>
-          <Text style={{ color: colors.gold, fontWeight: "800", textAlign: startAlign(), fontSize: 14 }}>{t("reader.khatma.title")}</Text>
-          <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 15 }}>
+          <Text style={{ color: colors.gold, fontWeight: "800", textAlign: startAlign(), fontSize: fs(14) }}>{t("reader.khatma.title")}</Text>
+          <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(15) }}>
             {t("khatma.fromTo", { from: num(khatmaPortion.fromPage), to: num(khatmaPortion.toPage) })}
           </Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+          <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>
             {khatma?.portionDoneToday
               ? t("reader.khatma.done")
               : t("reader.khatma.progress", { read: num(khatma?.portionReadToday ?? 0), total: num(khatmaPortion.pages) })}
@@ -221,13 +222,13 @@ export default function QuranReaderScreen() {
       <SulyCard>
         <SulyInput label={t("quranSearch.label")} value={searchText} onChangeText={setSearchText} placeholder={t("quranSearch.placeholder")} returnKeyType="search" />
         {searchText.trim().length > 0 && searchResult.total === 0 ? (
-          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>
+          <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13) }}>
             {searchText.trim().length < QURAN_SEARCH_MIN_CHARS ? t("quranSearch.short") : t("quranSearch.none")}
           </Text>
         ) : null}
         {searchResult.total > 0 ? (
           <>
-            <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: 13, fontWeight: "700" }}>
+            <Text style={{ color: colors.gold, textAlign: startAlign(), fontSize: fs(13), fontWeight: "700" }}>
               {searchResult.total > searchResult.hits.length
                 ? t("quranSearch.countMore", { n: arabicNumber(searchResult.total), shown: arabicNumber(searchResult.hits.length) })
                 : t("quranSearch.count", { n: arabicNumber(searchResult.total) })}
@@ -244,8 +245,8 @@ export default function QuranReaderScreen() {
                   accessibilityLabel={t("quranSearch.open", { surah: SURAHS.find((x) => x.id === hit.surah)?.name ?? "", ayah: arabicNumber(hit.ayah), page: arabicNumber(hit.page) })}
                   style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border, gap: 4 }}
                 >
-                  <Text numberOfLines={3} style={{ color: colors.text, fontFamily: "Amiri", fontSize: 19, lineHeight: 32, textAlign: "right", writingDirection: "rtl" }}>{hit.text}</Text>
-                  <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+                  <Text numberOfLines={3} style={{ color: colors.text, fontFamily: "Amiri", fontSize: fs(19), lineHeight: fs(32), textAlign: "right", writingDirection: "rtl" }}>{hit.text}</Text>
+                  <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>
                     {t("quranSearch.ref", { surah: SURAHS.find((x) => x.id === hit.surah)?.name ?? "", ayah: arabicNumber(hit.ayah), page: arabicNumber(hit.page) })}
                   </Text>
                 </Pressable>
@@ -257,10 +258,10 @@ export default function QuranReaderScreen() {
 
       <SulyCard style={{ backgroundColor: colors.card, paddingHorizontal: 18, paddingVertical: 24 }}>
         <View style={{ alignItems: "center", marginBottom: 16, gap: 4 }}>
-          <Text style={{ color: colors.text, fontWeight: "700", fontSize: 18 }}>{currentSurah?.name ?? ""}</Text>
-          <Text style={{ color: colors.muted, fontSize: 13 }}>{pick("صفحة", "Page")} {num(page)}</Text>
+          <Text style={{ color: colors.text, fontWeight: "700", fontSize: fs(18) }}>{currentSurah?.name ?? ""}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(13) }}>{pick("صفحة", "Page")} {num(page)}</Text>
         </View>
-        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 13, marginBottom: 12 }}>
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(13), marginBottom: 12 }}>
           {pick("اضغط على أي آية ليظهر تفسيرها.", "Tap any verse to see its translation and tafsir.")}
         </Text>
         <Text
@@ -301,14 +302,14 @@ export default function QuranReaderScreen() {
           ))}
         </Text>
         <Pressable onPress={() => { setShowGharib((value) => !value); setSelectedWord(null); }} accessibilityRole="button" style={{ alignSelf: "center", padding: 6 }}>
-          <Text style={{ color: colors.gold, fontWeight: "700", fontSize: 13 }}>{showGharib ? t("reader.gharib.hide") : t("reader.gharib.show")}</Text>
+          <Text style={{ color: colors.gold, fontWeight: "700", fontSize: fs(13) }}>{showGharib ? t("reader.gharib.hide") : t("reader.gharib.show")}</Text>
         </Pressable>
         {selectedWord ? (
           <View style={{ marginTop: 8, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.border, gap: 8 }}>
             <Text style={{ color: colors.gold, fontWeight: "700", textAlign: startAlign() }}>{t("reader.gharib.title")}</Text>
-            <Text style={{ color: colors.text, textAlign: startAlign(), writingDirection: "rtl", fontFamily: "Amiri", fontSize: 22 }}>{selectedWord.phrase}</Text>
-            <Text style={{ color: colors.text, textAlign: startAlign(), writingDirection: "rtl", fontSize: 17, lineHeight: 30 }}>{selectedWord.entry[2]}</Text>
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>
+            <Text style={{ color: colors.text, textAlign: startAlign(), writingDirection: "rtl", fontFamily: "Amiri", fontSize: fs(22) }}>{selectedWord.phrase}</Text>
+            <Text style={{ color: colors.text, textAlign: startAlign(), writingDirection: "rtl", fontSize: fs(17), lineHeight: fs(30) }}>{selectedWord.entry[2]}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>
               {t("reader.gharib.source", { book: GHARIB_BOOKS[selectedWord.entry[3]].name, author: GHARIB_BOOKS[selectedWord.entry[3]].author })}
             </Text>
             {getTradDetail(selectedWord.surah, selectedWord.ayah, selectedWord.entry).length > 0 ? (
@@ -319,8 +320,8 @@ export default function QuranReaderScreen() {
             {showTrad
               ? getTradDetail(selectedWord.surah, selectedWord.ayah, selectedWord.entry).map((item, index) => (
                   <View key={index} style={{ gap: 4, paddingTop: 6, borderTopWidth: 1, borderTopColor: colors.border }}>
-                    <Text style={{ color: colors.text, textAlign: startAlign(), writingDirection: "rtl", fontSize: 16, lineHeight: 28 }}>{item[2]}</Text>
-                    <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>
+                    <Text style={{ color: colors.text, textAlign: startAlign(), writingDirection: "rtl", fontSize: fs(16), lineHeight: fs(28) }}>{item[2]}</Text>
+                    <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>
                       {t("reader.gharib.source", { book: GHARIB_TRAD_BOOKS[item[3]].name, author: GHARIB_TRAD_BOOKS[item[3]].author })}
                     </Text>
                   </View>
@@ -338,18 +339,18 @@ export default function QuranReaderScreen() {
             </Text>
             {lang === "en" && PICKTHALL[selectedAyah.surah - 1]?.[selectedAyah.ayah - 1] ? (
               <>
-                <Text style={{ color: colors.text, textAlign: "left", writingDirection: "ltr", fontSize: 16, lineHeight: 26 }}>{PICKTHALL[selectedAyah.surah - 1][selectedAyah.ayah - 1]}</Text>
-                <Text style={{ color: colors.muted, textAlign: "left", fontSize: 12 }}>Translation: Marmaduke Pickthall (public domain).</Text>
+                <Text style={{ color: colors.text, textAlign: "left", writingDirection: "ltr", fontSize: fs(16), lineHeight: fs(26) }}>{PICKTHALL[selectedAyah.surah - 1][selectedAyah.ayah - 1]}</Text>
+                <Text style={{ color: colors.muted, textAlign: "left", fontSize: fs(12) }}>Translation: Marmaduke Pickthall (public domain).</Text>
               </>
             ) : null}
-            <Text style={{ color: colors.text, textAlign: "right", writingDirection: "rtl", fontSize: 17, lineHeight: 30 }}>
+            <Text style={{ color: colors.text, textAlign: "right", writingDirection: "rtl", fontSize: fs(17), lineHeight: fs(30) }}>
               {getAyahTafsir(selectedAyah.surah, selectedAyah.ayah) ?? pick("لا يتوفر تفسير لهذه الآية.", "No tafsir is available for this verse.")}
             </Text>
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick(`المصدر: ${TAFSIR_SOURCE_LABEL}`, "Tafsir (in Arabic): al-Tafsir al-Muyassar, King Fahd Complex for the Printing of the Holy Qur'an")}</Text>
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{pick(`المصدر: ${TAFSIR_SOURCE_LABEL}`, "Tafsir (in Arabic): al-Tafsir al-Muyassar, King Fahd Complex for the Printing of the Holy Qur'an")}</Text>
             {(() => {
               const verse = getQuranVerse(selectedAyah.surah, selectedAyah.ayah);
               if (!verse) return null;
-              if (!canShareAsCard(verse.text)) return <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{t("shareCard.tooLong")}</Text>;
+              if (!canShareAsCard(verse.text)) return <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{t("shareCard.tooLong")}</Text>;
               return (
                 <SulyButton
                   title={t("shareCard.button")}
@@ -365,8 +366,8 @@ export default function QuranReaderScreen() {
             })()}
             <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10, gap: 8 }}>
               <Text style={{ color: colors.text, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{t("repeat.title")}</Text>
-              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, lineHeight: 20 }}>{t("repeat.hint")}</Text>
-              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, fontWeight: "800" }}>{t("repeat.reciter")}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13), lineHeight: fs(20) }}>{t("repeat.hint")}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13), fontWeight: "800" }}>{t("repeat.reciter")}</Text>
               <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
                 {AYAH_AUDIO_RECITERS.map((reciter) => (
                   <TinyTag
@@ -377,7 +378,7 @@ export default function QuranReaderScreen() {
                   />
                 ))}
               </View>
-              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, fontWeight: "800" }}>{t("repeat.count")}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13), fontWeight: "800" }}>{t("repeat.count")}</Text>
               <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
                 {REPEAT_OPTIONS.map((n) => (
                   <TinyTag key={n} title={num(n)} selected={repeatCount === n} onPress={() => setRepeatCount(n)} />
@@ -393,7 +394,7 @@ export default function QuranReaderScreen() {
               ) : (
                 <SulyButton title={t("repeat.play", { n: num(repeatCount) })} onPress={startRepeat} />
               )}
-              {repeatError ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>{t("repeat.error")}</Text> : null}
+              {repeatError ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13) }}>{t("repeat.error")}</Text> : null}
             </View>
             <Pressable onPress={() => setSelectedAyah(null)} accessibilityRole="button" style={{ alignSelf: "flex-start", padding: 6 }}>
               <Text style={{ color: colors.gold, fontWeight: "700" }}>{pick("إغلاق", "Close")}</Text>
@@ -417,7 +418,7 @@ export default function QuranReaderScreen() {
         <View style={{ flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(0,0,0,0.55)", padding: 12 }}>
           <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 22, maxHeight: "84%", overflow: "hidden" }}>
             <View style={{ padding: 16, borderBottomWidth: 1, borderBottomColor: colors.border, flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center" }}>
-              <Text style={{ color: colors.text, fontWeight: "800", fontSize: 18 }}>{pick("اختر سورة", "Choose a surah")}</Text>
+              <Text style={{ color: colors.text, fontWeight: "800", fontSize: fs(18) }}>{pick("اختر سورة", "Choose a surah")}</Text>
               <Pressable onPress={() => setSurahPickerVisible(false)}><Text style={{ color: colors.gold, fontWeight: "700" }}>{pick("إغلاق", "Close")}</Text></Pressable>
             </View>
             <View style={{ flexDirection: rowDir(), alignItems: "flex-end", gap: 8, padding: 12, borderBottomWidth: 1, borderBottomColor: colors.border }}>
@@ -431,8 +432,8 @@ export default function QuranReaderScreen() {
                   onPress={() => openSurah(surah.id)}
                   style={{ paddingHorizontal: 18, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border, flexDirection: rowDir(), justifyContent: "space-between", alignItems: "center" }}
                 >
-                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700" }}>{num(surah.id)}. {surah.name}</Text>
-                  <Text style={{ color: colors.muted, fontSize: 12 }}>{pick(`${arabicNumber(surah.verseCount)} آية · صفحة ${arabicNumber(surah.startPage)}`, `${surah.verseCount} verses · page ${surah.startPage}`)}</Text>
+                  <Text style={{ color: colors.text, fontSize: fs(16), fontWeight: "700" }}>{num(surah.id)}. {surah.name}</Text>
+                  <Text style={{ color: colors.muted, fontSize: fs(12) }}>{pick(`${arabicNumber(surah.verseCount)} آية · صفحة ${arabicNumber(surah.startPage)}`, `${surah.verseCount} verses · page ${surah.startPage}`)}</Text>
                 </Pressable>
               ))}
             </ScrollView>

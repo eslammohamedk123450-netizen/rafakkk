@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocalSearchParams, usePathname, useRouter } from "expo-router";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
@@ -119,9 +120,9 @@ function SectionCard({ section, onPress }: { section: FamilySection; onPress: ()
         <View style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
           <MaterialCommunityIcons name={SECTION_ICONS[section.id] ?? "bookmark-outline"} size={25} color={colors.gold} />
         </View>
-        <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: startAlign(), lineHeight: 27, fontFamily: "Amiri-Bold" }}>{section.title}</Text>
-        <Text numberOfLines={4} style={{ color: colors.muted, fontSize: 12.5, textAlign: startAlign(), lineHeight: 22, fontFamily: "Amiri" }}>{section.description}</Text>
-        <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>
+        <Text style={{ color: colors.text, fontSize: fs(17), fontWeight: "900", textAlign: startAlign(), lineHeight: fs(27), fontFamily: "Amiri-Bold" }}>{section.title}</Text>
+        <Text numberOfLines={4} style={{ color: colors.muted, fontSize: fs(12.5), textAlign: startAlign(), lineHeight: fs(22), fontFamily: "Amiri" }}>{section.description}</Text>
+        <Text style={{ color: colors.gold, fontSize: fs(12), fontWeight: "800", textAlign: startAlign() }}>
           {sectionCountLabel(section)}
         </Text>
       </View>
@@ -142,8 +143,8 @@ function TopicCard({ topic, onPress }: { topic: FamilyTopic; onPress: () => void
         <View style={{ width: 44, height: 44, borderRadius: 15, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
           <MaterialCommunityIcons name={safeIcon(topic.icon)} size={23} color={colors.gold} />
         </View>
-        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: startAlign(), lineHeight: 26, fontFamily: "Amiri-Bold" }}>{topic.title}</Text>
-        <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: startAlign() }}>
+        <Text style={{ color: colors.text, fontSize: fs(16), fontWeight: "900", textAlign: startAlign(), lineHeight: fs(26), fontFamily: "Amiri-Bold" }}>{topic.title}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(11), fontWeight: "700", textAlign: startAlign() }}>
           {getLang() === "en" ? (topic.lecture ? topic.lecture.chapters.length + (topic.lecture.chapters.length === 1 ? " chapter" : " chapters") : topic.items.length + (topic.items.length === 1 ? " text" : " texts")) : topic.lecture ? arabicCount(topic.lecture.chapters.length, { one: "فصل واحد", two: "فصلان", few: "فصول", many: "فصلًا" }) : arabicCount(topic.items.length, { one: "نص واحد", two: "نصّان", few: "نصوص", many: "نصًّا" })}
         </Text>
       </View>
@@ -256,8 +257,8 @@ function TopicAudioCard({ topicId, title, audio, baseUrl }: { topicId: string; t
           <MaterialCommunityIcons name={downloading ? "progress-download" : playableSource ? (status.playing ? "pause" : "play") : "download-outline"} size={26} color="#111111" />
         </Pressable>
         <View style={{ flex: 1, gap: 3 }}>
-          <Text style={{ color: colors.text, fontSize: 15, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>استمع إلى القصة</Text>
-          <Text style={{ color: colors.muted, fontSize: 11.5, textAlign: startAlign() }}>
+          <Text style={{ color: colors.text, fontSize: fs(15), fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>استمع إلى القصة</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(11.5), textAlign: startAlign() }}>
             {downloading
               ? "جارٍ التحميل... " + toArabicDigits(Math.round(downloadProgress * 100)) + "٪"
               : playableSource
@@ -278,7 +279,7 @@ function TopicAudioCard({ topicId, title, audio, baseUrl }: { topicId: string; t
           <View style={{ height: 4, width: `${progress}%`, backgroundColor: colors.gold }} />
         </View>
       ) : null}
-      {error ? <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{error}</Text> : null}
+      {error ? <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{error}</Text> : null}
     </View>
   );
 }
@@ -289,12 +290,12 @@ function StepCard({ step, index }: { step: FamilyStep; index: number }) {
     <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
       <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 9 }}>
         <View style={{ width: 28, height: 28, borderRadius: 10, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
-          <Text style={{ color: colors.gold, fontWeight: "900", fontSize: 12 }}>{toArabicDigits(index + 1)}</Text>
+          <Text style={{ color: colors.gold, fontWeight: "900", fontSize: fs(12) }}>{toArabicDigits(index + 1)}</Text>
         </View>
-        <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: startAlign(), flex: 1, fontFamily: "Amiri-Bold" }}>{step.title}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(17), fontWeight: "900", textAlign: startAlign(), flex: 1, fontFamily: "Amiri-Bold" }}>{step.title}</Text>
       </View>
-      <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{step.text}</Text>
-      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, fontWeight: "700" }}>{step.reference}</Text>
+      <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(18), lineHeight: fs(36), fontWeight: "700", fontFamily: "Amiri-Bold" }}>{step.text}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), fontWeight: "700" }}>{step.reference}</Text>
     </View>
   );
 }
@@ -308,7 +309,7 @@ function LectureView({ lecture, topicTitle }: { lecture: FamilyLecture; topicTit
     <>
       {lecture.intro ? (
         <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16 }}>
-          <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{lecture.intro}</Text>
+          <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(17), lineHeight: fs(34), fontFamily: "Amiri" }}>{lecture.intro}</Text>
         </View>
       ) : null}
       {lecture.chapters.map((chapter, index) => (
@@ -318,13 +319,13 @@ function LectureView({ lecture, topicTitle }: { lecture: FamilyLecture; topicTit
               <MaterialCommunityIcons name={safeIcon(chapter.icon)} size={24} color={colors.gold} />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: startAlign() }}>{getLang() === "en" ? t("sb.chapter", { n: index + 1 }) : "الفصل " + (CHAPTER_ORDINALS[index] ?? toArabicDigits(index + 1))}</Text>
-              <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: startAlign(), lineHeight: 30, fontFamily: "Amiri-Bold" }}>{chapter.title}</Text>
+              <Text style={{ color: colors.gold, fontSize: fs(12), fontWeight: "900", textAlign: startAlign() }}>{getLang() === "en" ? t("sb.chapter", { n: index + 1 }) : "الفصل " + (CHAPTER_ORDINALS[index] ?? toArabicDigits(index + 1))}</Text>
+              <Text style={{ color: colors.text, fontSize: fs(19), fontWeight: "900", textAlign: startAlign(), lineHeight: fs(30), fontFamily: "Amiri-Bold" }}>{chapter.title}</Text>
             </View>
           </View>
           {chapter.paragraphs.map((paragraph, i) => (
             <View key={i} style={{ gap: 4 }}>
-              <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
+              <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(17), lineHeight: fs(34), fontFamily: "Amiri" }}>{paragraph}</Text>
               <ShareExcerptButton card={{ kind: "story", heading: t("shareCard.heading.story"), text: paragraph, reference: clipLine(topicTitle), subline: clipLine(chapter.title) }} />
             </View>
           ))}
@@ -332,9 +333,9 @@ function LectureView({ lecture, topicTitle }: { lecture: FamilyLecture; topicTit
       ))}
       {lecture.sources.length > 0 ? (
         <View style={{ paddingHorizontal: 6, gap: 2 }}>
-          <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "800", textAlign: startAlign() }}>{t("sb.sources")}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(11), fontWeight: "800", textAlign: startAlign() }}>{t("sb.sources")}</Text>
           {lecture.sources.map((source, i) => (
-            <Text key={i} style={{ color: colors.muted, fontSize: 11, lineHeight: 18, textAlign: startAlign() }}>{source}</Text>
+            <Text key={i} style={{ color: colors.muted, fontSize: fs(11), lineHeight: fs(18), textAlign: startAlign() }}>{source}</Text>
           ))}
         </View>
       ) : null}
@@ -349,18 +350,18 @@ function EvidenceCard({ item, index }: { item: FamilyEvidence; index: number }) 
     <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
       <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 9 }}>
         <View style={{ width: 28, height: 28, borderRadius: 10, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
-          <Text style={{ color: colors.gold, fontWeight: "900", fontSize: 12 }}>{toArabicDigits(index + 1)}</Text>
+          <Text style={{ color: colors.gold, fontWeight: "900", fontSize: fs(12) }}>{toArabicDigits(index + 1)}</Text>
         </View>
         <View style={{ flex: 1, height: 1, backgroundColor: colors.border }} />
         {item.type === "hadith" && isDisputedHadith(item.reference) ? (
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 5, backgroundColor: colors.card, borderColor: colors.gold, borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 }}>
             <MaterialCommunityIcons name="alert-circle-outline" size={14} color={colors.gold} />
-            <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "800" }}>{getLang() === "en" ? t("sb.disputed") : DISPUTED_HADITH_LABEL}</Text>
+            <Text style={{ color: colors.gold, fontSize: fs(11), fontWeight: "800" }}>{getLang() === "en" ? t("sb.disputed") : DISPUTED_HADITH_LABEL}</Text>
           </View>
         ) : null}
       </View>
-      <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 18, lineHeight: 36, fontWeight: "700", fontFamily: "Amiri-Bold" }}>{item.text}</Text>
-      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, fontWeight: "700" }}>{item.reference}</Text>
+      <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(18), lineHeight: fs(36), fontWeight: "700", fontFamily: "Amiri-Bold" }}>{item.text}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), fontWeight: "700" }}>{item.reference}</Text>
       {item.type === "hadith" && getLang() === "ar" ? <HadithSharhButton reference={item.reference} /> : null}
       {item.type === "hadith" && isDisputedHadith(item.reference) ? null : (
         <ShareExcerptButton card={{ kind: item.type === "quran" ? "ayah" : "hadith", heading: t(item.type === "quran" ? "shareCard.heading.ayah" : "shareCard.heading.hadith"), text: item.text, reference: item.reference }} />
@@ -452,30 +453,30 @@ export function SectionBrowser({ sections: builtinSections, packId: packIdProp, 
           <>
             {topicAudio?.[activeTopic.id] ? <TopicAudioCard key={"audio-" + activeTopic.id} topicId={activeTopic.id} audio={topicAudio[activeTopic.id]!} baseUrl={audioBaseUrl} title={activeTopic.title} /> : null}
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
-              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>{t("sb.lesson")}</Text>
+              <Text style={{ color: colors.gold, fontSize: fs(13), fontWeight: "900", textAlign: startAlign() }}>{t("sb.lesson")}</Text>
               {activeTopic.plainLesson.text.split("\n\n").map((paragraph, index) => (
                 <View key={index} style={{ gap: 4 }}>
-                  <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{paragraph}</Text>
+                  <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(17), lineHeight: fs(34), fontFamily: "Amiri" }}>{paragraph}</Text>
                   <ShareExcerptButton card={{ kind: "lesson", heading: t("shareCard.heading.lesson"), text: paragraph, reference: clipLine(activeTopic.title), subline: clipLine(activeTopic.lesson.reference, 48) }} />
                 </View>
               ))}
             </View>
             {activeTopic.steps && activeTopic.steps.length > 0 ? (
               <>
-                <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{t("sb.steps")}</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(12), fontWeight: "800", textAlign: startAlign() }}>{t("sb.steps")}</Text>
                 {activeTopic.steps.map((step, index) => (
                   <StepCard key={activeTopic.id + "-step-" + index} step={step} index={index} />
                 ))}
               </>
             ) : null}
-            <Text style={{ color: colors.muted, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{t("sb.evidence")}</Text>
+            <Text style={{ color: colors.muted, fontSize: fs(12), fontWeight: "800", textAlign: startAlign() }}>{t("sb.evidence")}</Text>
             {activeTopic.items.map((item, index) => (
               <EvidenceCard key={activeTopic.id + "-" + index} item={item} index={index} />
             ))}
             <View style={{ backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 20, padding: 16, gap: 10 }}>
-              <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>{t("sb.explanation")}</Text>
-              <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 17, lineHeight: 34, fontFamily: "Amiri" }}>{activeTopic.lesson.text}</Text>
-              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, fontWeight: "700" }}>
+              <Text style={{ color: colors.gold, fontSize: fs(13), fontWeight: "900", textAlign: startAlign() }}>{t("sb.explanation")}</Text>
+              <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(17), lineHeight: fs(34), fontFamily: "Amiri" }}>{activeTopic.lesson.text}</Text>
+              <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), fontWeight: "700" }}>
                 {activeTopic.lesson.reference}
               </Text>
             </View>
@@ -493,8 +494,8 @@ export function SectionBrowser({ sections: builtinSections, packId: packIdProp, 
                 <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10 }}>
                   <MaterialCommunityIcons name={action.icon ?? "calculator-variant-outline"} size={26} color={colors.gold} />
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: colors.text, fontSize: 17, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{action.label}</Text>
-                    <Text style={{ color: colors.muted, fontSize: 12.5, textAlign: startAlign(), fontFamily: "Amiri" }}>{action.hint}</Text>
+                    <Text style={{ color: colors.text, fontSize: fs(17), fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{action.label}</Text>
+                    <Text style={{ color: colors.muted, fontSize: fs(12.5), textAlign: startAlign(), fontFamily: "Amiri" }}>{action.hint}</Text>
                   </View>
                 </View>
               </Pressable>
@@ -530,7 +531,7 @@ export function SectionBrowser({ sections: builtinSections, packId: packIdProp, 
       </ScrollView>
 
       <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingHorizontal: 15, paddingTop: 10, paddingBottom: 8, backgroundColor: colors.background }}>
-        <Text style={{ color: colors.muted, textAlign: "center", fontSize: 11, lineHeight: 19 }}>
+        <Text style={{ color: colors.muted, textAlign: "center", fontSize: fs(11), lineHeight: fs(19) }}>
           {footer ?? t("sb.footer")}
         </Text>
       </View>

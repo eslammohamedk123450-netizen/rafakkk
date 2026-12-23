@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -51,9 +52,9 @@ export default function DailyRoutineScreen() {
   const week = lastNDays(today, 7);
   const streak = completeStreakEndingAt(routine, today);
 
-  const h2 = { color: colors.text, fontSize: 18, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" } as const;
-  const body = { color: colors.text, fontSize: 16, lineHeight: 28, textAlign: startAlign(), fontFamily: "Amiri" } as const;
-  const muted = { color: colors.muted, fontSize: 13, lineHeight: 21, textAlign: startAlign() } as const;
+  const h2 = { color: colors.text, fontSize: fs(18), fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" } as const;
+  const body = { color: colors.text, fontSize: fs(16), lineHeight: fs(28), textAlign: startAlign(), fontFamily: "Amiri" } as const;
+  const muted = { color: colors.muted, fontSize: fs(13), lineHeight: fs(21), textAlign: startAlign() } as const;
 
   return (
     <AppScreen>
@@ -66,7 +67,7 @@ export default function DailyRoutineScreen() {
         return (
           <SulyCard key={ev.id}>
             <Text style={body}>{ev.text}</Text>
-            {lang === "en" && en?.text ? <Text style={{ ...muted, fontSize: 14 }}>{en.text}</Text> : null}
+            {lang === "en" && en?.text ? <Text style={{ ...muted, fontSize: fs(14) }}>{en.text}</Text> : null}
             <Text style={muted}>{ev.reference}</Text>
             {lang === "en" && en?.reference ? <Text style={muted}>{en.reference}</Text> : null}
           </SulyCard>
@@ -96,12 +97,12 @@ export default function DailyRoutineScreen() {
                 />
               </Pressable>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={{ ...body, fontWeight: "800", fontSize: 16 }}>{t(("routine.item." + id + ".label") as UiKey)}</Text>
+                <Text style={{ ...body, fontWeight: "800", fontSize: fs(16) }}>{t(("routine.item." + id + ".label") as UiKey)}</Text>
                 <Text style={muted}>{t(("routine.item." + id + ".hint") as UiKey)}</Text>
               </View>
               {link ? (
                 <Pressable accessibilityRole="button" onPress={() => router.push(link as never)} style={{ marginTop: 4 }}>
-                  <Text style={{ color: colors.gold, fontWeight: "800", fontSize: 14, fontFamily: "Amiri-Bold" }}>{t("routine.openTool")}</Text>
+                  <Text style={{ color: colors.gold, fontWeight: "800", fontSize: fs(14), fontFamily: "Amiri-Bold" }}>{t("routine.openTool")}</Text>
                 </Pressable>
               ) : null}
             </View>
@@ -129,8 +130,8 @@ export default function DailyRoutineScreen() {
                   backgroundColor: full ? colors.card : colors.surface,
                 }}
               >
-                <Text style={{ color: colors.muted, fontSize: 12 }}>{dateLabel(key).split(" (")[0].split(" ")[0]}</Text>
-                <Text style={{ color: full ? colors.gold : colors.text, fontSize: 15, fontWeight: "900" }}>{num(c) + "/" + num(total)}</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(12) }}>{dateLabel(key).split(" (")[0].split(" ")[0]}</Text>
+                <Text style={{ color: full ? colors.gold : colors.text, fontSize: fs(15), fontWeight: "900" }}>{num(c) + "/" + num(total)}</Text>
               </View>
             );
           })}

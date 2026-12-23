@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 // حوار «ما الجديد»: يظهر مرة واحدة لكل إصدار على أندرويد، ويمكن إغلاقه.
 import { useEffect, useState } from "react";
 import { Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
@@ -49,7 +50,7 @@ export function WhatsNewModal({ visible, onClose }: { visible: boolean; onClose:
         <Pressable onPress={() => undefined} style={{ maxHeight: "86%", backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 22, overflow: "hidden" }}>
           <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, padding: 16, borderBottomWidth: 1, borderBottomColor: colors.border }}>
             <MaterialCommunityIcons name="gift-outline" size={24} color={colors.gold} />
-            <Text style={{ flex: 1, color: colors.text, fontSize: 19, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{en ? WHATS_NEW_TITLE.en : WHATS_NEW_TITLE.ar}</Text>
+            <Text style={{ flex: 1, color: colors.text, fontSize: fs(19), fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{en ? WHATS_NEW_TITLE.en : WHATS_NEW_TITLE.ar}</Text>
             <Pressable accessibilityRole="button" accessibilityLabel={en ? WHATS_NEW_CLOSE.en : WHATS_NEW_CLOSE.ar} onPress={close} hitSlop={10}>
               <MaterialCommunityIcons name="close" size={22} color={colors.muted} />
             </Pressable>
@@ -58,7 +59,7 @@ export function WhatsNewModal({ visible, onClose }: { visible: boolean; onClose:
             {WHATS_NEW_ITEMS.map((item) => (
               <View key={item.icon} style={{ flexDirection: rowDir(), alignItems: "flex-start", gap: 10 }}>
                 <MaterialCommunityIcons name={item.icon as never} size={22} color={colors.accent} style={{ marginTop: 3 }} />
-                <Text style={{ flex: 1, color: colors.text, fontSize: 16, lineHeight: 28, textAlign: startAlign(), fontFamily: "Amiri" }}>{en ? item.en : item.ar}</Text>
+                <Text style={{ flex: 1, color: colors.text, fontSize: fs(16), lineHeight: fs(28), textAlign: startAlign(), fontFamily: "Amiri" }}>{en ? item.en : item.ar}</Text>
               </View>
             ))}
           </ScrollView>

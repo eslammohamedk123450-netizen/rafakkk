@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 // يفحص التحديث عند تشغيل التطبيق ويعرض نافذة فيها مميزات الإصدار الجديد وزر التحميل.
 import { useEffect, useState } from "react";
 import { Linking, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
@@ -41,7 +42,7 @@ export function UpdateCheck() {
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.5)", justifyContent: "center", padding: 18 }}>
           <View style={{ maxHeight: "86%", backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1, borderRadius: 22, overflow: "hidden" }}>
             <View style={{ padding: 16, gap: 4, borderBottomWidth: 1, borderBottomColor: colors.border }}>
-              <Text style={{ color: colors.text, fontSize: 19, fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{title}</Text>
+              <Text style={{ color: colors.text, fontSize: fs(19), fontWeight: "900", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{title}</Text>
               <Text style={{ color: colors.muted, textAlign: startAlign() }}>{sub}</Text>
             </View>
             {notes.length > 0 ? (
@@ -50,7 +51,7 @@ export function UpdateCheck() {
                 {notes.map((n, i) => (
                   <View key={i} style={{ flexDirection: rowDir(), alignItems: "flex-start", gap: 10 }}>
                     <MaterialCommunityIcons name="check-circle-outline" size={20} color={colors.accent} style={{ marginTop: 3 }} />
-                    <Text style={{ flex: 1, color: colors.text, fontSize: 16, lineHeight: 27, textAlign: startAlign(), fontFamily: "Amiri" }}>{n}</Text>
+                    <Text style={{ flex: 1, color: colors.text, fontSize: fs(16), lineHeight: fs(27), textAlign: startAlign(), fontFamily: "Amiri" }}>{n}</Text>
                   </View>
                 ))}
               </ScrollView>

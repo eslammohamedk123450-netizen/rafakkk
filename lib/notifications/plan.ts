@@ -2,6 +2,9 @@ import type { AdhanSoundId, PrayerId } from "../app-store";
 import { PRAYER_LABELS, type DailyPrayerTimes } from "../prayer/calculations";
 import type { PrayerNotificationGlobalPrefs, PrayerNotificationPrefs } from "./index";
 
+/** هامش مقدّم صغير على منبّه وقت الصلاة: يضمن إنه ما يطلعش متأخر أبدًا، ويجوز يسبق بثواني. */
+export const ADHAN_LEAD_MS = 12_000;
+
 export const ADHAN_SOUND_FILES: Record<AdhanSoundId, string> = {
   adhan_1: "adhan_1.mp3",
   adhan_2: "adhan_2.m4a",
@@ -85,7 +88,7 @@ export function planPrayerAlerts(
       const alerts: PlannedAlert[] = [];
       if (prefs.atTime) {
         alerts.push({
-          ...base, phase: "time", at: prayerTime,
+          ...base, phase: "time", at: new Date(prayerTime.getTime() - ADHAN_LEAD_MS),
           title: `دخل وقت صلاة ${label}`,
           body: "خذ لحظة هادئة، وسجّل صلاتك حين ترغب.",
           channelId: silentAtTime ? "suly-prayer-silent" : adhanChannelFor(selectedSound, globalPreferences.adhanLoud),

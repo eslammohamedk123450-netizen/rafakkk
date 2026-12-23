@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { SulyButton, SulyCard, SulyInput, TinyTag, useSulyTheme } from "@/components/suly-ui";
@@ -49,7 +50,7 @@ export function HifzScopePicker({ mode, onGenerate }: { mode: Exclude<ScopeMode,
     const sel = juz ? juzRanges(juz) : [];
     return (
       <View style={{ gap: 10 }}>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>{pick("اختر الجزء الذي تريد حفظه كاملا.", "Choose the juz' you want to memorize in full.")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13) }}>{pick("اختر الجزء الذي تريد حفظه كاملا.", "Choose the juz' you want to memorize in full.")}</Text>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
           {Array.from({ length: JUZ_COUNT }, (_, i) => i + 1).map((n) => <TinyTag key={n} title={arabicDigits(n)} selected={juz === n} onPress={() => setJuz(n)} />)}
         </View>
@@ -63,7 +64,7 @@ export function HifzScopePicker({ mode, onGenerate }: { mode: Exclude<ScopeMode,
     const ranges = pagesOk ? pageRanges(pagesOk.a, pagesOk.b) : [];
     return (
       <View style={{ gap: 10 }}>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13 }}>{pick(`اكتب رقم الصفحة، أو من صفحة إلى صفحة (من ١ إلى ${arabicDigits(QURAN_PAGE_COUNT)}).`, `Enter a page number, or a range of pages (1 to ${QURAN_PAGE_COUNT}).`)}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13) }}>{pick(`اكتب رقم الصفحة، أو من صفحة إلى صفحة (من ١ إلى ${arabicDigits(QURAN_PAGE_COUNT)}).`, `Enter a page number, or a range of pages (1 to ${QURAN_PAGE_COUNT}).`)}</Text>
         <SulyInput label={pick("من صفحة", "From page")} value={from} onChangeText={setFrom} keyboardType="number-pad" placeholder="1" />
         <SulyInput label={pick("إلى صفحة (اتركها فارغة لصفحة واحدة)", "To page (leave empty for one page)")} value={to} onChangeText={setTo} keyboardType="number-pad" placeholder="" />
         {pagesOk ? <Text style={{ color: colors.text, textAlign: startAlign() }}>{pick(`${arabicDigits(scopeTotal(ranges))} آية`, `${scopeTotal(ranges)} verses`)}</Text> : (from || to) ? <Text style={{ color: colors.muted, textAlign: startAlign() }}>{pick("رقم الصفحة غير صحيح.", "Invalid page number.")}</Text> : null}
@@ -76,12 +77,12 @@ export function HifzScopePicker({ mode, onGenerate }: { mode: Exclude<ScopeMode,
   const pagesMixOk = pagesOk ? pageRanges(pagesOk.a, pagesOk.b) : [];
   return (
     <View style={{ gap: 10 }}>
-      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, lineHeight: 22 }}>{pick("اجمع ما تريد: سورًا كاملة، أو أجزاء، أو صفحات. تُرتَّب بترتيب المصحف وتُزال المكررات.", "Combine whatever you like: whole surahs, juz', or pages. They are put in Mushaf order and duplicates are removed.")}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13), lineHeight: fs(22) }}>{pick("اجمع ما تريد: سورًا كاملة، أو أجزاء، أو صفحات. تُرتَّب بترتيب المصحف وتُزال المكررات.", "Combine whatever you like: whole surahs, juz', or pages. They are put in Mushaf order and duplicates are removed.")}</Text>
       <SulyInput label={pick("أضف سورة (اسمها أو رقمها)", "Add a surah (name or number)")} value={surahQ} onChangeText={setSurahQ} placeholder={pick("مثال: الكهف", "e.g. Al-Kahf")} />
       <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
         {surahHits.map((s) => <TinyTag key={s.id} title={`+ ${s.name}`} onPress={() => { addToMix(`سورة ${s.name}`, surahRanges(s.id)); setSurahQ(""); }} />)}
       </View>
-      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick("أضف جزءًا", "Add a juz'")}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{pick("أضف جزءًا", "Add a juz'")}</Text>
       <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 6 }}>
         {Array.from({ length: JUZ_COUNT }, (_, i) => i + 1).map((n) => <TinyTag key={n} title={`+ ${arabicDigits(n)}`} onPress={() => addToMix(`الجزء ${arabicDigits(n)}`, juzRanges(n))} />)}
       </View>
@@ -91,12 +92,12 @@ export function HifzScopePicker({ mode, onGenerate }: { mode: Exclude<ScopeMode,
       {note ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{note}</Text> : null}
       <SulyCard>
         <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>{pick("ما اخترته", "Your selection")}</Text>
-        {mix.length === 0 ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, marginTop: 6 }}>{pick("لم تضف شيئًا بعد.", "Nothing added yet.")}</Text> : (
+        {mix.length === 0 ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13), marginTop: 6 }}>{pick("لم تضف شيئًا بعد.", "Nothing added yet.")}</Text> : (
           <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8, marginTop: 8 }}>
             {mix.map((m) => <TinyTag key={m.label} title={`${m.label} ✕`} selected onPress={() => setMix((x) => x.filter((y) => y.label !== m.label))} />)}
           </View>
         )}
-        {mix.length ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 8 }}>{pick(`المجموع بعد إزالة المكرر: ${arabicDigits(scopeTotal(mixRanges))} آية`, `Total after removing duplicates: ${scopeTotal(mixRanges)} verses`)}</Text> : null}
+        {mix.length ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), marginTop: 8 }}>{pick(`المجموع بعد إزالة المكرر: ${arabicDigits(scopeTotal(mixRanges))} آية`, `Total after removing duplicates: ${scopeTotal(mixRanges)} verses`)}</Text> : null}
       </SulyCard>
       <SulyButton title={pick("توليد خطة تلقائية", "Generate a plan automatically")} disabled={mix.length === 0} onPress={() => onGenerate(mixRanges, mix.length === 1 ? mix[0].label : describeScope(mixRanges))} />
     </View>
@@ -120,16 +121,16 @@ export function HifzGenerate({ ranges, title, today, onSave }: { ranges: QuranRa
   return (
     <View style={{ gap: 12 }}>
       <SulyCard>
-        <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800", fontSize: 16 }}>{title}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, marginTop: 4 }}>{pick(`${arabicDigits(total)} آية، تُوزَّع على ${arabicDigits(units.length)} يوم، بمعدل ${arabicDigits(chunk)} آية في اليوم، ثم مراجعة كاملة.`, `${total} verses over ${units.length} days, about ${chunk} verses a day, then a full review.`)}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 10 }}>{pick("أريد إنهاء الحفظ خلال", "I want to finish within")}</Text>
+        <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800", fontSize: fs(16) }}>{title}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13), marginTop: 4 }}>{pick(`${arabicDigits(total)} آية، تُوزَّع على ${arabicDigits(units.length)} يوم، بمعدل ${arabicDigits(chunk)} آية في اليوم، ثم مراجعة كاملة.`, `${total} verses over ${units.length} days, about ${chunk} verses a day, then a full review.`)}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), marginTop: 10 }}>{pick("أريد إنهاء الحفظ خلال", "I want to finish within")}</Text>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8, marginTop: 6 }}>
           {DAY_CHOICES.filter((d) => d <= total).map((d) => <TinyTag key={d} title={pick(`${arabicDigits(d)} يوم`, `${d} days`)} selected={units.length === daysForChunk(total, chunkForDays(total, d))} onPress={() => setByDays(d)} />)}
         </View>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, marginTop: 10 }}>{pick("أو عدّل الكمية اليومية يدويًا", "Or adjust the daily amount by hand")}</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), marginTop: 10 }}>{pick("أو عدّل الكمية اليومية يدويًا", "Or adjust the daily amount by hand")}</Text>
         <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "center", gap: 16, marginTop: 6 }}>
           <TinyTag title="−" onPress={() => setByChunk(chunk - 1)} />
-          <Text style={{ color: colors.text, fontSize: 20, fontWeight: "800", minWidth: 90, textAlign: "center" }}>{pick(`${arabicDigits(chunk)} آية`, `${chunk} verses`)}</Text>
+          <Text style={{ color: colors.text, fontSize: fs(20), fontWeight: "800", minWidth: 90, textAlign: "center" }}>{pick(`${arabicDigits(chunk)} آية`, `${chunk} verses`)}</Text>
           <TinyTag title="+" onPress={() => setByChunk(chunk + 1)} />
         </View>
       </SulyCard>
@@ -138,7 +139,7 @@ export function HifzGenerate({ ranges, title, today, onSave }: { ranges: QuranRa
         {shown.map((u) => (
           <View key={u.index} style={{ flexDirection: rowDir(), gap: 10, paddingVertical: 8, borderTopWidth: 1, borderTopColor: colors.border, marginTop: 6 }}>
             <Text style={{ color: colors.gold, fontWeight: "800", width: 92, textAlign: startAlign() }}>{u.title}</Text>
-            <Text style={{ flex: 1, color: colors.text, textAlign: startAlign(), lineHeight: 22 }}>{unitRangeLabel(plan, u)}</Text>
+            <Text style={{ flex: 1, color: colors.text, textAlign: startAlign(), lineHeight: fs(22) }}>{unitRangeLabel(plan, u)}</Text>
           </View>
         ))}
         {units.length > 10 ? (
@@ -146,7 +147,7 @@ export function HifzGenerate({ ranges, title, today, onSave }: { ranges: QuranRa
         ) : null}
       </SulyCard>
       <SulyButton title={pick("حفظ الخطة", "Save the plan")} onPress={() => onSave(plan)} />
-      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, lineHeight: 20 }}>{pick("يمكنك تعديل الخطة بعد الحفظ في أي وقت من «خططي»: الكمية اليومية، ومدة الانتقال بين الوحدات.", "After saving you can edit the plan at any time from \"My plans\": the daily amount and the gap between units.")}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), lineHeight: fs(20) }}>{pick("يمكنك تعديل الخطة بعد الحفظ في أي وقت من «خططي»: الكمية اليومية، ومدة الانتقال بين الوحدات.", "After saving you can edit the plan at any time from \"My plans\": the daily amount and the gap between units.")}</Text>
     </View>
   );
 }
@@ -166,10 +167,10 @@ export function PlanDayTable({ plan, next, dateLabel, onOpen }: { plan: Plan; ne
           <Pressable key={u.index} accessibilityRole="button" onPress={() => onOpen(u.index)} style={{ paddingVertical: 9, borderTopWidth: 1, borderTopColor: colors.border, marginTop: 6, gap: 2 }}>
             <View style={{ flexDirection: rowDir(), gap: 8, alignItems: "center" }}>
               <Text style={{ color: u.index === next ? colors.gold : colors.text, fontWeight: "800", flex: 1, textAlign: startAlign() }}>{u.title}</Text>
-              <Text style={{ color: done ? colors.gold : colors.muted, fontSize: 12 }}>{done ? pick("تم", "Done") : u.index === next ? pick("التالي", "Next") : pick("قادم", "Upcoming")}</Text>
+              <Text style={{ color: done ? colors.gold : colors.muted, fontSize: fs(12) }}>{done ? pick("تم", "Done") : u.index === next ? pick("التالي", "Next") : pick("قادم", "Upcoming")}</Text>
             </View>
-            {label ? <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 14, lineHeight: 22 }}>{label}</Text> : null}
-            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 11 }}>
+            {label ? <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(14), lineHeight: fs(22) }}>{label}</Text> : null}
+            <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(11) }}>
               {dateLabel(unitDate(plan, u.index))}{rec ? ` · ${pick("التسميع", "Recited")}: ${RECITATION_LABEL[rec.result]}` : ""}
             </Text>
           </Pressable>
@@ -187,12 +188,12 @@ export function RecitationCard({ plan, index, today, onRecord }: { plan: Plan; i
   const last = lastRecitation(plan, index);
   return (
     <SulyCard style={{ gap: 8 }}>
-      <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800", fontSize: 16 }}>{pick("التسميع", "Recitation check")}</Text>
-      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12, lineHeight: 20 }}>{pick("أخفِ النص وسمِّع هذه الوحدة من حفظك، ثم سجّل النتيجة بصدق. «أحتاج إلى إعادة الحفظ» تُبقي الوحدة في قائمة التسميع المستحق.", "Hide the text and recite this unit from memory, then record the result honestly. \"I need to memorize again\" keeps the unit in your due list.")}</Text>
+      <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800", fontSize: fs(16) }}>{pick("التسميع", "Recitation check")}</Text>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12), lineHeight: fs(20) }}>{pick("أخفِ النص وسمِّع هذه الوحدة من حفظك، ثم سجّل النتيجة بصدق. «أحتاج إلى إعادة الحفظ» تُبقي الوحدة في قائمة التسميع المستحق.", "Hide the text and recite this unit from memory, then record the result honestly. \"I need to memorize again\" keeps the unit in your due list.")}</Text>
       <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
         {RESULTS.map((r) => <TinyTag key={r} title={RECITATION_LABEL[r]} selected={last?.date === today && last.result === r} onPress={() => onRecord(r)} />)}
       </View>
-      {last ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 12 }}>{pick("آخر تسميع: ", "Last recitation: ")}{RECITATION_LABEL[last.result]} ({last.date})</Text> : null}
+      {last ? <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(12) }}>{pick("آخر تسميع: ", "Last recitation: ")}{RECITATION_LABEL[last.result]} ({last.date})</Text> : null}
     </SulyCard>
   );
 }
@@ -204,7 +205,7 @@ export function RecitationSummary({ plan }: { plan: Plan }) {
   return (
     <SulyCard>
       <Text style={{ color: colors.text, textAlign: startAlign(), fontWeight: "800" }}>{pick("سجل التسميع", "Recitation log")}</Text>
-      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: 13, lineHeight: 22 }}>
+      <Text style={{ color: colors.muted, textAlign: startAlign(), fontSize: fs(13), lineHeight: fs(22) }}>
         {pick(`${arabicDigits(s.total)} تسميع: ${arabicDigits(s.clean)} بلا خطأ، ${arabicDigits(s.hesitant)} مع تعثر، ${arabicDigits(s.redo)} تحتاج إعادة.`, `${s.total} recitations: ${s.clean} clean, ${s.hesitant} hesitant, ${s.redo} to redo.`)}
       </Text>
     </SulyCard>

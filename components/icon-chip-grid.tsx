@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSulyTheme } from "@/components/suly-ui";
@@ -29,7 +30,7 @@ export function IconChipGrid({ items, selected, onSelect }: { items: IconChip[];
               >
                 <View style={{ alignItems: "center", gap: 5, paddingVertical: 9, paddingHorizontal: 3, borderRadius: 16, borderWidth: 1, minHeight: 78, borderColor: active ? colors.gold : colors.border, backgroundColor: active ? colors.card : "transparent" }}>
                   <MaterialCommunityIcons name={item.icon} size={24} color={active ? colors.gold : colors.muted} />
-                  <Text numberOfLines={2} style={{ color: active ? colors.gold : colors.text, fontSize: 12, lineHeight: 17, fontWeight: active ? "800" : "600", textAlign: "center", fontFamily: "Amiri" }}>{item.label}</Text>
+                  <Text numberOfLines={2} style={{ color: active ? colors.gold : colors.text, fontSize: fs(12), lineHeight: fs(17), fontWeight: active ? "800" : "600", textAlign: "center", fontFamily: "Amiri" }}>{item.label}</Text>
                 </View>
               </Pressable>
             );

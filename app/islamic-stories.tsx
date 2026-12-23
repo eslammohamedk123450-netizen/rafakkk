@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
@@ -52,7 +53,7 @@ function StoryButton({
         opacity: disabled ? 0.38 : pressed ? 0.75 : 1,
       })}
     >
-      <Text style={{ color: "#17392F", fontWeight: "800", fontSize: 14 }}>{title}</Text>
+      <Text style={{ color: "#17392F", fontWeight: "800", fontSize: fs(14) }}>{title}</Text>
     </Pressable>
   );
 }
@@ -80,8 +81,8 @@ function GroupCard({
         <View style={{ width: 44, height: 44, borderRadius: 15, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" }}>
           <MaterialCommunityIcons name={safeIcon(icon)} size={23} color={colors.gold} />
         </View>
-        <Text style={{ color: colors.text, fontSize: 16, fontWeight: "900", textAlign: startAlign(), lineHeight: 25, fontFamily: "Amiri-Bold" }}>{title}</Text>
-        <Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", textAlign: startAlign() }}>
+        <Text style={{ color: colors.text, fontSize: fs(16), fontWeight: "900", textAlign: startAlign(), lineHeight: fs(25), fontFamily: "Amiri-Bold" }}>{title}</Text>
+        <Text style={{ color: colors.muted, fontSize: fs(11), fontWeight: "700", textAlign: startAlign() }}>
           {pick(arabicCount(count, { one: "قصة واحدة", two: "قصتان", few: "قصص", many: "قصة" }), count === 1 ? "1 story" : `${count} stories`)}
         </Text>
       </View>
@@ -104,9 +105,9 @@ function StoryListCard({ story, onOpen }: { story: QuranStory; onOpen: () => voi
             <MaterialCommunityIcons name={safeIcon(story.icon, "book-open-page-variant")} size={24} color={colors.gold} />
           </View>
           <View style={{ flex: 1, alignItems: "flex-end", gap: 5 }}>
-            <Text style={{ color: colors.text, fontSize: 18, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{story.title}</Text>
-            <Text style={{ color: colors.gold, fontSize: 12, textAlign: startAlign() }}>{story.reference}</Text>
-            <Text style={{ color: colors.muted, fontSize: 12 }}>
+            <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" }}>{story.title}</Text>
+            <Text style={{ color: colors.gold, fontSize: fs(12), textAlign: startAlign() }}>{story.reference}</Text>
+            <Text style={{ color: colors.muted, fontSize: fs(12) }}>
               {story.group === "sira"
                 ? pick(arabicCount(story.pages.length, { one: "قسم واحد", two: "قسمان", few: "أقسام", many: "قسمًا" }), `${story.pages.length} ${story.pages.length === 1 ? "section" : "sections"}`)
                 : pick(arabicCount(story.pages.length, { one: "صفحة واحدة", two: "صفحتان", few: "صفحات", many: "صفحة" }), `${story.pages.length} ${story.pages.length === 1 ? "page" : "pages"}`)}
@@ -197,20 +198,20 @@ export default function IslamicStoriesScreen() {
               <View key={isSira ? sectionIndex : pageIndex} style={{ gap: 12 }}>
                 {sectionIndex > 0 ? <View style={{ borderTopWidth: 1, borderTopColor: colors.border }} /> : null}
                 {page.title ? (
-                  <Text style={{ color: colors.gold, fontSize: isSira ? 16 : 13, fontWeight: "900", textAlign: startAlign(), lineHeight: 28, fontFamily: "Amiri-Bold" }}>
+                  <Text style={{ color: colors.gold, fontSize: isSira ? 16 : 13, fontWeight: "900", textAlign: startAlign(), lineHeight: fs(28), fontFamily: "Amiri-Bold" }}>
                     {page.title}
                   </Text>
                 ) : null}
-                <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: startAlign(), fontFamily: "Amiri" }}>
+                <Text style={{ color: colors.text, fontSize: fs(18), lineHeight: fs(36), textAlign: startAlign(), fontFamily: "Amiri" }}>
                   {page.text}
                 </Text>
                 <ShareExcerptButton card={{ kind: "story", heading: t("shareCard.heading.story"), text: page.text, reference: clipLine(activeStory.title), subline: page.title ? clipLine(page.title) : undefined }} />
                 {page.ayah ? (
                   <View style={{ backgroundColor: colors.card, borderRadius: 16, padding: 12, gap: 8 }}>
-                    <Text style={{ color: colors.text, fontSize: 18, lineHeight: 36, textAlign: startAlign(), fontWeight: "700", fontFamily: "Amiri-Bold" }}>
+                    <Text style={{ color: colors.text, fontSize: fs(18), lineHeight: fs(36), textAlign: startAlign(), fontWeight: "700", fontFamily: "Amiri-Bold" }}>
                       {page.ayah.text}
                     </Text>
-                    <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign(), fontWeight: "700" }}>
+                    <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign(), fontWeight: "700" }}>
                       {page.ayah.reference}
                     </Text>
                     <ShareExcerptButton card={{ kind: "ayah", heading: t("shareCard.heading.ayah"), text: page.ayah.text, reference: page.ayah.reference }} />
@@ -219,18 +220,18 @@ export default function IslamicStoriesScreen() {
               </View>
             ))}
             {!isSira ? (
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: "center", fontWeight: "700" }}>
+              <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: "center", fontWeight: "700" }}>
                 {pick(`صفحة ${arabicNumber(pageIndex + 1)} من ${arabicNumber(activeStory.pages.length)}`, `Page ${pageIndex + 1} of ${activeStory.pages.length}`)}
               </Text>
             ) : null}
             {(isSira || isLastPage) && activeStory.lessons && activeStory.lessons.length > 0 ? (
               <View style={{ borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, gap: 12 }}>
-                <Text style={{ color: colors.gold, fontSize: 14, fontWeight: "900", textAlign: startAlign() }}>{pick("الدروس المستفادة", "Lessons learned")}</Text>
+                <Text style={{ color: colors.gold, fontSize: fs(14), fontWeight: "900", textAlign: startAlign() }}>{pick("الدروس المستفادة", "Lessons learned")}</Text>
                 {activeStory.lessons.map((storyLesson, lessonIndex) => (
                   <View key={activeStory.id + "-lesson-" + lessonIndex} style={{ backgroundColor: colors.card, borderRadius: 14, padding: 12, gap: 8 }}>
-                    <Text style={{ color: colors.text, fontSize: 16, lineHeight: 29, textAlign: startAlign(), fontFamily: "Amiri" }}>{storyLesson.text}</Text>
-                    <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "900", textAlign: startAlign() }}>{pick("كيف تطبقها في يومك", "How to apply it in your day")}</Text>
-                    <Text style={{ color: colors.muted, fontSize: 14, lineHeight: 25, textAlign: startAlign(), fontFamily: "Amiri" }}>{storyLesson.application}</Text>
+                    <Text style={{ color: colors.text, fontSize: fs(16), lineHeight: fs(29), textAlign: startAlign(), fontFamily: "Amiri" }}>{storyLesson.text}</Text>
+                    <Text style={{ color: colors.gold, fontSize: fs(12), fontWeight: "900", textAlign: startAlign() }}>{pick("كيف تطبقها في يومك", "How to apply it in your day")}</Text>
+                    <Text style={{ color: colors.muted, fontSize: fs(14), lineHeight: fs(25), textAlign: startAlign(), fontFamily: "Amiri" }}>{storyLesson.application}</Text>
                   </View>
                 ))}
               </View>
@@ -297,7 +298,7 @@ export default function IslamicStoriesScreen() {
               );
             })}
           </View>
-          <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 20, textAlign: "center" }}>
+          <Text style={{ color: colors.muted, fontSize: fs(11), lineHeight: fs(20), textAlign: "center" }}>
             {pick("السيرة النبوية بنصها الكامل المنقول حرفيًا من كتب ابن كثير، وبقية القصص بمعانٍ موجزة من الآيات والسيرة، دون إضافة تفاصيل لا يدل عليها النص.", "The Prophet's biography is given in full, quoted word for word from Ibn Kathir's books. The other stories give brief meanings from the verses and the Seerah, without adding details the text does not support.")}
           </Text>
         </>

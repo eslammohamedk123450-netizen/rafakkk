@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
@@ -25,9 +26,9 @@ export function NameOfTheDayCard({ dateKey }: { dateKey: string }) {
       <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 10, flex: 1 }}>
         <MaterialCommunityIcons name="star-crescent" size={22} color={colors.gold} />
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ color: colors.gold, fontSize: 11, fontWeight: "700", textAlign: startAlign() }}>{t("home.nameOfDay")}</Text>
-          <Text style={{ color: colors.text, fontWeight: "800", fontSize: 20, textAlign: startAlign() }}>{title}</Text>
-          <Text numberOfLines={2} style={{ color: colors.muted, fontSize: 12, lineHeight: 18, textAlign: startAlign() }}>{reflection}</Text>
+          <Text style={{ color: colors.gold, fontSize: fs(11), fontWeight: "700", textAlign: startAlign() }}>{t("home.nameOfDay")}</Text>
+          <Text style={{ color: colors.text, fontWeight: "800", fontSize: fs(20), textAlign: startAlign() }}>{title}</Text>
+          <Text numberOfLines={2} style={{ color: colors.muted, fontSize: fs(12), lineHeight: fs(18), textAlign: startAlign() }}>{reflection}</Text>
         </View>
       </View>
       <MaterialCommunityIcons name="chevron-left" size={22} color={colors.gold} />

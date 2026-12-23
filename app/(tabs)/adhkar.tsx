@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useCallback, useMemo, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -171,8 +172,8 @@ export default function AdhkarScreen() {
       {tab === "duas" ? <DuasPanel /> : (
         <>
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign(), fontSize: 17 }}>{pick("عداد التسبيح", "Tasbih counter")}</Text>
-        <Text style={{ color: colors.gold, fontSize: 34, fontWeight: "800", textAlign: "center" }}>{ad(store.tasbeehCounts[today] ?? 0)}</Text>
+        <Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign(), fontSize: fs(17) }}>{pick("عداد التسبيح", "Tasbih counter")}</Text>
+        <Text style={{ color: colors.gold, fontSize: fs(34), fontWeight: "800", textAlign: "center" }}>{ad(store.tasbeehCounts[today] ?? 0)}</Text>
         {store.tasbeehGoal ? <><ProgressBar value={store.tasbeehCounts[today] ?? 0} max={store.tasbeehGoal} color={colors.gold} /><Text style={{ color: colors.muted, textAlign: "center" }}>{pick("هدفك الاختياري", "Your optional goal")}: {ad(store.tasbeehGoal)}</Text></> : <Text style={{ color: colors.muted, textAlign: "center" }}>{pick("لا يوجد هدف يومي محدد", "No daily goal set")}</Text>}
         <View style={{ flexDirection: "row", gap: 10 }}>
           <SulyButton title={pick("تسبيحة", "Tasbih")} onPress={() => updateStore((current) => ({ ...current, tasbeehCounts: { ...current.tasbeehCounts, [today]: (current.tasbeehCounts[today] ?? 0) + 1 } }))} />
@@ -187,7 +188,7 @@ export default function AdhkarScreen() {
       <IconChipGrid items={categories.map((item) => ({ ...item, label: pick(item.label, CATEGORY_EN[item.id] ?? item.label), icon: CATEGORY_ICONS[item.id] ?? "star-outline" }))} selected={category} onSelect={setCategory} />
 
       {visibleEntries.length === 0 ? (
-        <SulyCard><Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>{category === "favorites" ? pick("لا توجد أذكار مفضلة بعد", "No favorite adhkar yet") : category === "custom" ? pick("لم تضف أذكارًا مخصصة بعد", "You have not added custom adhkar yet") : pick("لا يوجد محتوى في هذا القسم حاليًا", "There is no content in this section yet")}</Text><Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>{pick("يمكنك إضافة نصوصك الخاصة أو تحديث المكتبة عند توفر حزمة منشورة. المحتوى الأساسي المتوفر يعمل دون اتصال.", "You can add your own texts or update the library when a published pack is available. The built-in content works offline.")}</Text></SulyCard>
+        <SulyCard><Text style={{ color: colors.text, fontWeight: "700", textAlign: startAlign() }}>{category === "favorites" ? pick("لا توجد أذكار مفضلة بعد", "No favorite adhkar yet") : category === "custom" ? pick("لم تضف أذكارًا مخصصة بعد", "You have not added custom adhkar yet") : pick("لا يوجد محتوى في هذا القسم حاليًا", "There is no content in this section yet")}</Text><Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>{pick("يمكنك إضافة نصوصك الخاصة أو تحديث المكتبة عند توفر حزمة منشورة. المحتوى الأساسي المتوفر يعمل دون اتصال.", "You can add your own texts or update the library when a published pack is available. The built-in content works offline.")}</Text></SulyCard>
       ) : visibleEntries.map((entry) => {
         const count = todayCounts[entry.id] ?? 0;
         const favorite = store.favorites.includes(entry.id);
@@ -196,12 +197,12 @@ export default function AdhkarScreen() {
           <SulyCard key={entry.id}>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
               <Pressable onPress={() => toggleFavorite(entry.id)} accessibilityLabel={favorite ? pick("إزالة من المفضلة", "Remove from favorites") : pick("إضافة إلى المفضلة", "Add to favorites")} style={{ padding: 5 }}><MaterialCommunityIcons name={favorite ? "heart" : "heart-outline"} size={22} color={favorite ? colors.gold : colors.muted} /></Pressable>
-              <View style={{ flex: 1, alignItems: "flex-end", marginRight: 8 }}><Text style={{ color: colors.text, fontSize: 17, fontWeight: "700", textAlign: startAlign() }}>{entry.title}</Text>{entry.repetition ? <Text style={{ color: colors.gold, fontSize: 12, marginTop: 3 }}>{entry.repetition}</Text> : null}</View>
+              <View style={{ flex: 1, alignItems: "flex-end", marginRight: 8 }}><Text style={{ color: colors.text, fontSize: fs(17), fontWeight: "700", textAlign: startAlign() }}>{entry.title}</Text>{entry.repetition ? <Text style={{ color: colors.gold, fontSize: fs(12), marginTop: 3 }}>{entry.repetition}</Text> : null}</View>
             </View>
-            <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 38, textAlign: startAlign(), fontFamily: "Amiri" }}>{entry.body}</Text>
+            <Text selectable style={{ color: colors.text, fontSize: fs(20), lineHeight: fs(38), textAlign: startAlign(), fontFamily: "Amiri" }}>{entry.body}</Text>
             <View style={{ padding: 11, borderRadius: 13, backgroundColor: colors.card, gap: 4 }}>
-              <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{entry.sourceReference}</Text>
-              {entry.authenticity && entry.authenticity !== pick("مخصص", "Custom") ? (gradeRepeated ? null : <Text style={{ color: colors.accent, fontSize: 12, textAlign: startAlign() }}>{pick("الحكم المنقول", "Reported grading")}: {entry.authenticity}</Text>) : <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{pick("نص مخصص؛ لم تتم مراجعته كمصدر ديني.", "Custom text; not reviewed as a religious source.")}</Text>}
+              <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{entry.sourceReference}</Text>
+              {entry.authenticity && entry.authenticity !== pick("مخصص", "Custom") ? (gradeRepeated ? null : <Text style={{ color: colors.accent, fontSize: fs(12), textAlign: startAlign() }}>{pick("الحكم المنقول", "Reported grading")}: {entry.authenticity}</Text>) : <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{pick("نص مخصص؛ لم تتم مراجعته كمصدر ديني.", "Custom text; not reviewed as a religious source.")}</Text>}
             </View>
             <SulyButton title={pick(`سجّل الذكر · ${ad(count)} اليوم`, `Log dhikr · ${count} today`)} secondary onPress={() => addCount(entry.id)} />
             {count > 0 ? <SulyButton title={pick("تراجع عن تسجيل واحد", "Undo one")} secondary onPress={() => undoCount(entry.id)} /> : null}
@@ -215,7 +216,7 @@ export default function AdhkarScreen() {
       <Modal visible={showComposer} transparent animationType="fade" onRequestClose={() => setShowComposer(false)}>
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.55)", justifyContent: "center", padding: 20 }}>
           <SulyCard>
-            <Text style={{ color: colors.text, fontSize: 19, fontWeight: "700", textAlign: startAlign() }}>{pick("ذكر مخصص", "Custom dhikr")}</Text>
+            <Text style={{ color: colors.text, fontSize: fs(19), fontWeight: "700", textAlign: startAlign() }}>{pick("ذكر مخصص", "Custom dhikr")}</Text>
             <Text style={{ color: colors.muted, textAlign: startAlign() }}>{pick("يُحفظ هذا النص على جهازك ويُعرض بوضوح على أنه مخصص ولم يُراجع كمصدر ديني.", "This text is saved on your device and clearly shown as custom and not reviewed as a religious source.")}</Text>
             <SulyInput label={pick("العنوان", "Title")} value={customTitle} onChangeText={setCustomTitle} placeholder={pick("عنوان الذكر", "Dhikr title")} />
             <SulyInput label={pick("النص", "Text")} value={customBody} onChangeText={setCustomBody} placeholder={pick("اكتب النص الذي تريد حفظه", "Write the text you want to save")} multiline />

@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { HadithSharhButton } from "@/components/hadith-sharh";
 import { useMemo, useState } from "react";
 import { FlatList, Pressable, Text, View } from "react-native";
@@ -24,7 +25,7 @@ export default function LibraryBookScreen() {
       <AppScreen>
         <ScreenHeading title={pick("المكتبة", "Library")} showBack />
         <SulyCard>
-          <Text style={{ color: colors.text, fontSize: 16, textAlign: startAlign() }}>{pick("الكتاب غير موجود", "Book not found")}</Text>
+          <Text style={{ color: colors.text, fontSize: fs(16), textAlign: startAlign() }}>{pick("الكتاب غير موجود", "Book not found")}</Text>
         </SulyCard>
       </AppScreen>
     );
@@ -48,13 +49,13 @@ export default function LibraryBookScreen() {
           <SulyCard style={{ gap: 12 }}>
             {item.chapter ? (
               <View style={{ alignSelf: "flex-end", backgroundColor: colors.card, borderRadius: 999, paddingHorizontal: 11, paddingVertical: 6 }}>
-                <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800" }}>{item.chapter}</Text>
+                <Text style={{ color: colors.gold, fontSize: fs(12), fontWeight: "800" }}>{item.chapter}</Text>
               </View>
             ) : null}
             {item.title ? <Text style={{ color: colors.text, fontWeight: "800", textAlign: startAlign() }}>{item.title}</Text> : null}
-            <Text selectable style={{ color: colors.text, fontSize: 19, lineHeight: 38, textAlign: startAlign(), fontFamily: "Amiri" }}>{item.text}</Text>
-            {item.narrator ? <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>الراوي: {item.narrator}</Text> : null}
-            <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{item.reference}</Text>
+            <Text selectable style={{ color: colors.text, fontSize: fs(19), lineHeight: fs(38), textAlign: startAlign(), fontFamily: "Amiri" }}>{item.text}</Text>
+            {item.narrator ? <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>الراوي: {item.narrator}</Text> : null}
+            <Text style={{ color: colors.gold, fontSize: fs(12), fontWeight: "800", textAlign: startAlign() }}>{item.reference}</Text>
             <Pressable
               onPress={async () => {
                 try {

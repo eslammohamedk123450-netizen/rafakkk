@@ -29,6 +29,20 @@ export function adhanNativeAvailable() {
   return native() !== null;
 }
 
+/**
+ * هل يسمح النظام بالمنبهات الدقيقة؟ null يعني أن الحالة غير معروفة (الوحدة الأصلية غير موجودة).
+ * بدون هذا الإذن يقع النظام على منبه غير دقيق، فيتأخر الأذان دقائق.
+ */
+export function exactAlarmsAllowed(): boolean | null {
+  const mod = native();
+  if (!mod) return null;
+  try {
+    return mod.canScheduleExact();
+  } catch {
+    return null;
+  }
+}
+
 function labels(): NativeLabels {
   return {
     ended: t("adhanNative.ended"),

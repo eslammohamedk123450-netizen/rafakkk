@@ -8,14 +8,14 @@ import { NextPrayerWidget } from "./NextPrayerWidget";
 
 export const NEXT_PRAYER_WIDGET = "NextPrayer";
 
-type SavedStore = { location?: WidgetSettings["location"]; calculationMethod?: string; asrSchool?: "shafi" | "hanafi" };
+type SavedStore = { location?: WidgetSettings["location"]; calculationMethod?: string; asrSchool?: "shafi" | "hanafi"; prayerOffsets?: WidgetSettings["prayerOffsets"] };
 
 export async function loadNextPrayerWidget() {
   const saved = await readLocalState<SavedStore>("app", {});
   const language = await AsyncStorage.getItem(LANGUAGE_KEY).catch(() => null);
   const lang: Lang = language === "en" ? "en" : "ar";
   const data = buildNextPrayerWidgetData(
-    { location: saved.location ?? null, calculationMethod: saved.calculationMethod ?? "Egyptian", asrSchool: saved.asrSchool ?? "shafi" },
+    { location: saved.location ?? null, calculationMethod: saved.calculationMethod ?? "Egyptian", asrSchool: saved.asrSchool ?? "shafi", prayerOffsets: saved.prayerOffsets ?? null },
     new Date(),
     lang,
   );

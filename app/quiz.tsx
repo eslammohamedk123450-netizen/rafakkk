@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { IconChipGrid, type IconChip } from "@/components/icon-chip-grid";
@@ -50,7 +51,7 @@ export default function QuizScreen() {
   const header = (
     <SulyCard>
       <Text style={{ color: colors.gold, fontWeight: "800", textAlign: startAlign() }}>{t("quiz.level", { l: t(`quiz.level.${level.index}` as UiKey) })}</Text>
-      <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+      <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>
         {t("quiz.totalPoints", { n: num(total) })}{level.next ? "  ·  " + t("quiz.toNext", { n: num(level.next - total) }) : ""}
       </Text>
     </SulyCard>
@@ -64,7 +65,7 @@ export default function QuizScreen() {
         {!started ? (
           <>
             <IconChipGrid items={CHIPS.map((c) => ({ id: c.id, label: t(c.key), icon: c.icon }))} selected={filter} onSelect={(id) => setFilter(id as QuizFilter)} />
-            <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{t("quiz.players")}</Text>
+            <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{t("quiz.players")}</Text>
             <View style={{ flexDirection: rowDir(), gap: 8 }}>
               {Array.from({ length: MAX_PLAYERS }, (_, i) => i + 1).map((n) => (
                 <TinyTag key={n} title={num(n)} selected={players === n} onPress={() => setPlayers(n)} />
@@ -75,7 +76,7 @@ export default function QuizScreen() {
         ) : done ? (
           <SulyCard>
             {scores.map((s, i) => (
-              <Text key={i} style={{ color: colors.text, fontSize: 16, textAlign: startAlign() }}>{t("quiz.score", { name: playerName(i), n: num(s) })}</Text>
+              <Text key={i} style={{ color: colors.text, fontSize: fs(16), textAlign: startAlign() }}>{t("quiz.score", { name: playerName(i), n: num(s) })}</Text>
             ))}
             {players > 1 ? (
               <Text style={{ color: colors.gold, fontWeight: "800", textAlign: startAlign() }}>
@@ -86,10 +87,10 @@ export default function QuizScreen() {
           </SulyCard>
         ) : (
           <SulyCard>
-            <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>
+            <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>
               {t("quiz.question", { n: num(index + 1), total: num(session.length) })}{players > 1 ? "  ·  " + t("quiz.turn", { name: playerName(playerForQuestion(index, players)) }) : ""}
             </Text>
-            <Text style={{ color: colors.text, fontSize: 18, lineHeight: 32, textAlign: startAlign(), fontFamily: "Amiri", marginTop: 6 }}>{session[index].question.question}</Text>
+            <Text style={{ color: colors.text, fontSize: fs(18), lineHeight: fs(32), textAlign: startAlign(), fontFamily: "Amiri", marginTop: 6 }}>{session[index].question.question}</Text>
             <View style={{ gap: 8, marginTop: 10 }}>
               {session[index].options.map((option, i) => {
                 const right = chosen !== null && i === session[index].correctIndex;
@@ -97,7 +98,7 @@ export default function QuizScreen() {
                 return (
                   <Pressable key={option} accessibilityRole="button" disabled={chosen !== null} onPress={() => answer(i)}
                     style={{ borderWidth: 1, borderRadius: 14, padding: 12, borderColor: right ? colors.gold : wrong ? "#b3261e" : colors.border, backgroundColor: right ? colors.card : "transparent" }}>
-                    <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: 15 }}>{option}</Text>
+                    <Text style={{ color: colors.text, textAlign: startAlign(), fontSize: fs(15) }}>{option}</Text>
                   </Pressable>
                 );
               })}
@@ -107,7 +108,7 @@ export default function QuizScreen() {
                 <Text style={{ color: colors.gold, fontWeight: "700", textAlign: startAlign() }}>
                   {chosen === session[index].correctIndex ? t("quiz.correct") : t("quiz.wrong", { a: session[index].question.answer })}
                 </Text>
-                <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{session[index].question.source}</Text>
+                <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{session[index].question.source}</Text>
                 <SulyButton title={index + 1 < session.length ? t("quiz.next") : t("quiz.finish")} onPress={() => { setIndex((n) => n + 1); setChosen(null); }} />
               </View>
             ) : null}

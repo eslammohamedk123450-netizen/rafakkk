@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -62,7 +63,7 @@ export default function AdminScreen() {
   }
 
   if (!user) {
-    return <AppScreen noBottomSpace><ScreenHeading title="لوحة الإدارة" subtitle="دخول محمي بحساب مالك المشروع" action={<Pressable onPress={() => router.back()}><MaterialCommunityIcons name="arrow-left" size={23} color={colors.gold} /></Pressable>} /><SulyCard><Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: 23 }}>سجّل الدخول بحساب مالك المشروع المرتبط بمالك المشروع. لا تمنح الواجهة نفسها صلاحية المشرف؛ يتحقق الخادم من الدور عند كل عملية إدارة.</Text><SulyButton title="تسجيل الدخول للمشرف" onPress={beginLogin} /></SulyCard>{notice ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{notice}</Text> : null}</AppScreen>;
+    return <AppScreen noBottomSpace><ScreenHeading title="لوحة الإدارة" subtitle="دخول محمي بحساب مالك المشروع" action={<Pressable onPress={() => router.back()}><MaterialCommunityIcons name="arrow-left" size={23} color={colors.gold} /></Pressable>} /><SulyCard><Text style={{ color: colors.text, textAlign: startAlign(), lineHeight: fs(23) }}>سجّل الدخول بحساب مالك المشروع المرتبط بمالك المشروع. لا تمنح الواجهة نفسها صلاحية المشرف؛ يتحقق الخادم من الدور عند كل عملية إدارة.</Text><SulyButton title="تسجيل الدخول للمشرف" onPress={beginLogin} /></SulyCard>{notice ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{notice}</Text> : null}</AppScreen>;
   }
 
   if (user.role !== "admin") {
@@ -77,16 +78,16 @@ export default function AdminScreen() {
       {notice ? <SulyCard style={{ backgroundColor: colors.card }}><Text style={{ color: colors.text, textAlign: startAlign() }}>{notice}</Text></SulyCard> : null}
       {listQuery.error ? <SulyCard><Text style={{ color: colors.gold, textAlign: startAlign() }}>{listQuery.error.message}</Text><SulyButton title="إعادة تحميل" secondary onPress={() => listQuery.refetch()} /></SulyCard> : null}
       <SulyCard style={{ backgroundColor: colors.card }}>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>إصدار المحتوى المنشور</Text>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>إصدار المحتوى المنشور</Text>
         <Text style={{ color: colors.muted, textAlign: startAlign() }}>الحالي: {latestQuery.data?.version ?? "—"} · المواد المنشورة: {latestQuery.data?.entries.length ?? "—"}</Text>
-        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 21 }}>المواد الدينية تُحفظ كمسودات حتى مراجعة المصدر. تعديل المسودة لا يغيّر ما وصل للمستخدمين، ولا يتغير المحتوى المنشور إلا بعد ضغط «نشر إصدار».</Text>
+        <Text style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(21) }}>المواد الدينية تُحفظ كمسودات حتى مراجعة المصدر. تعديل المسودة لا يغيّر ما وصل للمستخدمين، ولا يتغير المحتوى المنشور إلا بعد ضغط «نشر إصدار».</Text>
         <SulyInput label="ملاحظة الإصدار (اختياري)" value={publishMessage} onChangeText={setPublishMessage} placeholder="تحسينات على مكتبة الأذكار" />
         <SulyButton title="نشر المواد المعتمدة" disabled={isBusy} onPress={() => publish.mutate({ message: publishMessage.trim() })} />
         {publish.error ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{publish.error.message}</Text> : null}
       </SulyCard>
 
       <SulyCard>
-        <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700", textAlign: startAlign() }}>{form.id ? "تعديل مسودة" : "إضافة محتوى"}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700", textAlign: startAlign() }}>{form.id ? "تعديل مسودة" : "إضافة محتوى"}</Text>
         <Text style={{ color: colors.muted, textAlign: startAlign() }}>المحتوى المنشور لا يتغير عند الحفظ؛ يحتاج كل تعديل إلى مراجعة ثم نشر.</Text>
         <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 7 }}>{CONTENT_CATEGORIES.map((category) => <TinyTag key={category.id} title={category.label} selected={form.category === category.id} onPress={() => setField("category", category.id)} />)}</View>
         <SulyInput label="العنوان" value={form.title} onChangeText={(value) => setField("title", value)} placeholder="عنوان الذكر أو الرسالة" />
@@ -102,12 +103,12 @@ export default function AdminScreen() {
         {saveDraft.error ? <Text style={{ color: colors.gold, textAlign: startAlign() }}>{saveDraft.error.message}</Text> : null}
       </SulyCard>
 
-      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Pressable onPress={() => listQuery.refetch()}><Text style={{ color: colors.gold }}>تحديث</Text></Pressable><Text style={{ color: colors.text, fontSize: 18, fontWeight: "700" }}>مسودات ومراجعات ({entries.length})</Text></View>
+      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><Pressable onPress={() => listQuery.refetch()}><Text style={{ color: colors.gold }}>تحديث</Text></Pressable><Text style={{ color: colors.text, fontSize: fs(18), fontWeight: "700" }}>مسودات ومراجعات ({entries.length})</Text></View>
       {entries.map((entry) => (
         <SulyCard key={entry.id} style={{ backgroundColor: entry.isArchived ? colors.card : colors.surface }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}><TinyTag title={entry.isArchived ? "مطلوب إخفاؤه عند النشر" : entry.reviewStatus === "reviewed" ? "مراجع" : "بانتظار المراجعة"} selected={entry.reviewStatus === "reviewed"} /><Text style={{ flex: 1, color: colors.text, fontWeight: "700", textAlign: startAlign(), marginRight: 8 }}>{entry.title}</Text></View>
-          <Text numberOfLines={4} style={{ color: colors.muted, textAlign: startAlign(), lineHeight: 22 }}>{entry.body}</Text>
-          <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{entry.sourceReference}</Text>
+          <Text numberOfLines={4} style={{ color: colors.muted, textAlign: startAlign(), lineHeight: fs(22) }}>{entry.body}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{entry.sourceReference}</Text>
           <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
             <Pressable onPress={() => setForm({ id: entry.id, category: entry.category as CategoryId, title: entry.title, body: entry.body, repetition: entry.repetition ?? "", sourceName: entry.sourceName, sourceReference: entry.sourceReference, sourceUrl: entry.sourceUrl, authenticity: entry.authenticity ?? "" })}><Text style={{ color: colors.gold, padding: 8 }}>تعديل</Text></Pressable>
             {!entry.isArchived && entry.reviewStatus !== "reviewed" ? <Pressable onPress={() => review.mutate({ id: entry.id })}><Text style={{ color: colors.accent, padding: 8 }}>اعتماد بعد المراجعة</Text></Pressable> : null}

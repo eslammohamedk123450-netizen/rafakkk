@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { SulyCard, useSulyTheme } from "@/components/suly-ui";
@@ -21,7 +22,7 @@ export function ArbaeenHadithCard({ topicId }: { topicId: string }) {
   return (
     <SulyCard style={{ gap: 12 }}>
       <View style={{ flexDirection: rowDir(), alignItems: "center", justifyContent: "space-between" }}>
-        <Text style={{ color: colors.gold, fontSize: 13, fontWeight: "900", textAlign: startAlign() }}>
+        <Text style={{ color: colors.gold, fontSize: fs(13), fontWeight: "900", textAlign: startAlign() }}>
           {t("arbaeen.hadithTitle", { n: formatHadithNumber(hadith.nawawi ?? 0) })}
         </Text>
         <Pressable
@@ -34,9 +35,9 @@ export function ArbaeenHadithCard({ topicId }: { topicId: string }) {
           <MaterialCommunityIcons name={saved ? "heart" : "heart-outline"} size={23} color={saved ? colors.gold : colors.muted} />
         </Pressable>
       </View>
-      <Text selectable style={{ color: colors.text, fontSize: 20, lineHeight: 38, textAlign: startAlign(), fontFamily: "Amiri" }}>{hadith.text}</Text>
-      <Text style={{ color: colors.muted, fontSize: 12, textAlign: startAlign() }}>{t("arbaeen.narrator", { name: hadith.narrator })}</Text>
-      <Text style={{ color: colors.gold, fontSize: 12, fontWeight: "800", textAlign: startAlign() }}>{formatHadithReference(hadith)}</Text>
+      <Text selectable style={{ color: colors.text, fontSize: fs(20), lineHeight: fs(38), textAlign: startAlign(), fontFamily: "Amiri" }}>{hadith.text}</Text>
+      <Text style={{ color: colors.muted, fontSize: fs(12), textAlign: startAlign() }}>{t("arbaeen.narrator", { name: hadith.narrator })}</Text>
+      <Text style={{ color: colors.gold, fontSize: fs(12), fontWeight: "800", textAlign: startAlign() }}>{formatHadithReference(hadith)}</Text>
     </SulyCard>
   );
 }

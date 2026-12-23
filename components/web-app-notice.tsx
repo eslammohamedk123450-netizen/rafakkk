@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { Linking, Platform, Pressable, Text, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSulyTheme } from "@/components/suly-ui";
@@ -28,17 +29,17 @@ export function WebAppNotice() {
     <View style={{ backgroundColor: colors.surface, borderColor: colors.gold + "66", borderWidth: 1, borderRadius: 19, padding: 14, gap: 10 }}>
       <View style={{ flexDirection: rowDir(), alignItems: "center", gap: 8 }}>
         <MaterialCommunityIcons name="cellphone-arrow-down" size={22} color={colors.gold} />
-        <Text style={{ color: colors.text, fontSize: 15, fontWeight: "800", textAlign: startAlign(), flex: 1 }}>{tr(WEB_NOTICE_TITLE)}</Text>
+        <Text style={{ color: colors.text, fontSize: fs(15), fontWeight: "800", textAlign: startAlign(), flex: 1 }}>{tr(WEB_NOTICE_TITLE)}</Text>
       </View>
       <View style={{ flexDirection: rowDir(), flexWrap: "wrap", gap: 8 }}>
         {WEB_NOTICE_ITEMS.map((item) => (
           <View key={item.text} style={{ flexDirection: rowDir(), alignItems: "center", gap: 6, backgroundColor: colors.card, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 7 }}>
             <MaterialCommunityIcons name={item.icon} size={16} color={colors.gold} />
-            <Text style={{ color: colors.text, fontSize: 12.5, textAlign: startAlign() }}>{tr(item.text)}</Text>
+            <Text style={{ color: colors.text, fontSize: fs(12.5), textAlign: startAlign() }}>{tr(item.text)}</Text>
           </View>
         ))}
       </View>
-      <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 19, textAlign: startAlign() }}>{pick("تثبيت نسخة الويب يضيف Rafeeq Al-Darb إلى شاشتك الرئيسية ويعمل بدون إنترنت بعد أول زيارة، لكنه لا يشغّل الأذان ولا تنبيهات الصلاة. باقي المحتوى هو نفسه في النسختين.", "Installing the web version adds Rafeeq Al-Darb to your home screen and works offline after the first visit, but it does not play the adhan or prayer alerts. All other content is the same in both versions.")}</Text>
+      <Text style={{ color: colors.muted, fontSize: fs(12), lineHeight: fs(19), textAlign: startAlign() }}>{pick("تثبيت نسخة الويب يضيف Rafeeq Al-Darb إلى شاشتك الرئيسية ويعمل بدون إنترنت بعد أول زيارة، لكنه لا يشغّل الأذان ولا تنبيهات الصلاة. باقي المحتوى هو نفسه في النسختين.", "Installing the web version adds Rafeeq Al-Darb to your home screen and works offline after the first visit, but it does not play the adhan or prayer alerts. All other content is the same in both versions.")}</Text>
       <PwaInstallButton />
       {APK_DOWNLOAD_URL || APK_ARM64_URL ? (
         <View style={{ gap: 8 }}>
@@ -50,7 +51,7 @@ export function WebAppNotice() {
               style={({ pressed }) => ({ flexDirection: rowDir(), alignItems: "center", justifyContent: "center", gap: 8, backgroundColor: colors.gold, borderRadius: 14, paddingVertical: 11, opacity: pressed ? 0.8 : 1 })}
             >
               <MaterialCommunityIcons name="cellphone-arrow-down" size={20} color="#17392F" />
-              <Text style={{ color: "#17392F", fontSize: 14, fontWeight: "800", textAlign: startAlign() }}>{tr(APK_LIGHT_LABEL)}</Text>
+              <Text style={{ color: "#17392F", fontSize: fs(14), fontWeight: "800", textAlign: startAlign() }}>{tr(APK_LIGHT_LABEL)}</Text>
             </Pressable>
           ) : null}
           {APK_DOWNLOAD_URL ? (
@@ -61,10 +62,10 @@ export function WebAppNotice() {
               style={({ pressed }) => ({ flexDirection: rowDir(), alignItems: "center", justifyContent: "center", gap: 8, borderColor: colors.gold, borderWidth: 1, borderRadius: 14, paddingVertical: 11, opacity: pressed ? 0.8 : 1 })}
             >
               <MaterialCommunityIcons name="android" size={20} color={colors.gold} />
-              <Text style={{ color: colors.text, fontSize: 14, fontWeight: "800", textAlign: startAlign() }}>{tr(APK_UNIVERSAL_LABEL)}</Text>
+              <Text style={{ color: colors.text, fontSize: fs(14), fontWeight: "800", textAlign: startAlign() }}>{tr(APK_UNIVERSAL_LABEL)}</Text>
             </Pressable>
           ) : null}
-          <Text style={{ color: colors.muted, fontSize: 11.5, lineHeight: 18, textAlign: startAlign() }}>{tr(APK_ABI_NOTE)}</Text>
+          <Text style={{ color: colors.muted, fontSize: fs(11.5), lineHeight: fs(18), textAlign: startAlign() }}>{tr(APK_ABI_NOTE)}</Text>
         </View>
       ) : null}
     </View>

@@ -1,3 +1,4 @@
+import { fs } from "@/lib/typography";
 import { Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -19,8 +20,8 @@ export default function SabrStoriesScreen() {
   const { t, lang } = useLanguage();
   const router = useRouter();
 
-  const label = { color: colors.text, fontSize: 17, fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" } as const;
-  const hint = { color: colors.muted, fontSize: 14, textAlign: startAlign(), fontFamily: "Amiri" } as const;
+  const label = { color: colors.text, fontSize: fs(17), fontWeight: "800", textAlign: startAlign(), fontFamily: "Amiri-Bold" } as const;
+  const hint = { color: colors.muted, fontSize: fs(14), textAlign: startAlign(), fontFamily: "Amiri" } as const;
 
   return (
     <AppScreen>
@@ -47,7 +48,7 @@ export default function SabrStoriesScreen() {
                   style={{ borderRadius: 13, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: 10, flexDirection: "row-reverse", alignItems: "center", gap: 8 }}
                 >
                   <MaterialCommunityIcons name={safeIcon(meta.icon)} size={20} color={colors.accent} />
-                  <Text style={{ flex: 1, color: colors.text, fontSize: 15, fontWeight: "600", textAlign: startAlign(), fontFamily: "Amiri" }}>{meta.title}</Text>
+                  <Text style={{ flex: 1, color: colors.text, fontSize: fs(15), fontWeight: "600", textAlign: startAlign(), fontFamily: "Amiri" }}>{meta.title}</Text>
                   <MaterialCommunityIcons name={lang === "ar" ? "chevron-left" : "chevron-right"} size={20} color={colors.muted} />
                 </Pressable>
               );
@@ -56,7 +57,7 @@ export default function SabrStoriesScreen() {
         </SulyCard>
       ))}
 
-      <Text style={{ color: colors.muted, fontSize: 13, textAlign: startAlign(), fontFamily: "Amiri" }}>{t("sabrStories.footer")}</Text>
+      <Text style={{ color: colors.muted, fontSize: fs(13), textAlign: startAlign(), fontFamily: "Amiri" }}>{t("sabrStories.footer")}</Text>
     </AppScreen>
   );
 }
