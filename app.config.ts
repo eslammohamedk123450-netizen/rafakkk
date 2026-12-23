@@ -39,7 +39,7 @@ const publicRuntime = {
       : process.env.SULY_PUBLIC_ORIGIN ?? "https://rafeeq.suly.cloud",
 };
 
-const APP_VERSION = "2.1.0";
+const APP_VERSION = "2.2.0";
 
 const config: ExpoConfig = {
   name: env.appName,
